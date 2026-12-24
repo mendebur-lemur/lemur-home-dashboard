@@ -45,7 +45,9 @@ function lpExGet(h, key, ttl, fn) {
   const C = LP_EX.c[key], conn = h && h.connection;
   if (!(C && Date.now() - C.at < ttl) && !LP_EX.busy[key] && conn && conn.sendMessagePromise) {
     LP_EX.busy[key] = 1;
-    Promise.resolve().then(() => fn(conn)).then((v) => { LP_EX.c[key] = { at: Date.now(), v: v }; }, () => { LP_EX.c[key] = { at: Date.now(), v: null }; })
+    const cx = { bad: false, sendMessagePromise: (m) => conn.sendMessagePromise(m).catch((e) => { cx.bad = true; throw e; }) };
+    const put = (v) => { const bad = v === null || cx.bad; LP_EX.c[key] = { at: Date.now() - (bad ? Math.max(0, ttl - 60000) : 0), v: bad && C && C.v ? C.v : v }; };   // istek başarısızsa eldeki kalır, 1 dakika sonra yeniden sorulur
+    Promise.resolve().then(() => fn(cx)).then(put, () => put(null))
       .then(() => { delete LP_EX.busy[key]; lpEnFire(); });
   }
   return C ? C.v : undefined;
@@ -139,7 +141,7 @@ function lpExDevHtml(h, M, d, lang, ph, arm, back) {
   body += '<div class="exstats' + (st.length === 4 ? ' n4' : '') + '">' + st.join('') + '</div>' + (typeof lpCyDevHtml === 'function' ? lpCyDevHtml(h, d, lang) : '');   // makine: şu anki durum ve son çalışma (src/cycle.js)
   const hv = X.hrs.length >= 2 ? X.hrs.map((x) => x.v) : (M.hist && M.hist.devs && M.hist.devs[d.id]) || [];
   const lab = X.hrs.length >= 2 ? [[0, lpExHH(X.hrs[0].t)], [Math.round((X.hrs.length - 1) / 2), lpExHH(X.hrs[Math.round((X.hrs.length - 1) / 2)].t)], [X.hrs.length - 1, lpExHH(X.hrs[X.hrs.length - 1].t)]] : [];
-  const wd = lpEnT(lang, 'wd'), d0 = lpExDay0(), dl = X.d7.map((x, i) => (i === 6 ? lpEnT(lang, 'todayD') : wd[new Date(d0 - (6 - i) * LP_EX_D).getDay()]));
+  const wd = lpEnT(lang, 'wd'), d0 = lpExDay0(), dl = X.d7.map((x, i) => (i === 6 ? lpEnT(lang, 'todayD') : wd[new Date(lpEnAddD(d0, i - 6)).getDay()]));
   const nd = X.d7.filter((x) => x !== null && x > 0).length;
   body += '<div class="excharts"><div class="exbox"><h4>' + esc(lpExT(lang, 'h24')) + '</h4>' + (hv.length >= 2 ? lpExArea(hv, d.color, 400, 120, M.demo ? [] : lab) : '<div class="exempty">' + esc(lpExT(lang, 'noData')) + '</div>') + '</div>' +
     '<div class="exbox"><h4>' + esc(lpExT(lang, 'd7')) + (nd && nd < 7 ? ' <i>' + esc(lpExT(lang, 'days', { n: nd })) + '</i>' : '') + '</h4>' + (nd ? lpExBars(X.d7, dl, d.color, ph ? 400 : 240, ph ? 110 : 120, lang, true) : '<div class="exempty">' + esc(lpExT(lang, 'noData')) + '</div>') + '</div></div>';
@@ -270,12 +272,14 @@ const LP_EX_CARDS = {
       '<div class="exft">' + esc(lpExT(lang, 'nightFoot', { k: lpEnNum(Math.round(mk), 0, lang), c: mc ? ' · ~' + mc : '' })) + '</div>';
   },
   heat: (h, M, it, lang) => {
-    const from = lpExDay0() - 6 * LP_EX_D;
+    const from = lpEnAddD(lpExDay0(), -6);
     const D = M.demo ? (() => { const g = []; for (let i = 0; i < 7; i++) { const r = []; for (let x = 0; x < 24; x++) r.push((x < 7 ? 150 : x < 17 ? 350 : x < 23 ? 900 : 300) + ((i * 7 + x * 13) % 10) * 25); g.push(r); } return { from: from, g: g }; })() : lpExGet(h, 'heat', 1800000, (conn) => {
       const ids = lpExTotIds(M);
       return lpExSt(conn, ids, from, 'hour', ['mean'], { power: 'W' }).then((r) => {
         const g = []; for (let i = 0; i < 7; i++) { const a = []; for (let x = 0; x < 24; x++) a.push(null); g.push(a); }
-        ids.forEach((id) => (r[id] || []).forEach((x) => { if (!isFinite(x.mean)) return; const t = lpExT0(x), di = Math.floor((t - from) / LP_EX_D + 0.02), hr = new Date(t).getHours(); if (di >= 0 && di < 7) g[di][hr] = (g[di][hr] || 0) + x.mean; }));
+        // gün takvimden (yaz saati değişen günde 24 saatlik adım kayıyordu); iki kez yaşanan saatte sensörün ortalaması
+        ids.forEach((id) => { const q = {}; (r[id] || []).forEach((x) => { if (!isFinite(x.mean)) return; const t = lpExT0(x), di = Math.round((new Date(t).setHours(0, 0, 0, 0) - from) / LP_EX_D), k = di * 24 + new Date(t).getHours(); if (di < 0 || di > 6) return; q[k] = q[k] || [0, 0]; q[k][0] += x.mean; q[k][1]++; });
+          Object.keys(q).forEach((k) => { const a = g[Math.floor(k / 24)], hr = k % 24; a[hr] = (a[hr] || 0) + q[k][0] / q[k][1]; }); });
         return { from: from, g: g };
       });
     });
@@ -288,18 +292,18 @@ const LP_EX_CARDS = {
     let best = null, s = '<span></span>';
     for (let x = 0; x < 24; x++) s += '<span class="hh">' + (x % 6 === 0 ? x : '') + '</span>';
     D.g.forEach((r, i) => {
-      const dt = D.from + i * LP_EX_D; s += '<span class="dd">' + esc(i === 6 ? lpEnT(lang, 'todayD') : wd[new Date(dt).getDay()]) + '</span>';
+      const dt = lpEnAddD(D.from, i); s += '<span class="dd">' + esc(i === 6 ? lpEnT(lang, 'todayD') : wd[new Date(dt).getDay()]) + '</span>';
       r.forEach((v, x) => { if (v !== null && (!best || v > best.v)) best = { v: v, i: i, x: x }; s += '<i style="background:' + col(v) + '"' + (tou && x >= 17 && x < 22 ? ' class="pk"' : '') + '></i>'; });
     });
     const lg = [['#1d3550', 'low'], ['#3d7bd1', 'mid'], ['#FFC94A', 'hi'], ['#FF5A5A', 'top']].map((x) => '<span><i style="background:' + x[0] + '"></i>' + esc(lpExT(lang, x[1])) + '</span>').join('') + (tou ? '<span><i class="pk"></i>' + esc(lpExT(lang, 'peakH')) + ' 17-22</span>' : '');
-    return '<div class="exhm">' + s + '</div><div class="enlg exlg">' + lg + '</div>' + (best ? '<div class="exft">' + esc(lpExT(lang, 'peakAt', { d: best.i === 6 ? lpEnT(lang, 'todayD') : wd[new Date(D.from + best.i * LP_EX_D).getDay()], h: ('0' + best.x).slice(-2), w: lpEnWs(best.v, lang) })) + '</div>' : '');
+    return '<div class="exhm">' + s + '</div><div class="enlg exlg">' + lg + '</div>' + (best ? '<div class="exft">' + esc(lpExT(lang, 'peakAt', { d: best.i === 6 ? lpEnT(lang, 'todayD') : wd[new Date(lpEnAddD(D.from, best.i)).getDay()], h: ('0' + best.x).slice(-2), w: lpEnWs(best.v, lang) })) + '</div>' : '');
   },
   cmp: (h, M, it, lang) => {
     const of = (c) => (c.e ? [c.e] : (c.es || []));
     const D = M.demo ? { H0: new Date().getHours(), cats: M.cats.map((c, i) => ({ id: c.id, y: [1.2, 3.4, 1.1, 0.6, 0.4, 0.1][i] || 0.2, t: [1.1, 4.1, 1.3, 0.5, 0.4, 0.1][i] || 0.2 })) } : lpExGet(h, 'cmp', 600000, (conn) => {
       const d0 = lpExDay0(), ids = []; M.cats.forEach((c) => of(c).forEach((x) => { if (x && ids.indexOf(x) < 0) ids.push(x); }));
       const hid = (lpEnHomeIds(M) || []).filter((x) => ids.indexOf(x) < 0);   // ev sayacı: dünün ve bugünün toplamı ondan
-      return lpExSt(conn, ids.concat(hid), d0 - LP_EX_D, 'hour', ['change'], { energy: 'kWh' }).then((r) => {
+      return lpExSt(conn, ids.concat(hid), lpEnAddD(d0, -1), 'hour', ['change'], { energy: 'kWh' }).then((r) => {
         const H0 = new Date().getHours();
         let my = null, mt = null;
         if (hid.length) { my = 0; mt = 0; hid.forEach((id) => (r[id] || []).forEach((x) => { if (!isFinite(x.change)) return; const ts = lpExT0(x); if (new Date(ts).getHours() >= H0) return; if (ts >= d0) mt += x.change; else my += x.change; })); }
@@ -338,15 +342,15 @@ const LP_EX_CARDS = {
     if (!M.days) return lpExLoading(lang);
     const from = lpExPerFrom(), len = lpEnMonthDays(), N = M.days.t.length, vals = [], labs = [];
     for (let j = 0; j < len; j++) {
-      const t = from + j * LP_EX_D, i = M.days.t.findIndex((x) => Math.abs(x - t) < 12 * LP_EX_H);
-      vals.push(i >= 0 && i < N ? lpEnDayTot(M, i) : null); labs.push(j === 0 || j === len - 1 || (t <= Date.now() && Date.now() < t + LP_EX_D) ? lpExDM(t) : '');
+      const t = lpEnAddD(from, j), i = M.days.t.findIndex((x) => Math.abs(x - t) < 12 * LP_EX_H);
+      vals.push(i >= 0 && i < N ? lpEnDayTot(M, i) : null); labs.push(j === 0 || j === len - 1 || (t <= Date.now() && Date.now() < lpEnAddD(t, 1)) ? lpExDM(t) : '');
     }
     const mk = lpEnMonthKwh(M), el = Math.max(1, (Date.now() - from) / LP_EX_D), rate = mk / el, proj = rate * len;
     const mc = lpEnMonthCost(mk, len, M), pc = lpEnMonthCost(proj, len, M), u = lpEnUnit(M);
     const mx = Math.max.apply(null, vals.map((x) => x || 0).concat([0.1])) * 1.2, W = phone ? 360 : 600, H = 120, pb = 16, cw = W / len, bw = Math.max(3, cw * 0.62);
     let s = '';
     const tier = lpEnMode() === 'tier' ? lpEnDaily() : 0;
-    vals.forEach((v, j) => { const x = j * cw + (cw - bw) / 2, fut = from + j * LP_EX_D > Date.now(), hh = v ? Math.max(2, v / mx * (H - pb - 8)) : 2; s += '<rect x="' + x.toFixed(1) + '" y="' + (H - pb - hh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hh.toFixed(1) + '" rx="2" fill="' + (fut ? 'rgba(255,255,255,.06)' : tier && v > tier ? '#FF9142' : '#5B8DEF') + '"/>'; if (labs[j]) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle">' + esc(labs[j]) + '</text>'; });
+    vals.forEach((v, j) => { const x = j * cw + (cw - bw) / 2, fut = lpEnAddD(from, j) > Date.now(), hh = v ? Math.max(2, v / mx * (H - pb - 8)) : 2; s += '<rect x="' + x.toFixed(1) + '" y="' + (H - pb - hh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hh.toFixed(1) + '" rx="2" fill="' + (fut ? 'rgba(255,255,255,.06)' : tier && v > tier ? '#FF9142' : '#5B8DEF') + '"/>'; if (labs[j]) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle">' + esc(labs[j]) + '</text>'; });
     if (tier && tier < mx) { const y = (H - pb - tier / mx * (H - pb - 8)).toFixed(1); s += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#3DDC84" stroke-dasharray="4 4" opacity=".7"/><text x="' + (W - 2) + '" y="' + (+y + 12) + '" text-anchor="end" fill="#3DDC84">' + esc(lpExT(lang, 'daily')) + '</text>'; }
     let line3 = '';
     if (tier) {
@@ -356,7 +360,7 @@ const LP_EX_CARDS = {
       else line3 = lpExT(lang, 'perSafe', { l: ls });
     }
     const left = Math.max(0, Math.ceil(len - el));
-    return '<div class="exnt"><b>' + esc(lpExT(lang, 'perHd', { k: lpEnNum(Math.round(mk * 10) / 10, mk < 100 ? 1 : 0, lang) })) + (u ? ' · ' + esc(lpEnMoney(h, mc.tl, lang)) : '') + '</b><span>' + esc(lpExT(lang, 'perDays', { a: lpExDM(from), b: lpExDM(from + (len - 1) * LP_EX_D), n: left })) + '</span></div>' +
+    return '<div class="exnt"><b>' + esc(lpExT(lang, 'perHd', { k: lpEnNum(Math.round(mk * 10) / 10, mk < 100 ? 1 : 0, lang) })) + (u ? ' · ' + esc(lpEnMoney(h, mc.tl, lang)) : '') + '</b><span>' + esc(lpExT(lang, 'perDays', { a: lpExDM(from), b: lpExDM(lpEnAddD(from, len - 1)), n: left })) + '</span></div>' +
       '<svg class="ench2" viewBox="0 0 ' + W + ' ' + H + '">' + s + '</svg>' +
       '<div class="exft">' + esc(lpExT(lang, 'perProj', { k: lpEnNum(Math.round(proj), 0, lang) })) + (u ? ' · ~' + esc(lpEnMoney(h, pc.tl, lang)) : '') + (line3 ? '<br>' + esc(line3) : '') + '</div>';
   }

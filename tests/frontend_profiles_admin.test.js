@@ -116,8 +116,10 @@ test('profil kopyası ana sekmeleri ve telefon düzenini alır; bağlı profil s
   draft.canvas.width = 2560;
   await h._commit('settings', draft);
   assert.deepEqual(clone(S.data.profiles.masaustu.settings.phone), base.phone);
-  assert.equal(h._profNew('Masaüstü', 'link'), 'masaustu-2');
-  assert.deepEqual(clone(S.data.profiles['masaustu-2']), { name: 'Masaüstü' });
+  // aynı ad kabul edilmez; adı farklı, kimliği aynı çıkan profil numara alır
+  assert.equal(h._profNew('Masaüstü', 'link'), null);
+  assert.equal(h._profNew('Masaustu', 'link'), 'masaustu-2');
+  assert.deepEqual(clone(S.data.profiles['masaustu-2']), { name: 'Masaustu' });
 });
 
 test('bağlı düzen sekme yazmaz; ayırınca sekmeleri ve etkin telefon düzenini kopyalar', async () => {

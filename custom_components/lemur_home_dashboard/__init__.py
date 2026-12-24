@@ -6,6 +6,7 @@ storage so every tablet and phone shows the same panel.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
@@ -88,6 +89,8 @@ class PanelData:
         # {"v": the season the settings had at their last change} (not a wall tablet's switch): stands in for the ssn
         # an admin page from before 0.36 does not send (ws_set). Kept like revs, so a reload does not move it
         self.sbase: dict[str, Any] = hass.data.setdefault(f"{DOMAIN}_sbase", {})
+        # yeni profile verilmeyen (BAD_PID) ama kayıtlı ya da yedekten gelmiş kimlikler: bunlar çalışmaya devam eder
+        self.old_pids: set[str] = hass.data.setdefault(f"{DOMAIN}_old_pids", set())
         self._est_cache: tuple | None = None   # estimates(): (stored table, its size, cleaned copy)
         self._learn_saved = 0.0                  # time.monotonic() of the last save asked for the learning runs
         self._learn_shape: tuple = ()
@@ -113,6 +116,7 @@ class PanelData:
                     # bir kayıt bütün profilleri silmesin); sözlük olmayan değer bozuktur
                     if isinstance(val, dict):
                         self.data[key] = _clean_profiles(val)
+                        self.old_pids.update(_bad_pids(self.data[key]))
                     else:
                         self.data[key] = {}
                         _LOGGER.warning("Stored %s is damaged (%s) and was reset", key, type(val).__name__)
@@ -195,8 +199,10 @@ class PanelData:
         if en.get("sync") is False:
             return False
         try:
-            from homeassistant.components.energy.data import async_get_manager
-            mgr = await async_get_manager(self.hass)
+            from homeassistant.components.energy import data as ha_energy
+            mgr = await ha_energy.async_get_manager(self.hass)
+            minor = getattr(ha_energy, "STORAGE_MINOR_VERSION", 1)
+            unified = minor >= 3   # HA 2026.3+: one meter per grid source; until 2026.12 (5) it needs cost_adjustment_day
             prefs = dict(mgr.data or {})
             owned = self.data.get("energy_solar_src")
             ours = owned or any(str(x.get("stat_consumption", "")).startswith("sensor.lhd_") for x in prefs.get("device_consumption") or [] if isinstance(x, dict)) \
@@ -206,9 +212,9 @@ class PanelData:
                 return False
             if drop:
                 prefs["device_consumption"] = [d for d in prefs.get("device_consumption") or [] if d.get("stat_consumption") not in drop]
-            owned_grid = self.data.get("energy_grid_src") or None
-            had = {f.get("stat_energy_from") for x in prefs.get("energy_sources") or [] if isinstance(x, dict) and x.get("type") == "grid" for f in x.get("flow_from") or []}
-            new = EST.build_prefs(prefs, self.estimates(), self.ecats(), st, owned, owned_grid)
+            owned_grid = None if unified and EST.grid_mixed(prefs) else self.data.get("energy_grid_src") or None
+            had = EST.grid_meters(prefs)
+            new = EST.build_prefs(prefs, self.estimates(), self.ecats(), st, owned, owned_grid, unified, unified and minor < 5)
             # şebeke kaynağına bizim yazdığımız sayaç (önceden kullanıcının kendi yazdığı değilse)
             mw = EST.meter_written(new, st)
             grid_src = mw if mw and (mw not in had or mw == owned_grid) else ("" if not mw else (owned_grid or ""))
@@ -406,8 +412,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if d is None:
             return
         extra = {k: call.data[k] for k in ("brightness_pct", "color_temp_kelvin") if k in call.data}
-        for eid in call.data["entity_id"]:
-            await d.twins.control(eid, call.data["action"], extra, call.context)
+        # side by side: a light that does not answer (up to ON_WAIT) must not hold back the others
+        res = await asyncio.gather(*(d.twins.control(eid, call.data["action"], extra, call.context) for eid in call.data["entity_id"]), return_exceptions=True)
+        for err in res:
+            if isinstance(err, BaseException):
+                raise err
 
     hass.services.async_register(DOMAIN, "control", _svc_control, schema=vol.Schema({
         vol.Required("entity_id"): vol.All(vol.Any(str, [str]), lambda v: [v] if isinstance(v, str) else v),
@@ -512,6 +521,9 @@ def ws_set(hass, connection, msg):
     except vol.Invalid as err:
         connection.send_error(msg["id"], "invalid", f"{key}: {err}")
         return
+    if key == "profiles" and (bad := _bad_pids(value) - data.old_pids):
+        connection.send_error(msg["id"], "invalid", f"{key}: id not allowed: {min(bad)}")
+        return
     if key == "settings" and ("ssn" in msg or "rev" in msg):
         # an admin page from 0.32-0.35 (rev, no ssn): the season of the settings' last save is the one its copy had
         ssn = msg["ssn"] if "ssn" in msg else data.sbase.get("v")
@@ -536,6 +548,14 @@ def ws_set(hass, connection, msg):
         data.schedule_prefs()
     data.changed(*((key, "feed") if key == "pets" else (key,)))   # pets: the next feedings were worked out again
     connection.send_result(msg["id"], _for_user(connection, data.view()))
+
+
+# yeni profile verilmeyen kimlikler: JavaScript nesnelerinin kendi adları, yalnız - / _ (src/admin.js LHD_PROF_BAD ile aynı)
+BAD_PID = re.compile(r"__proto__|constructor|prototype|[-_]+")
+
+
+def _bad_pids(profiles: dict) -> set[str]:
+    return {pid for pid in profiles if BAD_PID.fullmatch(pid)}
 
 
 def _clean_profiles(value: dict) -> dict:
@@ -658,6 +678,7 @@ def ws_restore(hass, connection, msg):
         return
     energy_changed = "settings" in out and _energy_key(data.data.get("settings") or {}) != _energy_key(out["settings"])
     data.data.update(out)
+    data.old_pids.update(_bad_pids(out.get("profiles") or {}))   # yedekteki profil önceden kayıtlıydı
     if "walls" in out:
         data.twins.listen()
     if "pets" in out:

@@ -260,13 +260,17 @@ def member_energy_entity(eid: str, est: dict, ests: dict) -> str:
     return f"sensor.lhd_{eid}_net_energy" if has_net(eid, est, ests) else energy_entity(eid, est)
 
 
-def net_power(eid: str, est: dict, ests: dict, states: Any) -> float:
-    """A shared plug minus the devices on it (never below 0). states: hass.states."""
+def net_power(eid: str, est: dict, ests: dict, states: Any, raw: bool = False) -> float:
+    """A shared plug minus the devices on it (never below 0). states: hass.states. raw (the kWh count): the estimated
+    devices are worked out from their own entity now, not read from their power sensor, which is written less often."""
     w = watts_of(states.get(power_entity(eid, est))) if states is not None else None
     if w is None:
         return 0.0
     for k in inside_of(eid, est, ests):
-        c = watts_of(states.get(power_entity(k, ests[k])))
+        if raw and ests[k].get("kind") != "meas":
+            c = power(ests[k], states.get(linked(ests[k]) or ""))
+        else:
+            c = watts_of(states.get(power_entity(k, ests[k])))
         if c is not None and c > 0:
             w -= c
     return max(0.0, w)
@@ -397,9 +401,56 @@ def home_meter_energy(settings: dict) -> str | None:
     return e if isinstance(e, str) and e and not sun and not bat else None
 
 
-def build_prefs(prefs: dict, ests: dict, cats: list, settings: dict, owned: str | None = None, owned_grid: str | None = None) -> dict:
+def _is_grid(x: Any) -> bool:
+    return isinstance(x, dict) and x.get("type") == "grid"
+
+
+def grid_meters(prefs: Any) -> set:
+    """The meters (kWh from the grid) in the energy settings: one per grid source since Home Assistant 2026.3, before
+    that a list (flow_from) in the only one."""
+    out = set()
+    for x in (prefs or {}).get("energy_sources") or []:
+        if _is_grid(x):
+            out |= {x.get("stat_energy_from")} | {f.get("stat_energy_from") for f in x.get("flow_from") or [] if isinstance(f, dict)}
+    return out - {None, ""}
+
+
+def grid_mixed(prefs: Any) -> bool:
+    """The user's own grid source that an older version of the dashboard put a flow_from list into."""
+    return any(_is_grid(x) and "flow_from" in x and "stat_energy_from" in x for x in (prefs or {}).get("energy_sources") or [])
+
+
+def _grid_row(f: dict, t: dict) -> dict:
+    return {"type": "grid", "stat_energy_from": f.get("stat_energy_from") or None, "stat_cost": f.get("stat_cost"), "entity_energy_price": f.get("entity_energy_price"),
+            "number_energy_price": f.get("number_energy_price"), "stat_energy_to": t.get("stat_energy_to") or None, "stat_compensation": t.get("stat_compensation"),
+            "entity_energy_price_export": t.get("entity_energy_price"), "number_energy_price_export": t.get("number_energy_price")}
+
+
+def _unified_grid(srcs: list, m: dict, owned_grid: str | None, day: bool = False) -> list:
+    """The grid sources as Home Assistant 2026.3+ keeps them. Rows an older version of the dashboard wrote with flow_from
+    (Home Assistant refuses to save its Energy settings with them) are put right first. day: Home Assistant 2026.3-2026.11,
+    where every grid source must have cost_adjustment_day too (gone in 2026.12)."""
+    out = []
+    for x in srcs:
+        if not _is_grid(x) or "flow_from" not in x:
+            out.append(x)
+        elif "stat_energy_from" in x:
+            out.append({k: v for k, v in x.items() if k not in ("flow_from", "flow_to") and (day or k != "cost_adjustment_day")})
+        else:
+            a, b = x.get("flow_from") or [], x.get("flow_to") or []
+            out += [_grid_row(a[i] if i < len(a) else {}, b[i] if i < len(b) else {}) for i in range(max(len(a), len(b)))]
+    if owned_grid and m.get("energy") != owned_grid:   # sayaç değişti ya da kaldırıldı: bizim yazdığımız çıkar
+        out = [x for x in out if not (_is_grid(x) and x.get("stat_energy_from") == owned_grid)]
+    if m.get("energy") and not any(_is_grid(x) and x.get("stat_energy_from") for x in out):
+        back = m.get("out") if m.get("out") not in {x.get("stat_energy_to") for x in out if _is_grid(x)} else None
+        out.append(_grid_row({"stat_energy_from": m["energy"]}, {"stat_energy_to": back}))
+    return [dict(x, cost_adjustment_day=0.0) if day and _is_grid(x) and "cost_adjustment_day" not in x else x for x in out]
+
+
+def build_prefs(prefs: dict, ests: dict, cats: list, settings: dict, owned: str | None = None, owned_grid: str | None = None, unified: bool = False, day: bool = False) -> dict:
     """Energy settings with the dashboard's categories, devices and solar source; other entries kept.
-    owned: the solar statistic the dashboard wrote last time (taken out if it changed)."""
+    owned: the solar statistic the dashboard wrote last time (taken out if it changed). unified: Home Assistant 2026.3+,
+    a grid source holds one meter (no flow_from list); day: see _unified_grid."""
     dc_old = [d for d in (prefs or {}).get("device_consumption") or [] if isinstance(d, dict)]
     old_by = {d.get("stat_consumption"): d for d in dc_old}
     mine = set()
@@ -449,6 +500,8 @@ def build_prefs(prefs: dict, ests: dict, cats: list, settings: dict, owned: str 
         srcs.append(row)
     # şebeke: panelde seçilen ev sayacı. HA'da tek şebeke kaynağı olur; kullanıcının kendi kurduğu başka bir sayaç varsa ona dokunulmaz
     m = meter_cfg(settings)
+    if unified:
+        return {"energy_sources": _unified_grid(srcs, m, owned_grid, day), "device_consumption": rows + keep}
     grid = next((x for x in srcs if x.get("type") == "grid"), None)
     mine_grid = bool(grid) and owned_grid and any(f.get("stat_energy_from") == owned_grid for f in grid.get("flow_from") or [])
     if grid is not None and mine_grid and m.get("energy") != owned_grid:   # sayaç değişti ya da kaldırıldı: bizim yazdığımız çıkar
@@ -475,10 +528,7 @@ def build_prefs(prefs: dict, ests: dict, cats: list, settings: dict, owned: str 
 def meter_written(prefs: dict, settings: dict) -> str:
     """The statistic the dashboard owns in the grid source after build_prefs (empty if the user's own meter is there)."""
     m = meter_cfg(settings).get("energy") or ""
-    for x in (prefs or {}).get("energy_sources") or []:
-        if isinstance(x, dict) and x.get("type") == "grid" and any(f.get("stat_energy_from") == m for f in x.get("flow_from") or []):
-            return m
-    return ""
+    return m if m and m in grid_meters(prefs) else ""
 
 
 # ---- import from another power-estimating integration (its config entries) ----

@@ -137,6 +137,7 @@ class LightLearn(_Base):
 
     # ---- control ----
     def start(self) -> None:
+        self._unlisten()   # gone on after an error: the listener of the run before
         self._task = self.hass.async_create_background_task(self._run(), f"lhd_learn_{self.id}")
 
         @callback
@@ -147,6 +148,11 @@ class LightLearn(_Base):
         try:
             self._unsub_plug = async_track_state_change_event(self.hass, [self.plug], plug_changed)
         except Exception:  # noqa: BLE001 - only the dropout check is lost
+            self._unsub_plug = None
+
+    def _unlisten(self) -> None:
+        if self._unsub_plug:
+            self._unsub_plug()
             self._unsub_plug = None
 
     async def pause(self) -> None:
@@ -165,9 +171,12 @@ class LightLearn(_Base):
             self._go.set()
 
     async def cancel(self) -> None:
+        if self.phase not in ACTIVE or self.phase == "paused":
+            self.prev = None   # finished, stopped or paused: the light was put back already, it may have been used since
         if self._task and not self._task.done():
             self._task.cancel()
         self.phase = "stopped"
+        self._unlisten()
         await self._restore()
 
     def status(self) -> dict:
@@ -324,6 +333,13 @@ class LightLearn(_Base):
         if tim <= 0:
             raise RuntimeError("plug_silent")
         return round(acc / tim, 2)
+
+    @staticmethod
+    def _snap(st: Any) -> dict:
+        """How the light is now (_restore puts it back)."""
+        a = st.attributes
+        return {"state": st.state, "brightness": a.get("brightness"), "color_mode": a.get("color_mode"), "color_temp_kelvin": a.get("color_temp_kelvin"),
+                "hs_color": list(a.get("hs_color")) if a.get("hs_color") else None, "effect": a.get("effect")}
 
     async def _restore(self) -> None:
         p = self.prev
@@ -494,6 +510,21 @@ class LightLearn(_Base):
                 if not await self._wait_ready(600):
                     raise
 
+    async def _measure(self, on: bool, **data: Any) -> float:
+        """The standby or a probe color. Paused in between: the light was put back, so it is measured again (as in _step)."""
+        while True:
+            p0 = self._pauses
+            since = dt_util.utcnow()
+            await self._light(on, **data)
+            try:
+                w = await self._settle(since)
+            except RuntimeError:   # a pause longer than the settle limit counted as a silent plug and ended the run
+                if self._pauses == p0:
+                    raise
+                continue
+            if self._pauses == p0:
+                return w
+
     async def _run(self) -> None:
         if self.resumed and not await self._wait_ready():
             self.phase, self.msg = "error", "no_light"
@@ -506,13 +537,10 @@ class LightLearn(_Base):
         if self.resumed:
             await self._loop()
             return
-        self.prev = {"state": st.state, "brightness": a.get("brightness"), "color_mode": a.get("color_mode"), "color_temp_kelvin": a.get("color_temp_kelvin"),
-                     "hs_color": list(a.get("hs_color")) if a.get("hs_color") else None, "effect": a.get("effect")}
+        self.prev = self._snap(st)
         try:
             self.phase = "standby"
-            since = dt_util.utcnow()
-            await self._light(False)
-            self.standby = await self._settle(since)
+            self.standby = await self._measure(False)
             self.last_w = self.standby
             self.phase = "probe"
             modes = set(a.get("supported_color_modes") or [])
@@ -521,9 +549,7 @@ class LightLearn(_Base):
                 probe += [("red", {"hs_color": [0, 100]}), ("green", {"hs_color": [120, 100]}), ("blue", {"hs_color": [240, 100]})]
             for name, extra in probe:
                 self.cur = {"t": "probe", "c": name}
-                since = dt_util.utcnow()
-                await self._light(True, brightness_pct=100, **extra)
-                w = await self._settle(since)
+                w = await self._measure(True, brightness_pct=100, **extra)
                 self.last_w = w
                 self.probe.append({"c": name, "w": w})
             ws = [p["w"] for p in self.probe]
@@ -597,11 +623,12 @@ class LightLearn(_Base):
             self.msg = self.msg or str(err)[:80]
             _LOGGER.info("Learning %s stopped: %s", self.entity, err)
         finally:
-            if self.phase != "paused":
+            st = self.hass.states.get(self.entity)
+            # turned off by someone during the run: it stays off (it went back on by itself a few seconds later)
+            if self.phase != "paused" and not (self.phase == "error" and self.msg == "external" and st is not None and st.state == "off"):
                 await self._restore()
-            if self.phase in ("done", "error", "stopped") and self._unsub_plug:
-                self._unsub_plug()
-                self._unsub_plug = None
+            if self.phase in ("done", "error", "stopped"):
+                self._unlisten()
             if self.on_step and self.phase in ("done", "error"):
                 self.on_step()   # bitti: kayıttan düşer
 
@@ -738,7 +765,7 @@ class StateLearn(_Base):
         self._t = time.monotonic()
         self._unsubs.append(async_track_state_change_event(self.hass, [self.entity, self.plug], self._changed))
         from datetime import timedelta
-        self._unsubs.append(async_track_time_interval(self.hass, lambda _n: self._tick(), timedelta(seconds=10)))
+        self._unsubs.append(async_track_time_interval(self.hass, callback(lambda _n: self._tick()), timedelta(seconds=10)))
 
     def _read(self) -> None:
         st = self.hass.states.get(self.entity)
@@ -844,17 +871,20 @@ async def average_since(hass: HomeAssistant, plug: str, started: float) -> dict:
         try:
             from homeassistant.components.recorder import get_instance
             from homeassistant.components.recorder.history import state_changes_during_period
-            hist = await get_instance(hass).async_add_executor_job(state_changes_during_period, hass, start, None, plug, False, False, None, True)
-            pts = [(s.last_updated.timestamp(), EST.watts_of(s)) for s in hist.get(plug, [])]
-            pts = [(t, w) for t, w in pts if w is not None]
-            now = time.time()
-            for i, (t, w) in enumerate(pts):   # time-weighted, cut into 5-minute pieces
-                t_end = pts[i + 1][0] if i + 1 < len(pts) else now
-                x = max(t, started)
-                while x < t_end:
-                    y = min(t_end, x + 300)
-                    means.append((x, w, y - x))
-                    x = y
+
+            def read() -> None:   # not on the event loop: days of a 2-second plug are hundreds of thousands of rows
+                hist = state_changes_during_period(hass, start, None, plug, False, False, None, True)
+                pts = [(s.last_updated.timestamp(), EST.watts_of(s)) for s in hist.get(plug, [])]
+                pts = [(t, w) for t, w in pts if w is not None]
+                now = time.time()
+                for i, (t, w) in enumerate(pts):   # time-weighted, cut into 5-minute pieces
+                    t_end = pts[i + 1][0] if i + 1 < len(pts) else now
+                    x = max(t, started)
+                    while x < t_end:
+                        y = min(t_end, x + 300)
+                        means.append((x, w, y - x))
+                        x = y
+            await get_instance(hass).async_add_executor_job(read)
         except Exception as err:  # noqa: BLE001
             _LOGGER.debug("No history for %s: %s", plug, err)
     if not means:
@@ -885,6 +915,7 @@ class Learning:
         self.runs: dict[str, _Base] = {}
         self._save = save
         self._resume: list[LightLearn] = []
+        self._failed: set[str] = set()   # saved light runs that had stopped with an error
         for rid, v in (saved if isinstance(saved, dict) else {}).items():
             if not isinstance(v, dict) or not v.get("plug"):
                 continue
@@ -907,6 +938,8 @@ class Learning:
                 r.phase = "start"
                 self.runs[rid] = r
                 self._resume.append(r)
+                if v.get("phase") == "error":
+                    self._failed.add(rid)
             else:
                 # bozuk başlangıç zamanı (yazı, liste, NaN, sonsuz, gelecekte) kurulumu durdurmasın: o ölçüm atlanır
                 started = v.get("started")
@@ -917,16 +950,24 @@ class Learning:
                 self.runs[rid] = AvgLearn(hass, rid, str(v.get("entity") or ""), v["plug"], t)
 
     def resume_saved(self) -> None:
-        """Start the light runs that were cut by a restart."""
-        for r in self._resume:
+        """Start the light runs that were cut by a restart. A plug measures one device at a time: a run that had stopped
+        with an error gives way when its plug has been moved to another device since."""
+        for r in sorted(self._resume, key=lambda x: x.id in self._failed):
+            if self._plug_used(r):
+                r.phase, r.msg = "error", "plug_busy"
+                continue
             r.start()
         self._resume = []
+
+    def _plug_used(self, run: LightLearn) -> bool:
+        waiting = [x.id for x in self._resume if x._task is None]
+        return any(r is not run and r.plug == run.plug and r.phase in ACTIVE and r.id not in waiting for r in self.runs.values())
 
     def _persist(self) -> None:
         if self._save:
             out = {k: {"plug": r.plug, "entity": r.entity, "started": r.started} for k, r in self.runs.items() if isinstance(r, AvgLearn) and r.phase == "listen"}
             # a light run with steps left is kept also when it stopped or failed: it goes on from that step (after a restart, or with "go on")
-            out.update({k: r.to_dict() for k, r in self.runs.items() if isinstance(r, LightLearn) and r.steps and r.i < len(r.steps) and r.phase in ACTIVE + ("error", "stopped")})
+            out.update({k: dict(r.to_dict(), **({"phase": "error"} if r.phase == "error" else {})) for k, r in self.runs.items() if isinstance(r, LightLearn) and r.steps and r.i < len(r.steps) and r.phase in ACTIVE + ("error", "stopped")})
             # a finished light run waits for Save: kept with its result
             out.update({k: r.to_dict() for k, r in self.runs.items() if isinstance(r, LightLearn) and r.phase == "done" and r.result})
             self._save(out)
@@ -980,6 +1021,11 @@ class Learning:
                 raise ValueError("busy")
             if not r.steps or r.i >= len(r.steps):
                 raise ValueError("nothing")
+            if self._plug_used(r):
+                raise ValueError("plug_busy")   # the plug measures another device now
+            st = self.hass.states.get(r.entity)
+            if st is not None and st.state in ("on", "off"):
+                r.prev = r._snap(st)   # how the light is now, not how it was when the run first started
             r.resumed = True
             r.msg = ""
             r.phase = "start"

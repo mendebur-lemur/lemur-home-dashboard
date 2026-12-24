@@ -307,6 +307,9 @@ LP_EL.battery = {
     return '<div class="elmid"><div class="elrow sp"><span class="elbig">' + (b.soc === null ? '–' : esc(lpEnPct(b.soc, lang))) + '</span><span class="elsub elr" style="color:' + (b.st === 'idle' ? '#c9ccd1' : b.col) + ';font-weight:700">' + esc(b.lab) + '</span></div><div class="ellvl b">' + Array.apply(null, Array(segs)).map((x, i) => '<i style="background:' + (i < on ? b.col : 'rgba(255,255,255,.07)') + (i === on - 1 && b.st === 'charge' ? ';animation:elpulse 1.4s infinite' : '') + '"></i>').join('') + '</div><div class="elrow sp elsub"><span>' + (b.kwh !== null ? esc(lpEnNum(b.kwh, 1, lang)) + ' / ' + esc(lpEnNum(b.cap, b.cap % 1 ? 1 : 0, lang)) + ' kWh' : '') + '</span><span>' + esc(b.eta) + '</span></div></div>';
   }
 };
+// para birimi TRY değilse ₺ yerine onun işareti
+const elCur = (C) => { const c = C.h && C.h.config && C.h.config.currency; return !c || c === 'TRY' ? '₺' : C.money(1).replace(/[\d.,\s\u00a0]/g, '') || c; };
+const elUnit = (C, lang) => elT(lang, 'unit').replace('₺', elCur(C));
 // tarife kartı: varsayılanı dahil bütün görünümler burada
 function elTar(C, lang) {
   const M = C.M; if (!M.days) return null;
@@ -327,7 +330,7 @@ LP_EL.tariff = {
   },
   nums: (C, it, lang) => {
     const T = elTar(C, lang); if (!T || !T.unit) return LP_EL.tariff[''](C, it, lang);
-    const L = [[C.money(T.mc.tl), elT(lang, 'bill').toLocaleLowerCase(lang === 'tr' ? 'tr' : 'en'), '#fff'], ['~' + C.money(T.endC.tl), elT(lang, 'perEnd'), '#c9ccd1'], [lpEnNum(T.unit, 2, lang), elT(lang, 'unit'), '#3DDC84'], [T.yk ? lpEnPct(T.yk / T.yl * 100, lang) : '–', elT(lang, 'yearL'), '#F2A93B']];
+    const L = [[C.money(T.mc.tl), elT(lang, 'bill').toLocaleLowerCase(lang === 'tr' ? 'tr' : 'en'), '#fff'], ['~' + C.money(T.endC.tl), elT(lang, 'perEnd'), '#c9ccd1'], [lpEnNum(T.unit, 2, lang), elUnit(C, lang), '#3DDC84'], [T.yk ? lpEnPct(T.yk / T.yl * 100, lang) : '–', elT(lang, 'yearL'), '#F2A93B']];
     return '<div class="elbox4">' + L.map((x) => '<div><b style="color:' + x[2] + '">' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>').join('') + '</div>';
   },
   ring: (C, it, lang) => {
@@ -339,13 +342,13 @@ LP_EL.tariff = {
   },
   time: (C, it, lang) => {
     const T = elTar(C, lang); if (!T || !T.unit) return LP_EL.tariff[''](C, it, lang); const tf = T.day / T.md * 100;
-    return '<div class="elrow sp elsub"><span>' + esc(T.fd(T.from)) + '</span><b style="color:#fff">' + esc(lpEnT(lang, 'todayD')) + ' · ' + esc(elT(lang, 'perDay', { d: T.day })) + '</b><span>' + esc(T.fd(T.to - 86400000)) + '</span></div><div class="eltime"><i class="a"></i><i class="b" style="width:' + tf.toFixed(1) + '%"></i><i class="c" style="left:' + tf.toFixed(1) + '%"></i><i class="d" style="left:calc(' + tf.toFixed(1) + '% - 7px)"></i></div>' +
-      '<div class="elnum3"><div><b>' + esc(C.money(T.mc.tl)) + '</b><span>' + esc(elT(lang, 'soFar')) + '</span></div><div><b>~' + esc(C.money(T.endC.tl)) + '</b><span>' + esc(elT(lang, 'perEnd')) + '</span></div><div><b style="color:#3DDC84">' + (T.tier ? lpEnPct(T.mc.lo / Math.max(1, T.mc.lim) * 100, lang) : esc(lpEnNum(T.unit, 2, lang))) + '</b><span>' + esc(T.tier ? elT(lang, 'cheap') : elT(lang, 'unit')) + '</span></div></div>' + (T.yk ? elPb(new Date().getFullYear() + ' · ' + elT(lang, 'yearL'), T.yk, T.yl, 'kWh', '#F2A93B', lang, 'elh-s') : '');
+    return '<div class="elrow sp elsub"><span>' + esc(T.fd(T.from)) + '</span><b style="color:#fff">' + esc(lpEnT(lang, 'todayD')) + ' · ' + esc(elT(lang, 'perDay', { d: T.day })) + '</b><span>' + esc(T.fd(T.to - 43200000)) + '</span></div><div class="eltime"><i class="a"></i><i class="b" style="width:' + tf.toFixed(1) + '%"></i><i class="c" style="left:' + tf.toFixed(1) + '%"></i><i class="d" style="left:calc(' + tf.toFixed(1) + '% - 7px)"></i></div>' +
+      '<div class="elnum3"><div><b>' + esc(C.money(T.mc.tl)) + '</b><span>' + esc(elT(lang, 'soFar')) + '</span></div><div><b>~' + esc(C.money(T.endC.tl)) + '</b><span>' + esc(elT(lang, 'perEnd')) + '</span></div><div><b style="color:#3DDC84">' + (T.tier ? lpEnPct(T.mc.lo / Math.max(1, T.mc.lim) * 100, lang) : esc(lpEnNum(T.unit, 2, lang))) + '</b><span>' + esc(T.tier ? elT(lang, 'cheap') : elUnit(C, lang)) + '</span></div></div>' + (T.yk ? elPb(new Date().getFullYear() + ' · ' + elT(lang, 'yearL'), T.yk, T.yl, 'kWh', '#F2A93B', lang, 'elh-s') : '');
   },
   rcpt: (C, it, lang) => {
     const T = elTar(C, lang); if (!T || !T.unit) return LP_EL.tariff[''](C, it, lang);
     const r = (a, b, cls) => '<div class="' + (cls || '') + '">' + esc(a) + ' <b>' + esc(b) + '</b></div>';
-    return '<div class="elrcpt">' + r(lpEnNum(Math.round(T.mk), 0, lang) + ' kWh', T.tier ? elT(lang, T.mc.hi > 0 ? 'dear' : 'cheap') : lpEnNum(T.unit, 2, lang) + ' ₺') + (T.tier ? r(lpEnNum(Math.round(T.mc.lo), 0, lang) + ' kWh × ' + lpEnNum(lpEnNumOf(lpEnCfg().low), 2, lang), C.money(T.mc.lo * lpEnNumOf(lpEnCfg().low)), 'elh-s') + (T.mc.hi > 0 ? r(lpEnNum(Math.round(T.mc.hi), 0, lang) + ' kWh × ' + lpEnNum(lpEnNumOf(lpEnCfg().high), 2, lang), C.money(T.mc.hi * lpEnNumOf(lpEnCfg().high)), 'elh-s') : '') : '') +
+    return '<div class="elrcpt">' + r(lpEnNum(Math.round(T.mk), 0, lang) + ' kWh', T.tier ? elT(lang, T.mc.hi > 0 ? 'dear' : 'cheap') : lpEnNum(T.unit, 2, lang) + ' ' + elCur(C)) + (T.tier ? r(lpEnNum(Math.round(T.mc.lo), 0, lang) + ' kWh × ' + lpEnNum(lpEnNumOf(lpEnCfg().low), 2, lang), C.money(T.mc.lo * lpEnNumOf(lpEnCfg().low)), 'elh-s') + (T.mc.hi > 0 ? r(lpEnNum(Math.round(T.mc.hi), 0, lang) + ' kWh × ' + lpEnNum(lpEnNumOf(lpEnCfg().high), 2, lang), C.money(T.mc.hi * lpEnNumOf(lpEnCfg().high)), 'elh-s') : '') : '') +
       r(elT(lang, 'perEnd'), '~' + C.money(T.endC.tl), 'elh-m') + r(elT(lang, 'bill'), C.money(T.mc.tl), 'tt') + '</div>';
   }
 };

@@ -16,6 +16,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from aiohttp import ClientTimeout
+
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
@@ -63,20 +65,25 @@ async def _get(hass: HomeAssistant, url: str, ttl: float, binary: bool = False) 
         return hit[1]
     sess = async_get_clientsession(hass)
     try:
-        async with sess.get(url, timeout=20) as r:
+        async with sess.get(url, timeout=ClientTimeout(total=20)) as r:
             if r.status != 200:
                 _CACHE[url] = (time.time(), None)
                 return None
-            data = await r.content.read(MAX_BYTES + 1)
+            # read(n) returns what has arrived so far, not n bytes: a file that came in pieces was cut and thrown away
+            buf = bytearray()
+            async for chunk in r.content.iter_chunked(65536):
+                buf += chunk
+                if len(buf) > MAX_BYTES:
+                    _CACHE[url] = (time.time(), None)
+                    return None
+            data = bytes(buf)
     except Exception as err:  # noqa: BLE001 - offline: no pool, the page says so
         _LOGGER.debug("Pool download failed %s: %s", url, err)
         _CACHE[url] = (time.time(), None)
         return None
-    if len(data) > MAX_BYTES:
-        return None
     if not binary:
         try:
-            data = json.loads(data.decode("utf-8"))
+            data = await hass.async_add_executor_job(json.loads, data)   # the open library's list is over 1 MB
         except ValueError:
             data = None
     _CACHE[url] = (time.time(), data)
@@ -165,10 +172,9 @@ async def lookup(hass: HomeAssistant, man: str, model: str, model_id: str = "") 
         if not raw:
             continue
         try:
-            rows = await hass.async_add_executor_job(lambda b=raw: LUT.parse_csv(gunzip(b)))
+            t = await hass.async_add_executor_job(lambda b=raw, k=kind: LUT.from_csv(k, LUT.parse_csv(gunzip(b))))
         except (OSError, EOFError, ValueError):
             continue
-        t = LUT.from_csv(kind, rows)
         if t:
             out[kind] = t
     if not out:

@@ -342,14 +342,23 @@ function lhdCameraTab(hass, lang, id, usable, sort) {
 // İklim cihazına oda sensörü: aynı alandaki sıcaklık/nem sensörlerinden en uygunu. Puan: termostat/oda sensörü öne,
 // iklim cihazlarının kendi sensörleri (petek/vana "local temperature") ve balkon/dış sensörleri arkaya, 3B yazıcı gibi
 // cihazların iç sensörleri hiç. Nem, mümkünse seçilen sıcaklık sensörüyle aynı cihazdan.
+const LP_CLI = { c: null };
 function lpClimateItem(hass, id) {
   const S = hass.states || {}, ents = hass.entities || {}, devs = hass.devices || {};
   const o = { entity: id };
   const areaOf = (x) => { const e = ents[x]; if (!e) return null; if (e.area_id) return e.area_id; const d = e.device_id && devs[e.device_id]; return d && d.area_id ? d.area_id : null; };
   const devOf = (x) => (ents[x] && ents[x].device_id) || null;
   const a = areaOf(id); if (!a) return o;
-  const climateDevs = {};
-  Object.keys(S).forEach((x) => { if (x.split('.')[0] === 'climate' && devOf(x)) climateDevs[devOf(x)] = true; });
+  // evdeki iklim cihazları ve sıcaklık / nem sensörleri: aynı durum nesnesi için bir kez bulunur (her iklim cihazı için bütün ev geziliyordu)
+  let X = LP_CLI.c;
+  if (!X || X.S !== S || X.E !== ents) {
+    X = LP_CLI.c = { S: S, E: ents, devs: {}, temperature: [], humidity: [] };
+    Object.keys(S).forEach((x) => {
+      const d = x.split('.')[0], dc = d === 'sensor' && S[x].attributes ? S[x].attributes.device_class : '';
+      if (d === 'climate' && devOf(x)) X.devs[devOf(x)] = true; else if (dc === 'temperature' || dc === 'humidity') X[dc].push(x);
+    });
+  }
+  const climateDevs = X.devs;
   const nm = (x) => String((S[x].attributes && S[x].attributes.friendly_name) || x);
   const cname = (nm(id) + ' ' + id).toLowerCase();
   const score = (x) => {
@@ -368,8 +377,7 @@ function lpClimateItem(hass, id) {
     cname.split(/[^a-zçğıöşü0-9]+/).filter((w) => w.length > 3 && ['climate', 'petek', 'klima', 'tarafi', 'device'].indexOf(w) < 0).forEach((w) => { if (t.indexOf(w) >= 0) p += 1; });
     return p;
   };
-  const cand = (cls) => Object.keys(S).filter((x) => x.split('.')[0] === 'sensor' && S[x].attributes && S[x].attributes.device_class === cls &&
-    areaOf(x) === a && devOf(x) !== devOf(id) && !isNaN(parseFloat(S[x].state)))
+  const cand = (cls) => X[cls].filter((x) => areaOf(x) === a && devOf(x) !== devOf(id) && !isNaN(parseFloat(S[x].state)))
     .map((x) => ({ x: x, p: score(x) })).filter((c) => c.p > -50).sort((p, q) => (q.p - p.p) || nm(p.x).localeCompare(nm(q.x)));
   const ts = cand('temperature')[0];
   if (ts) o.temperature_sensor = ts.x;

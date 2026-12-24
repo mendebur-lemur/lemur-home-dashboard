@@ -21,7 +21,7 @@ from . import pets as P
 from ._petent import is_tr, setup_pet_entities
 from .const import DOMAIN, SIGNAL_EST, SIGNAL_TICK
 
-ENERGY_WRITE_S = 30.0   # kWh sensors: the value is kept exact, written to the state machine at most this often
+ENERGY_WRITE_S = 60.0   # kWh sensors: the value is kept exact, written to the state machine at most this often
 ENERGY_IDLE_S = 300   # a kWh sensor whose shown value did not move is still written this often
 REG_SYNC_S = 2.0        # registry events (devices, areas): one sync this long after the last one
 SIGNAL_HA_PREFS = f"{DOMAIN}_ha_energy_prefs"   # Home Assistant's Energy settings changed (the home total looks at its sources)
@@ -187,45 +187,87 @@ class _Base:
         if self._unsub_link:
             self._unsub_link()
             self._unsub_link = None
-        p = getattr(self, "_tw_pending", None)
-        if p:
-            p()
-            self._tw_pending = None
+        self._tw_cancel()
 
-    # Güç sensörleri (v0.29.4): bağlı prizler saniyede birkaç kez değişebiliyor; ev ve oda toplamı günde 38 bin satır
-    # yazıyordu. En sık THROTTLE_S saniyede bir yazılır; belirgin değişim (açma, kapama) hemen yazılır, aradaki son değer kaybolmaz.
-    THROTTLE_S = 5.0
+    # Güç sensörleri: 2 sn'de bir değer bildiren tek priz; kalan pay, kategori, oda ve ev sensörlerine 6 saatte 20 bin satır
+    # yazdırıyordu. Açma / kapama en geç STEP_S sonra yazılır; fark edilir değişim son yazımdan NOISE_S, küçük dalgalanma
+    # IDLE_S sonra (en son değer hep yazılır). kWh sensörleri bunlardan değil ham değerlerden sayar.
+    STEP_S = 1.0
+    NOISE_S = 10.0
+    IDLE_S = 30.0
+    STEP_BURST = 5       # ölçülen cihaz sürekli açılıp kapanıyorsa (ütü, 0 çevresinde gezinen priz) hak biter; her IDLE_S'de biri döner
+    STEP_RATIO = 0.5     # açma / kapama: en az 1 W ve büyük değerin bu kadarı kadar değişim
+    _tw_pending = None
+    _tw_due = 0.0
+    _tw_last = 0.0
+    _tw_val = None
+    _tw_hot = 0.0        # paneldeki bir ışık açıldı / kapandı: ev sayacı bunu birkaç saniye sonra gösterir
+    _tw_tok = (float(STEP_BURST), 0.0)
 
-    def _write_soon(self) -> None:
+    def _write_soon(self, step: int = 0, settle: float = 0.0) -> None:
+        """step: 2 a light or another estimated device was switched, 1 a measured one. settle: not before this many seconds."""
         if not self.hass:
             return
-        if getattr(self, "_tw_pending", None):
-            return
         now = time.monotonic()
-        last = getattr(self, "_tw_last", 0.0)
         try:
             v = self.native_value
         except Exception:  # noqa: BLE001 - değer hesaplanamazsa hemen yaz, HA kendi hatasını gösterir
             v = None
-        lv = getattr(self, "_tw_val", None)
-        big = v is None or lv is None or (abs(v - lv) > 5 and abs(v - lv) > 0.2 * max(abs(lv), 1.0))
-        if big or now - last >= self.THROTTLE_S:
-            self._tw_last, self._tw_val = now, v
-            self.async_write_ha_state()
+        lv, last = self._tw_val, self._tw_last
+        if step == 2:
+            self._tw_hot = now + 5.0
+        if v is None or lv is None:
+            self._tw_put()
             return
-        self._tw_pending = async_call_later(self.hass, self.THROTTLE_S - (now - last), self._tw_fire)
+        d = abs(v - lv)
+        if d == 0:   # yazılı değere döndü
+            self._tw_cancel()
+            return
+        use = False
+        if step == 2 or (d >= 1 and now < self._tw_hot):
+            due = last + self.STEP_S
+        elif d >= 1 and (step or d >= self.STEP_RATIO * max(abs(v), abs(lv))) and self._tw_tokens(now) >= 1:
+            due, use = last + self.STEP_S, True
+        elif d >= max(1.0, 0.02 * abs(lv)) or v == 0:
+            due = last + self.NOISE_S
+        else:
+            due = last + self.IDLE_S
+        due = max(due, now + settle)
+        if due > now and self._tw_pending and due >= self._tw_due:   # daha erken bir yazım zaten sırada, son değeri o yazar
+            return
+        if use:
+            self._tw_tok = (self._tw_tokens(now) - 1, now)
+        if due <= now:
+            self._tw_put()
+            return
+        self._tw_cancel()
+        self._tw_due = due
+        self._tw_pending = async_call_later(self.hass, due - now, self._tw_fire)
 
-    @callback
-    def _tw_fire(self, _now) -> None:
-        self._tw_pending = None
-        if not self.hass:
-            return
+    def _tw_tokens(self, now: float) -> float:
+        n, t = self._tw_tok
+        return min(float(self.STEP_BURST), n + (now - t) / self.IDLE_S)
+
+    def _tw_cancel(self) -> None:
+        if self._tw_pending:
+            self._tw_pending()
+            self._tw_pending = None
+
+    def _tw_put(self) -> None:
+        self._tw_cancel()
+        self._tw_hot = 0.0
         self._tw_last = time.monotonic()
         try:
             self._tw_val = self.native_value
         except Exception:  # noqa: BLE001
             self._tw_val = None
         self.async_write_ha_state()
+
+    @callback
+    def _tw_fire(self, _now) -> None:
+        self._tw_pending = None
+        if self.hass:
+            self._tw_put()
 
 
 class _Device(_Base):
@@ -267,6 +309,8 @@ class EstimatePowerSensor(_Device, SensorEntity):
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = UnitOfPower.WATT
     _attr_suggested_display_precision = 1
+    NOISE_S = 5.0      # ışığın kendi durumu izlenir (priz gürültüsü yok): parlaklık değişimi daha çabuk yazılır
+    STEP_RATIO = 0.2
 
     def __init__(self, data, eid: str) -> None:
         self._init_dev(data, eid, "power")
@@ -285,6 +329,7 @@ class EstimatePowerSensor(_Device, SensorEntity):
         if self.hass:
             self._relink(self._linked_changed)
             self.async_write_ha_state()
+            self._tw_val = None   # ayar değişti: sonraki değişim beklemeden yazılır
 
     @property
     def native_value(self):
@@ -334,17 +379,20 @@ class _Integrating(RestoreSensor):
         # v0.32: every change is counted, but the state is written at most every ENERGY_WRITE_S (and on the minute
         # tick). A plug that reports every second made the kWh sensor write a row every second.
         self._step()
-        now = time.monotonic()
-        if now - self._ew_last >= ENERGY_WRITE_S:
-            self._ew_last = now
-            self.async_write_ha_state()
+        if time.monotonic() - self._ew_last >= ENERGY_WRITE_S:
+            self._put_energy()
 
     @callback
     def _tick(self) -> None:
         # v0.33: the minute tick still counts, but writes only when the shown value (3 decimals) moved or ENERGY_IDLE_S
         # passed. Every device drawing a little power changed its 4th decimal each minute and wrote a row (and its
         # category, room and home total followed): about 47 rows a minute in a home where nothing was happening.
+        # Not right after a write that a reading caused (it wrote two rows a minute); the next tick writes the rest.
         self._step()
+        if time.monotonic() - self._ew_last >= ENERGY_WRITE_S / 2:
+            self._put_energy()
+
+    def _put_energy(self) -> None:
         now = time.monotonic()
         shown = round(self._kwh, 3)
         if shown == getattr(self, "_ew_shown", None) and now - self._ew_last < ENERGY_IDLE_S:
@@ -425,6 +473,8 @@ class NetPowerSensor(_Net, SensorEntity):
     _attr_native_unit_of_measurement = UnitOfPower.WATT
     _attr_suggested_display_precision = 1
 
+    SETTLE_S = 2.5   # prizdeki ışık açılınca prizin yeni değeri en çok bu kadar beklenir (yoksa kalan pay bir an yanlış düşerdi)
+
     def __init__(self, data, eid: str) -> None:
         self._init_dev(data, eid, "net_power")
 
@@ -433,8 +483,9 @@ class NetPowerSensor(_Net, SensorEntity):
         self.async_on_remove(self._unlink)
 
     @callback
-    def _changed(self, _event) -> None:
-        self._write_soon()
+    def _changed(self, event) -> None:
+        plug = event.data.get("entity_id") == EST.power_entity(self.est_id, self.est())
+        self._write_soon(settle=0.0 if plug else self.SETTLE_S)
 
     @callback
     def async_est_changed(self) -> None:
@@ -442,6 +493,7 @@ class NetPowerSensor(_Net, SensorEntity):
         if self.hass:
             self._relink(self._changed)
             self.async_write_ha_state()
+            self._tw_val = None
 
     @property
     def native_value(self):
@@ -449,9 +501,18 @@ class NetPowerSensor(_Net, SensorEntity):
 
 
 class NetEnergySensor(_Net, _Integrating):
+    """Counted from the plug and the lights themselves: the power sensors are written less often than they change."""
+
     def __init__(self, data, eid: str) -> None:
         self._init_int()
         self._init_dev(data, eid, "net_energy")
+
+    def _follow(self) -> list[str]:
+        ests = self._d.estimates()
+        return [EST.power_entity(self.est_id, self.est())] + [EST.linked(ests[k]) for k in EST.inside_of(self.est_id, self.est(), ests)]
+
+    def _watts(self) -> float:
+        return EST.net_power(self.est_id, self.est(), self._d.estimates(), self.hass.states if self.hass else None, raw=True)
 
 
 class _Cat(_Base):
@@ -496,8 +557,16 @@ class CategoryPowerSensor(_Cat, SensorEntity):
         self.async_on_remove(self._unlink)
 
     @callback
-    def _changed(self, _event) -> None:
-        self._write_soon()
+    def _changed(self, event) -> None:
+        self._write_soon(self._member_step(event))
+
+    def _member_step(self, event) -> int:
+        """A device was switched on or off (a small light hardly moves a big total, but it is written at once too)."""
+        ent = str(event.data.get("entity_id") or "")
+        a, b = (EST.watts_of(event.data.get(k)) or 0.0 for k in ("old_state", "new_state"))
+        if abs(b - a) < max(1.0, self.STEP_RATIO * max(abs(a), abs(b))):
+            return 0
+        return 2 if ent.startswith("sensor.lhd_") and not ent.endswith("_net_power") else 1
 
     @callback
     def async_est_changed(self) -> None:
@@ -505,6 +574,7 @@ class CategoryPowerSensor(_Cat, SensorEntity):
         if self.hass:
             self._relink(self._changed)
             self.async_write_ha_state()
+            self._tw_val = None
 
     @property
     def native_value(self):
@@ -528,6 +598,9 @@ class CategoryEnergySensor(_Cat, RestoreSensor):
     _attr_native_unit_of_measurement = UnitOfEnergy.KILO_WATT_HOUR
     _attr_suggested_display_precision = 3
     MAX_STEP = 50.0   # kWh in one update: more than this is a wrong reading, not usage
+    ZERO_STEP = 1.0   # kWh: a counter first seen at 0 that jumps by more had not loaded its value yet (restart)
+    _ew_last = 0.0
+    _ew_unsub = None
     HOLD_RISES = 5    # a counter that went back and then rose this many times without returning: a real reset
 
     def __init__(self, data, cid: str) -> None:
@@ -557,10 +630,13 @@ class CategoryEnergySensor(_Cat, RestoreSensor):
 
     def _baseline(self) -> None:
         self._last = {}
+        self._zero = set()   # devices' own counters whose first reading was 0 (ours come back with their value)
         for ent in self._follow():
             v = self._val(ent)
             if v is not None:
                 self._last[ent] = v
+                if v == 0 and not ent.startswith("sensor.lhd_"):
+                    self._zero.add(ent)
 
     async def async_added_to_hass(self) -> None:
         last = await self.async_get_last_sensor_data()
@@ -585,7 +661,13 @@ class CategoryEnergySensor(_Cat, RestoreSensor):
         prev = self._last.get(ent)
         self._last[ent] = v
         if prev is None:
+            if v == 0 and not ent.startswith("sensor.lhd_"):
+                self._zero.add(ent)
             return
+        if v > 0 and ent in self._zero:
+            self._zero.discard(ent)
+            if prev == 0 and v > self.ZERO_STEP:   # said 0 until it had its real counter: that value is the start, not usage
+                return
         h = self._held.get(ent)
         if h is None:
             if v < prev:   # a reset or a glitch (a plug reporting 0 for a few readings): decided later, nothing counted meanwhile
@@ -716,6 +798,14 @@ class HomePowerSensor(_HomeMixin, CategoryPowerSensor):
     def _follow(self) -> list[str]:
         return EST.home_follow(self._d.data.get("settings") or {}, self._d.estimates())
 
+    def _member_step(self, event) -> int:
+        step = super()._member_step(event)
+        if step == 1:   # şebeke, üretim, batarya ve sayaç cihaz değildir: 0 çevresinde gezinen şebeke açma / kapama sayılmaz
+            ests = self._d.estimates()
+            if event.data.get("entity_id") not in {EST.member_power_entity(k, e, ests) for k, e in ests.items()}:
+                return 0
+        return step
+
     @property
     def native_value(self):
         if not self.hass:
@@ -733,6 +823,9 @@ class _Daily:
             first = getattr(self, "_day", None) is None
             self._day = today
             if not first:
+                if self._ew_unsub:   # yazılmayı bekleyen son değer günün toplamından eksik kalmasın
+                    self._ew_cancel()
+                    self.async_write_ha_state()
                 self._kwh = 0.0
                 return True
         return False
@@ -751,7 +844,8 @@ class _Daily:
 
     @callback
     def _changed(self, event) -> None:
-        self._roll()
+        if self._roll():
+            self.async_write_ha_state()
         CategoryEnergySensor._changed(self, event)
 
 

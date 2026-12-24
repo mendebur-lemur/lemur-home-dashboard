@@ -36,6 +36,21 @@ function lpMdicRaw(k) {
   if (v) lpMdicNote('s', k, v); else LP_MDIC.miss = true;   // kullanılan cevap yeniden not edilir: önbellek her açılışta kullanılanlarla yenilenir
   return v;
 }
+// simge dosyası (ad → SVG): inmezse (HA açılıyor, ağ koptu) aralıklarla yeniden denenir, en seyrek dakikada bir. Eskiden boş set
+// kabul ediliyordu: sayfa yenilenene kadar simgeler boş kalıyor, yanlış cevaplar tarayıcıdaki önbelleğe de yazılıyordu
+function lpIconFile(url, keyRe, n) {
+  return fetch(url).then((r) => (r.ok ? r.json() : null)).then((d) => { const m = lhdSafeIcons(d, keyRe); return Object.keys(m).length ? m : null; }).catch(() => null)
+    .then((m) => m || new Promise((r) => setTimeout(r, Math.min(60000, 3000 * Math.pow(2, n || 0)))).then(() => lpIconFile(url, keyRe, (n || 0) + 1)));
+}
+// önbellekten verilen cevaplar setle uyuşuyor mu; uyuşmayan (eski sürümün yanlış kaydettiği) atılır. true: yanlış cevap vardı
+function lpMdicVerify() {
+  const R = LP_MDIC.rec; let bad = false;
+  if (R) {
+    Object.keys(R.f).forEach((i) => { if (lpMdicStrict(i)) { delete R.f[i]; bad = true; } });
+    Object.keys(R.k).forEach((i) => { if ((lpMdicKey0(i) || 0) !== R.k[i]) { delete R.k[i]; bad = true; } });
+  }
+  return bad;
+}
 const lpIsLhdIcon = (i) => typeof i === 'string' && i.indexOf('lhd:') === 0;
 const LP_MDIC_FALLBACK = 'mdi:circle-medium';
 // eski panolarda geçip sette birebir olmayanlar: en yakın simge
@@ -70,10 +85,10 @@ function lpMdicLoad() {
   if (LP_MDIC.map) return Promise.resolve(LP_MDIC.map);
   if (!LP_MDIC.loading) {
     // adres setin içerik özetiyle: sürüm değişse de set aynıysa yeniden inmez (v0.33)
-    LP_MDIC.loading = fetch(LP_MDIC_URL + '?v=' + LP_ICON_HASH).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((m) => {
-      LP_MDIC.map = lhdSafeIcons(m, /^(mdi|lhd):[a-z0-9-]+$/);   // yalnız temiz SVG'ler (src/safe.js)
+    LP_MDIC.loading = lpIconFile(LP_MDIC_URL + '?v=' + LP_ICON_HASH, /^(mdi|lhd):[a-z0-9-]+$/).then((m) => {   // yalnız temiz SVG'ler (src/safe.js)
+      LP_MDIC.map = m;
       // set gelene kadar önbellekte olmayan bir simge istendiyse (ya da önbellek hiç yoksa) panolar baştan çizilir
-      const full = !!LP_MDIC.miss || !lpMdicSeed();
+      const full = lpMdicVerify() || !!LP_MDIC.miss || !lpMdicSeed();
       if (full) LP_MDIC.gen = (LP_MDIC.gen || 0) + 1;
       LP_MDIC.subs.slice().forEach((f) => { try { f(full); } catch (e) {} });
       return LP_MDIC.map;

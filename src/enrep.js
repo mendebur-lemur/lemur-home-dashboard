@@ -62,10 +62,10 @@ function lpErData(h, M, P) {
   const from = yr ? new Date(y, 0, 1).getTime() : new Date(y, m, 1).getTime(), to = yr ? new Date(y + 1, 0, 1).getTime() : new Date(y, m + 1, 1).getTime();
   const hid = M.demo ? null : lpEnHomeIds(M);   // ev sayacı: satırların toplamı sayaçtan (lpEnMix), kategoriler parçası
   const sig = lpErCatIds(M).join(',') + '|' + M.devs.length + (hid ? '|m:' + hid.join(',') : ''), key = (yr ? 'y' : 'm') + ':' + y + (yr ? '' : '-' + m) + ':' + sig.length + ':' + M.cats.length;
-  const done = to <= Date.now();
+  const done = to <= Date.now(), fin = Date.now() - to > 2 * LP_EX_H;   // fin: son saatin kaydı da yazılmıştır; öncesinde dönem kalıcı saklanmaz, sürerken alınan da "bitti" sayılmaz
   if (M.demo) return lpErDemo(M, P);
   if (done) { const S = lpErLoad(key); if (S) return S; }
-  return lpExGet(h, 'rep:' + key, done ? 43200000 : 600000, (conn) => {
+  return lpExGet(h, 'rep:' + key + (fin ? '' : ':r'), fin ? 43200000 : 600000, (conn) => {
     const cids = lpErCatIds(M), dids = M.devs.filter((d) => d.e).map((d) => d.e), tids = lpExTotIds(M);
     const q = yr ? [lpExSt(conn, cids, new Date(y - 1, 0, 1).getTime(), 'month', ['change'], { energy: 'kWh' }, to), lpExSt(conn, dids, from, 'month', ['change'], { energy: 'kWh' }, to), lpExSt(conn, tids, from, 'day', ['min'], { power: 'W' }, to)]
       : [lpExSt(conn, cids, from, 'day', ['change'], { energy: 'kWh' }, to), lpExSt(conn, dids, from, 'month', ['change'], { energy: 'kWh' }, to), lpExSt(conn, tids, from, 'day', ['min'], { power: 'W' }, to), lpExSt(conn, cids, new Date(y - 1, m, 1).getTime(), 'month', ['change'], { energy: 'kWh' }, from),
@@ -91,6 +91,7 @@ function lpErData(h, M, P) {
       const mins = {}; tids.forEach((id) => ((r[2] || {})[id] || []).forEach((x) => { if (!isFinite(x.min)) return; const k = lpExT0(x); mins[k] = (mins[k] || 0) + Math.max(0, x.min); }));
       const mv = Object.keys(mins).map((k) => mins[k]).filter((v) => v > 0.5); if (mv.length) D.base = mv.reduce((a, b) => a + b, 0) / mv.length;
       D.nd = mv.length;   // kaydı olan gün sayısı (kayıt dönemin ortasında başladıysa ortalamalar buna göre)
+      D.nk = Object.keys(mins).length;   // en düşüğü 0 W olan günler de (yıl sonu tahmini bu günleri kayıtsız sayıp şişiyordu)
       if (!yr) {
         const pm = new Date(y, m - 1, 1).getTime(), ly = new Date(y - 1, m, 1).getTime(); let p = 0, l = 0, pk = false, lk = false;
         cids.forEach((id) => ((r[3] || {})[id] || []).forEach((x) => { const t = lpExT0(x); if (Math.abs(t - pm) < 3 * LP_EX_D) { p += ch(x); pk = true; } else if (Math.abs(t - ly) < 3 * LP_EX_D) { l += ch(x); lk = true; } }));
@@ -116,7 +117,7 @@ function lpErData(h, M, P) {
           D.lyTot = sumIn(new Date(y - 1, m, 1).getTime(), new Date(y - 1, m + 1, 1).getTime());
         }
       }
-      if (done && D.tot > 0) lpErStore(key, D);
+      if (fin && D.tot > 0 && !conn.bad) lpErStore(key, D);   // bir istek başarısızsa eksik özet saklanmaz
       return D;
     });
   });
@@ -198,7 +199,7 @@ function lpErYear(h, M, D, lang, ph) {
   // geçen yılın aynı dönemi: süren ay geçen kısmı kadar; karşılaştırılan aylardan birinin kaydı yoksa oran gösterilmez
   const m0 = new Date(D.y, now.getMonth(), 1).getTime(), fr = cur ? Math.min(1, (now.getTime() - m0) / (new Date(D.y, now.getMonth() + 1, 1).getTime() - m0)) : 1;
   const cmpM = D.rows.slice(0, cur ? now.getMonth() + 1 : 12), prevSame = cmpM.every((r) => r.prev > 0) ? cmpM.reduce((a, r, i) => a + r.prev * (cur && i === now.getMonth() ? fr : 1), 0) : 0;
-  const yd0 = new Date(D.y, 0, 1).getTime(), elD = Math.max(1, D.ne || D.nd || ((cur ? Date.now() : D.to) - yd0) / LP_EX_D), yDays = (D.to - yd0) / LP_EX_D, est = cur ? D.tot / elD * yDays : D.tot;   // kaydı olan günlere göre
+  const yd0 = new Date(D.y, 0, 1).getTime(), elD = Math.max(1, D.ne || D.nk || D.nd || ((cur ? Date.now() : D.to) - yd0) / LP_EX_D), yDays = (D.to - yd0) / LP_EX_D, est = cur ? D.tot / elD * yDays : D.tot;   // kaydı olan günlere göre
   const pr = lpErPct(D.tot, prevSame, lang);
   let k = '<div class="exstats n4 exkp">' + lpErKpi(lpErT(lang, cur ? 'ytd' : 'ytdAll'), lpExK(D.tot, lang) + ' kWh', pr ? lpErT(lang, 'vsLyY', { p: pr.s }) : '', pr ? pr.c : '') +
     lpErKpi(lpErT(lang, 'cost'), u ? lpEnMoney(h, cost, lang) : '–', '') +
@@ -222,7 +223,7 @@ function lpErYear(h, M, D, lang, ph) {
   const best = D.rows.map((r, i) => ({ r: r, i: i })).filter((x) => x.r.tot > 0).sort((a, b) => b.r.tot - a.r.tot)[0];
   let ins = '';
   if (best) ins += lpErIns('mdi:calendar-star', '#FFC94A', lpErT(lang, 'bestM', { m: lpErMon(D.y, best.i, lang, false) }), lpErT(lang, 'bestS', { k: lpExK(best.r.tot, lang), c: u ? ' · ' + lpEnMoney(h, lpEnMonthCost(best.r.tot, mdays(best.i), M).tl, lang) : '' }));
-  if (D.base !== null && D.base > 0) { const bk = D.base * 24 * elD / 1000; ins += lpErIns('mdi:power-sleep', '#8E7CFF', u ? lpErT(lang, 'sbT', { c: lpEnMoney(h, bk * u, lang) }) : lpErT(lang, 'sbTk', { k: lpExK(bk, lang) }), lpErT(lang, 'sbS', { w: lpEnWs(D.base, lang), p: lpEnPct(Math.min(100, bk / D.tot * 100), lang) })); }
+  if (D.base !== null && D.base > 0) { const bk = D.base * 24 * Math.min(elD, D.nd || elD) / 1000; ins += lpErIns('mdi:power-sleep', '#8E7CFF', u ? lpErT(lang, 'sbT', { c: lpEnMoney(h, bk * u, lang) }) : lpErT(lang, 'sbTk', { k: lpExK(bk, lang) }), lpErT(lang, 'sbS', { w: lpEnWs(D.base, lang), p: lpEnPct(Math.min(100, bk / D.tot * 100), lang) })); }
   return k + '<div class="exrg"><div class="exbox"><h4>' + esc(lpErT(lang, 'monthly')) + ' <i>' + esc(lpErT(lang, 'legend', { a: D.y - 1, b: D.y })) + '</i></h4><svg class="ench2" viewBox="0 0 ' + W + ' ' + H + '">' + s + '</svg>' + lpEnLegend(M, D.meter && D.cats.__unt > 0.005 ? lang : null) + '</div><div class="exbox"><h4>' + esc(lpErT(lang, 'topY')) + '</h4>' + lpErTop(h, M, D, lang) + '</div></div>' +
     '<div class="exrg"><div class="exbox"><h4>' + esc(lpErT(lang, 'cats')) + '</h4>' + lpErCats(M, D, lang) + '</div><div class="exbox"><div class="exins">' + ins + '</div></div></div>';
 }

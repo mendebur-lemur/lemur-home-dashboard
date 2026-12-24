@@ -109,7 +109,7 @@ function lhdYamlParse(text) {
         p++;
         if (!rest) { arr.push(p < L.length && L[p].ind > ind ? node(L[p].ind) : null); continue; }
         const kv = lhdYamlKey(rest);
-        if (kv && !/^[[{"']/.test(rest)) {   // "- anahtar: değer" → eşleme, devamı aynı girintide
+        if (kv) {   // "- anahtar: değer" → eşleme, devamı aynı girintide (tırnaklı anahtar da: - "--mdc-icon-size": 20px)
           const o = {}; o[kv.k] = value(kv.rest, l, sub);
           while (p < L.length && L[p].ind === sub) {
             const k2 = lhdYamlKey(L[p].t); if (!k2) fail(L[p]);

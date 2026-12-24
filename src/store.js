@@ -26,11 +26,24 @@ function lhdNewerUse(on, lang) {
   if (lang) LHD_NEWER.lang = lang;
   lhdNewerPaint();
 }
+// a, b'den eski mi: 0.36.0b8 < 0.36.0b9 < 0.36.0 (admin.js _updCheck ile aynı sıra)
+function lhdVerOlder(a, b) {
+  const num = (v) => { const m = /^(\d+)\.(\d+)\.(\d+)(?:b(\d+))?/.exec(String(v)) || []; return [+m[1] || 0, +m[2] || 0, +m[3] || 0, m[4] !== undefined ? +m[4] : Infinity]; };
+  const x = num(a), y = num(b);
+  for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] < y[i];
+  return false;
+}
 function lhdVerCheck(conn) {
-  conn.sendMessagePromise({ type: 'lemur_home_dashboard/info' }).then((info) => {
+  lhdRetryMsg(conn, { type: 'lemur_home_dashboard/info' }).then((info) => {   // HA açılırken entegrasyon henüz yoksa yeniden dener
     const want = info && info.version;
+    if (want && LHD_NEWER.srv === undefined) LHD_NEWER.srv = want;   // sayfa açılırken sunucudaki sürüm
     if (!want || want === PANEL_VERSION || want === LHD_NEWER.v) return;
+    // yeni dosyalar indi ama HA henüz yeniden başlamadı: sayfa zaten yeni, yenilemek bir şeyi değiştirmez
+    if (want === LHD_NEWER.srv && lhdVerOlder(want, PANEL_VERSION)) return;
     LHD_NEWER.v = want; LHD_NEWER.hidden = false;
+    // https'te HA'nın servis çalışanı sayfayı önce kendi kopyasından verir, arkada tazeler: Yenile'ye ilk basışta eski sürüm
+    // yeniden geliyordu. Sayfa şimdiden bir kez istenir, kopya Yenile'ye basılana kadar tazelenir.
+    try { if (navigator.serviceWorker && navigator.serviceWorker.controller) fetch(location.pathname + location.search, { credentials: 'same-origin' }).catch(() => {}); } catch (e) { /* önemsiz */ }
     if (LHD_NEWER.el) { LHD_NEWER.el.remove(); LHD_NEWER.el = null; }
     lhdNewerPaint();
   }).catch(() => {});
@@ -59,9 +72,15 @@ const STORE = window.__LEMUR_HOME_DASHBOARD_STORE || (window.__LEMUR_HOME_DASHBO
         if (msg && msg.__part) {   // yalnız değişen anahtarlar
           if (!this.data) return;
           const P = msg.__part, R = lhdIsObj(msg.revs) ? msg.revs : {}, o = {};
-          let any = false;
+          let any = false, miss = false;
           Object.keys(P).forEach((k) => { if (this.pk[k]) return; o[k] = P[k]; any = true; });   // kendi kaydı süren anahtar: yankı ya da çakışma, sunucu karar verir
-          if (this.revs) Object.keys(R).forEach((k) => { if (!this.pk[k]) this.revs[k] = R[k]; });
+          if (this.revs) Object.keys(R).forEach((k) => {
+            if (this.pk[k]) return;
+            // bu ekrana hiç gelmemiş bir değişiklik: sayaç alınırsa eldeki eski veri güncel sanılır ve kayıtla geri yazılırdı
+            if (k !== 'season' && P[k] === undefined && R[k] !== (this.revs[k] || 0)) { miss = true; return; }
+            this.revs[k] = R[k];
+          });
+          if (miss) this.refresh(true);
           if (!any) return;
           if (o.settings !== undefined) this.ssn = this._ssnOf(o);
           this.data = Object.assign({}, this.data, o);
@@ -112,7 +131,7 @@ const STORE = window.__LEMUR_HOME_DASHBOARD_STORE || (window.__LEMUR_HOME_DASHBO
       return r;
     }, (e) => {
       done();
-      if (e && e.code === 'conflict') this.refresh();
+      if (e && e.code === 'conflict') e.fresh = this.refresh();   // yönetim paneli bildirimini bu çizimden sonra yineler
       // geri çevrilen kayıt sunucuda sayacı artırmadı: yereldeki artış geri alınır (arada başka kayıt gitmediyse)
       else if (this.revs && msg.rev !== undefined && this.revs[key] === msg.rev + 1) this.revs[key] = msg.rev;
       throw e;
@@ -138,14 +157,14 @@ const STORE = window.__LEMUR_HOME_DASHBOARD_STORE || (window.__LEMUR_HOME_DASHBO
       return r;
     }, (e) => {
       done();
-      if (e && e.code === 'conflict') this.refresh();
+      if (e && e.code === 'conflict') e.fresh = this.refresh();
       throw e;
     });
   },
   // sunucudaki güncel veriyi al (çakışmadan sonra): bütün ekranlar yeniden çizer
-  refresh() {
+  refresh(soft) {   // soft: kendi kaydımız sürüyorsa dokunma
     return lhdRetryMsg(this.conn, { type: 'lemur_home_dashboard/get' }).then((n) => {
-      if (n) { this.data = n; this.ssn = this._ssnOf(n); this.revs = lhdIsObj(n.revs) ? Object.assign({}, n.revs) : null; this.subs.forEach((f) => f(n)); }
+      if (n && !(soft && this.pending)) { this.data = n; this.ssn = this._ssnOf(n); this.revs = lhdIsObj(n.revs) ? Object.assign({}, n.revs) : null; this.subs.forEach((f) => f(n)); }
       return n;
     }).catch(() => null);
   },

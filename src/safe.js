@@ -43,7 +43,7 @@ function lhdCleanAction(a) {
   if (o.action === 'url' && !lhdSafeUrl(o.url_path)) delete o.url_path;
   return o;
 }
-// sekmeler: eylemleri temizle, sayıları sayı yap (grow, gap), bozuk öğeleri at
+// sekmeler: eylemleri temizle, sayıları sayı yap (grow, gap, kolonlar, ızgara), bozuk öğeleri at
 function lhdCleanTabs(tabs) {
   if (!Array.isArray(tabs)) return [];
   return tabs.filter(lhdIsObj).slice(0, 60).map((t) => {
@@ -52,6 +52,9 @@ function lhdCleanTabs(tabs) {
       const S = Object.assign({}, s);
       if ('grow' in S) { const g = parseFloat(S.grow); if (g > 0 && g < 100) S.grow = g; else delete S.grow; }
       if ('gap' in S) { const g = parseFloat(S.gap); if (g >= 0 && g <= 60) S.gap = g; else delete S.gap; }
+      // sayı olmayan kolon / karo sayısı panoyu sonsuz döngüye sokuyordu (bütün tabletler donar)
+      [['col', 0, 11], ['sub', 0, 2], ['tile_columns', 1, 24], ['bar_columns', 1, 24], ['cam_columns', 0, 24], ['cam_refresh', 0, 86400]].forEach((q) => { if (!(q[0] in S)) return; const n = parseFloat(S[q[0]]); if (n >= q[1] && n <= q[2]) S[q[0]] = n; else delete S[q[0]]; });
+      ['g', 'gm'].forEach((k) => { if (k in S && !(lhdIsObj(S[k]) && ['x', 'y', 'w', 'h'].every((q) => typeof S[k][q] === 'number' && S[k][q] >= 0 && S[k][q] <= 1000))) delete S[k]; });
       S.entities = (Array.isArray(s.entities) ? s.entities : []).filter((x) => typeof x === 'string' || lhdIsObj(x)).slice(0, 200).map((x) => {
         if (typeof x === 'string') return x;
         const it = Object.assign({}, x);
@@ -93,11 +96,12 @@ function lhdCleanPets(p) {
 // komut henüz yoksa 5 sn arayla denenir; onReady o sırada güncel veriyi yeniden ister.
 function lhdLiveSub(conn, msg, onMsg, onReady) {
   if (!conn || !conn.subscribeMessage) return;
-  let gen = 0;
+  let gen = 0, wait = false;   // wait: komut henüz yok, yeniden deneme sırada
   const go = (g, n) => {
     if (g !== gen) return;
+    wait = false;
     conn.subscribeMessage(onMsg, msg, { resubscribe: false }).catch((e) => {
-      if (g === gen && n < 36 && e && e.code === 'unknown_command') setTimeout(() => go(g, n + 1), 5000);
+      if (g === gen && n < 36 && e && e.code === 'unknown_command') { wait = true; setTimeout(() => go(g, n + 1), 5000); }
     });
   };
   go(gen, 0);
@@ -106,7 +110,7 @@ function lhdLiveSub(conn, msg, onMsg, onReady) {
   // bağlantı açıkken kütüphanenin abonelik listesinde bizimki yoksa yeniden abone olunur ve güncel veri istenir
   setInterval(() => {
     const m = conn.commands;
-    if (!conn.connected || !m || typeof m.forEach !== 'function') return;
+    if (wait || !conn.connected || !m || typeof m.forEach !== 'function') return;   // denemeler sürerken yenisi başlatılmaz (istekler katlanıyordu)
     let ok = false; m.forEach((v) => { if (v && v.callback === onMsg) ok = true; });
     if (!ok) { gen++; go(gen, 0); if (onReady) onReady(true); }
   }, 30000);

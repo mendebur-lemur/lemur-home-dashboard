@@ -94,7 +94,7 @@ class LemurCardPopup {
     LP_CPOP.cur = x;
     return x;
   }
-  static update(hass) { if (LP_CPOP.cur) LP_CPOP.cur.hass = hass; }
+  static update(hass) { if (typeof lpPopFor === 'function' ? lpPopFor(LP_CPOP.cur, hass) : LP_CPOP.cur) LP_CPOP.cur.hass = hass; }
   // onay sorusu ("Evi Kapa çalıştırılsın mı?"): Evet'e basınca yes() çalışır
   static confirm(hass, lang, text, yes) {
     const p = LemurCardPopup._openHtml(hass, text, '<div class="cfm"><div data-no>' + esc(lpCardT(lang, 'no')) + '</div><div class="ok" data-yes>' + esc(lpCardT(lang, 'yes')) + '</div></div>', lang);
@@ -103,7 +103,8 @@ class LemurCardPopup {
     // pencere kapanırken geçmişte bir adım geri gidilir (eşzamansız): onaylanan iş geri gidiş bitince çalışır, yoksa gecikmeli
     // gelen popstate onayla açılan kart penceresini hemen kapatıyor, sayfa geçişini geri alıyordu (v0.35.2)
     R.querySelector('[data-yes]').addEventListener('click', () => {
-      const back = p._pushed && !p._closed;
+      if (p._closed) return;   // pencere kapanırken ikinci dokunuş: iş iki kez çalışıyordu
+      const back = p._pushed;
       p.close();
       if (!back) { yes(); return; }
       let done = false;
@@ -139,14 +140,14 @@ class LemurCardPopup {
     else lpMountCard(R.querySelector('.cb'), p.card, () => this._h, lang, (el) => { this._els.push(el); });
     requestAnimationFrame(() => requestAnimationFrame(() => this._host.classList.add('in')));
   }
-  set hass(h) { this._h = h; if (!this._closed) this._els.forEach((e) => { e.hass = h; }); }
+  set hass(h) { this._h = h; if (!this._closed) this._els.forEach((e) => { try { e.hass = h; } catch (x) {} }); }   // bozuk kart panonun güncellemesini durdurmasın
   close(fromNav) {
     if (this._closed) return;
     this._closed = true;
     if (LP_CPOP.cur === this) LP_CPOP.cur = null;
     window.removeEventListener('keydown', this._key, true);
     window.removeEventListener('popstate', this._pop);
-    if (this._pushed && !fromNav) { try { history.back(); } catch (e) {} }
+    if (this._pushed && !fromNav) { try { if (history.state && history.state.lhdPop) history.back(); } catch (e) {} }   // açıkken başka sayfaya geçildiyse geri gidilmez
     this._host.classList.remove('in');
     setTimeout(() => { if (this._host.parentNode) this._host.parentNode.removeChild(this._host); }, 200);
   }

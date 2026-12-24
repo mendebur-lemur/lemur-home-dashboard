@@ -140,26 +140,33 @@ function lpHsv(h, s, v) {
 }
 // dokunma + fare ile sürükleme (iOS 12'de pointer event yok)
 function lpDrag(el, onMove, onEnd) {
-  let on = false;
-  const pt = (e) => (e.touches && e.touches.length ? e.touches[0] : (e.changedTouches && e.changedTouches.length ? e.changedTouches[0] : e));
-  const mv = (e) => { if (!on) return; if (e.cancelable) e.preventDefault(); onMove(pt(e), false); };
+  let on = false, tid = null;   // tid: sürükleyen parmak (ekranda duran başka bir parmak ya da avuç değeri değiştirmesin)
+  const own = (L) => { for (let i = 0; L && i < L.length; i++) if (L[i].identifier === tid) return L[i]; return null; };
+  const mv = (e) => { const p = on && (e.touches ? own(e.touches) : e); if (!p) return; if (e.cancelable) e.preventDefault(); onMove(p, false); };
   const up = (e) => {
-    if (!on) return; on = false;
+    const p = on && (e.changedTouches ? own(e.changedTouches) : e); if (!p) return; on = false;
     window.removeEventListener('mousemove', mv); window.removeEventListener('mouseup', up);
-    window.removeEventListener('touchmove', mv); window.removeEventListener('touchend', up); window.removeEventListener('touchcancel', up);
-    onEnd(pt(e));
+    el.removeEventListener('touchmove', mv); el.removeEventListener('touchend', up); el.removeEventListener('touchcancel', up);
+    onEnd(p);
   };
   const down = (e) => {
     if (e.type === 'mousedown' && e.button !== 0) return;
-    on = true; if (e.cancelable) e.preventDefault(); onMove(pt(e), true);
+    if (e.cancelable) e.preventDefault();
+    if (on && e.touches && own(e.touches)) return;   // ikinci parmak
+    const p = e.touches ? (e.changedTouches && e.changedTouches[0]) || e.touches[0] : e;
+    tid = e.touches ? p.identifier : null; on = true; onMove(p, true);
     window.addEventListener('mousemove', mv); window.addEventListener('mouseup', up);
-    window.addEventListener('touchmove', mv, { passive: false }); window.addEventListener('touchend', up); window.addEventListener('touchcancel', up);
+    // dokunma olayları hep dokunulan öğeye gelir; pencere sürüklerken yeniden çizilirse (simge seti yüklendi) window'a ulaşmaz, sürükleme hiç bitmezdi
+    el.addEventListener('touchmove', mv, { passive: false }); el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
   };
   el.addEventListener('mousedown', down);
   el.addEventListener('touchstart', down, { passive: false });
 }
 
 const LP_POP = { cur: null };
+// önizlemenin (Otomatik kur / Stil seç) penceresine gerçek hass, gerçek pencereye önizlemeninki verilmez: "Benim evim" önizlemesindeki
+// pencere, HA'dan ilk güncelleme gelince evdeki ışığı gerçekten açıp kapatıyordu
+const lpPopFor = (p, h) => !!p && !!(p._h && p._h.lhdDemo) === !!(h && h.lhdDemo);
 // yeni pencere açılırken açık olanlar (ışık / perde / kart penceresi) kapanır; tarayıcı geçmişinde adımı olan varsa
 // yeni pencere o adımı devralır (true): yoksa her pencere bir adım daha ekliyor, Geri bir kez boşa basılıyordu (v0.36)
 function lpPopTake() {
@@ -177,7 +184,7 @@ class LemurLightPopup {
     LP_POP.cur = p;
     return p;
   }
-  static update(hass) { if (LP_POP.cur) { try { LP_POP.cur.hass = hass; } catch (e) {} } }   // pencerenin hatası panonun güncellemesini durdurmasın
+  static update(hass) { if (lpPopFor(LP_POP.cur, hass)) { try { LP_POP.cur.hass = hass; } catch (e) {} } }   // pencerenin hatası panonun güncellemesini durdurmasın
 
   constructor(hass, id, item, room, opts) {
     opts = opts || {};
@@ -210,6 +217,8 @@ class LemurLightPopup {
       this._pan.style.transition = ''; this._pan.style.transform = '';
       if (dy > 90) this.close();
     }, { passive: true });
+    // dokunuş yarıda kesildi (bildirim, sistem hareketi): pencere aşağıda asılı kalmasın
+    this._pan.addEventListener('touchcancel', () => { if (sy === null) return; sy = null; this._pan.style.transition = ''; this._pan.style.transform = ''; }, { passive: true });
     this._key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.close(); } };
     window.addEventListener('keydown', this._key, true);
     // geri tuşu pencereyi kapatsın (Android tablet, tarayıcı)
@@ -229,7 +238,8 @@ class LemurLightPopup {
     if (!this._mount && typeof lpPauseUnder === 'function') lpPauseUnder(false);
     window.removeEventListener('keydown', this._key, true);
     window.removeEventListener('popstate', this._pop);
-    if (this._pushed && !fromNav) { try { history.back(); } catch (e) {} }
+    // pencere açıkken başka bir sayfaya geçildiyse (ör. otomasyonun gösterdiği sayfa) geri gidilmez: o sayfadan çıkılıyordu
+    if (this._pushed && !fromNav) { try { if (history.state && history.state.lhdPop) history.back(); } catch (e) {} }
     this._host.classList.remove('in');
     setTimeout(() => { if (this._host.parentNode) this._host.parentNode.removeChild(this._host); }, 200);
   }
@@ -254,6 +264,8 @@ class LemurLightPopup {
     const dim = color || ct || m.indexOf('brightness') >= 0 || m.indexOf('white') >= 0;
     return { color: color, ct: ct, dim: id.indexOf('light.') === 0 && dim, fx: (Array.isArray(a.effect_list) ? a.effect_list : []).filter((x) => x).length > 0 };
   }
+  // pencerenin kurulumunu belirleyen özellikler: sekmeler ve kaydırıcının çalışıp çalışmadığı
+  _tabKey(tabs) { return tabs.join() + (this._caps(this._id).dim ? '|dim' : ''); }
   _lecRoom() { return LEC.installed(this._h) ? (LEC.roomOf(this._id) || (LEC.hasRoom(this._room) ? this._room : null)) : null; }
   _tabs() {
     const c = this._caps(this._id), out = [];
@@ -275,7 +287,7 @@ class LemurLightPopup {
     // sınıf baştan yazılırken açılış sınıfı (in) korunur; yoksa sekme değişince pencere görünmez olur ama ekranı kaplamaya devam eder
     if (this._host) { const inn = this._host.classList.contains('in'); this._host.className = 'lemur-light-popup ic-' + lpIconMode() + (this._sheet ? ' sheet' : '') + (this._mount ? ' inbox' + (this._inPh ? ' ph' : '') : '') + (inn ? ' in' : ''); this._host.style.setProperty('--lp-ic-on', lpIconTint()); }
     const tabs = this._tabs();
-    this._tabK = tabs.join();   // çizilen sekmeler: cihazın özellikleri değişince (_sync) pencere yeniden kurulur
+    this._tabK = this._tabKey(tabs);   // çizilen sekmeler: cihazın özellikleri değişince (_sync) pencere yeniden kurulur
     if (tabs.indexOf(this._tab) < 0) this._tab = tabs[0] || null;
     let h = (this._sheet ? '<div class="grab"></div>' : '') + '<div class="hd"><div class="box nm">' + icon + '<b>' + esc(name) + '</b><i data-na></i></div><div class="x" data-x><ha-icon icon="mdi:close"></ha-icon></div></div>' +
       '<div class="box row" style="margin-top:14px">' + this._sliderHtml(this._id, name, icon) + '<div class="pw" data-pw><ha-icon icon="mdi:power"></ha-icon></div></div>';
@@ -336,9 +348,10 @@ class LemurLightPopup {
     Array.prototype.forEach.call(R.querySelectorAll('[data-seg]'), (el) => el.addEventListener('click', () => { this._seg = +el.getAttribute('data-seg'); this._render(); }));
     Array.prototype.forEach.call(R.querySelectorAll('[data-k]'), (el) => el.addEventListener('click', () => {
       this._kHold = { k: +el.getAttribute('data-k'), until: Date.now() + 3000 }; this._seen = null; this._sync(); this._resync(3100);   // seçim hemen görünür (v0.33)
-      this._call('turn_on', this._target(), { color_temp_kelvin: +el.getAttribute('data-k') });
+      this._call('turn_on', this._target(), { color_temp_kelvin: this._kLim(this._target(), +el.getAttribute('data-k')) });
     }));
     Array.prototype.forEach.call(R.querySelectorAll('[data-rgb]'), (el) => el.addEventListener('click', () => {
+      this._kHold = null; const w0 = R.querySelector('.wh'); if (w0) w0._settle = null;   // önceki seçim (beyaz tonu, çemberdeki nokta) tutulmasın
       const x = el.getAttribute('data-rgb'); this._call('turn_on', this._target(), { rgb_color: [parseInt(x.slice(1, 3), 16), parseInt(x.slice(3, 5), 16), parseInt(x.slice(5, 7), 16)] });
     }));
     Array.prototype.forEach.call(R.querySelectorAll('[data-fx]'), (el) => el.addEventListener('click', () => this._call('turn_on', this._id, { effect: el.getAttribute('data-fx') })));
@@ -349,8 +362,9 @@ class LemurLightPopup {
       const id = sl.getAttribute('data-sl');
       if (!this._caps(id).dim) return;
       let pct = 0, last = 0, sent = null;
-      // tek dokunuş basışta gönderir; bırakışta aynı değer yeniden gönderilmez (v0.35.1: her dokunuşta iki çağrı gidiyordu)
-      const send = (fin) => { if (fin && sent === pct) return; last = Date.now(); sent = pct; if (pct <= 0) this._call('turn_off', id, {}); else this._call('turn_on', id, { brightness_pct: pct }); };
+      const gate = this._gate();
+      // tek dokunuş basışta gönderir; bırakışta aynı değer yeniden gönderilmez (v0.35.1: her dokunuşta iki çağrı gidiyordu); parmak dururken de
+      const send = (fin) => { if (sent === pct || (!fin && gate.busy())) return; last = Date.now(); sent = pct; gate.wait(pct <= 0 ? this._call('turn_off', id, {}) : this._call('turn_on', id, { brightness_pct: pct })); };
       lpDrag(sl, (p, first) => {
         if (first) sent = null;
         this._dragging = true; sl.classList.add('drag');
@@ -366,7 +380,8 @@ class LemurLightPopup {
     if (wh) {
       this._paintWheel(wh.querySelector('canvas'));
       let hs = null, last = 0, sent = '';
-      const send = (fin) => { if (!hs || (fin && sent === hs.join(','))) return; last = Date.now(); sent = hs.join(','); this._call('turn_on', this._target(), { hs_color: hs }); };   // bırakışta aynı renk yeniden gönderilmez
+      const gate = this._gate();
+      const send = (fin) => { if (!hs || sent === hs.join(',') || (!fin && gate.busy())) return; last = Date.now(); sent = hs.join(','); gate.wait(this._call('turn_on', this._target(), { hs_color: hs })); };   // aynı renk yeniden gönderilmez
       lpDrag(wh, (p, first) => {
         if (first) sent = '';
         this._dragging = true;
@@ -389,6 +404,19 @@ class LemurLightPopup {
     }
     ctx.putImageData(img, 0, 0);
   }
+  // sürüklerken ara değer, önceki komut bitmeden gönderilmez (en çok 1,5 sn beklenir): yavaş ışıkta komutlar birikip bırakınca da
+  // ışık bir süre ara değerlerde geziyordu. Bırakılan son değer hep gider.
+  _gate() {
+    let t0 = 0;
+    return { busy: () => t0 > 0 && Date.now() - t0 < 1500, wait: (pr) => { if (!pr || !pr.then) return; const k = t0 = Date.now(), done = () => { if (t0 === k) t0 = 0; }; pr.then(done, done); } };
+  }
+  // beyaz tonu ışığın bildirdiği aralıkta gönderilir (2700 K'den aşağı inemeyen ışığa 2200 gitmesin)
+  _kLim(id, k) {
+    const st = this._h.states[id], a = (st && st.attributes) || {}, lo = a.min_color_temp_kelvin, hi = a.max_color_temp_kelvin;
+    if (lo > 0 && k < lo) k = lo;
+    if (hi > 0 && k > hi) k = hi;
+    return k;
+  }
   // ulaşılamayan cihaza komut gitmez (karolar ve perde penceresi gibi; v0.36)
   _live(id) { const st = this._h.states[id]; return !!st && st.state !== 'unavailable'; }
   _twin(id) { return typeof lpTwinOf === 'function' ? lpTwinOf(id) : null; }
@@ -408,6 +436,7 @@ class LemurLightPopup {
       Array.prototype.forEach.call(this._pan.querySelectorAll('[data-sl], .wh'), (el) => { el._settle = null; });
       if (!this._dragging) { this._seen = null; this._sync(); }
     });
+    return pr;
   }
   // tutulan değerin süresi dolunca yeniden çizilir: ışık o arada hiç durum bildirmediyse (ya da başka bir değer bildirdiyse) gerçeğe döner
   _resync(ms) { setTimeout(() => { if (!this._closed && !this._dragging) { this._seen = null; this._sync(); } }, ms); }
@@ -418,7 +447,12 @@ class LemurLightPopup {
     let svc = 'toggle';
     if (st && (st.state === 'on' || st.state === 'off')) {
       const cur = this._eff(id), on = !(cur && cur.state === 'on');
-      (this._opt || (this._opt = {}))[id] = { on: on, from: st.state, until: Date.now() + 5000 }; this._seen = null; this._sync();
+      (this._opt || (this._opt = {}))[id] = { on: on, from: st.state, until: Date.now() + 5000 };
+      if (this._pan) {
+        Array.prototype.forEach.call(this._pan.querySelectorAll('[data-sl]'), (sl) => { if (sl.getAttribute('data-sl') === id) sl._settle = null; });   // az önce bırakılan parlaklık "Kapalı"yken dolu görünmesin
+        this._resync(5100);   // ışık hiç durum bildirmezse beklenen durum ekranda kalmasın
+      }
+      this._seen = null; this._sync();
       svc = on ? 'turn_on' : 'turn_off';
     }
     const pr = this._h.callService(dom, svc, { entity_id: id });
@@ -452,7 +486,7 @@ class LemurLightPopup {
     R.classList.toggle('lpna', na); R.classList.toggle('lptw', na && !!this._twin(this._id));
     const nn = R.querySelector('[data-na]'); if (nn) nn.textContent = na ? this._t('unav') : '';
     // sekmeler cihazın özelliklerinden: değiştiyse (ör. lamba renk özellikleriyle geri döndü) pencere yeniden kurulur
-    if (this._tabK !== undefined && this._tabs().join() !== this._tabK) { this._render(); return; }
+    if (this._tabK !== undefined && this._tabKey(this._tabs()) !== this._tabK) { this._render(); return; }
     Array.prototype.forEach.call(R.querySelectorAll('[data-sl]'), (sl) => {
       const st = this._eff(sl.getAttribute('data-sl'));
       const on = !!st && st.state === 'on', a = (st && st.attributes) || {};

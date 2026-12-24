@@ -237,8 +237,10 @@ test('sanal enerji taraması yalnız profil sekmesindeki sensörü bulur ve prof
   c.window.__LEMUR_HOME_DASHBOARD_STORE.data = {
     tabs, profiles: { masaustu: { name: 'Masaüstü', tabs: [{ sections: [{ entities: ['sensor.lhdx_olcmeyen'] }] }] } }
   };
-  assert.equal(c.lpEnVirtUsed(), true);
+  assert.equal(c.lpEnVirtUsed('masaustu'), true);
+  assert.equal(c.lpEnVirtUsed(), false);   // başka profilin sensörü bu panoya enerji taraması yaptırmaz
   c.window.__LEMUR_HOME_DASHBOARD_STORE.data = data;
+  assert.equal(c.lpEnVirtUsed('masaustu'), false);
   assert.equal(c.lpEnVirtUsed(), false);
 });
 

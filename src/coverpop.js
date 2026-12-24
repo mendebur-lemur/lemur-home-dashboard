@@ -146,6 +146,8 @@ class LemurCoverPopup extends LemurLightPopup {
   _tFt() { const t = this._tid(), st = this._h.states[t || this._id]; return (st && st.attributes && st.attributes.supported_features) || 0; }
   _tHasTilt() { return !!(this._tFt() & (LP_COV_F.topen | LP_COV_F.tclose | LP_COV_F.tpos)); }
   _tiltOk() { return (this._style === 'blind' || this._style === 'vert') && (!!this._tid() || this._tHasTilt()); }
+  // düğmelerin kurulduğu özellikler: perde özelliklerini sonradan bildirirse (HA yeni başladı) pencere yeniden kurulur
+  _fKey() { return this._ft() + (this._tiltOk() ? '|' + this._tFt() : ''); }
   _render0() {
     const st = this._st(), it = this._item, F = this._ft();
     this._style = lpCovStyle(st, it); this._dir = lpCovDir(this._style, it);
@@ -162,6 +164,7 @@ class LemurCoverPopup extends LemurLightPopup {
     else if (S === 'shade') w += '<div class="cv roll"></div>';
     else { for (let i = 0; i < LP_COV_N; i++) w += '<div class="cv ' + (S === 'blind' ? 'hsl' : 'vsl') + '"></div>'; }
     const can = !!(F & LP_COV_F.pos);
+    this._fK = this._fKey();
     const ic = S === 'center' || (S === 'vert' && D === 'c') ? ['mdi:arrow-expand-horizontal', 'mdi:arrow-collapse-horizontal']
       : S === 'side' || S === 'vert' ? (D === 'r' ? ['mdi:arrow-right', 'mdi:arrow-left'] : ['mdi:arrow-left', 'mdi:arrow-right']) : ['mdi:arrow-up', 'mdi:arrow-down'];
     const btn = (k, i, txt, ok) => '<div data-cv="' + k + '"' + (ok ? '' : ' class="off"') + '><ha-icon icon="' + i + '"></ha-icon>' + esc(txt) + '</div>';
@@ -268,7 +271,7 @@ class LemurCoverPopup extends LemurLightPopup {
     const st2 = this._tid() ? this._h.states[this._tid()] : null;
     if (onlyIfChanged && this._seen === st && this._seen2 === st2) return;
     this._seen = st; this._seen2 = st2;
-    if (this._style !== lpCovStyle(st, this._item)) { this._render(); return; }
+    if (this._style !== lpCovStyle(st, this._item) || (st && st.state !== 'unavailable' && this._fK !== this._fKey())) { this._render(); return; }
     const p0 = this._pos(st), hd = this._hold && Date.now() < this._hold.until && Math.abs(p0 - this._hold.v) > 1 ? this._hold.v : null;
     const p = hd === null ? p0 : hd, t = this._tilt(), s = st ? st.state : '';
     if (!this._dragging) this._paint(p, t);

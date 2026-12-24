@@ -223,6 +223,9 @@ select.inp { padding-right: 6px; }
 .plist { display: flex; flex-direction: column; gap: 4px; }
 .pg { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mu); margin: 10px 4px 2px; }
 .pi { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; background: var(--s1); border: 1px solid transparent; cursor: pointer; user-select: none; }
+/* uzun listede (büyük ev, simge seti) ekran dışındaki satır hesaplanmaz; boy satırınkiyle aynı, görünüş değişmez */
+.pi { content-visibility: auto; contain-intrinsic-size: 1px 39.4px; }
+.icell { content-visibility: auto; contain-intrinsic-size: 1px 54.7px; }
 .pi:hover { background: var(--s2); }
 .pi.on { border-color: var(--acl); background: var(--tint); }
 .pi.dis { opacity: .45; cursor: default; }

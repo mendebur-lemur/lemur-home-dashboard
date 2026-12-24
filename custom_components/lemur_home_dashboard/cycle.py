@@ -33,6 +33,7 @@ Pure code (no Home Assistant): the detector is fed (time, watts) and ticked; cyc
 from __future__ import annotations
 
 import math
+from bisect import bisect_left
 from collections import deque
 from typing import Any, Callable
 
@@ -128,6 +129,10 @@ def _nz(v: Any, d: float) -> float:
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else float(d)
 
 
+def _isnum(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
 def percentile(vals: list[float], q: float) -> float | None:
     if not vals:
         return None
@@ -151,9 +156,19 @@ class Detector:
         r = self.rt
         if r.get("state") not in STATES:
             r["state"] = "idle"
+        # damaged stored numbers (text, null, NaN) count as missing: they would stop the setup and every reading
+        for k in ("start", "wh", "wh_all", "cost", "hi_t", "tail_since", "main_end", "finished", "detected", "count", "avg_min", "gaps", "spikes", "base"):
+            if k in r and not _isnum(r[k]):
+                if k in ("wh", "wh_all", "cost", "count", "gaps", "spikes"):
+                    r[k] = 0
+                else:
+                    r[k] = None
+        if r["state"] == "running" and r.get("start") is None:
+            r["state"] = "idle"
+        if r.get("last") is not None and not isinstance(r["last"], dict):
+            r["last"] = None
         r.setdefault("base", None)
-        if not isinstance(r.get("ring"), list):
-            r["ring"] = []
+        r["ring"] = [x for x in r["ring"] if _isnum(x)] if isinstance(r.get("ring"), list) else []
         r.setdefault("count", 0)
         self.segs: deque = deque()     # [t, raw W, effective W] — the reading holds until the next one
         self.known: float | None = None   # readings known without a gap since
@@ -180,24 +195,41 @@ class Detector:
     def _end(self, i: int, t: float) -> float:
         return self.segs[i + 1][0] if i + 1 < len(self.segs) else t
 
+    def _win(self, t0: float, t1: float) -> list:
+        """[start, end, W] of the readings holding in [t0, t1], oldest first (the end of the newest reading is t1).
+        Looked up from the newest one back: a window is a small part of the readings kept."""
+        out: list = []
+        e = t1
+        for sg in reversed(self.segs):
+            a = sg[0]
+            if e > t0 and a < t1:
+                out.append((a, e, sg[2]))
+            if a <= t0:
+                break
+            e = a
+        out.reverse()
+        return out
+
     def mean(self, t0: float, t1: float) -> tuple[float | None, float]:
         """Time-weighted mean of the effective readings over [t0, t1] and the seconds covered."""
         tot = sec = 0.0
-        for i, sg in enumerate(self.segs):
-            a, b = max(sg[0], t0), min(self._end(i, t1), t1)
+        for a, b, w in self._win(t0, t1):
+            if a < t0:
+                a = t0
+            if b > t1:
+                b = t1
             if b > a:
-                tot += sg[2] * (b - a)
+                tot += w * (b - a)
                 sec += b - a
         return (tot / sec if sec > 0 else None), sec
 
     def _highs(self, t0: float, t1: float, thr: float) -> tuple[int, float]:
         """Readings above thr overlapping [t0, t1] and the longest one's whole length."""
         n, longest = 0, 0.0
-        for i, sg in enumerate(self.segs):
-            e = self._end(i, t1)
-            if e > t0 and sg[0] < t1 and sg[2] > thr:
+        for a, e, w in self._win(t0, t1):
+            if w > thr:
                 n += 1
-                longest = max(longest, e - sg[0])
+                longest = max(longest, e - a)
         return n, longest
 
     def _last_active(self, t: float, thr: float, back: float, floor: float, blk: float = 120.0) -> float:
@@ -211,10 +243,9 @@ class Detector:
             m, sec = self.mean(a, x)
             if m is not None and sec > 20 and m > thr:
                 last = a
-                for i, sg in enumerate(self.segs):
-                    e = min(self._end(i, x), x)
-                    if e > a and sg[0] < x and sg[2] > thr:
-                        last = max(last, e)
+                for _a, e, w in self._win(a, x):
+                    if w > thr:
+                        last = max(last, min(e, x))
                 return last
             x -= blk
         return lo
@@ -343,11 +374,11 @@ class Detector:
         win = p["start_min"] * 60
         if t - max(self.known, floor) < win:
             return False
-        m, _ = self.mean(t - win, t)
-        if m is None or m < b + p["start_w"]:
+        n, longest = self._highs(t - win, t, b + p["start_w"])   # first: nearly always 0 while the machine rests
+        if n < 2 and longest < win + 60:
             return False
-        n, longest = self._highs(t - win, t, b + p["start_w"])
-        return n >= 2 or longest >= win + 60
+        m, _ = self.mean(t - win, t)
+        return m is not None and m >= b + p["start_w"]
 
     def _back(self, t0: float) -> float:
         """Where the activity that started a cycle began: walk back while it is not quiet for BACK_LOW_S."""
@@ -541,33 +572,34 @@ def bins(samples: list[tuple[float, float | None]], step: float = 10.0) -> list[
         if w - b >= SPIKE_W and pts[i + 1][0] - pts[i][0] < SPIKE_S and vals[i - 1] < b + 30 and vals[i + 1] < b + 30:
             vals[i] = vals[i - 1]
     out: list = []
-    t0 = math.floor(pts[0][0] / step) * step
-    t_end = pts[-1][0]
-    i = 0
-    x = t0
+    n = len(pts)
+    ts = [t for t, _w in pts]
+    t_end = ts[-1]
+    x = math.floor(ts[0] / step) * step
+    j = 0   # the reading holding at x (or the first one)
     while x <= t_end:
         y = x + step
         tot = sec = 0.0
         gap = False
-        while i < len(pts) and pts[i][0] < y:
-            i += 1
-        # the readings overlapping [x, y): from the one holding at x
-        j = max(0, i - 1)
-        while j > 0 and pts[j][0] > x:
-            j -= 1
         k = j
-        while k < len(pts) and pts[k][0] < y:
-            a = max(x, pts[k][0])
-            e = min(y, pts[k + 1][0] if k + 1 < len(pts) else y)
+        while k < n and ts[k] < y:
+            a = ts[k]
+            if a < x:
+                a = x
+            e = ts[k + 1] if k + 1 < n else y
+            if e > y:
+                e = y
             if e > a:
-                if vals[k] is None:
+                w = vals[k]
+                if w is None:
                     gap = True
                 else:
-                    tot += vals[k] * (e - a)
+                    tot += w * (e - a)
                     sec += e - a
             k += 1
         out.append((x, None if sec < step * 0.5 and gap else (tot / sec if sec > 0 else None)))
         x = y
+        j = max(0, k - 1)
     return out
 
 
@@ -602,7 +634,7 @@ def run(samples: list[tuple[float, float | None]], p: dict, base: float | None =
 
 def _min_quiet_window(bs: list, t0: float, t1: float, thr: float, step: float) -> float:
     """The shortest window length (minutes) that never has a mean below thr inside [t0, t1]; 0 if never below."""
-    vals = [(t, w) for t, w in bs if t0 <= t < t1 and w is not None]
+    vals = [(t, w) for t, w in bs[bisect_left(bs, (t0,)):bisect_left(bs, (t1,))] if w is not None]
     if not vals:
         return 0.0
     pre = [0.0]

@@ -8,15 +8,15 @@ const ADM = {
   tr: {
     profLabel: 'Pano profili', profMain: 'Ana pano', profNew: 'Yeni profil…', profManage: 'Profili yönet', profName: 'Profil adı', profLayout: 'Profil düzeni',
     profCopy: 'Ana düzeni kopyala', profLink: 'Ana düzeni kullan', profCreate: 'Profil oluştur', profRename: 'Yeniden adlandır', profDelete: 'Profili sil',
-    profDeleteQ: '“{n}” profili silinsin mi? Bu profile bağlı panolar ana panonun düzenine ve ayarlarına döner.', profLimit: 'En çok 10 profil oluşturabilirsin.', profNameEmpty: 'Bir profil adı yaz.',
+    profDeleteQ: '“{n}” profili silinsin mi? Bu profile bağlı panolar ana panonun düzenine ve ayarlarına döner.', profLimit: 'En çok 10 profil oluşturabilirsin.', profNameEmpty: 'Bir profil adı yaz.', profNameUsed: '“{n}” adında bir profil zaten var. Başka bir ad yaz.',
     profLinked: 'Ana panonun düzenini kullanıyor', profDetach: 'Düzeni ayır', profDetachFirst: 'Düzeni değiştirmek için önce bu profilde Düzeni ayır’a dokun.',
-    profDash: 'Bu profil için pano oluştur', profDashBusy: 'Pano oluşturuluyor…', profDashDone: 'Pano oluşturuldu. Kenar çubuğundan açabilirsin.',
+    profDash: 'Bu profil için pano oluştur', profDashBusy: 'Pano oluşturuluyor…', profDashDone: 'Pano oluşturuldu. Kenar çubuğundan açabilirsin.', profDashHave: 'Bu profil için pano zaten var: {t} (/{u}).',
     profYamlTitle: 'Pano oluşturulamadı', profYamlHelp: 'Home Assistant’ta panonun ham yapılandırma düzenleyicisine bu YAML’ı yapıştır.', profYamlCopy: 'YAML’ı kopyala', profYamlCopied: 'YAML kopyalandı', profYamlLabel: 'Profil panosu YAML yapılandırması',
     profOverrides: 'Profile özel ayarlar', profReset: 'Ana değere dön', profResetFor: '{n}: ana değere dön', profPhone: 'Telefon ayarları', profGone: 'Bu profil başka bir ekranda silindi; ana pano seçildi.',
     lpSec: 'Işık penceresi', lpKel: 'Beyaz tonları', lpKelT: 'Pencerede çıkan hazır beyaz düğmeleri. Kelvin değerini yaz (1500 - 9000), en çok 6 düğme.', lpCol: 'Hazır renkler', lpColT: 'Pencerede çıkan renk örnekleri, en çok 12. Bir renge dokun; seçiciden ya da kodunu yazarak değiştir.', lpAdd: 'Ekle', lpDel: 'Sil', lpDef: 'Varsayılana dön', lpOwn: 'özel', lpCode: 'Renk kodu',
     headerInfo: 'Saat alanı', headerClock: 'Saat', headerDate: 'Tarih', headerWeather: 'Hava durumu', headerWeatherEntity: 'Hava durumu kaynağı', headerWeatherT: 'Güncel koşul ve sıcaklık seçtiğin Home Assistant hava durumu varlığından alınır.', headerWeatherPick: 'Kaynak seç', headerWeatherEmpty: 'Home Assistant’ta hava durumu varlığı bulunamadı.',
     title: 'Lemur Home Dashboard', auto: 'Otomatik düzen', autoT: 'Pano şu an evin alanlarından kendiliğinden kuruluyor. İlk değişiklikte bu düzen kaydedilir, sonra her şey buradan düzenlenir.',
-    undo: 'Geri al', undoK: 'Geri al (Ctrl+Z)', redoK: 'İleri al (Ctrl+Y)', redone: 'İleri alındı', settings: 'Ayarlar', more: 'Diğer işlemler', saved: 'Kaydedildi', undone: 'Geri alındı', err: 'Kaydedilemedi: {e}', errConflict: 'Bu ayar başka bir ekrandan değiştirildi; güncel hâli yüklendi. Değişikliğini yeniden yap.',
+    undo: 'Geri al', undoK: 'Geri al (Ctrl+Z)', redoK: 'İleri al (Ctrl+Y)', redone: 'İleri alındı', settings: 'Ayarlar', more: 'Diğer işlemler', saved: 'Kaydedildi', undone: 'Geri alındı', histOld: 'Bu değişiklikten sonra başka bir ekranda da değişiklik yapıldı; üstüne yazılmadı.', err: 'Kaydedilemedi: {e}', errConflict: 'Bu ayar başka bir ekrandan değiştirildi; güncel hâli yüklendi. Değişikliğini yeniden yap.',
     layout: 'Düzen', layCols: 'Sütunlar', layGrid: 'Serbest ızgara', layGridT: 'Kutuyu ⠿ ile taşı, sağ alt köşesinden büyüt; ötekiler yer açar. Dikey ekranda düzen kendiliğinden 6 sütuna iner; orada değiştirirsen o ekranın kendi düzeni olur.', gFit: 'Ekrana sığdır', gScr: 'Kaydırılabilir', gmAuto: 'Dikey düzeni otomatiğe döndür', gPos: '{w}×{h}', gFill: 'Boşlukları doldur', gFillT: 'Kutular sağa ve aşağı uzayıp boş hücreleri kapatır', gRowsT: 'Ekranın kaç satıra bölüneceği: çok kutu varsa artır', gmAutoT: 'Dikey ekrandaki elle yapılan düzen silinir, geniş düzenden yeniden türetilir', tabName: 'Sekme adı', icon: 'Simge', area: 'Alan', noArea: 'Alan yok', cols: 'Kolonlar', colAdd: 'Kolon ekle', colDel: 'Son kolonu kaldır', tabBg: 'Odanın arka planı', tabBgOwn: 'bu odaya özel', tabBgSame: 'Genel', tabBgT: 'Genel: Stil seç\'teki arka plan. Bir renk ya da efekt seçersen yalnız bu sekmede o görünür. Telefona özel zemin seçtiysen telefonda o geçerli.', scr_custom: 'Özel', scrCustT: 'Cihazının çözünürlüğü (genişlik × yükseklik). Tablette oran önemli, çözünürlüğü olduğu gibi yazabilirsin (ör. 2560 × 1600). Telefonda tarayıcının gördüğü genişliği yaz (ör. 412 × 915).', colTab: 'Tablet düzeni', colEq: 'Eşit', colHint: 'Genişliği önizlemede kolonların arasındaki çizgiyi sürükleyerek ayarla.', delTab: 'Sekmeyi sil', sure: 'Emin misin?',
     refill: 'Alandan yeniden doldur', refillT: 'Bu sekmenin bölümleri seçili alanın cihazlarıyla baştan kurulur.', addTab: 'Sekme', newTab: 'Yeni sekme', emptyTab: 'Boş sekme', fromArea: 'Alandan sekme',
     arNone: 'Bu sekme bir Home Assistant alanı değil; Home Assistant\'ın alan listelerinde (ör. süpürge bölgeleri) görünmez.',
@@ -37,7 +37,7 @@ const ADM = {
     pSensor: 'Varlık sensörü', tabSensorNone: 'Gösterme', tabSensorArea: 'Bu alandaki sensörler', tabSensorOther: 'Diğer sensörler', tSensor: 'Sıcaklık sensörü', hSensor: 'Nem sensörü', fromDevice: 'Cihazdan', noOutdoor: 'Dış sıcaklık yok', noLink: 'Birlikte kontrol yok', linkT: 'Birlikte kontrol edilen cihaz (ör. aynı odadaki ikinci petek)', outdoorT: 'Dış sıcaklık sensörü (petek kartı ısıtma ihtiyacını gösterir)', addScPh: 'Boş düğme', kind: 'Tür', k_auto: 'Otomatik', k_ac: 'Klima', k_radiator: 'Petek',
     scr_tab16: 'Tablet 16:10', scr_tab43: 'Tablet 4:3', scr_wide: 'Geniş 16:9', scr_tabp: 'Büyük dikey', scr_phone: 'Telefon', scr_here: 'Bu ekran',
     pickT: 'Ekle', search: 'Ara: ad, alan ya da varlık kimliği', cancel: 'Vazgeç', addN: 'Ekle ({n})', added: 'Ekli', noArea2: 'Alanı olmayanlar', nothing: 'Eşleşen cihaz yok.',
-    sHelp: 'Yardım', repT: 'Sorun bildir', repS: 'Sürüm ve cihaz bilgisiyle GitHub\'da kayıt açar; ne olduğunu yazman yeter', repQ: 'Ne oldu?', repPh: 'Ne yaptın, ne bekliyordun, ne oldu? Örnek: Salon sekmesinde ışık çubuğunu kaydırınca parlaklık değişmiyor.', repInfo: 'Kayda eklenecek bilgiler', repInfoS: 'Kişisel bilgi yok: oda, cihaz ve kişi adları, adresin ya da hesabın eklenmez.', repNoGh: 'GitHub hesabın yoksa metni kopyalayıp geliştiriciye ilet.', repCopy: 'Metni kopyala', repCopied: 'Kopyalandı', repGh: 'GitHub\'da aç', rWhat: 'Ne oldu?', rInfoH: 'Bilgiler', rPanel: 'Pano', rInt: 'entegrasyon', rHa: 'Home Assistant', rBrowser: 'Tarayıcı', rApp: 'HA uygulaması', rScreen: 'Ekran', rTouch: 'dokunmatik', rNoTouch: 'dokunmatik değil', rCanvas: 'kanvas', rLang: 'Dil', rLayout: 'Düzen', rAuto: 'otomatik', rTabs: 'sekme', rSecs: 'bölüm', rItems: 'öğe', rKinds: 'Öğe türleri', rLook: 'Görünüm', rLec: 'Light Effect Card', rErr: 'Son hatalar', rNoErr: 'yok', sBackup: 'Yedek', sjVer: 'Sürüm', akHoldPopT: 'Panelin penceresi: parlaklık, renk, beyaz ton', akHoldHaT: 'Home Assistant\'ın kendi penceresi', akHoldLecT: 'Işık efektleri ekranı', sjLight: 'Efektler', sjWalls: 'Anahtarlar', bkDown: 'Yedeği indir', bkDownS: 'Sekmeler, ayarlar, hayvanlar, enerji cihazları ve anahtarlar tek dosyada', bkUp: 'Yedekten geri yükle', bkUpS: 'Bir yedek dosyası seç; önce onay sorulur, şu anki düzenin yerine geçer', bkQ: 'Yedek geri yüklensin mi?', bkW: '{d} tarihli yedek (v{v}): {n} sekme, {s} bölüm. Şu anki sekmeler, bölümler ve ayarlar bu yedekle değiştirilir. Geri al ile dönebilirsin.', bkVer: 'Yedek v{v} ile alınmış; yine de yüklenebilir.', bkSvc: 'Bu yedekteki hayvanlar şu servisleri kendiliğinden çalıştırır:', bkMiss: 'Bu yedekteki {n} cihazdan {m} tanesi bu evde yok; onların kartları boş kalır.', bkMissAll: 'Bu yedekteki {n} cihazın hiçbiri bu evde yok; yedek başka bir evden olabilir.', twinL: 'Yedek kontrol', twinNone: 'Yok', twinT: 'Lamba cevap vermezse komut buradan da gönderilir', sWalls: 'Duvar anahtarları', wallsT: 'Röle yalnız sinyal veriyorsa elle basınca seçilen lamba açılır/kapanır', wallSw: 'Anahtar', wallLight: 'Lamba', wallBr: 'Parlaklık %', wallK: 'Kelvin', wallAdd: 'Anahtar ekle', wallDel: 'Kaldır', wallPick: 'Seç…', wallNone: 'Henüz duvar anahtarı yok.', wallAuto: 'Bu anahtar için HA\'da ayrıca bir otomasyon varsa kapat: {n}', bkYes: 'Geri yükle', bkSaved: 'Yedek indirildi', bkOk: 'Yedek geri yüklendi', bkErr: 'Bu dosya bir pano yedeği değil', bkFail: 'Yedek geri yüklenmedi, hiçbir şey değişmedi. Sorunlu bölüm: {p}', bkBig: 'çok büyük', bkBadT: 'bozuk', bkIng: 'Geri yükleniyor…',
+    sHelp: 'Yardım', repT: 'Sorun bildir', repS: 'Sürüm ve cihaz bilgisiyle GitHub\'da kayıt açar; ne olduğunu yazman yeter', repQ: 'Ne oldu?', repPh: 'Ne yaptın, ne bekliyordun, ne oldu? Örnek: Salon sekmesinde ışık çubuğunu kaydırınca parlaklık değişmiyor.', repInfo: 'Kayda eklenecek bilgiler', repInfoS: 'Kişisel bilgi yok: oda, cihaz ve kişi adları, adresin ya da hesabın eklenmez.', repNoGh: 'GitHub hesabın yoksa metni kopyalayıp geliştiriciye ilet.', repCopy: 'Metni kopyala', repCopied: 'Kopyalandı', repGh: 'GitHub\'da aç', rWhat: 'Ne oldu?', rInfoH: 'Bilgiler', rPanel: 'Pano', rInt: 'entegrasyon', rHa: 'Home Assistant', rBrowser: 'Tarayıcı', rApp: 'HA uygulaması', rScreen: 'Ekran', rTouch: 'dokunmatik', rNoTouch: 'dokunmatik değil', rCanvas: 'kanvas', rLang: 'Dil', rLayout: 'Düzen', rAuto: 'otomatik', rTabs: 'sekme', rSecs: 'bölüm', rItems: 'öğe', rKinds: 'Öğe türleri', rLook: 'Görünüm', rLec: 'Light Effect Card', rErr: 'Son hatalar', rNoErr: 'yok', sBackup: 'Yedek', sjVer: 'Sürüm', akHoldPopT: 'Panelin penceresi: parlaklık, renk, beyaz ton', akHoldHaT: 'Home Assistant\'ın kendi penceresi', akHoldLecT: 'Işık efektleri ekranı', sjLight: 'Efektler', sjWalls: 'Anahtarlar', bkDown: 'Yedeği indir', bkDownS: 'Sekmeler, ayarlar, hayvanlar, enerji cihazları ve anahtarlar tek dosyada', bkUp: 'Yedekten geri yükle', bkUpS: 'Bir yedek dosyası seç; önce onay sorulur, şu anki düzenin yerine geçer', bkQ: 'Yedek geri yüklensin mi?', bkW: '{d} tarihli yedek (v{v}): {n} sekme, {s} bölüm. Şu anki sekmeler, bölümler ve ayarlar bu yedekle değiştirilir. Geri al ile dönebilirsin.', bkVer: 'Yedek v{v} ile alınmış; yine de yüklenebilir.', bkProf: 'Pano profilleri de yedektekilerle değiştirilir (şu an {a}, yedekte {b}).', bkProf0: 'Yedekte pano profili yok: şu anki profiller silinir ({a}).', bkSvc: 'Bu yedekteki hayvanlar şu servisleri kendiliğinden çalıştırır:', bkMiss: 'Bu yedekteki {n} cihazdan {m} tanesi bu evde yok; onların kartları boş kalır.', bkMissAll: 'Bu yedekteki {n} cihazın hiçbiri bu evde yok; yedek başka bir evden olabilir.', twinL: 'Yedek kontrol', twinNone: 'Yok', twinT: 'Lamba cevap vermezse komut buradan da gönderilir', sWalls: 'Duvar anahtarları', wallsT: 'Röle yalnız sinyal veriyorsa elle basınca seçilen lamba açılır/kapanır', wallSw: 'Anahtar', wallLight: 'Lamba', wallBr: 'Parlaklık %', wallK: 'Kelvin', wallAdd: 'Anahtar ekle', wallDel: 'Kaldır', wallPick: 'Seç…', wallNone: 'Henüz duvar anahtarı yok.', wallAuto: 'Bu anahtar için HA\'da ayrıca bir otomasyon varsa kapat: {n}', bkYes: 'Geri yükle', bkSaved: 'Yedek indirildi', bkOk: 'Yedek geri yüklendi', bkErr: 'Bu dosya bir pano yedeği değil', bkFail: 'Yedek geri yüklenmedi, hiçbir şey değişmedi. Sorunlu bölüm: {p}', bkBig: 'çok büyük', bkBadT: 'bozuk', bkIng: 'Geri yükleniyor…',
     bkP_tabs: 'Sekmeler', bkP_settings: 'Ayarlar', bkP_profiles: 'Profiller', bkP_pets: 'Hayvanlar', bkP_estimates: 'Enerji cihazları', bkP_ecats: 'Enerji kategorileri', bkP_twins: 'Yedek kontroller', bkP_walls: 'Duvar anahtarları', newsT: 'Yenilikler', newsV: 'v{v} ile gelenler', newsOld: 'Önceki sürümler', newsAll: 'Bütün notlar GitHub\'da', newsOk: 'Tamam', newsLink: 'Yenilikler', sVer: 'Sürüm ve güncelleme', updT: 'Sürüm', updInst: 'Yüklü: v{v}', updCheck: 'Güncellemeleri denetle', updChecking: 'Denetleniyor…', updOk: 'güncel', updAt: 'son kontrol {t}', updNew: 'v{v} hazır', updNotes: 'Yenilikler', updNoHacs: 'HACS ya da Marketplace ile kurulmadığı için buradan yüklenemiyor', updGo: 'Güncelle', updGh: 'GitHub’da aç', updIng: 'v{v} indiriliyor…', updDone: 'v{v} indirildi. Home Assistant yeniden başlayınca devreye girer.', updRestart: 'Yeniden başlat', updAsk: 'Home Assistant yeniden başlasın mı? Bir iki dakika ışık kontrolü ve otomasyonlar durur.', updYes: 'Evet, yeniden başlat', updRest: 'Yeniden başlatılıyor… Açılınca sayfa kendiliğinden yenilenir.', updErr: 'Denetlenemedi: {e}', updAgain: 'Tekrar denetle', s_board: 'Pano', s_look: 'Görünüm', s_screen: 'Ekran', s_info: 'Işık efektleri',
     lang: 'Dil', lAuto: 'Otomatik', season: 'Mevsim', seasonT: 'İklim bölümünde Yaz klimaları, Kış petekleri gösterir. Otomatik: Mayıs-Eylül yaz.', sAuto: 'Otomatik', sSum: 'Yaz', sWin: 'Kış',
     bg: 'Arka plan', bgT: 'Koyu: tablet panosundaki zemin. Renk: istediğin düz renk. Efekt (varsayılan, Meditasyon): Light Effect Card\'ın efekt renkleriyle yumuşak ışıltı. Resim: /local/zemin.jpg gibi bir adres.', bgDark: 'Koyu', bgBlack: 'Siyah', bgColor: 'Renk', bgFx: 'Efekt', bgImg: 'Resim', bgUrl: 'Resim adresi', bgBad: 'Bu adreste resim açılmadı: dosyayı HA\'nın config/www klasörüne koy, adresi /local/dosya.jpg diye yaz.',
@@ -161,15 +161,15 @@ const ADM = {
   en: {
     profLabel: 'Dashboard profile', profMain: 'Main dashboard', profNew: 'New profile…', profManage: 'Manage profile', profName: 'Profile name', profLayout: 'Profile layout',
     profCopy: 'Copy main layout', profLink: 'Use main layout', profCreate: 'Create profile', profRename: 'Rename', profDelete: 'Delete profile',
-    profDeleteQ: 'Delete “{n}”? Dashboards using this profile will fall back to the main layout and settings.', profLimit: 'You can create up to 10 profiles.', profNameEmpty: 'Enter a profile name.',
+    profDeleteQ: 'Delete “{n}”? Dashboards using this profile will fall back to the main layout and settings.', profLimit: 'You can create up to 10 profiles.', profNameEmpty: 'Enter a profile name.', profNameUsed: 'There is already a profile named “{n}”. Enter a different name.',
     profLinked: 'Uses the main dashboard’s layout', profDetach: 'Make layout separate', profDetachFirst: 'To change the layout, choose Make layout separate for this profile first.',
-    profDash: 'Create a dashboard for this profile', profDashBusy: 'Creating dashboard…', profDashDone: 'Dashboard created. Open it from the sidebar.',
+    profDash: 'Create a dashboard for this profile', profDashBusy: 'Creating dashboard…', profDashDone: 'Dashboard created. Open it from the sidebar.', profDashHave: 'This profile already has a dashboard: {t} (/{u}).',
     profYamlTitle: 'Could not create the dashboard', profYamlHelp: 'Paste this YAML into the dashboard’s raw configuration editor in Home Assistant.', profYamlCopy: 'Copy YAML', profYamlCopied: 'YAML copied', profYamlLabel: 'Profile dashboard YAML configuration',
     profOverrides: 'Profile overrides', profReset: 'Reset to main', profResetFor: '{n}: reset to main', profPhone: 'Phone settings', profGone: 'This profile was deleted on another screen; the main dashboard is selected.',
     lpSec: 'Light window', lpKel: 'White tones', lpKelT: 'The preset white buttons in the window. Type the Kelvin value (1500 - 9000), up to 6 buttons.', lpCol: 'Preset colors', lpColT: 'The color swatches in the window, up to 12. Tap a color; change it with the picker or by typing its code.', lpAdd: 'Add', lpDel: 'Delete', lpDef: 'Back to default', lpOwn: 'custom', lpCode: 'Color code',
     headerInfo: 'Clock area', headerClock: 'Clock', headerDate: 'Date', headerWeather: 'Weather', headerWeatherEntity: 'Weather source', headerWeatherT: 'Current conditions and temperature come from the selected Home Assistant weather entity.', headerWeatherPick: 'Choose a source', headerWeatherEmpty: 'No weather entities found in Home Assistant.',
     title: 'Lemur Home Dashboard', auto: 'Automatic layout', autoT: 'The dashboard is currently built from your areas. Your first change saves this layout, then everything is edited here.',
-    undo: 'Undo', undoK: 'Undo (Ctrl+Z)', redoK: 'Redo (Ctrl+Y)', redone: 'Redone', settings: 'Settings', more: 'More', saved: 'Saved', undone: 'Undone', err: 'Could not save: {e}', errConflict: 'This was changed from another screen; the current version was loaded. Please make your change again.',
+    undo: 'Undo', undoK: 'Undo (Ctrl+Z)', redoK: 'Redo (Ctrl+Y)', redone: 'Redone', settings: 'Settings', more: 'More', saved: 'Saved', undone: 'Undone', histOld: 'This was changed on another screen since then; nothing was overwritten.', err: 'Could not save: {e}', errConflict: 'This was changed from another screen; the current version was loaded. Please make your change again.',
     layout: 'Layout', layCols: 'Columns', layGrid: 'Free grid', layGridT: 'Move a box by its ⠿ handle, resize it from its lower right corner; the others make room. In portrait the layout drops to 6 columns by itself; change it there and that screen gets its own layout.', gFit: 'Fit the screen', gScr: 'Scrollable', gmAuto: 'Reset portrait layout', gPos: '{w}×{h}', gFill: 'Fill gaps', gFillT: 'Boxes grow right and down to close empty cells', gRowsT: 'How many rows the screen is split into: raise it for many boxes', gmAutoT: 'Drops the hand-made portrait layout and derives it from the wide one again', tabName: 'Tab name', icon: 'Icon', area: 'Area', noArea: 'No area', cols: 'Columns', colAdd: 'Add column', colDel: 'Remove last column', tabBg: 'Room background', tabBgOwn: 'this room only', tabBgSame: 'General', tabBgT: 'General: the background from Choose a style. Pick a colour or effect and only this tab shows it. If you set a phone-only background, phones use that.', scr_custom: 'Custom', scrCustT: 'Your device resolution (width × height). On tablets only the ratio matters, so the resolution as is works (e.g. 2560 × 1600). On phones type the width the browser sees (e.g. 412 × 915).', colTab: 'Tablet layout', colEq: 'Equal', colHint: 'Set widths by dragging the line between columns in the preview.', delTab: 'Delete tab', sure: 'Sure?',
     refill: 'Refill from area', refillT: 'Rebuilds this tab\'s sections from the devices of the chosen area.', addTab: 'Tab', newTab: 'New tab', emptyTab: 'Empty tab', fromArea: 'Tab from area',
     arNone: 'This tab is not a Home Assistant area; it does not appear in Home Assistant\'s area lists (e.g. vacuum segments).',
@@ -190,7 +190,7 @@ const ADM = {
     pSensor: 'Presence sensor', tabSensorNone: 'Do not show', tabSensorArea: 'Sensors in this area', tabSensorOther: 'Other sensors', tSensor: 'Temperature sensor', hSensor: 'Humidity sensor', fromDevice: 'From device', noOutdoor: 'No outdoor temperature', noLink: 'No linked device', linkT: 'Device controlled together (e.g. a second radiator in the same room)', outdoorT: 'Outdoor temperature sensor (radiator card shows heating demand)', addScPh: 'Empty button', kind: 'Type', k_auto: 'Automatic', k_ac: 'Air conditioner', k_radiator: 'Radiator',
     scr_tab16: 'Tablet 16:10', scr_tab43: 'Tablet 4:3', scr_wide: 'Wide 16:9', scr_tabp: 'Large portrait', scr_phone: 'Phone', scr_here: 'This screen',
     pickT: 'Add', search: 'Search: name, area or entity id', cancel: 'Cancel', addN: 'Add ({n})', added: 'Added', noArea2: 'No area', nothing: 'No matching device.',
-    sHelp: 'Help', repT: 'Report a problem', repS: 'Opens a GitHub issue with the version and device details; you only write what happened', repQ: 'What happened?', repPh: 'What did you do, what did you expect, what happened? Example: swiping a light bar on the Living room tab does not change the brightness.', repInfo: 'Details added to the issue', repInfoS: 'Nothing personal: no room, device or person names, address or account.', repNoGh: 'No GitHub account? Copy the text and send it to the developer.', repCopy: 'Copy text', repCopied: 'Copied', repGh: 'Open on GitHub', rWhat: 'What happened?', rInfoH: 'Details', rPanel: 'Dashboard', rInt: 'integration', rHa: 'Home Assistant', rBrowser: 'Browser', rApp: 'HA app', rScreen: 'Screen', rTouch: 'touch', rNoTouch: 'no touch', rCanvas: 'canvas', rLang: 'Language', rLayout: 'Layout', rAuto: 'automatic', rTabs: 'tabs', rSecs: 'sections', rItems: 'items', rKinds: 'Item kinds', rLook: 'Look', rLec: 'Light Effect Card', rErr: 'Recent errors', rNoErr: 'none', sBackup: 'Backup', sjVer: 'Version', akHoldPopT: 'The dashboard\'s window: brightness, colour, white tone', akHoldHaT: 'Home Assistant\'s own window', akHoldLecT: 'The light effects screen', sjLight: 'Effects', sjWalls: 'Switches', bkDown: 'Download backup', bkDownS: 'Tabs, settings, pets, energy devices and switches in one file', bkUp: 'Restore a backup', bkUpS: 'Pick a backup file; you are asked first, then it replaces the current layout', bkQ: 'Restore this backup?', bkW: 'Backup from {d} (v{v}): {n} tabs, {s} sections. The current tabs, sections and settings are replaced by it. Undo brings them back.', bkVer: 'The backup was made with v{v}; it can still be restored.', bkSvc: 'The pets in this backup run these services on their own:', bkMiss: '{m} of the {n} devices in this backup are not in this home; their cards will be empty.', bkMissAll: 'None of the {n} devices in this backup are in this home; it may come from another home.', twinL: 'Backup control', twinNone: 'None', twinT: 'If the lamp does not answer, the command is also sent through this', sWalls: 'Wall switches', wallsT: 'If the relay only gives a signal, pressing it by hand toggles the chosen lamp', wallSw: 'Switch', wallLight: 'Lamp', wallBr: 'Brightness %', wallK: 'Kelvin', wallAdd: 'Add switch', wallDel: 'Remove', wallPick: 'Pick…', wallNone: 'No wall switches yet.', wallAuto: 'If HA also has an automation for this switch, turn it off: {n}', bkYes: 'Restore', bkSaved: 'Backup downloaded', bkOk: 'Backup restored', bkErr: 'This file is not a dashboard backup', bkFail: 'The backup was not restored; nothing changed. Problem in: {p}', bkBig: 'too large', bkBadT: 'damaged', bkIng: 'Restoring…',
+    sHelp: 'Help', repT: 'Report a problem', repS: 'Opens a GitHub issue with the version and device details; you only write what happened', repQ: 'What happened?', repPh: 'What did you do, what did you expect, what happened? Example: swiping a light bar on the Living room tab does not change the brightness.', repInfo: 'Details added to the issue', repInfoS: 'Nothing personal: no room, device or person names, address or account.', repNoGh: 'No GitHub account? Copy the text and send it to the developer.', repCopy: 'Copy text', repCopied: 'Copied', repGh: 'Open on GitHub', rWhat: 'What happened?', rInfoH: 'Details', rPanel: 'Dashboard', rInt: 'integration', rHa: 'Home Assistant', rBrowser: 'Browser', rApp: 'HA app', rScreen: 'Screen', rTouch: 'touch', rNoTouch: 'no touch', rCanvas: 'canvas', rLang: 'Language', rLayout: 'Layout', rAuto: 'automatic', rTabs: 'tabs', rSecs: 'sections', rItems: 'items', rKinds: 'Item kinds', rLook: 'Look', rLec: 'Light Effect Card', rErr: 'Recent errors', rNoErr: 'none', sBackup: 'Backup', sjVer: 'Version', akHoldPopT: 'The dashboard\'s window: brightness, colour, white tone', akHoldHaT: 'Home Assistant\'s own window', akHoldLecT: 'The light effects screen', sjLight: 'Effects', sjWalls: 'Switches', bkDown: 'Download backup', bkDownS: 'Tabs, settings, pets, energy devices and switches in one file', bkUp: 'Restore a backup', bkUpS: 'Pick a backup file; you are asked first, then it replaces the current layout', bkQ: 'Restore this backup?', bkW: 'Backup from {d} (v{v}): {n} tabs, {s} sections. The current tabs, sections and settings are replaced by it. Undo brings them back.', bkVer: 'The backup was made with v{v}; it can still be restored.', bkProf: 'Dashboard profiles are replaced by the ones in the backup too (now {a}, in the backup {b}).', bkProf0: 'The backup has no dashboard profiles: the current ones are deleted ({a}).', bkSvc: 'The pets in this backup run these services on their own:', bkMiss: '{m} of the {n} devices in this backup are not in this home; their cards will be empty.', bkMissAll: 'None of the {n} devices in this backup are in this home; it may come from another home.', twinL: 'Backup control', twinNone: 'None', twinT: 'If the lamp does not answer, the command is also sent through this', sWalls: 'Wall switches', wallsT: 'If the relay only gives a signal, pressing it by hand toggles the chosen lamp', wallSw: 'Switch', wallLight: 'Lamp', wallBr: 'Brightness %', wallK: 'Kelvin', wallAdd: 'Add switch', wallDel: 'Remove', wallPick: 'Pick…', wallNone: 'No wall switches yet.', wallAuto: 'If HA also has an automation for this switch, turn it off: {n}', bkYes: 'Restore', bkSaved: 'Backup downloaded', bkOk: 'Backup restored', bkErr: 'This file is not a dashboard backup', bkFail: 'The backup was not restored; nothing changed. Problem in: {p}', bkBig: 'too large', bkBadT: 'damaged', bkIng: 'Restoring…',
     bkP_tabs: 'Tabs', bkP_settings: 'Settings', bkP_profiles: 'Profiles', bkP_pets: 'Pets', bkP_estimates: 'Energy devices', bkP_ecats: 'Energy categories', bkP_twins: 'Backup controls', bkP_walls: 'Wall switches', newsT: 'What\'s new', newsV: 'New in v{v}', newsOld: 'Earlier versions', newsAll: 'All notes on GitHub', newsOk: 'OK', newsLink: 'What\'s new', sVer: 'Version and updates', updT: 'Version', updInst: 'Installed: v{v}', updCheck: 'Check for updates', updChecking: 'Checking…', updOk: 'up to date', updAt: 'checked {t}', updNew: 'v{v} is ready', updNotes: 'What’s new', updNoHacs: 'Not installed with HACS or Marketplace, so it cannot be installed from here', updGo: 'Update', updGh: 'Open on GitHub', updIng: 'Downloading v{v}…', updDone: 'v{v} is downloaded. It takes effect when Home Assistant restarts.', updRestart: 'Restart', updAsk: 'Restart Home Assistant? Light control and automations stop for a minute or two.', updYes: 'Yes, restart', updRest: 'Restarting… The page reloads by itself when it is back.', updErr: 'Could not check: {e}', updAgain: 'Check again', s_board: 'Dashboard', s_look: 'Appearance', s_screen: 'Screen', s_info: 'Light effects',
     lang: 'Language', lAuto: 'Automatic', season: 'Season', seasonT: 'The climate section shows air conditioners in summer, radiators in winter. Automatic: May-September is summer.', sAuto: 'Automatic', sSum: 'Summer', sWin: 'Winter',
     bg: 'Background', bgT: 'Dark: the tablet dashboard background. Colour: any solid colour. Effect (default, Meditation): a soft glow in the effect colours of Light Effect Card. Image: an address like /local/background.jpg.', bgDark: 'Dark', bgBlack: 'Black', bgColor: 'Colour', bgFx: 'Effect', bgImg: 'Image', bgUrl: 'Image address', bgBad: 'No image opens at this address: put the file in HA\'s config/www folder and write /local/file.jpg.',
@@ -592,6 +592,11 @@ const lhdSlug = (x) => String(x || '').replace(/İ/g, 'i').toLowerCase().replace
   .replace(/[âáà]/g, 'a').replace(/[éè]/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
 const LHD_PROF_MAX = 10;
 const lhdProfName = (name) => Array.from(String(name || '').trim()).slice(0, 60).join('');
+// aynı ad mı: büyük / küçük harf (I ı İ i dahil) ve baştaki / sondaki boşluk fark etmez
+const lhdProfKey = (name) => lhdProfName(name).replace(/[Iİı]/g, 'i').toLowerCase().replace(/\u0307/g, '');
+const lhdProfDup = (data, name, skip) => lpProfIds(data).filter((id) => id !== skip && lhdProfKey(data.profiles[id].name) === lhdProfKey(name))[0];
+// yeni profile verilmeyen kimlikler (JavaScript nesnelerinin kendi adları); __init__.py BAD_PID ile aynı
+const LHD_PROF_BAD = /^(__proto__|constructor|prototype|[-_]+)$/;
 const lhdMove = (arr, from, to) => { const x = arr.splice(from, 1)[0]; arr.splice(to, 0, x); };
 // arama için küçük harf: I / ı / İ hepsi i olur ("Işığı".toLowerCase() "işığı", "İyi" ise "i̇yi" veriyordu; yazılan "ışığı" / "iyi" bulunmuyordu)
 const lhdFold = (x) => String(x || '').replace(/[Iİı]/g, 'i').toLowerCase().replace(/\u0307/g, '');
@@ -653,7 +658,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     }
     if (first) {
       LEC.load(h);
-      if (!this._lecUnsub) this._lecUnsub = LEC.onChange((k) => { if (k === 'playing') return; if (this._modal === 'pick') this._refreshPick(); else if (STORE.data && this.shadowRoot && !this._modal) this._render(); });
+      if (!this._lecUnsub) this._lecUnsub = LEC.onChange((k) => { if (k === 'playing') return; if (this._modal === 'pick') this._refreshPick(); else if (STORE.data && this.shadowRoot && !this._modal) this._renderBg(); });
       STORE.load(h).then(() => {
         this._sub();
         this._render();
@@ -670,8 +675,19 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       if (j === this._lastJson) return;
       this._lastJson = j;
       // seçili profil başka bir ekranda silindiyse pencere açıkken de çizilir: açık pencereden yapılan kayıt sessizce kaybolmasın
-      if (!this._modal || (this._prof && !lpProfile(d, this._prof))) this._render();
+      if (this._prof && !lpProfile(d, this._prof)) this._render(); else if (!this._modal) this._renderBg();
     });
+  }
+  // arka plandan gelen çizim (başka ekranın kaydı, besleme, simge seti): alana yazılıyor ya da bir şey sürükleniyorsa bitince yapılır;
+  // yarım yazı siliniyor, sürüklenen satır düşüyordu
+  _renderBg() {
+    const el = this.shadowRoot && this.shadowRoot.activeElement;
+    if (this._dragOn) { this._bgWait = 1; return; }
+    if (!(el && /^(INPUT|TEXTAREA)$/.test(el.tagName) && el.value !== el.defaultValue)) return this._render();
+    if (this._bgWait === el) return;
+    this._bgWait = el;
+    // alandan çıkınca hemen değil: o an basılan düğmenin tıklaması yutulmasın
+    el.addEventListener('blur', () => setTimeout(() => { if (this._bgWait === el) { this._bgWait = null; this._renderBg(); } }, 300), { once: true });
   }
   _histSync() {
     const open = !!this._modal;
@@ -709,8 +725,9 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (!this._key) {
       this._key = (e) => {
         const typing = e.composedPath && e.composedPath()[0] && /INPUT|SELECT|TEXTAREA/.test(e.composedPath()[0].tagName || '');
-        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typing && this._undo.length) { e.preventDefault(); this._undoIt(); }
-        else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z')) && !typing && this._redo && this._redo.length) { e.preventDefault(); this._redoIt(); }
+        const lock = ['item', 'icon', 'cardpick', 'cardedit', 'pick'].indexOf(this._modal) >= 0;   // açık öğe penceresinin altında liste kayarsa kayıt başka öğeye yazılıyordu
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typing && !lock && this._undo.length) { e.preventDefault(); this._undoIt(); }
+        else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z')) && !typing && !lock && this._redo && this._redo.length) { e.preventDefault(); this._redoIt(); }
         if (e.key === 'Escape' && (this._modal || this._menu || this._help)) { e.preventDefault(); this._esc(); }
       };
     }
@@ -721,8 +738,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     window.addEventListener('popstate', this._pop);
     if (!this._nw) { this._nw = 1; lhdNewerUse(true, this._hass ? pickLang(this._hass) : null); }   // yeni sürüm uyarısı (src/store.js)
     if (!this._ro && window.ResizeObserver) this._ro = new ResizeObserver(() => this._fit());
-    if (!this._leciUnsub) this._leciUnsub = lpLecIconsSub(() => { if (this._hass && STORE.data) this._render(); });
-    if (!this._mdicUnsub) this._mdicUnsub = lpMdicSub(() => { if (this._hass && STORE.data) { this._render(); if (this._modal === 'icon') this._refreshIcons(); } });
+    if (!this._leciUnsub) this._leciUnsub = lpLecIconsSub(() => { if (this._hass && STORE.data) this._renderBg(); });
+    if (!this._mdicUnsub) this._mdicUnsub = lpMdicSub(() => { if (this._hass && STORE.data) { this._renderBg(); if (this._modal === 'icon') this._refreshIcons(); } });
     if (this._hass && STORE.data) { this._sub(); this._render(); }
   }
   disconnectedCallback() {
@@ -760,9 +777,11 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (lpProfIds(d).length >= LHD_PROF_MAX) { this._toast(this._t('profLimit'), false); return null; }
     name = lhdProfName(name);
     if (!name) { this._toast(this._t('profNameEmpty'), false); return null; }
+    const same = lhdProfDup(d, name);
+    if (same) { this._toast(this._t('profNameUsed', { n: profiles[same].name }), false); return null; }
     const slug = lhdSlug(name) || 'profile';
     let id = slug, n = 2;
-    while (lpProfHas(profiles, id)) id = slug + '-' + (n++);
+    while (lpProfHas(profiles, id) || LHD_PROF_BAD.test(id)) id = slug + '-' + (n++);
     const p = { name: name };
     if (mode === 'copy') {
       p.tabs = this._work(null);
@@ -780,6 +799,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     name = lhdProfName(name);
     if (!name) { this._toast(this._t('profNameEmpty'), false); return false; }
     if (!p || p.name === name) return !!p;
+    const same = lhdProfDup(STORE.data, name, id);
+    if (same) { this._toast(this._t('profNameUsed', { n: STORE.data.profiles[same].name }), false); return false; }
     this._snap();
     return this._commit('profiles', Object.assign(Object.create(null), STORE.data.profiles, { [id]: Object.assign({}, p, { name: name }) }));
   }
@@ -801,8 +822,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (Object.keys(settings).length) next.settings = settings; else delete next.settings;
     this._snap();
     const ok = await this._commit('profiles', Object.assign(Object.create(null), STORE.data.profiles, { [id]: next }));
-    this._render();
-    if (ok !== false) this._toast(this._t('saved'));
+    if (ok === false) return;   // _commitBase paneli çizdi ve nedenini söyledi; yeniden çizim o bildirimi siliyordu
+    this._render(); this._toast(this._t('saved'));
   }
   async _profReset(path) {
     const id = this._prof, p = lpProfile(STORE.data, id), parts = path.split('.');
@@ -821,17 +842,21 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (Object.keys(settings).length) next.settings = settings; else delete next.settings;
     this._snap();
     const ok = await this._commit('profiles', Object.assign(Object.create(null), STORE.data.profiles, { [id]: next }));
-    this._render();
-    if (ok !== false) this._toast(this._t('saved'));
+    if (ok === false) return;
+    this._render(); this._toast(this._t('saved'));
   }
   async _profDash(id) {
     const p = lpProfile(STORE.data, id), h = this._hass;
     if (!p || !h || this._profDashBusy) return;
     const config = { strategy: { type: LHD_STRAT, profile: id } };
+    let have = null;
     this._profDashBusy = true; this._render();
     try {
       const list = (await h.connection.sendMessagePromise({ type: 'lovelace/dashboards/list' })) || [];
-      await lhdCreateDash(h, list, 'lemur-' + (lhdSlug(id) || 'profile'), p.name, config);
+      // bu profili kullanan pano zaten varsa yenisi açılmaz; yapılandırması okunamayan (boş) pano sayılmaz
+      const cfgs = await Promise.all(list.map((x) => h.connection.sendMessagePromise({ type: 'lovelace/config', url_path: x.url_path }).catch(() => null)));
+      have = list.filter((x, i) => { const st = cfgs[i] && cfgs[i].strategy; return !!st && st.type === LHD_STRAT && st.profile === id; })[0] || null;
+      if (!have) await lhdCreateDash(h, list, 'lemur-' + (lhdSlug(id) || 'profile'), p.name, config);
       if (this._modal === 'profManage') this._modal = null;
     } catch (e) {
       this._profYaml = 'strategy:\n  type: ' + LHD_STRAT + '\n  profile: ' + JSON.stringify(id) + '\n';
@@ -839,7 +864,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     } finally {
       this._profDashBusy = false; this._render();
     }
-    if (this._modal !== 'profYaml') this._toast(this._t('profDashDone'), false);
+    if (have) this._toast(this._t('profDashHave', { t: have.title || have.url_path, u: have.url_path }), false);
+    else if (this._modal !== 'profYaml') this._toast(this._t('profDashDone'), false);
   }
   _profPicker() {
     const d = STORE.data, profiles = d.profiles || {}, ids = lpProfIds(d), t = (k) => esc(this._t(k));
@@ -921,6 +947,19 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (Array.isArray(q.folds)) q.folds.forEach((g) => { if (g && Array.isArray(g.items) && g.items.indexOf(a) >= 0) { g.items = fix(g.items); ch = true; } });
     if (ch) this._commit('settings', s);
   }
+  // sekmenin adresi değişti (b) ya da sekme / bölüm silindi (b yok): telefon ayarında eski kimlik taşınır ya da atılır; _snap çağırmaz.
+  // Atılmazsa aynı alandan yeniden eklenen sekme telefonda gizli geliyor, "telefona özel" sayısı silinenleri de sayıyordu.
+  _phMove(a, b, secs) {
+    const s0 = this._settings(); if (!lhdIsObj(s0.phone)) return;
+    const s = lhdClone(s0), p = s.phone, T = lhdIsObj(p.tabs) ? p.tabs : {};
+    [T.hide, T.names, T.icons, p.order].forEach((o) => { if (a && lhdIsObj(o) && lpProfHas(o, a)) { if (b) o[b] = o[a]; delete o[a]; } });
+    if (a && Array.isArray(T.order)) T.order = T.order.map((x) => (x === a ? b : x)).filter(Boolean);
+    if (lhdIsObj(p.secs)) (secs || []).forEach((k) => { delete p.secs[k]; });
+    if (lpProfEqual(s, s0)) return;
+    const trim = (o, k) => { if (o[k] && typeof o[k] === 'object' && !Object.keys(o[k]).length) delete o[k]; };
+    ['hide', 'names', 'icons', 'order'].forEach((k) => trim(T, k)); ['tabs', 'order', 'secs'].forEach((k) => trim(p, k));
+    this._commit('settings', s);
+  }
   // v0.36: bölümde anahtarı çakışan öğeler (ikizler) telefonda birlikte gizleniyor, sıralanıyor, gruplanıyordu. Telefonda öğe ayarı yazılırken
   // ikizlerin her birine kalıcı bir pk verilir (anahtar + '#' + pk; tablette yer değiştirse de kendi ayarı kalır). İkizi olmayan öğe değişmez.
   // p (telefon ayarı kopyası) verilirse bölümün eski ortak anahtarı bütün ikizlerin yeni anahtarlarına açılır: telefonda görünen değişmez.
@@ -952,8 +991,9 @@ class LemurHomeDashboardAdmin extends HTMLElement {
   _phOrd(tab) { const O = this._phOv().order; return lhdIsObj(O) && Array.isArray(O[tab.id]) && O[tab.id].length ? O[tab.id] : null; }
   // fn(p) settings.phone'un kopyasını değiştirir; boş kalan kayıtlar silinir, geri al çalışır
   _phEdit(fn, soft) {
+    const redo = this._redo, d0 = STORE.data;
     this._snap();
-    const s = lhdClone(this._settings());
+    const s = lhdClone(this._settings()), was = JSON.stringify(s);
     const p = lhdIsObj(s.phone) ? s.phone : {};
     if (!lhdIsObj(p.secs)) p.secs = {};
     if (!lhdIsObj(p.order)) p.order = {};
@@ -973,9 +1013,10 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     // Profilin boş telefon ayarı ana panonun telefon düzenini ezebilir. Kendi sekmeleri olan profilde boş ayar da saklanır:
     // silinirse anada sonradan yapılan telefon düzeni bu profile geçer.
     if (Object.keys(p).length || (this._prof && (this._profOwn() || (STORE.data.settings || {}).phone))) s.phone = p; else delete s.phone;
-    this._commit('settings', s);
+    let p2 = null;
+    if (STORE.data === d0 && was === JSON.stringify(s)) this._unsnap(redo); else p2 = this._commit('settings', s);
     if (soft) this._undoBtn(); else this._render();   // yazı kutusundan çıkınca yeniden çizme: hemen tıklanan düğme kaybolmasın
-    this._toast(this._t('saved'));
+    this._toast(this._t('saved'), undefined, p2);
   }
   _cw() { return (this._settings().canvas || {}).width || 1280; }
   _isAuto() { const T = lpProfTabs(STORE.data, this._prof); return !(T && T.length); }
@@ -1056,10 +1097,11 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (!(h.areas || {})[ar.area_id]) { this._arMade = this._arMade || {}; this._arMade[ar.area_id] = ar; }
     return link(ar, msg);
   }
-  _ename(id) { const s = this._hass.states[id]; return (s && s.attributes.friendly_name) || id; }
+  _ename(id) { const s = this._hass.states[id]; return String((s && s.attributes.friendly_name) || id); }
 
   // ---- kayıt: önce ekranda, sonra entegrasyona; her değişiklik geri alınabilir ----
   _commit(key, value) {
+    const u0 = this._undo && this._undo[this._undo.length - 1]; if (u0 && !u0.w) u0.w = {};   // bir şey yazılmasa da geri al başka ekranın değişikliğine dokunmasın
     if (!this._prof || (key !== 'tabs' && key !== 'settings')) return this._commitBase(key, value);
     const d = STORE.data, id = this._prof, p = lpProfile(d, id);
     // profil arada başka ekranda silindi: kayıt yapılmaz ve söylenir (çağıranın "Kaydedildi" bildiriminden sonra)
@@ -1090,6 +1132,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     const prev = STORE.data || {};
     // bu adım mevsimi kendisi değiştirdi (Ayarlar > Mevsim, içe aktarma): geri alınca mevsim de geri gelir; yoksa geri al mevsime dokunmaz
     if (key === 'settings' && !this._hx && this._undo.length && lhdIsObj(value) && value.season !== (prev.settings || {}).season) this._undo[this._undo.length - 1].sx = true;
+    // adımın yazdığı anahtarlar ve yazdığı değer: geri al yalnız bunlara dokunur (_histApply)
+    if ((key === 'tabs' || key === 'settings' || key === 'profiles') && !this._hx && this._undo.length) { const u = this._undo[this._undo.length - 1]; (u.w || (u.w = {}))[key] = value; }
     STORE.data = Object.assign({}, prev, { [key]: value });
     const d = STORE.data;
     this._lastJson = JSON.stringify(d);   // kendi değişikliğimiz: abonelikten gelince yeniden çizme
@@ -1100,9 +1144,16 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     }
     return STORE.set(key, value).catch((e) => {
       // başka bir ekran (ikinci yönetim paneli, aktarma, tabletteki yaz / kış) bu veriyi arada değiştirdi: üstüne yazılmaz, güncel hâli gelir
-      if (e && e.code === 'conflict') { this._undo = []; this._redo = []; this._lastJson = ''; this._toast(this._t('errConflict'), false); return false; }
-      if (key === 'profiles' && STORE.data.profiles === value) {
-        STORE.data = Object.assign({}, STORE.data, { profiles: prev.profiles });
+      if (e && e.code === 'conflict') { this._undo = []; this._redo = []; this._lastJson = '';
+        const say = () => this._toast(this._t('errConflict'), false);
+        say(); if (e.fresh) e.fresh.then(say);   // güncel veri gelince panel yeniden çizilir, bildirim siliniyordu
+        return false;
+      }
+      // geri alınabilen sekme ve ayarlar ekranda kalır; ötekiler (profil, cihaz, kategori, hayvan...) sunucudaki hâline döner
+      if (key !== 'tabs' && key !== 'settings' && STORE.data[key] === value) {
+        STORE.data = Object.assign({}, STORE.data, { [key]: prev[key] });
+        const u = this._undo[this._undo.length - 1], d2 = STORE.data;   // boşa kalan geri al adımı
+        if (key === 'profiles' && u && !u.more && lpProfEqual([u.tabs, u.settings, u.profiles], [d2.tabs || [], d2.settings || {}, d2.profiles || {}])) this._undo.pop();
         this._lastJson = '';
         STORE.subs.forEach((f) => { try { f(STORE.data); } catch (err) {} });
         this._render();
@@ -1119,6 +1170,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
   // telefon önizlemesinde katlanır gruplar: kapalıyken öğeler yerinde (sıralamak ve gizlemek için), açıkken telefondaki gibi
   _pvFoldsOn() { try { return localStorage.getItem('lhd-pv-folds') === '1'; } catch (e) { return false; } }
   _hasFolds() { const S0 = this._phOv().secs; return lhdIsObj(S0) && Object.keys(S0).some((k) => lhdIsObj(S0[k]) && Array.isArray(S0[k].folds) && S0[k].folds.length > 0); }
+  // hiçbir şey değişmediyse adım geri çıkar (seçili düğmeye yeniden basmak "ileri al"ı siliyor, boş geri al adımı bırakıyordu)
+  _unsnap(redo) { this._undo.pop(); this._redo = redo; }
   // geri al / ileri al kaydı: ana pano ve profiller; yedekten geri yükleme başka ev verilerini de değiştirebilir (u.more)
   _histCur(u) {
     const d = STORE.data || {};
@@ -1131,51 +1184,79 @@ class LemurHomeDashboardAdmin extends HTMLElement {
   }
   _undoIt() {
     const u = this._undo.pop(); if (!u) return;
-    (this._redo || (this._redo = [])).push(this._histCur(u));
-    this._histApply(u);
-    this._toast(this._t('undone'), false);
+    const c = this._histCur(u);
+    (this._redo || (this._redo = [])).push(c);
+    const w = this._histApply(u); if (w === false) return;
+    c.w = w; this._toast(this._t('undone'), false);
   }
   // İleri al: geri alınan son değişiklik yeniden yapılır (v0.34)
   _redoIt() {
     const u = (this._redo || []).pop(); if (!u) return;
-    this._undo.push(this._histCur(u));
-    this._histApply(u);
-    this._toast(this._t('redone'), false);
+    const c = this._histCur(u);
+    this._undo.push(c);
+    const w = this._histApply(u); if (w === false) return;
+    c.w = w; this._toast(this._t('redone'), false);
   }
+  // u.w: adımın yazdıkları; adımın dokunmadığı anahtar ve profil, arada başka bir ekranda değiştiyse öyle kalır. Adımın yazdığı şey
+  // başka ekranda değiştiyse üstüne yazılmaz: söylenir, geçmiş sıfırlanır (false). Dönen: karşı yöndeki kaydın w'si
   _histApply(u) {
+    const d = STORE.data || {}, profiles = u.profiles || (u.more && u.more.profiles);
+    const base = d.settings || {}, w = u.w;
+    let up = profiles;
+    if (w) {
+      const flat = (x) => lhdClone(x === undefined ? null : x), same = (a, b) => lpProfEqual(flat(a), flat(b));
+      const noSsn = (x) => Object.assign({}, x, { season: 0 });   // mevsim tabletten değişir, sayılmaz
+      const lost = (now, was, put) => !same(now, put) && !same(now, was);
+      let old = (!!w.tabs && lost(d.tabs || [], u.tabs, w.tabs)) || (!!w.settings && lost(noSsn(base), noSsn(u.settings), noSsn(w.settings)));
+      if (!w.profiles) up = null;
+      else if (profiles && !same(d.profiles || {}, w.profiles)) {
+        const now = d.profiles || {}, of = (o, id) => (lpProfHas(o, id) ? o[id] : undefined);
+        up = Object.assign(Object.create(null), now);
+        Object.keys(Object.assign(Object.create(null), profiles, w.profiles)).forEach((id) => {
+          const was = of(profiles, id), put = of(w.profiles, id);
+          if (same(was, put)) return;
+          if (lost(of(now, id), was, put)) old = true;
+          if (was === undefined) delete up[id]; else up[id] = was;
+        });
+      }
+      if (old) { this._undo = []; this._redo = []; this._render(); this._toast(this._t('histOld'), false); return false; }
+    }
     // seçili sekmenin kimliği geri alınan / yeniden yapılan değişiklikte değişiyorsa (yeni sekme ilk kez adlandırılınca "sekme" → "salon")
     // aynı yerdeki sekmede kal; yoksa ilk sekmeye atlıyordu
-    const d = STORE.data || {}, profiles = u.profiles || (u.more && u.more.profiles);
     const want = u.prof === undefined ? this._prof || null : u.prof || null;
     const T0 = lpProfTabs(d, this._prof) || [], i0 = T0.map((x) => x.id).indexOf(this._tab);
-    const T1 = lpProfTabs({ tabs: u.tabs, profiles: profiles || d.profiles }, this._prof) || [];
+    const T1 = lpProfTabs({ tabs: !w || w.tabs ? u.tabs : d.tabs, profiles: up || d.profiles }, this._prof) || [];
     if (want === (this._prof || null) && i0 >= 0 && T1.length === T0.length && !T1.some((x) => x.id === this._tab)) this._tab = T1[i0].id;
     // mevsim (yaz / kış) tabletten her an değişebilir: geri alınan adım mevsimi kendisi değiştirmediyse şimdiki mevsim kalır
     let us = u.settings;
-    const base = d.settings || {};
     if (!u.sx && us && typeof us === 'object') { const cs = base.season; us = Object.assign({}, us); if (cs === undefined) delete us.season; else us.season = cs; }
     // sadece değişen anahtar gönderilir (ikisi birden gönderilince ara yankı geri alınanı bir an geri getiriyordu)
     this._hx = true;
     try {
-      if (!lpProfEqual(us, base)) this._commitBase('settings', us);
-      if (!lpProfEqual(u.tabs, d.tabs || [])) this._commitBase('tabs', u.tabs);
-      if (u.profiles && !lpProfEqual(u.profiles, d.profiles || {})) this._commitBase('profiles', u.profiles);
-      if (u.more) Object.keys(u.more).forEach((k) => { if (!lpProfEqual(u.more[k], d[k] || lhdBkNone(k))) this._commitBase(k, u.more[k]); });
+      if ((!w || w.settings) && !lpProfEqual(us, base)) this._commitBase('settings', us);
+      if ((!w || w.tabs) && !lpProfEqual(u.tabs, d.tabs || [])) this._commitBase('tabs', u.tabs);
+      if (up && !lpProfEqual(up, d.profiles || {})) this._commitBase('profiles', up);
+      if (u.more) Object.keys(u.more).forEach((k) => { if (k !== 'profiles' && !lpProfEqual(u.more[k], d[k] || lhdBkNone(k))) this._commitBase(k, u.more[k]); });
     } finally { this._hx = false; }
     // geri alınan adımın profili seçilir; o profil artık yoksa (oluşturması geri alındı) ana pano
     const to = want && lpProfile(STORE.data, want) ? want : null;
     if (to !== (this._prof || null)) this._profSet(to);
     this._render();
+    if (!w) return undefined;
+    const o = {}; if (w.settings) o.settings = us; if (w.tabs) o.tabs = u.tabs; if (up) o.profiles = up;
+    return o;
   }
   // soft: yazı alanından gelen değişiklik; panel yeniden çizilmez (odak ve hemen ardından gelen tıklama kaybolmasın), önizleme kendisi güncellenir
   _edit(fn, msg, soft) {
     if (this._profLinked()) return this._toast(this._t('profDetachFirst'), false);
+    const redo = this._redo;
     this._snap();
-    const tabs = this._work();
+    const tabs = this._work(), own = lpProfTabs(STORE.data, this._prof), was = own && own.length ? JSON.stringify(tabs) : '';   // otomatik düzende ilk işlem hep kaydedilir
     fn(tabs);
-    this._commit('tabs', tabs);
+    let p = null;
+    if (was === JSON.stringify(tabs)) this._unsnap(redo); else p = this._commit('tabs', tabs);
     if (!soft) this._render(); else this._undoBtn();
-    this._toast(msg || this._t('saved'));
+    this._toast(msg || this._t('saved'), undefined, p);
   }
   // zemin: seçim (bg) ve HA'nın çizdiği CSS metni (background) birlikte kaydedilir
   _bgSet(b, soft) {
@@ -1187,9 +1268,9 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     else delete s.bg;
     const css = lpBgCss(b);
     if (css) s.background = css; else if (this._prof) s.background = null; else delete s.background;
-    this._commit('settings', s);
+    const p = this._commit('settings', s);
     if (!soft) this._render(); else { this._undoBtn(); this._profPaintOverrides(); const box = this.shadowRoot && this.shadowRoot.querySelector('.pvbox'); if (box) box.style.background = lpBgOf(s); }
-    this._toast(this._t('saved'));
+    this._toast(this._t('saved'), undefined, p);
   }
 
 
@@ -1283,8 +1364,11 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (b.ents === undefined) { const E = lhdBkEnts(D), st = (this._hass && this._hass.states) || {}; b.ents = E.length; b.miss = Object.keys(st).length ? E.filter((e) => !st[e]).length : 0; }
     const svcs = (b.miss ? '<div class="rnote">' + t(b.miss === b.ents ? 'bkMissAll' : 'bkMiss', { n: b.ents, m: b.miss }) + '</div>' : '') +
       (run.length ? '<div class="rnote">' + t('bkSvc') + '<br>' + run.join('<br>') + '</div>' : '');
+    // profiller de değişir (dosyada "profiles" varsa): 0.36 ve öncesinin yedeği boş liste taşır, şu anki profiller silinir
+    const pa = lpProfIds(STORE.data).length, pb = lpProfIds(D).length;
+    const profs = D.profiles && (pa || pb) ? '<div class="rnote">' + t(pb ? 'bkProf' : 'bkProf0', { a: pa, b: pb }) + '</div>' : '';
     return '<div class="ov" data-ovl><div class="dlg sm"><div class="dh"><div class="di">' + lpIcon('mdi:package-up') + '</div><h2>' + t('bkQ') + '</h2></div>' +
-      '<div class="db"><div>' + t('bkW', { d: d || '?', v: b.version || '?', n: (D.tabs || []).length, s: secs }) + '</div>' + (b.version && b.version !== PANEL_VERSION ? '<div class="rnote">' + t('bkVer', { v: b.version }) + '</div>' : '') + svcs +
+      '<div class="db"><div>' + t('bkW', { d: d || '?', v: b.version || '?', n: (D.tabs || []).length, s: secs }) + '</div>' + (b.version && b.version !== PANEL_VERSION ? '<div class="rnote">' + t('bkVer', { v: b.version }) + '</div>' : '') + profs + svcs +
       (this._bkErr ? '<div class="warn">' + esc(this._bkErr) + '</div>' : '') + '</div>' +
       '<div class="df"><button class="btn" data-a="close">' + t('cancel') + '</button><button class="btn pri" data-a="bkyes"' + (this._bkBusy || this._bkErr ? ' disabled' : '') + '>' + (this._bkBusy ? t('bkIng') : t('bkYes')) + '</button></div></div></div>';
   }
@@ -1327,13 +1411,14 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     this._bkBusy = false;
     if (err) {
       // başka bir ekran arada değiştirdi: güncel hâl yüklendi (STORE.refresh), geri al kaydı artık geçersiz
-      if (err.code === 'conflict') { this._undo = []; this._redo = []; this._bk = null; this._modal = null; this._lastJson = ''; this._render(); return this._toast(this._t('errConflict'), false); }
+      if (err.code === 'conflict') { this._undo = []; this._redo = []; this._bk = null; this._modal = null; this._lastJson = ''; this._render(); const say = () => this._toast(this._t('errConflict'), false); say(); if (err.fresh) err.fresh.then(say); return; }
       this._bkErr = this._bkErrText(err); this._render(); return;
     }
     // tek geri al adımı: dosyanın değiştirdiği bütün anahtarlar (sekmeler, ayarlar ve "more")
     const u = { tabs: prev.tabs, settings: prev.settings !== undefined ? prev.settings : cur('settings'), more: {} };
     if (prev.settings !== undefined && (V.settings || {}).season !== (prev.settings || {}).season) u.sx = true;
     keys.forEach((k) => { if (k !== 'tabs' && k !== 'settings') u.more[k] = prev[k]; });
+    u.w = {}; ['tabs', 'settings', 'profiles'].forEach((k) => { if (prev[k] !== undefined) u.w[k] = STORE.data[k]; });
     this._undo.push(u); if (this._undo.length > 40) this._undo.shift();
     this._redo = [];
     this._lastJson = JSON.stringify(STORE.data);
@@ -1789,8 +1874,9 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     let tabs = null;
     if (!stil) { tabs = buildDefaultTabs(this._hass, this._lang, this._autoOpts()); if (!tabs.length) return; }
     this._snap();
-    if (tabs) this._commit('tabs', tabs);
-    else if (!this._profLinked() && K.look !== K.look0) this._commit('tabs', this._akLook(this._work()));
+    const w = [];
+    if (tabs) w.push(this._commit('tabs', tabs));
+    else if (!this._profLinked() && K.look !== K.look0) w.push(this._commit('tabs', this._akLook(this._work())));
     const s = lhdClone(this._settings());
     if (!this._prof || !stil || K.clim !== K.clim0) {
       if (K.clim === 'rows') s.climate_style = 'rows';
@@ -1808,25 +1894,30 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     this._akPhStyle(s);
     if (this._akLecOk() && (!this._prof || K.lec !== K.lec0)) s.lec_nav = K.lec;
     if (K.hold && (!this._prof || K.hold !== K.hold0)) s.hold = K.hold === 'lec' && !this._akLecOk() ? 'popup' : K.hold;
-    this._commit('settings', s);
+    w.push(this._commit('settings', s));
     this._modal = null; this._sec = null; if (tabs) this._tab = tabs[0].id; this._ak = null; this._akCard = null; this._akDemo = null;
-    this._toast(this._t(stil ? 'akOkS' : 'akOk'));
     this._render();
+    this._toast(this._t(stil ? 'akOkS' : 'akOk'), undefined, Promise.all(w).then((L) => L.every((x) => x !== false)));
   }
   _setting(path, value, soft) {
+    const redo = this._redo;
     this._snap();
     const p = path.split('.');
     const shared = p[0] === 'energy' || p[0] === 'season';
     const s = lhdClone(shared ? (STORE.data.settings || {}) : this._settings());
+    const was = JSON.stringify(s);
     let o = s;
     for (let i = 0; i < p.length - 1; i++) { if (!o[p[i]] || typeof o[p[i]] !== 'object') o[p[i]] = {}; o = o[p[i]]; }
     const key = p[p.length - 1], empty = value === undefined || value === null || value === '';
     const base = (this._prof && STORE.data.settings) || {}, b = p.length === 1 ? base : base[p[0]];
     const mask = this._prof && p[0] !== 'phone' && path !== 'header.weather_entity' && LP_PROF_KEYS.indexOf(p[0]) >= 0 && b && b[key] !== undefined && b[key] !== null;
     if (empty && !mask) delete o[key]; else o[key] = empty ? null : value;
-    if (shared) this._commitBase('settings', s); else this._commit('settings', s);
+    if (path === 'energy.prev_year') { if (empty) delete o.prev_year_of; else o.prev_year_of = new Date().getFullYear() - 1; }   // hangi yılın toplamı (yılbaşında yeni yıla taşınmasın)
+    let r = null;
+    if (was === JSON.stringify(s)) this._unsnap(redo);
+    else r = shared ? this._commitBase('settings', s) : this._commit('settings', s);
     if (!soft) this._render(); else { this._undoBtn(); this._profPaintOverrides(); }
-    this._toast(this._t('saved'));
+    this._toast(this._t('saved'), undefined, r);
   }
   _profPaintOverrides() {
     const el = this.shadowRoot && this.shadowRoot.querySelector('[data-prof-overrides]');
@@ -1834,12 +1925,21 @@ class LemurHomeDashboardAdmin extends HTMLElement {
   }
   // yazı alanından gelen kayıtta panel yeniden çizilmez; geri al düğmesi yine de açılsın (ilk değişiklikte kapalı kalıyordu)
   _undoBtn() { const R = this.shadowRoot, u = R && R.querySelector('[data-a="undo"]'), r = R && R.querySelector('[data-a="redo"]'); if (u) u.disabled = !this._undo.length; if (r) r.disabled = !(this._redo && this._redo.length); }
-  _toast(x, undo) {
+  // wait: kaydın sözü; "Kaydedildi" ancak entegrasyon kabul edince yazılır, arada başka bildirim (hata, "Geri alındı") çıktıysa üstüne yazılmaz
+  _toast(x, undo, wait) {
+    if (wait && wait.then) { const n = this._tn; wait.then((ok) => { if (ok !== false && this._tn === n) this._toast(x, undo, true); }); return; }
+    if (!wait) this._tn = (this._tn || 0) + 1;
     const el = this.shadowRoot && this.shadowRoot.querySelector('.toast'); if (!el) return;
+    this._tl = { x: x, undo: undo, at: Date.now() };
     el.querySelector('span').textContent = x;
     el.querySelector('button').hidden = undo === false || !this._undo.length;
     el.classList.add('show');
     clearTimeout(this._tt); this._tt = setTimeout(() => el.classList.remove('show'), 4200);
+  }
+
+  // bildirimin hemen ardından gelen yeniden çizim onu silmesin (Otomatik kur, Sil ve hata bildirimleri hiç görünmüyordu)
+  _toastKeep(now) {
+    const L = this._tl; if (L && now - L.at < 300) { this._toast(L.x, L.undo, true); this._tl = L; }
   }
 
   // ---- seçili sekme ve bölüm ----
@@ -1861,6 +1961,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
   }
   _renderProfile() {
     if (!this._hass) return;
+    this._bgWait = null;
+    const now0 = Date.now();
     if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
     // büyük harfe çevrilen başlıklar panelin diliyle çevrilsin (İngilizce panoda "SECTİONS" olmasın)
     if (this.getAttribute('lang') !== this._lang) this.setAttribute('lang', this._lang);
@@ -1944,7 +2046,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       return '<div class="si' + (s.id === this._sec ? ' on' : '') + (po.hide ? ' phoff' : '') + '" data-di data-sec="' + esc(s.id) + '">' +
         '<span class="hd" data-handle><ha-icon class="s16" icon="mdi:drag-vertical"></ha-icon></span><div class="ti"><ha-icon icon="' + esc((LHD_TYPES[s.type] || {}).icon || 'mdi:shape') + '"></ha-icon></div>' +
         '<div class="nm"><b>' + esc(s.title || this._t('t_' + (LHD_TYPES[s.type] ? s.type : 'free'))) + '</b><span>' + esc(summary(s)) + (own ? ' · <i class="phb">' + t('phOwn') + '</i>' : '') + '</span></div>' +
-        (phE ? '<button class="btn sm phey' + (po.hide ? ' off' : '') + '" data-phhide="' + esc(s.id) + '"><ha-icon class="s16" icon="' + (po.hide ? 'mdi:eye-off-outline' : 'mdi:eye-outline') + '"></ha-icon>' + t(po.hide ? 'phHidden' : 'phShown') + '</button>' : '<span class="cb">' + colName(s) + '</span>') + '</div>';
+        (phE ? '<button class="btn sm phey' + (po.hide ? ' off' : '') + '" data-phhide="' + esc(s.id) + '"><ha-icon class="s16" icon="' + (po.hide ? 'mdi:eye-off-outline' : 'mdi:eye-outline') + '"></ha-icon>' + t(po.hide ? 'phHidden' : 'phShown') + '</button>' : '<span class="cb">' + esc(colName(s)) + '</span>') + '</div>';
     }).join('') + '</div>' + (phE ? '<div class="hint">' + t('phOrderT') + (this._phOrd(tab) ? ' <button class="btn sm" data-a="phresord">' + t('phReset') + '</button>' : '') + '</div>' : '')
       : '<div class="empty">' + t('noSec') + '</div>';
     // Düzenlenen: Tablet / Telefon (önizleme ekranıyla aynı seçim)
@@ -2001,7 +2103,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     this._ceMount();
     this._bind(tabs, tab, sec);
     if (focusKey && !(focusKey === '[data-prof]' && this._profDialogMode)) { const el = R.querySelector(focusKey); if (el && el.focus) { el.focus(); try { if (selS !== null && selS !== undefined) el.setSelectionRange(selS, selE); } catch (x) {} } }
-    if (gone) this._toast(this._t('profGone'), false);
+    if (gone) this._toast(this._t('profGone'), false); else this._toastKeep(now0);
   }
 
   // telefon görünümü: Stil seç'in telefon adımı (gezinme, ışıklar, ışık penceresi) ve telefona özel zemin, simge stili, iklim kartları
@@ -2299,14 +2401,14 @@ class LemurHomeDashboardAdmin extends HTMLElement {
         '<div class="tfli"><div class="k"><b>' + t('enRowSktt') + '</b><span>' + t('enRowSkttT') + '</span></div><div class="v">' + num('energy.sktt_price', en.sktt_price, '0.01', cur, '~7') + '</div></div></div>';
     }
     b3 += '<details class="enmore tfd"><summary>' + t('enHow') + '</summary><ul class="enrules"><li>' + t('enYR1', { n: '3.000' }) + '</li><li>' + t('enYR2') + '</li><li>' + t('enYR3') + '</li><li>' + t('enYR4') + '</li></ul></details>' +
-      '<details class="enmore tfd"><summary>' + t('enMoreExact') + '</summary><div class="engrid g2"><div class="fld"><label>' + t('enYtd') + '</label>' + num('energy.ytd', en.ytd, '1', 'kWh') + '</div><div class="fld"><label>' + t('enPrev', { y: y - 1 }) + '</label>' + num('energy.prev_year', en.prev_year, '1', 'kWh') + '</div></div><div class="hint">' + t('enMoreExactT') + '</div>' +
+      '<details class="enmore tfd"><summary>' + t('enMoreExact') + '</summary><div class="engrid g2"><div class="fld"><label>' + t('enYtd') + '</label>' + num('energy.ytd', en.ytd, '1', 'kWh') + '</div><div class="fld"><label>' + t('enPrev', { y: y - 1 }) + '</label>' + num('energy.prev_year', lpEnPrevSet() || '', '1', 'kWh') + '</div></div><div class="hint">' + t('enMoreExactT') + '</div>' +
       '<div class="srow"><div class="t"><b>' + t('enYLim') + '</b><span>' + t('enYLimT') + '</span></div><div class="seg">' + [['auto', this._t('enYAuto', { n: this._enNum(y === 2026 ? 3000 : lpEnLimitOf(y)) })], ['manual', this._t('enYMan')]].map((o) => '<button data-set="energy.year_mode" data-val="' + o[0] + '"' + ((en.year_mode === 'manual' ? 'manual' : 'auto') === o[0] ? ' class="on"' : '') + '>' + esc(o[1]) + '</button>').join('') + '</div></div>' +
       (en.year_mode === 'manual' ? '<div class="srow"><div class="t"><b>' + t('enYLim') + '</b></div>' + num('energy.year_limit', en.year_limit || 3000, '100', 'kWh') + '</div>' : '') + '</details>';
     h += step(3, t('enTarQ3'), b3) + '<p class="ensrc">' + t('enTarSrc') + '</p>';
     return h;
   }
   _enSetMany(o) {   // birden çok enerji ayarını tek kayıtta
-    this._snap(); const s = lhdClone(STORE.data.settings || {}); s.energy = Object.assign({}, s.energy || {}, o); this._commitBase('settings', s); this._render(); this._toast(this._t('saved'));
+    this._snap(); const s = lhdClone(STORE.data.settings || {}); s.energy = Object.assign({}, s.energy || {}, o); const p = this._commitBase('settings', s); this._render(); this._toast(this._t('saved'), undefined, p);
   }
   _enBill() {
     const t = (k, v) => esc(this._t(k, v)), en = lpEnCfg(), raw = Array.isArray(en.bills) ? en.bills : [];
@@ -2342,7 +2444,9 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     const panel = await lpEnPeriodKwh(this._hass, from, to);
     this._enBusy = false;
     const L = (Array.isArray(lpEnCfg().bills) ? lpEnCfg().bills : []).filter((x) => !(x && x.from === from && x.to === to)).concat([{ from: from, to: to, kwh: kwh, tl: tl, panel: panel }]);
-    this._setting('energy.bills', L.slice(-36));
+    // yeni yılın ilk faturası: elle yazılan "1 Ocak'tan son faturaya kadar" geçen yılındı, yeni yıla sayılmasın
+    const pb = lpEnLastBill(), oldY = pb && lpEnNumOf(lpEnCfg().ytd) && to.slice(0, 4) > pb.to.slice(0, 4);
+    if (oldY) this._enSetMany({ bills: L.slice(-36), ytd: null }); else this._setting('energy.bills', L.slice(-36));
     if (had) this._toast(this._t('enBUpd'));
   }
   // ---- cihazlar (data.estimates): ölçen (kendi güç sensörü) ve sanal (tahmini). Taslak this._enE = { id, f }, kaydedilmeden saklanmaz ----
@@ -2753,9 +2857,9 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       const name = this._enMeasName(pid).slice(0, 60), id = this._enSlug(name, E), en = this._enGuessE(pid);
       E[id] = en ? { name: name, kind: 'meas', sensor: pid, energy: en } : { name: name, kind: 'meas', sensor: pid };
     });
-    this._commit('estimates', E); LP_EN.at = 0; lpEnEnsure(this._hass);
-    this._toast(this._t('enDAdded', { n: ids.length }));
+    const p = this._commit('estimates', E); LP_EN.at = 0; lpEnEnsure(this._hass);
     this._render();
+    this._toast(this._t('enDAdded', { n: ids.length }), undefined, p);
   }
   // durum listesi: varlığın alabileceği durumlar (alana göre) ve kayıtlı olanlar
   _enStatesOf(ent) {
@@ -2913,8 +3017,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     });
     try {
       if (C !== this._enCats()) await this._commit('ecats', C);
-      await this._commit('estimates', E);
-      this._toast(this._t('enDAdded', { n: L.length }));
+      if (await this._commit('estimates', E) !== false) this._toast(this._t('enDAdded', { n: L.length }));
     } catch (err) { this._toast(String((err && err.message) || err)); }
     this._enAddM = null; LP_EN.at = 0; lpEnEnsure(this._hass); this._render();
   }
@@ -3163,7 +3266,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     const D = this._enE; if (!D || !D.id) return;
     if (!D.ask) { D.ask = true; return this._render(); }
     const E = lhdClone(this._enEsts()); delete E[D.id];
-    await this._commit('estimates', E); this._toast(this._t('enEDeleted'));
+    if (await this._commit('estimates', E) === false) { D.ask = false; return this._render(); }   // geri çevrildi: cihaz duruyor
+    this._toast(this._t('enEDeleted'));
     LP_EN.at = 0; LP_EN.tp = {}; lpEnEnsure(this._hass);
     this._enE = null; this._render();
   }
@@ -3204,7 +3308,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (!D.id) { const o = { id: id, name: nm.slice(0, 60) }; if (D.color) o.color = D.color; C.push(o); }
     const E = lhdClone(this._enEsts());
     Object.keys(E).forEach((k) => { if (D.m[k]) E[k].cat = id; else if (E[k].cat === id) delete E[k].cat; });
-    await this._commit('ecats', C); await this._commit('estimates', E);
+    if (await this._commit('ecats', C) === false || await this._commit('estimates', E) === false) return this._render();   // geri çevrildi: form açık kalır
     this._toast(this._t('enESaved')); LP_EN.at = 0; lpEnEnsure(this._hass);
     this._enCDraft(id); this._render();
   }
@@ -3212,7 +3316,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     const D = this._enC; if (!D || !D.id) return;
     if (!D.ask) { D.ask = true; return this._render(); }
     const E = lhdClone(this._enEsts()); Object.keys(E).forEach((k) => { if (E[k].cat === D.id) delete E[k].cat; });
-    await this._commit('estimates', E); await this._commit('ecats', this._enCats().filter((c) => c.id !== D.id));
+    if (await this._commit('estimates', E) === false || await this._commit('ecats', this._enCats().filter((c) => c.id !== D.id)) === false) { D.ask = false; return this._render(); }
     this._toast(this._t('enEDeleted')); LP_EN.at = 0; lpEnEnsure(this._hass);
     this._enC = null; this._render();
   }
@@ -3661,12 +3765,16 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (ip.kind === 'phtab') return this._phEdit((p) => { if (tabId) p.tabs.icons[tabId] = v; });
     const sec = this._curSec(tab), secId = sec && sec.id, i = ip.idx;
     if (ip.kind === 'phfold') return this._phEdit((p) => { const o = secId && p.secs[secId]; const G = o && Array.isArray(o.folds) ? o.folds[i] : null; if (G) G.icon = v; });
-    return this._edit((T) => {
+    let rk = null;
+    this._edit((T) => {
       const x = T.filter((y) => y.id === tabId)[0], S = x && (x.sections || []).filter((z) => z.id === secId)[0]; if (!S) return;
       let it = S.entities[i]; if (it === undefined) return;
+      const k0 = lhdItemKey(it);
       if (typeof it === 'string') { it = { entity: it }; S.entities[i] = it; }
       it.icon = v;
+      rk = () => this._phRekey(secId, k0, lhdItemKey(it), S.entities.some((y, j) => j !== i && lhdItemKey(y) === k0));
     });
+    if (rk) rk();   // adsız anahtarlı düğmede simge anahtarın parçası: telefonda gizliyse öyle kalsın
   }
 
   // senaryo düğmesinin ne yaptığı (düzenleyicideki alt yazı)
@@ -3678,7 +3786,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     else if (k === 'play') txt = T('tPlay', { e: (a.data && a.data.effect) || '?', r: rn(a.data && a.data.room) });
     else if (k === 'stop') txt = T('tStop', { r: rn(a.data && a.data.room) });
     else if (a.popup) txt = T('tPop', { t: (a.popup.title || (a.popup.card && a.popup.card.type) || '') });
-    else txt = T('target') + ': ' + esc(a.target ? this._ename(a.target) : '—');
+    else txt = T('target') + ': ' + esc([].concat((lhdIsObj(a.target) ? a.target.entity_id : a.target) || []).map((x) => this._ename(x)).join(', ') || '—');
     if (k && !LEC.installed(this._hass)) txt += ' · <b class="lecna">' + T('lecNa') + '</b>';
     return txt;
   }
@@ -3831,17 +3939,20 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     // sekme ve bölüm sırayla değil kimlikle bulunur (otomatik düzen ya da başka cihazdan değişiklik sırayı kaydırabilir)
     const tabId = tab ? tab.id : null, secId = sec ? sec.id : null;
     const findTab = (T) => T.filter((x) => x.id === tabId)[0];
+    const findSec = (T) => { const x = findTab(T); return x && (x.sections || []).filter((z) => z.id === secId)[0]; };   // yazı alanı kaydında yeniden çizilmez: tab / sec eski kalır
     const editTab = (fn, soft) => this._edit((T) => { const x = findTab(T); if (x) fn(x, T); }, null, soft);
     const editSec = (fn, soft) => this._edit((T) => { const x = findTab(T), y = x && (x.sections || []).filter((z) => z.id === secId)[0]; if (y) fn(y, x); }, null, soft);
 
     // Olaylar da seçili profilin ayarlarıyla çalışır: lpSettings() okuyan yardımcılar (ışık penceresi listesi, simge rengi...)
     // çizim dışında ana panonun ayarını döndürüyordu; profilde ana panonun listesi üzerinden kayıt yapılıyordu.
     const onProf = (type, fn) => app.addEventListener(type, (e) => this._profContext(() => fn(e)));
+    app.addEventListener('mousedown', (e) => { this._dnT = e.target; });
     onProf('click', (e) => {
       const g = (sel) => (e.target.closest ? e.target.closest(sel) : null);
       const a = g('[data-a]'), act = a && !a.disabled ? a.getAttribute('data-a') : null;
       if (this._menu && !g('.menu') && act !== 'more' && act !== 'addtab' && act !== 'addsec') { this._menu = null; this._render(); return; }
-      if (g('[data-ovl]') && e.target === g('[data-ovl]')) { if (this._modal === 'news') return this._newsClose(); if (this._modal === 'guide') return this._guideClose(); if (this._modal === 'item' || this._modal === 'cardedit') return; if (this._modal === 'icon' && this._ip && this._ip.kind === 'im' && this._im) { this._ip = null; this._modal = 'item'; return this._render(); } this._modal = null; this._render(); return; }   // öğe ayarları dışarı tıklayınca kapanmaz (yazılan kaybolmasın)
+      if (g('[data-ovl]') && e.target === g('[data-ovl]')) { const dn = this._dnT; this._dnT = null; if (dn && dn !== e.target) return;   // içeride basılıp dışarıda bırakıldı (yazı seçerken): kapatma
+        if (this._modal === 'news') return this._newsClose(); if (this._modal === 'guide') return this._guideClose(); if (this._modal === 'item' || this._modal === 'cardedit') return; if (this._modal === 'icon' && this._ip && this._ip.kind === 'im' && this._im) { this._ip = null; this._modal = 'item'; return this._render(); } this._modal = null; this._render(); return; }   // öğe ayarları dışarı tıklayınca kapanmaz (yazılan kaybolmasın)
       // Önerilen ürünler penceresi
       if (this._modal === 'picks' && this._pk) {
         const P = this._pk, pb = g('[data-pkbuy]');
@@ -3871,7 +3982,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       if (act === 'profManage' || act === 'profRename' || act === 'profDelete') { this._modal = act; return this._render(); }
       if (act === 'profDash') return this._profDash(this._prof);
       if (act === 'profDeleteGo') {
-        this._profDel(this._prof).then((ok) => { if (ok || !lpProfile(STORE.data, this._prof)) this._modal = null; this._render(); });
+        this._profDel(this._prof).then((ok) => { if (!ok && lpProfile(STORE.data, this._prof)) return; this._modal = null; this._render(); });   // silinemedi: pencere ve nedenini söyleyen bildirim kalır
         return;
       }
       if (act === 'profYamlCopy') {
@@ -3932,7 +4043,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       const enfil = g('[data-enfil]');
       if (enfil) { this._enF = enfil.getAttribute('data-enfil'); return this._render(); }
       const encmv = g('[data-encmv]');
-      if (encmv) { const q = encmv.getAttribute('data-encmv').split(':'), i = +q[0], j = i + (+q[1]), C = this._enCats().slice(); if (j < 0 || j >= C.length) return; const x = C[i]; C[i] = C[j]; C[j] = x; this._snap(); this._commit('ecats', C); LP_EN.at = 0; lpEnEnsure(this._hass); return this._render(); }   // kategorinin sırası: kartlarda bu sırayla
+      if (encmv) { const q = encmv.getAttribute('data-encmv').split(':'), i = +q[0], j = i + (+q[1]), C = this._enCats().slice(); if (j < 0 || j >= C.length) return; const x = C[i]; C[i] = C[j]; C[j] = x; this._snap(); this._undo[this._undo.length - 1].more = { ecats: lhdClone(this._enCats()) }; this._commit('ecats', C); LP_EN.at = 0; lpEnEnsure(this._hass); return this._render(); }   // kategorinin sırası: kartlarda bu sırayla
       const encid = g('[data-encid]');
       if (encid) { this._enCDraft(encid.getAttribute('data-encid')); this._enErr = ''; this._render(); return this._enTop(); }
       const encol = g('[data-encol]');
@@ -4009,23 +4120,25 @@ class LemurHomeDashboardAdmin extends HTMLElement {
         else if (p[0] === 'look' || p[0] === 'clim') K.pv = 'tablet';
         return this._render();
       }
-      if (act === 'resetgo') { this._snap(); this._modal = null; this._sec = null; this._commit('tabs', []); this._toast(this._t('resetOk')); return this._render(); }
+      if (act === 'resetgo') { this._snap(); this._modal = null; this._sec = null; const p = this._commit('tabs', []); this._render(); return this._toast(this._t('resetOk'), undefined, p); }
       if (act === 'deltab') {
         if (this._ask !== 'deltab') { this._ask = 'deltab'; return this._render(); }
         this._ask = null; const id = tab.id; this._sec = null;
-        this._edit((T) => { T.splice(T.map((x) => x.id).indexOf(id), 1); }); this._tab = null; return;
+        this._edit((T) => { T.splice(T.map((x) => x.id).indexOf(id), 1); }); this._phMove(id, '', (tab.sections || []).map((x) => x.id)); this._tab = null; return;
       }
       if (act === 'delsec') {
         if (this._ask !== 'delsec') { this._ask = 'delsec'; return this._render(); }
         this._ask = null; const id = sec.id; this._sec = null;
-        return editTab((T) => { T.sections = T.sections.filter((x) => x.id !== id); });
+        editTab((T) => { T.sections = T.sections.filter((x) => x.id !== id); }); return this._phMove('', '', [id]);
       }
       if (act === 'refill') {
         const fresh = buildDefaultTabs(this._hass, this._lang, { areas: [tab.area], home: false, other: false }).filter((x) => x.area === tab.area)[0];
         if (!fresh) return;
         this._sec = null;
         // sekmenin kolon sayısı korunur: otomatik düzendeki 3. kolon, kolonu az olan sekmede son kolona düşer
-        return editTab((T) => { const n = lpWeights(T).length; T.sections = fresh.sections.map((s) => { const o = Object.assign({}, s, { id: lhdId('s') }); if ((o.col || 0) > n - 1) o.col = n - 1; delete o.sub; return o; }); if (T.layout === 'grid') { lpGridFromCols(T); delete T.gm_own; } });   // ızgarada kutular sütunlardaki yerlerinden başlar
+        const old = ((findTab(this._work()) || {}).sections || []).map((x) => x.id);
+        editTab((T) => { const n = lpWeights(T).length; T.sections = fresh.sections.map((s) => { const o = Object.assign({}, s, { id: lhdId('s') }); if ((o.col || 0) > n - 1) o.col = n - 1; delete o.sub; return o; }); if (T.layout === 'grid') { lpGridFromCols(T); delete T.gm_own; } });   // ızgarada kutular sütunlardaki yerlerinden başlar
+        return this._phMove('', '', old);
       }
       if (act === 'pick') { this._modal = 'pick'; this._picked = []; this._q = ''; this._pf = 'all'; return this._render(); }
       if (act === 'pickadd') {
@@ -4105,7 +4218,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       // GitHub #23: sekmeyi benzer adlı alana bağla / HA'da bu adla alan oluştur / + Sekme → Yeni oda
       const arl = g('[data-arlink]');
       if (arl && tab) { const aid = arl.getAttribute('data-arlink'); const tid = tab.id; return this._edit((T) => { const x = T.filter((y) => y.id === tid)[0]; if (x) x.area = aid; }, this._t('arLinked', { a: this._area(aid) || aid })); }
-      if (act === 'armake' && tab) { this._arMake(tab.id, tab.name, tab.icon); return; }
+      if (act === 'armake' && tab) { const x = findTab(this._work()) || tab; this._arMake(x.id, x.name, x.icon); return; }
       const nr = g('[data-newroom]');
       if (nr) {
         const inp = R.querySelector('[data-nrname]'), nm = inp ? inp.value.trim().slice(0, 40) : '', ha = nr.getAttribute('data-newroom') === 'ha';
@@ -4263,7 +4376,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       const bcb = g('[data-bc]');
       if (bcb) return editSec((S) => { S.bar_columns = +bcb.getAttribute('data-bc'); });
       const imb = g('[data-im]');
-      if (imb) { const i = +imb.getAttribute('data-im'), L = (sec && sec.entities) || []; if (L[i] !== undefined) this._imOpen(i, L[i], false); return; }
+      if (imb) { const i = +imb.getAttribute('data-im'), sc = findSec(this._work()), L = (sc && sc.entities) || []; if (L[i] !== undefined) this._imOpen(i, L[i], false); return; }
       const hlp = g('[data-help]');
       if (hlp) { e.preventDefault(); e.stopPropagation(); this._help = hlp.getAttribute('data-help'); return this._render(); }
       if (g('[data-hlpx]') || (g('[data-hlpov]') && e.target === g('[data-hlpov]'))) { this._help = null; return this._render(); }
@@ -4399,17 +4512,19 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       const soft = el.tagName === 'INPUT';
       const f = el.getAttribute && el.getAttribute('data-f');
       if (f === 'tab.name') {
-        const v = el.value.trim(); if (!v) { el.value = tab.name; return; }
+        const v = el.value.trim(); if (!v) { el.value = (findTab(this._work()) || tab).name; return; }
         const lb = R.querySelector('.rb.on'); if (lb && lb.lastChild && lb.lastChild.nodeType === 3) lb.lastChild.textContent = v;
         // yeni açılmış adsız sekme ilk kez adlandırılınca adresi de addan gelsin (/pano/sekme → /pano/salon)
         if (/^(sekme|tab)(-\d+)?$/.test(tab.id)) {
           const base = lhdSlug(v) || tab.id, taken = {}; this._work().forEach((x) => { if (x.id !== tab.id) taken[x.id] = 1; });
           let nid = base, k = 2; while (taken[nid]) nid = base + '-' + (k++);
-          if (nid !== tab.id) { this._tab = nid; return this._edit((T) => { const x = T.filter((y) => y.id === tabId)[0]; if (x) { x.name = v; x.id = nid; } }); }
+          if (nid !== tab.id) { this._tab = nid; this._edit((T) => { const x = T.filter((y) => y.id === tabId)[0]; if (x) { x.name = v; x.id = nid; } }); return this._phMove(tabId, nid); }
         }
+        const an0 = this._tabArHtml(findTab(this._work()));
         editTab((T) => { T.name = v; }, true);
         // alan uyarısı yeni ada göre: benzer alan / oluştur düğmesi (GitHub #23)
         const ao = R.querySelector('.rpanel .arst'), an = this._tabArHtml(this._curTab(this._work()));
+        if (an === an0) return;   // düğme yerinde kalsın: o an basılan "alan oluştur" tıklaması yutuluyordu
         if (ao) { if (an) ao.outerHTML = an; else ao.remove(); } else if (an) { const rp = R.querySelector('.rpanel:not(.phr)'); if (rp) rp.insertAdjacentHTML('beforeend', an); }
         return;
       }
@@ -4434,7 +4549,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
           const k0 = lhdItemKey(S.entities[i]);
           rk = () => this._phRekey(S.id, k0, lhdItemKey(S.entities[i]), S.entities.some((x, j) => j !== i && lhdItemKey(x) === k0));
           let it = S.entities[i]; if (it === undefined) return;
-          if (it && typeof it === 'object' && !it.entity) { if (v) it[key] = v; else if (key !== 'name') delete it[key]; return; }   // düğme ya da boş karo
+          if (it && typeof it === 'object' && !it.entity) { if (v || key === 'subtitle') it[key] = v; else if (key !== 'name') delete it[key]; return; }   // düğme ya da boş karo; metni silinen alt başlık boş karoya dönüşmesin
           if (typeof it === 'string') { it = { entity: it }; S.entities[i] = it; }
           if (key === 'link') { if (v) it.entities = [v].concat((it.entities || []).slice(1).filter((x) => x !== v)); else delete it.entities; }
           else if (v && !(key === 'kind' && v === 'auto')) it[key] = v; else delete it[key];
@@ -4448,14 +4563,14 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       if (this._ak && el.hasAttribute && el.hasAttribute('data-akurl')) { this._ak.bg = 'img'; this._ak.bgUrl = el.value.trim(); return this._render(); }
       if (el.hasAttribute && el.hasAttribute('data-lpk')) {
         const K = this._lpList('kelvin').slice(), v = Math.round(parseFloat(String(el.value).replace(',', '.')));
-        if (!(v >= 1500 && v <= 9000)) return this._render();   // geçersiz değer: eskisi geri gelir
+        if (!(v >= 1500 && v <= 9000)) { el.value = K[+el.getAttribute('data-lpk')]; return; }   // geçersiz değer: eskisi geri gelir (çizilmez, Tab'la geçilen alan odakta kalır)
         K[+el.getAttribute('data-lpk')] = v; el.value = v; if (el.parentNode) el.parentNode.style.background = lpKelvinCss(v);
         return this._lpSave('kelvin', K, true);   // soft: hemen ardından basılan düğme yutulmasın, Tab'la geçilen alan odakta kalsın
       }
       if (el.hasAttribute && (el.hasAttribute('data-lpcpick') || el.hasAttribute('data-lpchex'))) {
         const C = this._lpList('colors').slice(), m = /^#?([0-9a-f]{6})$/i.exec(String(el.value).trim());
-        if (!m) return this._render();
-        const ci = +el.getAttribute(el.hasAttribute('data-lpcpick') ? 'data-lpcpick' : 'data-lpchex'), hx = '#' + m[1].toUpperCase(); C[ci] = hx;
+        const ci = +el.getAttribute(el.hasAttribute('data-lpcpick') ? 'data-lpcpick' : 'data-lpchex'); if (!m) { el.value = C[ci]; return; }
+        const hx = '#' + m[1].toUpperCase(); C[ci] = hx;
         if (el.hasAttribute('data-lpcpick')) return this._lpSave('colors', C);
         // renk kodu alanı: soft kayıt, örnek ve seçici yerinde güncellenir (Sil'e ya da başka renge basış yutulmasın)
         const R2 = this.shadowRoot, sw = R2.querySelector('[data-lpc="' + ci + '"]'), pk = R2.querySelector('[data-lpcpick="' + ci + '"]');
@@ -4519,7 +4634,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
         const item = h.closest('[data-di]'); if (!item || item.parentNode !== list) return;
         const items = Array.prototype.filter.call(list.children, (x) => x.hasAttribute('data-di'));
         const from = items.indexOf(item), horiz = list.getAttribute('data-dir') === 'x';
-        const sx = e.clientX, sy = e.clientY;
+        const sx = e.clientX, sy = e.clientY, T0 = lpProfTabs(STORE.data, this._prof);
         let started = false, ghost = null, gr = null;
         this._dragged = false;
         const home = item.nextSibling;
@@ -4527,7 +4642,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
         const move = (ev) => {
           if (!started && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 6) return;
           if (!started) {
-            started = true; item.classList.add('dragging'); try { list.setPointerCapture(e.pointerId); } catch (x) {}
+            started = true; this._dragOn = true; item.classList.add('dragging'); try { list.setPointerCapture(e.pointerId); } catch (x) {}
             gr = item.getBoundingClientRect();
             ghost = item.cloneNode(true); ghost.classList.remove('dragging', 'on'); ghost.classList.add('dlghost');
             ghost.removeAttribute('data-di');
@@ -4542,14 +4657,16 @@ class LemurHomeDashboardAdmin extends HTMLElement {
           if (!ref) { const last = rest[rest.length - 1]; ref = last ? last.nextSibling : null; }
           if (ref !== item && item.nextSibling !== ref) list.insertBefore(item, ref);
         };
-        const up = () => {
+        const up = (ev) => {
           window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
           item.classList.remove('dragging'); if (ghost) ghost.remove();
           if (!started) return;
+          this._dragOn = false; const late = this._bgWait;
           this._dragged = true; setTimeout(() => { this._dragged = false; }, 0);
           const dest = Array.prototype.filter.call(list.children, (x) => x.hasAttribute('data-di')).indexOf(item);
           try { list.insertBefore(item, home && home.parentNode === list ? home : null); } catch (x) {}   // kaydedilince liste yeniden çizilir
-          if (dest < 0 || dest === from) return;
+          // sistem dokunuşu kestiyse ya da arada başka ekran sekmeleri değiştirdiyse taşıma yapılmaz (sıra numarası başka satırı gösterir)
+          if ((ev && ev.type === 'pointercancel') || T0 !== lpProfTabs(STORE.data, this._prof) || dest < 0 || dest === from) { if (late) this._render(); return; }
           const kind = list.getAttribute('data-dl');
           if (kind === 'tabs' && this._phEd()) { const W0 = this._work(), ids = lhdOrderBy(W0, this._phTabs().order).map((x) => x.id); lhdMove(ids, from, dest); const def = W0.map((x) => x.id).join(); return this._phEdit((p) => { p.tabs.order = ids.join() === def ? [] : ids; }); }
           if (kind === 'tabs') this._edit((T) => lhdMove(T, from, dest));
@@ -4665,7 +4782,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     f.visM = v && v.not !== undefined ? 'not' : (v && v.states !== undefined ? 'in' : 'eq');
     const vl = v ? (v.not !== undefined ? v.not : (v.states !== undefined ? v.states : v.state)) : null;
     f.visV = vl === null || vl === undefined ? '' : [].concat(vl).join(', ');
-    this._im = { tab: tab.id, sec: sec.id, idx: idx, isNew: !!isNew, raw: it, ro: lhdIsObj(raw), f: f, err: '' };
+    this._im = { tab: tab.id, sec: sec.id, idx: idx, isNew: !!isNew, raw: it, src: JSON.stringify(raw), ro: lhdIsObj(raw), f: f, err: '' };
     this._modal = 'item'; this._menu = null; this._render();
     if (this._im) this._im.f0 = JSON.stringify(this._im.f);   // dokunulmamış taslak (kayıtta değişmeyen alanlar asıl hâliyle yazılsın)
   }
@@ -4973,8 +5090,11 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     this._edit((T) => {
       const x = T.filter((y) => y.id === M.tab)[0], S = x && (x.sections || []).filter((z) => z.id === M.sec)[0]; if (!S) return;
       S.entities = S.entities || [];
-      if (M.isNew) S.entities.push(it); else if (M.idx < S.entities.length) S.entities[M.idx] = it;
+      // pencere açıkken başka ekran listeyi değiştirdiyse öğe yeni yerinde bulunur; silindiyse başkasının üstüne yazılmaz
+      if (!M.isNew && M.src !== undefined) { const J = S.entities.map((y) => JSON.stringify(y)); if (J[M.idx] !== M.src) M.idx = J.indexOf(M.src); }
+      if (M.isNew) S.entities.push(it); else if (M.idx >= 0 && M.idx < S.entities.length) S.entities[M.idx] = it;
     });
+    if (M.idx < 0 && !M.isNew) return this._toast(this._t('errConflict'), false);
     const S1 = M.isNew ? null : this._work().map((T) => (T.sections || []).filter((z) => z.id === M.sec)[0]).filter((z) => z)[0];
     if (!M.isNew) this._phRekey(M.sec, lhdItemKey(M.raw), lhdItemKey(it), !!S1 && (S1.entities || []).some((x, j) => j !== M.idx && lhdItemKey(x) === lhdItemKey(M.raw)));   // telefonda gizli / gruptaki öğe adı, simgesi ya da kartı değişince de öyle kalsın
   }
@@ -5016,6 +5136,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       try { if (C && C.getStubConfig) p = Promise.resolve(C.getStubConfig(this._hass, ents, ents)); } catch (e) {}
       return p.catch(() => ({}));
     }).then((stub) => {
+      if (this._modal !== 'cardpick') return;   // beklerken pencere kapatıldı ya da başka kart seçildi
       const cfg = Object.assign({ type: type }, stub || {}, { type: type });
       this._ceOpen(cfg, null);
     });

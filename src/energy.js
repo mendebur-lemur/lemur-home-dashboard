@@ -110,12 +110,14 @@ function lpEnUnit(M) {
   if (mode === 'tier') { const mk = M && M.days ? lpEnMonthKwh(M) : 0; if (!mk) return lpEnNumOf(c.low); return lpEnMonthCost(mk, lpEnMonthDays(), M).tl / mk; }
   return lpEnPrice() || (M && M.price) || 0;
 }
+// n takvim günü sonrası (yaz saati değişen günde gün 23 ya da 25 saat; 24 saat eklemek tarihi kaydırıyordu)
+const lpEnAddD = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d.getTime(); };
 function lpEnMonthDays() { const P = lpEnPeriod(); if (P) return P.len; const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); }
 // fatura dönemi: son faturanın bittiği günden başlar, son faturanın uzunluğunda sürer (kademe dönemin gün sayısı × günlük sınır). Fatura yoksa takvim ayı
 function lpEnPeriod() {
   const b = lpEnLastBill(); if (!b) return null;
-  const D = 86400000, f = Date.parse(b.from + 'T00:00:00'), t = Date.parse(b.to + 'T00:00:00') + D, len = Math.max(25, Math.min(35, Math.round((t - f) / D)));
-  let a = t; while (a + len * D <= Date.now()) a += len * D;   // fatura girilmeden geçen dönemler atlanır
+  const D = 86400000, f = Date.parse(b.from + 'T00:00:00'), t = lpEnAddD(Date.parse(b.to + 'T00:00:00'), 1), len = Math.max(25, Math.min(35, Math.round((t - f) / D)));
+  let a = t; for (let n = lpEnAddD(a, len); n <= Date.now(); n = lpEnAddD(a, len)) a = n;   // fatura girilmeden geçen dönemler atlanır
   return { from: a, len: len };
 }
 // cihazların (kategoriler ve kategorisiz) o günkü toplamı
@@ -195,10 +197,12 @@ function lpEnLimitOf(y) { return y >= 2027 ? 3000 : y === 2026 ? 4000 : 5000; }
 function lpEnYearLimit() { const c = lpEnCfg(); if (c.year_mode === 'manual' && lpEnNumOf(c.year_limit)) return lpEnNumOf(c.year_limit); const y = new Date().getFullYear(); return y === 2026 ? 3000 : lpEnLimitOf(y); }
 // Home Assistant'ın kayıtlarından bu yıl (günlük) ve geçen yıl (aylık): şebekeden çekilen sayaç (Enerji ayarlarındaki şebeke kaynağı) varsa o,
 // yoksa panelin kategorileri. Fatura girilmeden de çalışır; 30 dakikada bir tazelenir
+// şebeke kaynağının sayaçları: HA 2026.3'ten beri her kaynakta tek sayaç (alanlar kaynağın kendisinde), önce flow_from listesi
+const lpEnGridF = (s) => (Array.isArray(s.flow_from) ? s.flow_from : s.stat_energy_from ? [s] : []);
 function lpEnYearIds(M) {
   const mt = lpEnMeter(); if (mt && mt.energy) return { src: 'grid', ids: [mt.energy] };
   const P = LP_EN.prefs, g = [];
-  ((P && P.energy_sources) || []).forEach((src) => { if (src && src.type === 'grid') (src.flow_from || []).forEach((f) => { if (f && f.stat_energy_from && g.indexOf(f.stat_energy_from) < 0) g.push(f.stat_energy_from); }); });
+  ((P && P.energy_sources) || []).forEach((src) => { if (src && src.type === 'grid') lpEnGridF(src).forEach((f) => { if (f && f.stat_energy_from && g.indexOf(f.stat_energy_from) < 0) g.push(f.stat_energy_from); }); });
   if (g.length) return { src: 'grid', ids: g };
   const ids = []; (M ? M.cats : []).forEach((c) => (c.e ? [c.e] : (c.es || [])).forEach((x) => { if (x && ids.indexOf(x) < 0) ids.push(x); }));
   return { src: 'panel', ids: ids };
@@ -210,6 +214,7 @@ function lpEnDayFrom() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate
 // seferinde baştan iniyordu (saatte birkaç MB); oysa eski dilimler değişmez. İlk tam indirmeden sonra yalnız son dilimler
 // istenir ve eldekinin üstüne eklenir. Güvenlik için tam indirme LP_EN_FULL_MS'de bir yinelenir.
 const LP_EN_FULL_MS = 6 * 3600000;
+const LP_EN_YR_MS = 240000;   // yıl hesabı günlük veriyle birlikte (aynı istek; ayrıca bir şey inmez)
 const lpEnStT = (x) => (typeof x.start === 'number' ? x.start : Date.parse(x.start));
 // ---- bozuk okuma koruması (v0.36.0b4) ----
 // Kategorilerin kWh'ı entegrasyonun sensöründen gelir; o sensör bir güncellemede 50 kWh'ten fazlasını saymaz (sensor.py MAX_STEP).
@@ -219,15 +224,17 @@ const lpEnStT = (x) => (typeof x.start === 'number' ? x.start : Date.parse(x.sta
 // sensörleri (sensor.lhd_*) zaten korumalı, onlara dokunulmaz.
 const LP_EN_MAX_STEP = 50;
 const lpEnRaw = (id) => typeof id === 'string' && id.indexOf('sensor.lhd_') !== 0;
+// Ay / hafta dilimi önce günlerinden toplanır, saatler yalnız 50 kWh'i geçen ya da eksiye düşen gün için sorulur (her evin ayı 50 kWh'i
+// geçer: geçen yıl yarım saatte bir saat saat iniyordu, sensör başına ~500 KB). neg: eksi dilim de saatlerinden toplansın
 const LP_EN_PER = { day: 86400000, week: 604800000, month: 2678400000 };
-function lpEnStat(conn, msg) {
+function lpEnStat(conn, msg, neg) {
   return conn.sendMessagePromise(msg).then((r) => {
     if (!r || typeof r !== 'object' || (msg.types || []).indexOf('change') < 0 || msg.period === '5minute') return r;
     const bad = [];
     Object.keys(r).forEach((id) => {
       if (!lpEnRaw(id) || !Array.isArray(r[id])) return;
       r[id].forEach((x, i) => {
-        if (!x || !(x.change > LP_EN_MAX_STEP)) return;
+        if (!x || !(x.change > LP_EN_MAX_STEP || (neg && x.change < 0))) return;
         if (msg.period === 'hour') { x.change = 0; return; }
         const s = lpEnStT(x), nx = r[id][i + 1], e0 = x.end !== undefined && x.end !== null ? (typeof x.end === 'number' ? x.end : Date.parse(x.end)) : NaN;
         const e = isFinite(e0) ? e0 : nx ? lpEnStT(nx) : s + (LP_EN_PER[msg.period] || 86400000);
@@ -235,11 +242,12 @@ function lpEnStat(conn, msg) {
       });
     });
     if (!bad.length) return r;
-    const ids = []; let a = Infinity, b = -Infinity;
+    const ids = [], sub = msg.period === 'day' ? 'hour' : 'day'; let a = Infinity, b = -Infinity;
     bad.forEach((q) => { if (ids.indexOf(q.id) < 0) ids.push(q.id); a = Math.min(a, q.s); b = Math.max(b, q.e); });
-    return conn.sendMessagePromise({ type: 'recorder/statistics_during_period', start_time: new Date(a).toISOString(), end_time: new Date(b).toISOString(), period: 'hour', statistic_ids: ids, types: ['change'], units: msg.units })
+    const q2 = { type: 'recorder/statistics_during_period', start_time: new Date(a).toISOString(), end_time: new Date(b).toISOString(), period: sub, statistic_ids: ids, types: ['change'], units: msg.units };
+    return (sub === 'day' ? lpEnStat(conn, q2, true) : conn.sendMessagePromise(q2))
       .then((hr) => {
-        bad.forEach((q) => { let c = 0; ((hr && hr[q.id]) || []).forEach((y) => { const t = lpEnStT(y); if (t >= q.s && t < q.e && y.change > 0 && y.change <= LP_EN_MAX_STEP) c += y.change; }); q.x.change = c; });
+        bad.forEach((q) => { let c = 0; ((hr && hr[q.id]) || []).forEach((y) => { const t = lpEnStT(y); if (t >= q.s && t < q.e && y.change > 0 && (sub === 'day' || y.change <= LP_EN_MAX_STEP)) c += y.change; }); q.x.change = c; });
         return r;
       }, () => { bad.forEach((q) => { q.x.change = 0; }); return r; });   // saatlik sorulamadıysa bozuk dilim hiç sayılmaz
   });
@@ -287,18 +295,22 @@ function lpEn5m(conn, ids, t0) {
 }
 function lpEnYearFetch(conn, M) {
   const Y = LP_EN.yr, q = lpEnYearIds(M), key = q.src + q.ids.join(',');
-  if (!q.ids.length || (Y && Y.key === key && Date.now() - Y.at < 1800000)) return Promise.resolve();
-  const y = new Date().getFullYear(), a = new Date(y, 0, 1), p0 = new Date(y - 1, 0, 1), sum = (L) => { let t = 0; (L || []).forEach((x) => { if (isFinite(x.change)) t += Math.max(0, x.change); }); return t; };
+  const y = new Date().getFullYear();
+  if (!q.ids.length || (Y && Y.key === key && Y.y === y && Date.now() - Y.at < LP_EN_YR_MS)) return Promise.resolve();
+  const a = new Date(y, 0, 1), p0 = new Date(y - 1, 0, 1), sum = (L) => { let t = 0; (L || []).forEach((x) => { if (isFinite(x.change)) t += Math.max(0, x.change); }); return t; };
   const st = (x) => (typeof x.start === 'number' ? x.start : Date.parse(x.start));
   // ev sayacı geçen yılın tamamını tutmuyorsa (sonradan takıldı) geçen yıl cihazların toplamı (yıllık sınırın "geçen yıl" kuralı için)
   const cids = []; if (q.src === 'grid' && lpEnHomeIds(M)) (M ? M.cats : []).forEach((c) => (c.e ? [c.e] : (c.es || [])).forEach((x) => { if (x && cids.indexOf(x) < 0) cids.push(x); }));
-  const dp = cids.length ? lpEnStat(conn, { type: 'recorder/statistics_during_period', start_time: p0.toISOString(), end_time: a.toISOString(), period: 'month', statistic_ids: cids, types: ['change'], units: { energy: 'kWh' } }).catch(() => null) : Promise.resolve(null);
+  // geçen yıl değişmez: 6 saatte bir sorulur, arada eldeki sayılar
+  const pk = cids.join(','), old = Y && Y.key === key && Y.y === y && Y.pk === pk && Date.now() - Y.pat < LP_EN_FULL_MS ? Y : null;
+  const dp = old ? null : cids.length ? lpEnStat(conn, { type: 'recorder/statistics_during_period', start_time: p0.toISOString(), end_time: a.toISOString(), period: 'month', statistic_ids: cids, types: ['change'], units: { energy: 'kWh' } }).catch(() => null) : Promise.resolve(null);
   const ask = (from, to, period) => lpEnStat(conn, { type: 'recorder/statistics_during_period', start_time: from.toISOString(), end_time: to ? to.toISOString() : undefined, period: period, statistic_ids: q.ids, types: ['change'], units: { energy: 'kWh' } });
-  return Promise.all([lpEnDayQ(conn, q.ids), ask(p0, a, 'month'), dp]).then((r) => {
+  return Promise.all([lpEnDayQ(conn, q.ids), old ? null : ask(p0, a, 'month'), dp]).then((r) => {
     const days = {}; let first = 0;
-    q.ids.forEach((id) => ((r[0] && r[0][id]) || []).forEach((x) => { const t = st(x); if (!isFinite(x.change) || t < a.getTime() - 43200000) return; days[t] = (days[t] || 0) + Math.max(0, x.change); if (!first || t < first) first = t; }));
+    q.ids.forEach((id) => ((r[0] && r[0][id]) || []).forEach((x) => { const t = st(x); if (!isFinite(x.change)) return; days[t] = (days[t] || 0) + Math.max(0, x.change); if (t >= a.getTime() - 43200000 && (!first || t < first)) first = t; }));   // days: Ocak'ta Aralık'ın son günleri de (fatura dönemi yılbaşını aşar)
     let prev = 0, pfirst = 0; q.ids.forEach((id) => { const L = (r[1] && r[1][id]) || []; prev += sum(L); L.forEach((x) => { const t = st(x); if (!pfirst || t < pfirst) pfirst = t; }); });
-    LP_EN.yr = { key: key, at: Date.now(), y: y, src: q.src, days: days, first: first, prev: prev, pfull: !!pfirst && pfirst <= p0.getTime() + 2 * 86400000 };
+    LP_EN.yr = { key: key, at: Date.now(), y: y, src: q.src, days: days, first: first, prev: prev, pfull: !!pfirst && pfirst <= p0.getTime() + 2 * 86400000, pk: pk, pat: cids.length && !r[2] ? 0 : Date.now() };
+    if (old) ['prev', 'pfull', 'dprev', 'dpfull', 'pat'].forEach((k) => { if (old[k] !== undefined) LP_EN.yr[k] = old[k]; });
     if (r[2]) { let dv = 0, df = 0; cids.forEach((id) => { const L = r[2][id] || []; dv += sum(L); L.forEach((x) => { const t = st(x); if (!df || t < df) df = t; }); }); LP_EN.yr.dprev = dv; LP_EN.yr.dpfull = !!df && df <= p0.getTime() + 2 * 86400000; }
   }).catch(() => {});
 }
@@ -327,7 +339,7 @@ function lpEnYtdInfo(M) {
     return { k: est ? s / covered * elapsed : s, src: 'grid', est: est, short: short, days: Math.floor(covered), low: short };
   }
   if (Y && Y.y === new Date().getFullYear() && Y.first) {
-    let s = 0; Object.keys(Y.days).forEach((k) => { s += Y.days[k]; });
+    let s = 0; Object.keys(Y.days).forEach((k) => { if (+k >= y0 - 43200000) s += Y.days[k]; });
     const covered = Math.max(1, (now - Y.first) / D), elapsed = Math.max(1, (now - y0) / D), late = Y.first > y0 + 2 * D;
     // kayıt yılın ortasında başladıysa yılın başı tahmin edilir; ama 2 haftadan az kayıtla tahmin anlamsız (1 günden 52 kWh çıkıyordu): yalnız sayılan
     const short = late && covered < LP_EN_MIN_DAYS, est = late && !short;
@@ -341,7 +353,9 @@ function lpEnYtdInfo(M) {
 function lpEnYtd(M) { return lpEnYtdInfo(M).k; }
 const lpEnYear = lpEnYtd;
 // geçen yılın toplamı: elle yazılan, yoksa Home Assistant'ın kaydı (yılın tamamını tutuyorsa)
-function lpEnPrev() { const c = lpEnCfg(), Y = LP_EN.yr; if (lpEnNumOf(c.prev_year)) return lpEnNumOf(c.prev_year); if (Y && Y.pfull && Y.prev) return Y.src === 'grid' ? Y.prev : Y.prev / (1 - lpEnUntracked()); if (Y && Y.src === 'grid' && Y.dpfull && Y.dprev && lpEnHomeIds(LP_EN.m)) return Y.dprev; return 0; }
+// elle yazılan yalnız yazıldığı yılın önceki yılı içindir (prev_year_of; işaretsiz eski kayıt 2025): yılbaşında yeni yıla taşınmaz
+function lpEnPrevSet() { const c = lpEnCfg(); return (+c.prev_year_of || 2025) === new Date().getFullYear() - 1 ? lpEnNumOf(c.prev_year) : 0; }
+function lpEnPrev() { const Y = LP_EN.yr; if (lpEnPrevSet()) return lpEnPrevSet(); if (Y && Y.pfull && Y.prev) return Y.src === 'grid' ? Y.prev : Y.prev / (1 - lpEnUntracked()); if (Y && Y.src === 'grid' && Y.dpfull && Y.dprev && lpEnHomeIds(LP_EN.m)) return Y.dprev; return 0; }
 // yılın gidişi: şimdiki hızla yıl sonu, sınırın geçileceği gün, son kaynak fiyatının başlayacağı gün
 function lpEnYearPlan(M) {
   const I = lpEnYtdInfo(M), k = I.k, y = new Date().getFullYear(), prev = lpEnPrev(), prevOver = prev > 0 && prev >= lpEnLimitOf(y);
@@ -447,8 +461,9 @@ function lpEnWSum(S, p) {
 function lpEnW(S, id) {
   const st = id && S[id]; if (!st) return null;
   const v = parseFloat(st.state); if (!isFinite(v)) return null;
-  return String(st.attributes.unit_of_measurement || '') === 'kW' ? v * 1000 : v;
+  return v * lpEnWf(st);
 }
+const lpEnWf = (st) => { const u = String((st && st.attributes.unit_of_measurement) || ''); return u === 'kW' ? 1000 : u === 'mW' ? 0.001 : 1; };   // watt çarpanı (estimates.py watts_of ile aynı)
 // enerji (kWh) sensörünün güç karşılığı
 function lpEnPowOf(h, eid, rate) {
   const S = h.states || {}, E = h.entities || {};
@@ -502,7 +517,7 @@ function lpEnModelLemur(h, L, prefs) {
   const loose = devs.filter((d) => !d.cat);
   if (loose.length) cats.push({ id: '__loose', name: lpEnT(pickLang(h), 'loose'), icon: 'mdi:dots-horizontal-circle-outline', color: '#8A8F96', e: null, es: loose.map((d) => d.e), p: null, kids: loose });
   let price = 0;
-  ((prefs && prefs.energy_sources) || []).forEach((s) => { if (s && s.type === 'grid') (s.flow_from || []).forEach((f) => { if (!price && f && f.number_energy_price > 0) price = f.number_energy_price; }); });
+  ((prefs && prefs.energy_sources) || []).forEach((s) => { if (s && s.type === 'grid') lpEnGridF(s).forEach((f) => { if (!price && f && f.number_energy_price > 0) price = f.number_energy_price; }); });
   return { cats: cats, devs: devs, price: price, hist: null, days: null, lemur: true };
 }
 // HA enerji ayarlarından kategori ve cihaz listesi
@@ -525,7 +540,7 @@ function lpEnModel(h, prefs) {
   devs.forEach((d) => { if (d.cat && by[d.cat]) by[d.cat].kids.push(d); });
   // şebeke fiyatı enerji ayarında sabit verilmişse (ayarda fiyat yoksa o kullanılır)
   let price = 0;
-  ((prefs && prefs.energy_sources) || []).forEach((s) => { if (s && s.type === 'grid') (s.flow_from || []).forEach((f) => { if (!price && f && f.number_energy_price > 0) price = f.number_energy_price; }); });
+  ((prefs && prefs.energy_sources) || []).forEach((s) => { if (s && s.type === 'grid') lpEnGridF(s).forEach((f) => { if (!price && f && f.number_energy_price > 0) price = f.number_energy_price; }); });
   return { cats: cats, devs: devs, price: price, hist: null, days: null };
 }
 // güç geçmişi: zaman ağırlıklı ortalama, n dilim
@@ -560,15 +575,17 @@ function lpEnHist(conn, S, M) {
   if (!ids.length) return Promise.resolve();
   // v0.29.4: önce Home Assistant'ın 5 dakikalık özeti (her sensör için 288 nokta; ham geçmiş evde 39 sensörde 7 MB, 2 sn sürüyordu).
   // Özeti olmayan sensörler için ham geçmiş. Özetin son birkaç dakikası henüz yazılmamış olabilir: oradan şimdiye kadar anlık değer.
-  const kw = (id) => (S[id] && String(S[id].attributes.unit_of_measurement || '') === 'kW' ? 1000 : 1);
+  const kw = (id) => lpEnWf(S[id]);
   const stT = (x) => (typeof x.start === 'number' ? x.start : Date.parse(x.start));
-  return lpEn5m(conn, ids, t0).catch(() => { LP_EN.h5 = null; return {}; })
+  let er = 0;
+  return lpEn5m(conn, ids, t0).catch(() => { er = 1; LP_EN.h5 = null; return {}; })
     .then((st) => {
       const miss = ids.filter((id) => !(st && st[id] && st[id].length));
-      const hp = miss.length ? conn.sendMessagePromise({ type: 'history/history_during_period', start_time: new Date(t0).toISOString(), end_time: new Date(now).toISOString(), entity_ids: miss, minimal_response: true, no_attributes: true, significant_changes_only: false }).catch(() => ({})) : Promise.resolve({});
+      const hp = miss.length ? conn.sendMessagePromise({ type: 'history/history_during_period', start_time: new Date(t0).toISOString(), end_time: new Date(now).toISOString(), entity_ids: miss, minimal_response: true, no_attributes: true, significant_changes_only: false }).catch(() => { if (er) er = 2; return {}; }) : Promise.resolve({});
       return hp.then((hr) => ({ st: st || {}, hr: hr || {} }));
     })
     .then((R) => {
+      if (er === 2) { M.bad = 1; return; }   // ikisi de sorulamadı: "kayıt yok" değil
       const ser = {};
       ids.forEach((id) => {
         const L = R.st[id];
@@ -601,6 +618,7 @@ function lpEnDays(conn, M) {
   const dids = ids.filter((x) => x !== sun), hid = (lpEnHomeIds(M) || []).filter((x) => dids.indexOf(x) < 0), from = lpEnDayFrom();
   hid.forEach((x) => { if (ids.indexOf(x) < 0) ids.push(x); });
   if (!ids.length) return Promise.resolve();
+  lpEnYearIds(M).ids.forEach((x) => { if (ids.indexOf(x) < 0) ids.push(x); });   // güneşli evde şebeke sayacı (yıl hesabı): ayrı sorulunca iki istek birbirinin eldeki verisini siliyordu
   const d0 = new Date(); d0.setHours(0, 0, 0, 0);
   const days = []; for (let i = LP_EN_DAYS - 1; i >= 0; i--) { const d = new Date(d0.getTime()); d.setDate(d.getDate() - i); days.push(d.getTime()); }
   return lpEnDayQ(conn, ids)
@@ -623,7 +641,7 @@ function lpEnDays(conn, M) {
         hid.forEach((id) => rows(id, (s, v) => { mall[s] = (mall[s] || 0) + v; }));
         M.days.dall = dall; M.days.mall = mall; M.days.from = from;
       }
-    }).catch(() => {});
+    }).catch(() => { M.bad = 1; });
 }
 // dönemin saatlik tüketimi (üç zamanlının payları) ve bataryanın saatlik şarj/deşarjı: Home Assistant'ın saatlik istatistiklerinden
 function lpEnTouShare() {
@@ -669,12 +687,14 @@ function lpEnEnsure(h) {
   if (!h || LP_EN.busy) return;
   const LM = lpEnLemur();
   const key = JSON.stringify([lpEnCfg().total || '', lpEnCfg().standby || '', lpEnSolar(), lpEnMeter(), lpEnCfg().price_mode || '', LM ? [LM.C, Object.keys(LM.E).map((k) => [k, LM.E[k].cat, LM.E[k].kind, LM.E[k].sensor, LM.E[k].energy, LM.E[k].name])] : 0]);
-  if (LP_EN.m && LP_EN.key === key && Date.now() - LP_EN.at < 300000) return;
+  const day = new Date().setHours(0, 0, 0, 0);   // gece yarısı: 5 dakika beklenmez ("bugün" dünü gösteriyordu)
+  if (LP_EN.m && LP_EN.key === key && LP_EN.day === day && Date.now() - LP_EN.at < 300000) return;
   const conn = h.connection; if (!conn || !conn.sendMessagePromise) return;
-  LP_EN.busy = true; LP_EN.key = key;
+  let was = LP_EN.key === key ? LP_EN.m : null;
+  LP_EN.busy = true; LP_EN.key = key; LP_EN.day = day;
   // v0.29.4: ilk açılışta son kayıtlı veri hemen (bu tarayıcıda saklanan), arkadan yenilenir
-  if (!LP_EN.m) { const C = lpEnCacheGet(key); if (C) { LP_EN.m = C.m; if (C.yr) LP_EN.yr = C.yr; if (C.tou) LP_EN.tou = C.tou; if (C.prefs) LP_EN.prefs = C.prefs; setTimeout(lpEnFire, 0); } }
-  const pp = conn.sendMessagePromise({ type: 'energy/get_prefs' }).catch(() => null);
+  if (!LP_EN.m) { const C = lpEnCacheGet(key); if (C) { LP_EN.m = was = C.m; if (C.yr) LP_EN.yr = C.yr; if (C.tou) LP_EN.tou = C.tou; if (C.prefs) LP_EN.prefs = C.prefs; setTimeout(lpEnFire, 0); } }
+  const pp = conn.sendMessagePromise({ type: 'energy/get_prefs' }).catch((e) => (was && !(e && e.code === 'not_found') ? LP_EN.prefs || null : null));   // not_found: ayar hiç yapılmamış; başka hatada eldeki kalır
   // v0.29.5: panelin kendi cihaz listesi varsa model enerji ayarını beklemez; 24 saat ve günlük grafik hemen istenir
   const M0 = LM ? lpEnModel(h, null) : null;
   const early = M0 && M0.cats.length ? Promise.all([lpEnHist(conn, h.states || {}, M0), lpEnDays(conn, M0)]) : null;
@@ -686,7 +706,12 @@ function lpEnEnsure(h) {
     // ev sayacı yalnız Home Assistant'ın Enerji ayarındaysa (şebeke) erken istenen günlük veride yoktu: ayar gelince bir daha
     if (early) return Promise.all([early, lpEnYearFetch(conn, M), lpEnHourFetch(conn, M)]).then(() => (lpEnHomeIds(M) && M.days && !M.days.mall ? lpEnDays(conn, M) : null)).then(() => M);
     return M.cats.length || lpEnSunE() || lpEnYearIds(M).ids.length ? Promise.all([lpEnHist(conn, h.states || {}, M), lpEnDays(conn, M), lpEnYearFetch(conn, M), lpEnHourFetch(conn, M)]).then(() => M) : M;
-  }).then((M) => { M.partial = false; LP_EN.m = M; LP_EN.at = Date.now(); LP_EN.busy = false; lpEnCachePut(key, M); lpEnFire(); },
+  }).then((M) => {
+    // istek başarısızsa (Home Assistant yeniden başlıyor) eldeki veri silinmez, 1 dakika sonra yeniden sorulur
+    const bad = !!M.bad, wd = was && was.days; delete M.bad;
+    if (bad && !M.days && wd && wd.t[wd.t.length - 1] === day) M.days = wd;
+    if (bad && !M.hist && was && was.hist) M.hist = was.hist;
+    M.partial = false; LP_EN.m = M; LP_EN.at = Date.now() - (bad ? 240000 : 0); LP_EN.busy = false; if (!bad) lpEnCachePut(key, M); lpEnFire(); },
     () => { LP_EN.busy = false; LP_EN.at = Date.now(); if (!LP_EN.m) LP_EN.m = { cats: [], devs: [], price: 0 }; lpEnFire(); });
 }
 // hayali ev (Otomatik kur önizlemesi, rehber görselleri): sabit örnek veri
@@ -758,6 +783,7 @@ function lpEnTotal(S, M) {
 const LP_EN_NF = {};
 function lpEnNum(v, d, lang) {
   const loc = lang === 'tr' ? 'tr-TR' : 'en-US', k = loc + d;
+  v = Number(v); if (v < 0 && v > -0.5 / Math.pow(10, d)) v = 0;   // "-0" yazılmasın
   if (LP_EN_NF[k] === undefined) { try { LP_EN_NF[k] = new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }); } catch (e) { LP_EN_NF[k] = null; } }
   return LP_EN_NF[k] ? LP_EN_NF[k].format(Number(v)) : Number(v).toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
 }
@@ -1017,14 +1043,17 @@ function lpEnTileP(h, id, dep) {
   const ES = (STORE.data && STORE.data.estimates) || {};
   // cihaz eklenince (Enerji sayfası) ya da yeni sensör gelince bulunamayanlara yeniden bakılır: sensor.lhd_<id>_power
   // cihaz kaydedildikten sonra gelir; "sensör yok" sonucu önceden sayfa yenilenene kadar kalıyordu (rozet hiç çıkmıyordu)
-  const n = Object.keys(S).length;
+  if (LP_EN.tpS !== S) { LP_EN.tpS = S; LP_EN.tpC = Object.keys(S).length; }   // sayım durum nesnesi başına bir kez (karo başına değil)
+  const n = LP_EN.tpC;
   if (LP_EN.tpN !== n || LP_EN.tpE !== ES) { LP_EN.tp = {}; LP_EN.tpN = n; LP_EN.tpE = ES; }
   if (Object.prototype.hasOwnProperty.call(LP_EN.tp, id)) return LP_EN.tp[id];
   let p = null;
   Object.keys(ES).forEach((k) => { if (!p && ES[k] && ES[k].entity === id && lpEnIsPow(S['sensor.lhd_' + k + '_power'])) p = 'sensor.lhd_' + k + '_power'; });
   ['sensor.' + obj + '_power', 'sensor.' + obj + '_guc'].forEach((x) => { if (!p && lpEnIsPow(S[x])) p = x; });
   const dv = E[id] && E[id].device_id;
-  if (!p && dv) { const L = Object.keys(E).filter((x) => E[x].device_id === dv && x.indexOf('sensor.') === 0 && lpEnIsPow(S[x]) && !/standby|bekleme/.test(x)); if (L.length) p = L.sort((a, b) => a.length - b.length)[0]; }
+  let X = LP_EN.dvS;   // cihaz → sensörleri: kayıt değişince bir kez kurulur (her karo için bütün kayıt geziliyordu)
+  if (!p && dv && (!X || X.e !== E)) { X = LP_EN.dvS = { e: E, m: Object.create(null) }; Object.keys(E).forEach((x) => { const q = E[x].device_id; if (q && x.indexOf('sensor.') === 0) (X.m[q] = X.m[q] || []).push(x); }); }
+  if (!p && dv) { const L = (X.m[dv] || []).filter((x) => lpEnIsPow(S[x]) && !/standby|bekleme/.test(x)); if (L.length) p = L.sort((a, b) => a.length - b.length)[0]; }
   // ışık grubu (birden çok ışığı birlikte süren karo): kendi sensörü yoksa üyelerinin güç sensörleri, karoda toplamları
   const mem = S[id] && S[id].attributes && S[id].attributes.entity_id;
   if (!p && Array.isArray(mem) && mem.length && (dep || 0) < 3) {
