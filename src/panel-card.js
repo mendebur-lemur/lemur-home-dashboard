@@ -508,7 +508,8 @@ function lpCatView(tabs, cur, st, S) {
   // iklim: bütün odalar tek kutuda, oda adları küçük ara başlık (Halo ya da sade satırlar)
   if (cat === 'climate' && secs.length) {
     const all = [], fl = [], mg = [], hx = [];
-    secs.forEach((s) => { all.push({ subtitle: s.title || '', _catSub: true }); mg.push([s._tid, s.id]); s.entities.forEach((x) => { if (hidIn(s, x)) hx.push(all.length); all.push(x); mg.push([s._tid, s.id]); }); (s._folds || []).forEach((F) => fl.push(F)); });
+    secs.forEach((s, i) => { const p = secs[i - 1]; if (!p || p._tid !== s._tid || p.title !== s.title) { all.push({ subtitle: s.title || '', _catSub: true }); mg.push([s._tid, s.id]); }   // aynı odanın ikinci bölümü: oda adı bir kez
+      s.entities.forEach((x) => { if (hidIn(s, x)) hx.push(all.length); all.push(x); mg.push([s._tid, s.id]); }); (s._folds || []).forEach((F) => fl.push(F)); });
     const srcs = secs.map((s) => s.id);
     secs.length = 0;
     secs.push({ id: 'lhd-cat-climate', type: 'climate', title: '', col: 0, sub: 0, entities: all, _folds: fl.length ? fl : null, _mg: mg, _srcs: srcs, _hidIdx: hx.length ? hx : null });
@@ -892,7 +893,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     if (!c.date && !c.weather) return c.clock ? this._time() : '';
     let html = c.clock ? '<span class="htime">' + this._time() + '</span>' : '';
     if (c.date) html += '<span class="hdate">' + esc(lpHdrDate(lang)) + '</span>';
-    if (c.weather) {
+    if (c.weather && (c.entity || !h.user || h.user.is_admin)) {   // "Kaynak seç" yalnız ayarı yapabilene
       const st = h.states[c.entity], a = (st && st.attributes) || {}, ok = st && st.state !== 'unavailable' && st.state !== 'unknown';
       const condition = !c.entity ? t(lang, 'weather_source') : !st || st.state === 'unavailable' ? t(lang, 'unavailable') : st.state === 'unknown' ? '—' :
         LP_WEATHER_IC[st.state] ? t(lang, 'weather_' + st.state) : lpValText(h, st, lang);
@@ -1228,7 +1229,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     const navBtns = tabs.map((x) => '<div class="navb' + (x.id === tab.id ? ' sel' : '') + '" data-nav="' + esc(x.id) + '"><div class="ni">' + lpIcon(x.icon || 'mdi:home-outline') + '</div><div class="nn">' + esc(x.name) + '</div>' + lpTabSensors(x) + '</div>').join('');
     const hc = this._header = lpHeaderCfg(), headerHtml = this._headerLast = this._headerHtml();
     const hiClass = hc.date || hc.weather ? ' hasinfo' : '';
-    const clock0 = '<div class="clock' + (hc.date || hc.weather ? ' hinfo' : '') + '"' + (!headerHtml ? ' hidden' : '') + '>' + headerHtml + '</div>';
+    const clock0 = '<div class="clock' + (hc.date || hc.weather ? ' hinfo' + (!phone && (lpNavCfg().h || 155) >= 130 ? ' hwr' : '') : '') + '"' + (!headerHtml ? ' hidden' : '') + '>' + headerHtml + '</div>';
     const bbc = lpBrightCfg();
     this._bbTab = tab;
     // telefon düzeninde (telefon, dikey tablet) saatte parlaklık: üstteki sayfa adı + saat satırı kaydırılır (v0.28.11)
@@ -1246,6 +1247,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     // kolonlarına göre yapılır; şerit o kolon oranlarıyla ayrı bir ızgarada çizilir (aynı aralıkla, böylece düğmeler aynı yerde kalır).
     // Kolonları farklı olan sekmede de (ör. 30/40/30 Enerji, tek sütunluk Kameralar) şerit kaymasın: hizalama her sekmede aynı
     // referans sekmeye göre yapılır (yeterli kolonu olan ilk sekme). Referans sekmenin kendisi normal ızgarada çizilir.
+    const nsm = !phone && nc.h && nc.h < 150 ? ' nsm' : '';
     let navCols = 0, navRef = null;
     if (!phone && nc.cols > 0) {
       const refUsed = (T) => { const w = lpWeights(T), u = []; w.forEach((x, i) => { if ((T.sections || []).some((s) => Math.min(Math.max(0, +s.col || 0), w.length - 1) === i && (s.entities || []).length)) u.push(w[i]); }); return u; };
@@ -1256,9 +1258,9 @@ class LemurHomeDashboardCard extends HTMLElement {
     }
     const navPos = (a, b) => (navRef ? 'grid-column:' + a + ' / ' + b + ';grid-row:1;' : 'grid-area:1 / ' + a + ' / 2 / ' + b + ';');
     const nav0 = navCols
-      ? '<div class="nav navl" style="' + navPos(1, navCols + 1) + nst + '">' + navBtns + (nc.fx_in ? navFx : '') + '</div>' +
+      ? '<div class="nav navl' + nsm + '" style="' + navPos(1, navCols + 1) + nst + '">' + navBtns + (nc.fx_in ? navFx : '') + '</div>' +
         '<div class="nav navr" style="' + navPos(navCols + 1, -1) + nst + '">' + (nc.fx_in ? '' : navFx) + clock + '</div>'
-      : '<div class="nav"' + (nst ? ' style="' + nst + '"' : '') + '>' + navBtns + navFx + clock + '</div>';
+      : '<div class="nav' + nsm + '"' + (nst ? ' style="' + nst + '"' : '') + '>' + navBtns + navFx + clock + '</div>';
     const nav = navRef ? '<div class="navg" style="grid-area:h;display:grid;grid-column-gap:12px;min-width:0;grid-template-columns:' + navRef.map((w) => 'minmax(0,' + w + 'fr)').join(' ') + '">' + nav0 + '</div>' : nav0;
     // telefon: odalar ya da kategoriler altta (uygulama gibi); üstte yalnız sayfanın adı ve saat
     const pcf = lpPhoneCfg(), pbOn = phone && pcf.nav !== 'top';
@@ -1835,7 +1837,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     let txt;
     if (na) txt = t(lang, 'unavailable');
     else if (lpBarCan(st) && (on || d === 'cover')) txt = v + '%';
-    else txt = TXT[lang][st.state] ? t(lang, st.state) : st.state;
+    else txt = TXT[lang][st.state] ? t(lang, st.state) : lpValText(this._hass, st, lang);   // kilit, alarm: HA'nın çevirisi ("locked" değil "Kilitli")
     lpTxt(pc, txt);
   }
 
@@ -2559,7 +2561,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       let txt;
       if (st.state === 'unavailable') txt = t(lang, 'unavailable');
       else if (st.state === 'playing') txt = a.media_title ? a.media_title + (a.media_artist ? ' · ' + a.media_artist : '') : t(lang, 'playing');
-      else txt = TXT[lang][st.state] ? t(lang, st.state) : st.state;
+      else txt = TXT[lang][st.state] ? t(lang, st.state) : lpValText(h, st, lang);
       el.className = 'row' + (st.state === 'playing' || st.state === 'on' ? ' on' : '');
       el.innerHTML = lpIcon(lpEntIcon(st)) + '<div class="rt"><div class="rn">' + esc(this._tx((el._item || {}).name) || a.friendly_name || id) + '</div><div class="rs">' + esc(txt) + '</div></div>';
     });

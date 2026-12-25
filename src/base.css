@@ -36,6 +36,9 @@
 .ntpresence.active { opacity: 1; animation: lhdprs 4.5s ease-in-out infinite alternate; }
 @keyframes lhdprs { from { opacity: 0.55; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ntpresence.active { animation: none; } }
+/* alçak oda düğmesi (yükseklik 150 px altı): rozetler küçük ve alt alta, simgenin sağında kalır */
+.nav.nsm > .navb > .ntstats { top: 6px; right: 6px; flex-direction: column; align-items: flex-end; font-size: 11px; line-height: 13px; }
+.nav.nsm .nts + .nts { margin-left: 0; }
 .phone .ntstats { top: 4px; right: 6px; font-size: 10px; line-height: 12px; }
 .phone .nts + .nts { display: none; }
 .clock { flex: 1 0 150px; margin-left: 8px; text-align: center; font-size: 32px; line-height: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -200,19 +203,24 @@
 .phone .box.spread > .fbd { display: flex; flex-wrap: wrap; justify-content: space-between; }
 .phone .box.spread > .fbd[hidden] { display: none; }
 .phone .box.spread > .fbd > .scene { flex: 0 0 calc(50% - 4px); height: 64px; min-height: 0; margin: 0 0 8px; border-radius: 18px; }
+/* gruptaki öbür öğeler tam satır: genişliği içeriğinden gelen Halo kartı ve karolar 0 px kalıyor, grup açılınca boş görünüyordu */
+.phone .box.spread > .fbd > :not(.scene) { flex: 0 0 100%; min-width: 0; max-width: 100%; box-sizing: border-box; margin: 0 0 8px; }
 
 .phone .bar { border-radius: 16px; }
 .phone .bar ha-state-icon, .phone .bar > ha-icon { width: 24px; height: 24px; --mdc-icon-size: 24px; margin: 0 10px 0 12px; }
 .phone .bar .nm { font-size: 14px; line-height: 18px; }
 .phone .bar .pc { font-size: 12px; line-height: 15px; }
 .phone .box.spread { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-content: flex-start; }
-.phone .box.spread > .title { flex: 0 0 100%; }
+.phone .box.spread > .title { flex: 0 0 100%; box-sizing: border-box; }   /* iç boşluk genişliğe eklenince sayfa yana 3 px kayıyordu */
 .phone .box.spread > * + * { margin-top: 0; }
 .phone .box.spread > .scene { flex: 0 0 calc(50% - 4px); height: 64px; min-height: 0; margin-bottom: 8px; border-radius: 18px; }
 .phone .scene .si { flex: 0 0 54px; }
 .phone .scene ha-icon { width: 28px; --mdc-icon-size: 28px; }
 .phone .scene span { font-size: 14px; }
 .phone .box.spread > .emb, .phone .box.spread > .row { flex: 0 0 100%; margin-bottom: 8px; box-sizing: border-box; }   /* satırın iç boşluğu kutudan taşmasın */
+/* gömülü kart kutunun genişliğini alır, içeriğininkini değil: HA'nın hava kartı uzun adla kutudan geniş ölçülüyor, sıcaklık ve saatlik tahmin
+   ekranın dışında kalıyordu; kart dar yerleşimine kendi ölçtüğü genişlikle geçer (#39) */
+.emb { min-width: 0; }
 .phone .box.spread > .eph { flex: 0 0 100%; }
 .phone .box.mix > .scene { flex: 0 0 64px; border-radius: 18px; }
 
@@ -306,6 +314,8 @@
 .sub::-webkit-scrollbar { display: none; }
 /* v0.9 görünümler. Satır: simge, ad, değer tek satırda; kutuya yan yana */
 .vrows { display: grid; grid-gap: 8px; flex: 0 0 auto; }
+.phone .box.spread > .vrows { max-width: 100%; }   /* uzun adlı satır ekrandan taşmasın, ad … ile kısalır */
+.phone .box.spread > .vrows, .phone .box.spread > .pets { flex: 0 0 100%; min-width: 0; margin-bottom: 8px; }   /* satırlar tam genişlik */
 .vrow { display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 14px; background: var(--lp-card); cursor: pointer; min-width: 0; box-sizing: border-box; color: var(--lp-text); transition: all 0.2s ease-out; }
 .vrow .lic { flex: 0 0 auto; width: var(--lp-icw, 22px); height: var(--lp-icw, 22px); margin-right: 10px; }
 .vrow .rn { flex: 1 1 auto; min-width: 0; font-size: var(--lp-fs, 15px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -501,6 +511,9 @@
 .clock.hinfo { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
 .clock.hinfo .hdate { max-width: 100%; margin-top: 2px; font-size: 16.8px; line-height: 22px; font-weight: 500; color: var(--lp-text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .clock.hinfo .hweather { display: flex; align-items: center; justify-content: center; max-width: 100%; margin-top: 4px; font-size: 15px; line-height: 24px; font-weight: 500; color: var(--lp-text2); }
+/* dar saat alanı: hava yazısı sığmazsa simge ve sıcaklığın altına iner, kesilmez */
+.clock.hinfo.hwr .hweather { flex-wrap: wrap; }
+.clock.hinfo.hwr .hweather > span:last-child { line-height: 20px; }
 .hweather > .lic { flex: 0 0 26px; width: 26px; height: 26px; margin-right: 6px; }
 .hweather > .htemp { margin-right: 7px; font-size: 18px; font-weight: 700; color: var(--lp-text); font-variant-numeric: tabular-nums; }
 .hweather > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -662,6 +675,7 @@
 /* v0.28 enerji kart görünümleri (enlooks.js): kart kutuyu doldurur; kutu küçülünce ikincil parçalar gizlenir */
 .box > .enc.enlook { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; container-type: size; }
 .phone .box > .enc.enlook { container-type: normal; flex: 0 0 auto; height: 280px; }
+.phone .box.spread > .enc.enlook { flex: 0 0 100%; min-width: 0; }   /* üstteki kural genişliği içeriğe bırakıyordu: kart daralıyor, bazı görünümler hiç görünmüyordu */
 .enlk { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative; }
 .enlk > * + * { margin-top: 10px; }
 @container (max-height: 215px) { .elh-s { display: none !important; } .enlk > * + * { margin-top: 7px; } }
@@ -860,6 +874,11 @@
 .phone .box > .enc.enlook.en-battery, .phone .box > .enc.enlook.en-tips { height: 180px; }
 .phone .box > .enc.enlook.en-meter, .phone .box > .enc.enlook.en-tariff, .phone .box > .enc.enlook.en-week, .phone .box > .enc.enlook.en-day { height: 230px; }
 .phone .box > .enc.enlook.en-top, .phone .box > .enc.enlook.en-cats { height: 300px; }
+/* katlanır grubun içindeyken de aynı yükseklikler (yoksa içerik 0 px'e iniyordu) */
+.phone .fbd > .enc.enlook { display: flex; flex-direction: column; height: 280px; }
+.phone .fbd > .enc.enlook.en-battery, .phone .fbd > .enc.enlook.en-tips { height: 180px; }
+.phone .fbd > .enc.enlook.en-meter, .phone .fbd > .enc.enlook.en-tariff, .phone .fbd > .enc.enlook.en-week, .phone .fbd > .enc.enlook.en-day { height: 230px; }
+.phone .fbd > .enc.enlook.en-top, .phone .fbd > .enc.enlook.en-cats { height: 300px; }
 
 /* enerji değeri karosu ışık karosuyla aynı: simge aynı boyda, ad ışık adı gibi, değer altında ikinci satır */
 .tile.val.entl .lic { width: var(--lp-icw, 40%); }
