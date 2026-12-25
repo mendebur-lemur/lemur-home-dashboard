@@ -1,6 +1,6 @@
 /* ---- Lemur Home Dashboard: yönetim paneli (sol menüdeki sayfa) ----
    Lemur ailesiyle aynı dil: Light Effect Card'ın kontrol paneliyle aynı renkler, köşeler, düğmeler. */
-:host { display: block; height: 100vh; height: 100dvh; font-family: var(--lemur-font, Archivo, var(--ha-font-family-body, system-ui), sans-serif); }
+:host { display: block; height: 100vh; height: 100dvh; font-family: var(--lemur-font, var(--ha-font-family-body, Roboto), system-ui, sans-serif); }
 * { box-sizing: border-box; }
 button, input, select { font-family: inherit; color: inherit; font-size: inherit; }
 button { cursor: pointer; }
@@ -332,12 +332,14 @@ label.btn { cursor: pointer; }
 .it .x[data-im]:hover { color: var(--tx, #fff); }
 .imdlg .seg { flex-wrap: wrap; } .imdlg .fld.nar2 { flex: 1 1 200px; }
 .clrf .seg { align-items: center; }
-.clrf input[type=color] { width: 40px; height: 28px; padding: 0; border: none; background: none; cursor: pointer; opacity: .45; }
+.clrf input[type=color] { width: 40px; height: 24px; margin-left: 4px; padding: 0; border: none; border-radius: 7px; overflow: hidden; background: none; cursor: pointer; opacity: .45; }
+.clrf input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.clrf input[type=color]::-webkit-color-swatch { border: 0; border-radius: 7px; }
 .clrf input[type=color].set { opacity: 1; }
 .zones { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .zones input[type=color] { width: 36px; height: 30px; padding: 0; border: none; background: none; cursor: pointer; }
 .zones .inp { width: 70px; height: 30px; }
-.hsw { width: 22px; height: 22px; min-width: 0; padding: 0 !important; border-radius: 50% !important; border: 2px solid transparent !important; margin: 0 2px; }
+.seg button.hsw, .hsw { width: 22px; height: 22px; flex: none; min-width: 0; padding: 0 !important; border-radius: 50% !important; border: 2px solid transparent !important; margin: 0 2px; }
 .hsw.on { border-color: #fff !important; }
 .scrows { display: flex; flex-direction: column; gap: 6px; }
 .scr { display: flex; gap: 8px; align-items: center; }
@@ -779,6 +781,10 @@ div.ensr:hover { background: var(--s1); }
 .vseg { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; width: 100%; flex: 1 1 100%; }
 .vseg button { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 7px 6px 6px; border: 1px solid var(--ln2); background: var(--s2); border-radius: 10px; color: var(--tx2); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; min-width: 0; }
 .vseg button:hover { color: var(--tx); border-color: var(--ln3); }
+/* karo çizimi: dört seçenek, adı uzun olabilir; Yenilikler'deki kısa yol */
+.lvset .vseg { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
+.lvgo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 4px; }
+.lvgo .btn { margin-left: auto; }
 .vseg button.on { border-color: var(--ac); background: var(--acs); color: var(--tx); }
 .vseg button > span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vseg svg.th { width: 64px; height: 40px; display: block; flex: none; }

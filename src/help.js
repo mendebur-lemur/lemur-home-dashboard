@@ -31,6 +31,17 @@ const LHD_HELP = {
       'Örnek: Bluetooth bağlantı sensörlerini "Satır" yap, ışık kutusunun altında ince satırlar olarak dursunlar.'],
     en: ['Look', 'How the item is drawn on the dashboard.', '**Tile**: a square next to the lights. **Button**: a wide button (like scenes) with the state under the name. **Row**: a thin single line with icon, name and value; three fit side by side. **Halo**: a numeric value as a Halo sensor card (advanced).',
       'Example: make the Bluetooth connection sensors "Row" so they sit as thin lines under the lights.'] },
+  live: {
+    tr: ['Karo çizimi', 'Karonun simgesi nasıl çizilsin.',
+      'Panodaki gibi: Ayarlar → Görünüm → Karo çizimi (ya da bölümde seçilen).',
+      'Sade: hareketsiz simge. Canlı simge: cihaz çalışırken simgesi hareket eder, ışık kendi renginde parlar. Sahne: karo, cihazın ışığıyla aydınlanan küçük bir gece sahnesi olur.',
+      'Sahne simgeden, oda karonun adından kendiliğinden bulunur; yanlışsa Sahne ve Oda listelerinden seç.',
+      'Oyun konsolu ve hoparlörde biçim cihazın modelinden bulunur (dik, kutu, elde taşınan; silindir, küçük yuvarlak, soundbar...). Medya oynatıcı, klima, petek ve süpürge için önce Görünüm: Karo seç. Çalan oynatıcıya dokunmak duraklatır; klima, petek ve süpürgede kendi kartı pencerede açılır.'],
+    en: ['Tile drawing', 'How the icon of the tile is drawn.',
+      'Same as dashboard: Settings → Look → Tile drawing (or the one chosen for the section).',
+      'Plain: an icon without motion. Live icon: the icon moves while the device runs and a light glows in its own colour. Scene: the tile becomes a small night scene lit by the device.',
+      'The scene is found from the icon and the room from the name of the tile; if they are wrong, pick them from the Scene and Room lists.',
+      'For game consoles and speakers the shape comes from the model of the device (upright, box, handheld; cylinder, small round, soundbar...). For a media player, air conditioner, radiator or vacuum first choose Look: Tile. A tap pauses a playing player; for climate and vacuum it opens their own card in a window.'] },
   size: {
     tr: ['Boyut', 'Karonun ızgarada kaç hücre kapladığı: 1×1 (normal), 2×1 (iki geniş), 1×2 (iki uzun), 2×2 ya da Satır boyu.', 'Geniş tek satırlık karoda simge ve yazı yan yana dizilir. Diğer karolar boşlukları kendiliğinden doldurur.',
       'Simge boyutu ve Yazı boyutu: Otomatik bugünkü ölçüdür; Küçük, Orta, Büyük.'],

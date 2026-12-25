@@ -974,6 +974,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       tabs = vis.length ? vis : allTabs;
     }
     const tab = allTabs.filter((x) => x.id === (this._config && this._config.tab))[0] || tabs[0];
+    this._tabName = tab ? tab.name || '' : '';
     if (!tab) { this.shadowRoot.innerHTML = ''; this._sig = null; return; }
     const season = lpSeason();
     // telefonda altta kategoriler: sayfa bütün sekmelerden kurulur (düzenleme önizlemesinde değil)
@@ -997,7 +998,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (e && lpEnIsVal(e.entity) && !(x && Array.isArray(x.extra))) vis.push(lpEnHaloExtra(e.entity, S).join(','));   // enerji Halo kartının yan değerleri (kullanılabilir olanlar)
     }));
     const canvas = lpSettings().canvas || {};
-    const sig = JSON.stringify([view, pc, this._cat ? [this._cat.cat, this._cat.room, this._cat.clim] : 0, season, lang, present, vis, tabs.map((x) => [x.id, x.name, x.icon, x.temperature_sensor, x.humidity_sensor, x.presence_sensor, x.bg ? x.bg.mode + (x.bg.color || '') : 0]), JSON.stringify(lpSettings().bg || 0), lpHas('lemur-hd-climate-card'), LEC.installed(h), lpLecNav(h), lpIsPhone(this._config) && this._config.edit ? lpPhoneKey(this, this._config) : lpIsPhone(this._config), !!this._config.edit, !!this._config.read_only, this._config.selected || '', !!LP_LECI.map, lpIconMode(), lpIconTint(), lpIconTintLight(), LP_MDIC.gen || 0, lpNavCfg(), lpClimStyle(), lpBrightCfg(), lpHeaderCfg(), lpEnBadge(), canvas.width || 0]);   // kanvas genişliği: karo sütun sayısı (tileGrid)
+    const sig = JSON.stringify([view, pc, lpLvScreen(), this._cat ? [this._cat.cat, this._cat.room, this._cat.clim] : 0, season, lang, present, vis, tabs.map((x) => [x.id, x.name, x.icon, x.temperature_sensor, x.humidity_sensor, x.presence_sensor, x.bg ? x.bg.mode + (x.bg.color || '') : 0]), JSON.stringify(lpSettings().bg || 0), lpHas('lemur-hd-climate-card'), LEC.installed(h), lpLecNav(h), lpIsPhone(this._config) && this._config.edit ? lpPhoneKey(this, this._config) : lpIsPhone(this._config), !!this._config.edit, !!this._config.read_only, this._config.selected || '', !!LP_LECI.map, lpIconMode(), lpIconTint(), lpIconTintLight(), lpLiveMode(), LP_MDIC.gen || 0, lpNavCfg(), lpClimStyle(), lpBrightCfg(), lpHeaderCfg(), lpEnBadge(), canvas.width || 0]);   // kanvas genişliği: karo sütun sayısı (tileGrid)
     if (lpEnBadge() && (this._enNoP || []).some((x) => lpEnTileP(h, x))) this._sig = null;   // rozetsiz bir karonun güç sensörü geldi
     let K = null;
     if (sig !== this._sig) { this._sig = sig; K = this._keep(view); this._build(view, tabs, lang, season); }
@@ -1039,11 +1040,11 @@ class LemurHomeDashboardCard extends HTMLElement {
     // düzenleme modunda koşulu şu an sağlanmayan öğe soluk görünür (normal panoda hiç çizilmez, yer kaplamaz)
     const hidA = (it) => (it._hid ? ' data-hid="1"' : '') + (it._oth ? ' data-oth="1"' : '');   // önizlemede başka sekmenin öğesi (soluk)
     // değer karosu (sensör, zamanlayıcı...): simge, değer, ad. Çubuk görünümünde yatay çubuk
-    const valTile = (it, bar, c) => {
+    const valTile = (it, bar, c, sc) => {
       vals.push(it);
       const ic = lpIsLecIcon(it.icon) ? lpIcon(it.icon) : '<span class="lic mdic"></span>';
-      if (bar) return '<div class="bar val" data-val="' + esc(it.entity) + '" data-vi="' + (vals.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'bar', c)) + hidA(it) + mark(it._i) + '>' + ic + '<div class="bt"><div class="nm"></div><div class="pc"></div></div></div>';
-      return '<div class="tile val' + (lpEnIsVal(it.entity) ? ' entl' : '') + (c && lpWide(it, c) ? ' wide" data-wide="1' : '') + '" data-val="' + esc(it.entity) + '" data-vi="' + (vals.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'val', c)) + hidA(it) + mark(it._i) + '>' + ic + '<div class="vl"></div><div class="nm"></div>' + (it.secondary ? '<div class="sl"></div>' : '') + '</div>';
+      if (bar) return '<div class="bar val" data-lv="' + lpLvOf(it, sc) + '" data-val="' + esc(it.entity) + '" data-vi="' + (vals.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'bar', c)) + hidA(it) + mark(it._i) + '>' + ic + '<div class="bt"><div class="nm"></div><div class="pc"></div></div></div>';
+      return '<div class="tile val' + (lpEnIsVal(it.entity) ? ' entl' : '') + (c && lpWide(it, c) ? ' wide" data-wide="1' : '') + '" data-lv="' + lpLvOf(it, sc) + '" data-fit="' + lpScnFit(it, c, lpLvOf(it, sc)) + '" data-val="' + esc(it.entity) + '" data-vi="' + (vals.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'val', c)) + hidA(it) + mark(it._i) + '>' + ic + '<div class="vl"></div><div class="nm"></div>' + (it.secondary ? '<div class="sl"></div>' : '') + '</div>';
     };
     const emb = (tag, cfg, id, i, it) => {
       if (!lpHas(tag)) { rows.push(id); return '<div class="row" data-row="' + esc(id) + '"' + mark(i) + '></div>'; }
@@ -1088,11 +1089,11 @@ class LemurHomeDashboardCard extends HTMLElement {
         const dense = items.some((x) => x.size) ? ';grid-auto-flow:row dense' : '';
         return '<div class="bars' + (fillB ? '' : ' fixed') + '" data-sec="' + esc(s.id) + '" style="grid-template-columns:repeat(' + bc + ',minmax(0,1fr))' + (fillB ? ';grid-template-rows:repeat(' + br + ',minmax(60px,1fr))' : '') + dense + (typeof s.gap === 'number' ? ';grid-gap:' + s.gap + 'px' : '') + '">' +
           items.map((it) => {
-            if (it._val) return valTile(it, true, bc);
+            if (it._val) return valTile(it, true, bc, s);
             if (it._act) return actEl(s, it, 'tile', bc);
             if (!it.entity) return '<div class="bar ph"' + lpStyleA(lpItemStyle(it, 'bar', bc)) + hidA(it) + mark(it._i) + '>' + lpIcon(it.icon || 'mdi:lightbulb') + '<div class="bt"><div class="nm">' + esc(it.name || '') + '</div></div></div>';
             tiles.push(it.entity); tileItems.push(it);
-            return '<div class="bar" data-light="' + esc(it.entity) + '" data-ti="' + (tileItems.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'bar', bc)) + hidA(it) + mark(it._i) + '><div class="bf"></div>' + (lpIsLecIcon(it.icon) ? lpIcon(it.icon) : '<span class="lic mdic"></span>') + '<div class="bt"><div class="nm"></div><div class="pc"></div></div></div>';
+            return '<div class="bar" data-lv="' + lpLvOf(it, s) + '" data-light="' + esc(it.entity) + '" data-ti="' + (tileItems.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'bar', bc)) + hidA(it) + mark(it._i) + '><div class="bf"></div>' + (lpIsLecIcon(it.icon) ? lpIcon(it.icon) : '<span class="lic mdic"></span>') + '<div class="bt"><div class="nm"></div><div class="pc"></div></div></div>';
           }).join('') + '</div>';
       }
       // 4 ve daha çok satırda satırlar kutuyu doldurur; daha azında karolar kare kalır, altı boş kalır.
@@ -1104,11 +1105,11 @@ class LemurHomeDashboardCard extends HTMLElement {
       const open = fill ? '<div class="grid" data-sec="' + esc(s.id) + '" style="' + gs2 + '">'
         : '<div class="gsq" data-sec="' + esc(s.id) + '" style="padding-bottom:calc((100% - ' + (G * (c - 1)) + 'px) / ' + c + ' * ' + r + ' + ' + (G * (r - 1)) + 'px)"><div class="grid" style="' + gs2 + '">';
       return open + items.map((it) => {
-        if (it._val) return valTile(it, false, c);
+        if (it._val) return valTile(it, false, c, s);
         if (it._act) return actEl(s, it, 'tile', c);
         if (!it.entity) return '<div class="tile ph"' + lpStyleA(lpItemStyle(it, 'tile', c)) + hidA(it) + mark(it._i) + '>' + lpIcon(it.icon || 'mdi:lightbulb') + '<div class="nm">' + esc(it.name || '') + '</div></div>';
         tiles.push(it.entity); tileItems.push(it);
-        return '<div class="tile' + (lpWide(it, c) ? ' wide" data-wide="1' : '') + '" data-light="' + esc(it.entity) + '" data-ti="' + (tileItems.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'tile', c)) + hidA(it) + mark(it._i) + '>' + (lpIsLecIcon(it.icon) ? lpIcon(it.icon) : '<span class="lic mdic"></span>') + '<div class="nm"></div>' + (it.secondary ? '<div class="sl"></div>' : '') + '</div>';
+        return '<div class="tile' + (lpWide(it, c) ? ' wide" data-wide="1' : '') + '" data-lv="' + lpLvOf(it, s) + '" data-fit="' + lpScnFit(it, c, lpLvOf(it, s)) + '" data-light="' + esc(it.entity) + '" data-ti="' + (tileItems.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'tile', c)) + hidA(it) + mark(it._i) + '>' + (lpIsLecIcon(it.icon) ? lpIcon(it.icon) : '<span class="lic mdic"></span>') + '<div class="nm"></div>' + (it.secondary ? '<div class="sl"></div>' : '') + '</div>';
       }).join('') + (fill ? '</div>' : '</div></div>');
     };
     const sceneBtn = (s, it, i) => {
@@ -1377,9 +1378,9 @@ class LemurHomeDashboardCard extends HTMLElement {
     this._cams = []; R.querySelectorAll('[data-cam]').forEach((el) => { el._item = cams[+el.getAttribute('data-cmi')]; el._at = 0; this._cams.push(el); });
     clearInterval(this._camT); this._camT = this._cams.length ? setInterval(() => this._camTick(), 1000) : null;
     this._ents = []; R.querySelectorAll('[data-ent]').forEach((el) => { el._item = ents[+el.getAttribute('data-ei')]; this._ents.push(el); });
-    this._vals = []; R.querySelectorAll('[data-val]').forEach((el) => { el._item = vals[+el.getAttribute('data-vi')]; el._bar = el.classList.contains('bar'); el._wide = el.hasAttribute('data-wide'); this._vals.push(el); });
+    this._vals = []; R.querySelectorAll('[data-val]').forEach((el) => { el._item = vals[+el.getAttribute('data-vi')]; el._bar = el.classList.contains('bar'); el._wide = el.hasAttribute('data-wide'); el._fit = el.getAttribute('data-fit'); el._lvm = el.getAttribute('data-lv') || ''; this._vals.push(el); });
     this._postSoon();
-    this._tiles = []; R.querySelectorAll('[data-light]').forEach((el) => { el._item = tileItems[+el.getAttribute('data-ti')]; el._bar = el.classList.contains('bar'); el._wide = el.hasAttribute('data-wide'); this._tiles.push(el); });
+    this._tiles = []; R.querySelectorAll('[data-light]').forEach((el) => { el._item = tileItems[+el.getAttribute('data-ti')]; el._bar = el.classList.contains('bar'); el._wide = el.hasAttribute('data-wide'); el._fit = el.getAttribute('data-fit'); el._lvm = el.getAttribute('data-lv') || ''; this._tiles.push(el); });
     // ışık / priz karosunda watt rozeti (Enerji sayfası → Görünüm): karonun güç sensörü izlenir
     this._badges = [];
     if (lpEnBadge()) this._tiles.forEach((el) => { const p = lpEnTileP(h, el.getAttribute('data-light')); if (p) { el._pw = p; this._badges.push(el); } });
@@ -1431,12 +1432,13 @@ class LemurHomeDashboardCard extends HTMLElement {
       const hold = () => {
         const mode = this._previewProfile(lpHoldMode), h = this._hass, d = id.split('.')[0];
         if (mode !== 'ha' && d === 'cover') { this._covOpen(h, id, b._item); return; }   // perde: bizim perde penceremiz
+        if (mode !== 'ha' && this._ownCard(id, b._item)) return;
         if (mode === 'lec' && !this._config.demo && LEC.installed(h) && LEC.open(h, LEC.roomOf(id) || tab.area)) return;
         if (mode !== 'ha' && (d === 'light' || d === 'switch' || d === 'input_boolean')) { this._popOpen(h, id, b._item, LEC.roomOf(id) || tab.area); return; }
         more(id);
       };
       const it = b._item || {};
-      const tap0 = () => { if (!it.tap || it.tap === 'toggle') b._settle = null; this._act(it.tap, id, 'toggle'); };   // kaydırılan değer tutulurken kapatılan ışık yanık görünmesin
+      const tap0 = () => { if ((!it.tap || it.tap === 'toggle') && this._ownCard(id, it)) return; if (!it.tap && id.indexOf('media_player.') === 0 && ['playing', 'paused', 'buffering'].indexOf((this._hass.states[id] || {}).state) >= 0) return this._hass.callService('media_player', 'media_play_pause', { entity_id: id }); if (!it.tap || it.tap === 'toggle') b._settle = null; this._act(it.tap, id, 'toggle'); };   // kaydırılan değer tutulurken kapatılan ışık yanık görünmesin
       const tap = () => this._confirm(it, tap0);
       const hold2 = it.hold ? () => this._act(it.hold, id, undefined, true) : hold;   // öğede tap/hold verildiyse o
       if (!b._bar) { lpPress(b, tap, hold2); return; }
@@ -1848,6 +1850,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     el.style.setProperty('--p', (na ? 0 : v) + '%');
     if (on && !na && !fx && d === 'light' && rgb) el.style.setProperty('--tile-rgb', rgb); else el.style.removeProperty('--tile-rgb');
     const ic = this._icSwap(el, st, it, 1), nm = el.querySelector('.nm'), pc = el.querySelector('.pc');
+    this._live(el, st);
     lpTxt(nm, this._tx(it.name) || a.friendly_name || st.entity_id);
     let txt;
     if (na) txt = t(lang, 'unavailable');
@@ -1875,14 +1878,46 @@ class LemurHomeDashboardCard extends HTMLElement {
     const flat = !!own && lpIconFlat(own);
     const k = flat ? null : lpMdicKey(lpEntIcon(st, own)) || lpMdicKey(lpStateIconName(st)) || LP_MDIC_FALLBACK;
     // renk verilmiş öğede simge tek renk (currentColor) çizilir, rengi CSS'ten (--ic)
-    const key = flat ? 'ha:' + own : (mono ? k + '#m' : k), same = old.getAttribute('data-n') === key;
+    const lv = !flat && el.classList && (el.classList.contains('tile') || el.classList.contains('bar')) ? el._lvm || '' : '';   // canlı simge yalnız karo ve çubukta (lpLvOf)
+    el._lvk = lv ? k : '';
+    const key = flat ? 'ha:' + own : (mono ? k + '#m' : k) + (lv ? '#l' : ''), same = old.getAttribute('data-n') === key;
     const svg = flat || same ? '' : (mono ? lpMono(k) : lpMdicGet(k));
     if (pre) { const missed = !!LP_MDIC.miss; LP_MDIC.miss = m0 || missed; if (missed) return old; }
     if (same) return old;
     old.setAttribute('data-n', key);
     if (flat) { old.className = 'lic haic'; old.innerHTML = '<ha-icon icon="' + esc(own) + '"></ha-icon>'; }
-    else { old.className = 'lic mdic'; old.innerHTML = svg; }
+    else {
+      const lh = lv && svg ? lpLiveIcon(k, svg, st ? st.entity_id.split('.')[0] : '') : '';
+      old.className = 'lic mdic' + (lh ? ' lvi' : ''); old.innerHTML = lh || svg;
+    }
     return old;
+  }
+  // canlı simge ve sahne (live.js, scenes.js): karo çizildikten hemen sonra, aynı karede (sınıf yeniden yazılsa da hareket baştan başlamaz)
+  _live(el, st) {
+    const k = el._lvk;
+    if (!k) { if (el._scn) lpScnPaint(el, st, '', null, '', []); el.classList.remove('lvr'); return; }
+    const d = st.entity_id.split('.')[0]; let w = null;
+    if (d === 'switch' || d === 'input_boolean') { if (el._lvp === undefined || !el._lvp) el._lvp = lpEnTileP(this._hass, st.entity_id) || null; w = el._lvp ? lpEnWSum(this._hass.states, el._lvp) : null; }
+    lpLivePaint(el, st, k, w); el._lvw = lpLiveRun(st, k, w);
+    const fit = el._bar ? '' : el._fit || '';
+    if (fit && !this._config.demo && !this._config.admin_preview) lpLvProbe(() => { this._sig = null; if (this._hass) this._render(); });
+    lpScnPaint(el, st, k, w, fit, fit ? this._scnNames(el, st) : []);
+  }
+  // karo olarak duran klima, petek ve süpürge: dokununca kapanmaz, kendi kartımız pencerede açılır (HA penceresi değil)
+  _ownCard(id, it) {
+    const d = id.split('.')[0]; if (d !== 'climate' && d !== 'vacuum') return false;
+    if (!this._hass.states[id]) return true;
+    const c = Object.assign({}, it, { type: 'custom:lemur-hd-' + d + '-card', entity: id });
+    ['look', 'live', 'scene', 'room', 'body', 'size', 'tap', 'hold', 'color', 'color_on', 'bg', 'visible'].forEach((x) => { delete c[x]; });
+    LemurCardPopup.open(this._hass, { title: (it && it.name) || (this._hass.states[id].attributes || {}).friendly_name || id, card: c }, this._lang);
+    return true;
+  }
+  // sahnedeki odayı bulmak için: öğenin adı, HA'daki adı, alanının adı, sekmenin adı
+  _scnNames(el, st) {
+    const h = this._hass, e = (h.entities || {})[st.entity_id] || {}, dv = e.device_id && h.devices ? h.devices[e.device_id] : null, ar = (h.areas || {})[e.area_id || (dv && dv.area_id)];
+    const L = [(el._item || {}).name, st.attributes.friendly_name, ar && ar.name, this._tabName];
+    if (dv) L.dev = [dv.manufacturer, dv.model, dv.name_by_user || dv.name];   // biçim ipucu (konsol, hoparlör)
+    return L;
   }
   // öğenin renkleri: simge rengi (color), açıkken renk (color_on), eşiğe göre renk (zones), arka plan tonu (bg). Simge tek renge geçerse true
   _colorize(el, it, st, on) {
@@ -2121,6 +2156,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     const mono = this._colorize(el, it, st, on);
     const own = (on ? it.icon_on : (two ? it.icon_off : null)) || it.icon;
     this._icSwap(el, st, it, 0, own, mono);
+    this._live(el, st);
     const nm = el.querySelector('.nm'), vl = el.querySelector(el._bar ? '.pc' : '.vl');
     const nmT = this._tx(it.name) || (a.lhd_cycle === true && a.device_name) || a.friendly_name || st.entity_id, vlT = lpValText(this._hass, st, this._lang);
     // swap: ad üstte büyük, değer altta
@@ -2556,7 +2592,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       const fb = lpFbAt(id);
       if (el._fb !== fb) { el._fb = fb; delete this._last[id]; el.title = fb ? t(lang, 'fb', { t: new Date(fb).toLocaleTimeString(lang === 'tr' ? 'tr-TR' : 'en-GB', { hour: '2-digit', minute: '2-digit' }) }) : ''; }
       if (!st || this._last[id] === st) return;
-      const a = st.attributes, it = el._item || {}, on = LP_ON.indexOf(st.state) >= 0;
+      const a = st.attributes, it = el._item || {}, on = LP_ON.indexOf(st.state) >= 0 || lpLvOn(st);
       // efekt: ışığın kendi efekti; yoksa LEC'in o odada oynattığı efekt (yanan ışıklarda)
       const fx = lpFx(st) || (st.state === 'on' ? lpFxByName(LEC.playing[LEC.roomOf(id)]) : null);
       if (el._bar) { if (!el._drag) this._paintBar(el, st, null, fx); return; }
@@ -2565,10 +2601,13 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (rgb) el.style.setProperty('--tile-rgb', rgb); else el.style.removeProperty('--tile-rgb');
       const mono = this._colorize(el, it, st, on);
       this._icSwap(el, st, it, 0, undefined, mono);
+      this._live(el, st);
       lpTxt(el.querySelector('.nm'), this._tx(it.name) || a.friendly_name || id);
       if (st.state === 'unavailable') el.setAttribute('data-na', t(lang, 'unavailable')); else if (el.hasAttribute('data-na')) el.removeAttribute('data-na');
       lpTxt(el.querySelector('.sl'), this._sec2(it, st) || '');
     });
+    // prizi ölçülen cihaz: durumu "açık" kalırken gücü değişirse (makine başladı, bitti) hareket de değişir
+    (this._tiles || []).forEach((el) => { if (el._lvm && el._lvp) { const st = lpEff(S, el.getAttribute('data-light')); if (st && el._lvk && lpLiveRun(st, el._lvk, lpEnWSum(S, el._lvp)) !== el._lvw) this._live(el, st); } });
     (this._rows || []).forEach((el) => {
       const id = el.getAttribute('data-row'), st = S[id];
       if (!st || this._last[id] === st) return;

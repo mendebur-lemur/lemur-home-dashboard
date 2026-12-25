@@ -37,7 +37,7 @@ function paint(id, state, lang, h) {
   const ctx = { TXT: { tr: D, en: { off: 'Off', open: 'Open', unavailable: 'Unavailable' } }, t: (l, k) => ctx.TXT[l][k], LP_ON: ['on', 'open'], LP_BAR_COLOR: '#fff', lpBarVal: () => 0, lpBarCan: () => false, lpFx: () => null, lpDur: String, lpTxt: (el, x) => { el.textContent = x; } };
   vm.createContext(ctx);
   vm.runInContext(v[0] + 'class X {' + m[0] + '}; this.X = X;', ctx);
-  const x = new ctx.X(); x._lang = lang; x._hass = h; x._icSwap = () => null; x._tx = (s) => s || '';
+  const x = new ctx.X(); x._lang = lang; x._hass = h; x._icSwap = () => null; x._live = () => {}; x._tx = (s) => s || '';
   x._paintBar({ style: { setProperty() {}, removeProperty() {} }, querySelector: (q) => n[q.slice(1)] }, { entity_id: id, state: state, attributes: { friendly_name: 'X' } }, undefined, null);
   return n.pc.textContent;
 }

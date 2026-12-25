@@ -48,10 +48,10 @@ function lhdKind(it) {
   if (!it.entity) return Object.prototype.hasOwnProperty.call(it, 'action') ? 'scene' : 'ph';
   const d = it.entity.split('.')[0];
   if (d === 'script' || d === 'scene' || d === 'automation' || d === 'button' || d === 'input_button') return 'scene';
-  if (d === 'climate') return 'climate';
-  if (d === 'vacuum') return 'vacuum';
+  if (d === 'climate') return it.look === 'tile' ? 'tile' : 'climate';   // karo istenirse sahnesiyle; dokununca kendi kartımız pencerede açılır
+  if (d === 'vacuum') return it.look === 'tile' ? 'tile' : 'vacuum';
   if (d === 'camera') return 'camera';
-  if (d === 'media_player') return 'media';
+  if (d === 'media_player') return it.look === 'tile' ? 'tile' : 'media';   // oynatıcı istenirse karo (konsol, hoparlör sahneleri)
   if (LHD_VALUE_DOMAINS.indexOf(d) >= 0) return 'value';
   return 'tile';
 }
