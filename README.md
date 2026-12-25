@@ -1,63 +1,141 @@
-# Lemur Home Dashboard
+<div align="center">
 
-Türkçe · **[English](README.en.md)**
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/hero.webp" alt="Lemur Home Dashboard" width="100%">
 
-Home Assistant için hazır, tam ekran ev panosu. Entegrasyonu ekle; odaların, ışıkların, senaryoların, iklim, perde, medya ve kamera kontrollerinin, enerji takibinin olduğu pano evindeki cihazlardan kendiliğinden kurulsun. Duvar tabletleri ve kiosk ekranları için tasarlandı, telefonda da çalışır.
+<br>
 
-![Lemur Home Dashboard kullanımda](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/demo.webp)
+<a href="https://github.com/mendebur-lemur/lemur-home-dashboard/releases/latest"><img src="https://img.shields.io/github/v/release/mendebur-lemur/lemur-home-dashboard?style=flat-square&label=s%C3%BCr%C3%BCm&color=F2A93B&labelColor=1b2029" height="22"></a> <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=mendebur-lemur&repository=lemur-home-dashboard&category=integration"><img src="https://img.shields.io/badge/HACS-Marketplace-41BDF5?style=flat-square&labelColor=1b2029" height="22"></a> <img src="https://img.shields.io/badge/Home%20Assistant-2024.8%2B-18BCF2?style=flat-square&labelColor=1b2029" height="22"> <a href="https://github.com/mendebur-lemur/lemur-home-dashboard/stargazers"><img src="https://img.shields.io/github/stars/mendebur-lemur/lemur-home-dashboard?style=flat-square&label=y%C4%B1ld%C4%B1z&color=8A5CF6&labelColor=1b2029" height="22"></a>
 
-*Görüntüdeki [canlı karolar](#canlı-karolar) v0.38 ile geliyor, şu an beta sürümünde.*
+Türkçe · <b><a href="README.en.md">English</a></b>
 
-**Hızlı kurulum:** [Marketplace'te aç](https://my.home-assistant.io/redirect/hacs_repository/?owner=mendebur-lemur&repository=lemur-home-dashboard&category=integration) (Home Assistant 2026.11 öncesinde HACS'ta açılır) → İndir → Home Assistant'ı yeniden başlat → [entegrasyonu ekle](https://my.home-assistant.io/redirect/config_flow_start/?domain=lemur_home_dashboard) → sayfayı yenile; pano kenar çubuğunda hazır. Adım adım anlatım [aşağıda](#kurulum).
+<b><a href="#kurulum">Kurulum</a> · <a href="#canlı-karolar">Canlı karolar</a> · <a href="#kontrol-kartları">Kontrol kartları</a> · <a href="#enerji">Enerji</a> · <a href="#pano-profilleri">Profiller</a> · <a href="#telefon">Telefon</a> · <a href="docs/REHBER.md">Görselli rehber</a></b>
 
-- **Kendiliğinden kurulan pano.** Entegrasyonu eklerken pano da oluşturulur; hiçbir yapılandırma yazmazsın. Odalar Home Assistant alanlarından, ışıklar, senaryolar, klimalar, petekler, süpürge ve medya cihazları o alanlardan bulunur.
-- **Başka eklenti gerekmez.** Marketplace'ten (ya da HACS'tan) tek seferde kurulur; mushroom, card-mod, bubble-card ya da başka bir kart veya tema istemez. Lemur Halo kartları (iklim, süpürge, sensör, hava, enerji, güvenlik, oda, ışık) pakete gömülü gelir.
-- **Her şey yönetim panelinden.** Sol menüdeki **Lemur Home Dashboard** sayfasında sekmeleri, bölümleri, kolon genişliklerini ve hangi cihazın nerede duracağını düzenlersin; canlı önizleme gösterir, değişiklik evdeki bütün tabletlere aynı anda gelir. Her adım geri alınabilir. **Basit** modda yalnız temel ayarlar görünür, **Gelişmiş** modda boyutlar, renkler, koşullar ve kartlar açılır; karmaşık ayarların yanında **?** yardımı var.
-- **Canlı karolar.** Kapalı cihaz karoda sade çizimiyle durur; yanınca ya da çalışınca çizim canlanır, ışığı kendi renginde düşer, etrafı belirir. Işıklar, beyaz eşya, mutfak, iklim, medya, bahçe ve güvenlik için 109 sahne var. Ayrıntısı [aşağıda](#canlı-karolar).
-- **Simge seçici.** Sekme, ışık ve düğme simgelerini listeden seçersin: önce o şeye uygun öneriler, aramada Home Assistant'ın bütün simgeleri. Türkçe de arayabilirsin (lamba, kanepe, tavan...).
-- **Kendi simge seti.** Panodaki bütün simgeler pakete gömülü 1751 renkli simgeden çizilir; sette olmayan bir `mdi:` adı yazarsan Home Assistant'ın düz simgesi çizilir. Varsayılan **Otomatik** stilde kapalı cihazlar gri, açıklar renkli görünür; istersen hepsi renkli ya da hepsi gri olabilir.
-- **Kaydırmalı ışık çubukları.** İstersen ışık bölümü kare karolar yerine yatay çubuklarla görünür: dokununca ışık açılır/kapanır, sağa-sola kaydırınca parlaklık değişir, çubuk parlaklık kadar ışığın renginde dolar. Sadece telefonda çubuk, tablette karo da seçilebilir.
-- **Işık penceresi.** Işık karosuna basılı tutunca büyük parlaklık çubuğu, beyaz tonlar, renk çemberi, hazır renkler, efektler ve (varsa) segmentlerle ışık penceresi açılır. İstersen ayarlardan Home Assistant'ın kendi penceresine geçersin.
-- **Anında tepki.** Işığa, prize ya da fana dokununca karo cihazın cevabını beklemeden değişir; açarken ışığın son renginde yanar. Cihaz başka bir şey bildirirse gerçek durum gösterilir.
-- **Besleme kartı.** Kedi, köpek, balık... için besleme hatırlatıcısı: zamanında yeşil, gecikince kırmızı; dokun "Besledim", gecikince telefona bildirim, istersen otomatik yemlik.
-- **Perde penceresi.** Perde karosuna basılı tutunca perdenin gerçek konumunu gösteren pencere çizimi, altında Aç, Durdur, Kapat. Altı tasarım (ortadan açılan, tek taraflı, panjur, stor, jaluzi, dikey stor); çizimi sürükleyerek konum ince ayarlanır, jaluzide kanat açısı da.
-- **Enerji takibi, başka eklentisiz.** Hazır Enerji sekmesi: evin anlık gücü, kategoriler, şu an en çok çekenler, günlük tüketim, son 24 saat; güneşli evde enerji akışı ve batarya. Güç ölçen cihazlar tek dokunuşla eklenir, ölçmeyenler için sanal ölçüm kurulur (ışık parlaklıkla, TV duruma göre, buzdolabı etiketteki yıllık kWh ile). Kademeli tarife, yıllık sınır ve faturalarla gerçek birim fiyat. Bildirim yok: "Klima 3 saattir açık" gibi ipuçları Halo'nun altında sessizce döner. Başka bir eklentideki tanımlar tek seferde aktarılır; ölçmeyen akıllı cihazlar bir kez prize takılarak öğretilir, ışık ölçümleri ortak havuzda paylaşılır.
-- **Kameralar.** Kameralar anlık görüntü karosu olarak görünür ve birkaç saniyede bir yenilenir; dokununca canlı görüntü açılır. Kamera kapalıysa ya da görüntü vermiyorsa karoda yazar.
-- **Kart seçici.** Halo kartları, Home Assistant kartları ve kurulu özel kartlar listeden seçilir; kartın kendi görsel düzenleyicisi ve canlı önizlemeyle eklenir.
-- **Yedek kontrol ve duvar anahtarları (Gelişmiş).** İki entegrasyonda görünen lambaya (ör. Govee LAN ve Matter) yedek seçilir: komut hızlı yoldan gider, lamba cevap vermezse yedekten tekrar gönderilir. Yalnız sinyal veren duvar rölesi bir lambaya bağlanır; internet ya da Wi-Fi gidip gelse de anahtar çalışır.
-- **İkinci satır ve şablon.** Karonun altına durum, son değişim ya da öznitelik; ad ve ikinci satırda Home Assistant şablonu. İstersen düğme çalışmadan önce onay sorar.
-- **Her ekrana uyar.** Pano ekranın boyutuna göre ölçeklenir; 16:10, 4:3 ve geniş ekranlarda aynı oranla görünür, eski tabletlerde (iOS 12) de akıcı çalışır. Telefonda, yatay tutulan telefonda ve dikey tutulan tablette kendi düzenine geçer.
-- **Otomatik kur.** Yönetim panelindeki … menüsünden açılır. Solda dolu bir hayali evin canlı önizlemesi var: evinde henüz birkaç cihaz olsa da panonun nereye varabileceğini görürsün. Sağda büyük seçenekler: hangi odalar sekme olsun, hangi cihazlar dahil olsun, tablet ve telefon için ayrı ayrı görünüm, arka plan ve ışık efektleri. Önizleme her seçimde değişir; Uygula panoyu kendi evinden kurar, beğenmezsen geri alırsın.
-- **Stil seç.** Üst çubukta, Ayarlar'ın yanında (Ayarlar'daki kart da buraya götürür). Görünüm ayarlarının hepsi burada: arka plan (Koyu, Siyah, Renk, Resim, efekt renkleri), ışık ve iklim görünümü, telefon düzeni, Efektler düğmesi. Otomatik kurla aynı pencere, sekmelerine dokunmaz. Önizlemede ışık penceresini de açıp görebilirsin. Önizlemede kendi panonu ya da örnek evi görürsün; beğenirsen Uygula.
-- **Telefonda kendi düzeni.** Oda düğmeleri yana kayar, bölümler alt alta dizilir, düğmeler başparmak boyunda olur. İstersen odalar ya da kategoriler (Işıklar, İklim, Senaryolar) ekranın altına iner, ışıklar tek sıra olur, ışık penceresi alttan açılır.
-- **Mevsime göre iklim.** Yazın klimalar, kışın petekler gösterilir; otomatik ya da elle.
-- **Işık efektleri (isteğe bağlı).** [Lemur Light Effect Card](https://github.com/mendebur-lemur/lemur-light-effect-card) kuruluysa üst şeride Efektler düğmesi gelir, oynayan efekt karolarda görünür.
-- Türkçe ve İngilizce arayüz.
+</div>
 
+<br>
 
-**Görselli rehber:** panonun yapabildiği her şey adım adım [docs/REHBER.md](docs/REHBER.md)'de. Aynı rehber yönetim panelinde **⋯ → Rehber**'de de var.
+Entegrasyonu ekle, pano evindeki cihazlardan kendiliğinden kurulsun: odalar, ışıklar, senaryolar, iklim, perdeler, medya, kameralar ve enerji. Duvar tabletleri için tasarlandı, telefonda kendi düzenine geçer.
 
-## İçindekiler
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/demo.webp" alt="Pano kullanımda" width="100%">
 
-- [Kurulum](#kurulum)
-  - [1. Panoyu indir](#1-panoyu-indir)
-  - [2. Entegrasyonu ekle](#2-entegrasyonu-ekle)
-  - [3. Panoyu oluştur](#3-panoyu-oluştur)
-  - [4. Yönetim panelinde düzenle](#4-yönetim-panelinde-düzenle)
-- [Pano](#pano)
-- [Canlı karolar](#canlı-karolar)
-- [Yönetim paneli](#yönetim-paneli)
-  - [Ayarlar](#ayarlar)
-- [Işık penceresi](#işık-penceresi)
-- [Perde penceresi](#perde-penceresi)
-- [Enerji](#enerji)
-- [Telefon](#telefon)
-- [Işık efektleri (isteğe bağlı)](#işık-efektleri-isteğe-bağlı)
-- [Güncelleme](#güncelleme)
-- [Sorun giderme](#sorun-giderme)
-- [Ekran görüntüleri](#ekran-görüntüleri)
-- [Lemur ailesi](#lemur-ailesi)
-- [Geliştirme](#geliştirme)
+<table>
+<tr>
+<td width="25%" valign="top"><b>Kendiliğinden kurulur</b><br>Kod yazmazsın. Odalar Home Assistant alanlarından gelir.</td>
+<td width="25%" valign="top"><b>Eklenti istemez</b><br>Kartlar, simgeler ve çizimler pakette. Başka kart ya da tema gerekmez.</td>
+<td width="25%" valign="top"><b>Panelden düzenlenir</b><br>Canlı önizlemeyle. Değişiklik bütün ekranlara aynı anda gelir.</td>
+<td width="25%" valign="top"><b>Eski tablette de çalışır</b><br>iOS 12 ve sonrası. Zayıf ekranda çizimler kendiliğinden hafifler.</td>
+</tr>
+</table>
+
+<div align="center">
+
+**Üç adımda kur**
+
+<a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=mendebur-lemur&repository=lemur-home-dashboard&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Marketplace ya da HACS’ta aç"></a> &nbsp; <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=lemur_home_dashboard"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Entegrasyonu ekle"></a>
+
+<b>1.</b> İlk düğmeyle indir, Home Assistant’ı yeniden başlat<br><b>2.</b> İkinci düğmeyle entegrasyonu ekle<br><b>3.</b> Sayfayı yenile, pano sol menüde
+
+Adım adım anlatım <a href="#kurulum">Kurulum</a> bölümünde.
+
+</div>
+
+## Canlı karolar
+
+Cihaz kapalıyken karoda sade çizimiyle durur. Yanınca ya da çalışınca canlanır, ışığı kendi renginde düşer. Işık, beyaz eşya, mutfak, iklim, medya, bahçe ve güvenlik için 230’dan fazla çizim var.
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/live-tiles.webp" alt="Canlı karolar: beyaz eşya, mutfak, iklim, medya, bahçe ve güvenlik" width="100%">
+
+Görünümü sen seçersin (**Stil seç → Karo çizimi**). Varsayılan **Sade**’dir:
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/styles.webp" alt="Sade, Canlanan karo ve Tam karo" width="100%">
+
+- **Sade:** hareketsiz simge.
+- **Canlı simge:** cihaz çalışırken simgesi hareket eder.
+- **Büyük karoda sahne / Her karoda sahne:** karo, cihazın ışığıyla aydınlanan küçük bir sahne olur. **Canlanan karo** kapalıyken yalnız cihazı, **Tam karo** bütün odayı gösterir.
+
+Doğru çizim simgeden, addan ya da modelden (ör. Philips Hue, Govee) bulunur; öğe ayarından değiştirirsin. Tek bölüm ya da tek karo için ayrıca seçilebilir.
+
+## Kontrol kartları
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/cards.webp" alt="Canlı kontrol kartları: iklim, süpürge, makine takibi, değerler ve medya" width="100%">
+
+Klima, petek, kombi, süpürge, medya, makine takibi ve değerler aynı boyda, solda cihazın çizimiyle durur. Değer kartının rengi anlamını söyler: **Konforlu** yeşil, **Havalandır** sarı, **Zayıf** kırmızı. Çamaşır ya da bulaşık bitince kart yeşil yanar, boşaltınca ✓’ya basarsın.
+
+Kartların **Canlı**, **Halo** ve **Sade** görünümü var (**Stil seç → İklim, süpürge ve değer kartları**).
+
+## Senaryo ve oda düğmeleri
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/buttons.webp" alt="Canlanan senaryo düğmeleri" width="100%">
+
+- **Senaryo düğmeleri:** basınca canlanıp söner ya da son senaryo, başkası çalışana kadar canlı kalır.
+- **Oda düğmeleri:** seçilen oda ya da ışığı yanan odalar canlanır. Hiç kapatmadığın bir ışık (ör. TV eşitleme kutusu) sayılmaz yapılabilir.
+
+## Perdeler
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/covers.webp" alt="Perde çizimleri: stor, zebra, jaluzi, plise, katlamalı, dikey stor, panel, panjur" width="100%">
+
+Stor, zebra, jaluzi, plise, katlamalı, dikey stor, panel, panjur, tente ve kumaş perde, hepsi gerçek konumunda çizilir. Basılı tutunca [perde penceresi](#perde-penceresi) açılır; perdeyi parmağınla sürüklersin.
+
+## Enerji
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/energy.webp" alt="Canlı enerji kartları" width="100%">
+
+Evin anlık gücü, kategoriler, en çok çekenler, günlük tüketim ve son 24 saat hazır bir sekmede gelir. Güneş ve batarya varsa enerji akışı da çizilir. Başka eklenti gerekmez.
+
+- Güç ölçen cihazlar tek dokunuşla eklenir, ölçmeyenler için tahmin ya da öğretme var.
+- Kademeli ve üç zamanlı tarife, yıllık sınır ve faturalar hesaba katılır.
+- **Standart** ve **Canlı** görünüm (**Ayarlar → Görünüm**). Canlı’da o an elektrik çeken cihazın çizimi aydınlanır.
+
+## Pano profilleri
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/profiles.webp" alt="Salon duvarı, telefon ve başucu tableti" width="100%">
+
+Farklı ekranlar için ayrı pano. Her profilin kendi sekmeleri ve görünümü olur; enerji, evcil hayvanlar ve mevsim ortaktır. Yönetim panelinde **⋯ → Yeni profil…** ile oluştur, sonra **Bu profil için pano oluştur**’a bas; o ekranda yeni panoyu aç.
+
+## Telefon
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/phones.webp" alt="Telefon: altta kategoriler, canlı karolar, alttan açılan ışık penceresi" width="100%">
+
+Ayrı pano gerekmez; aynı pano telefonda kendi düzenine geçer. Altta kategoriler ya da odalar, üstte oda şeridi. Sıralama, gizleme ve görünüm telefon için ayrı ayarlanabilir, tablet aynı kalır.
+
+## Işık ve perde penceresi
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/windows.webp" alt="Işık penceresi ve perde penceresi" width="100%">
+
+Karoya basılı tut. Işıkta parlaklık, beyaz tonlar, renk çemberi, efektler ve segmentler; perdede gerçek konum ve kanat açısı. İstersen Home Assistant’ın kendi penceresine geçersin.
+
+## Stil seç
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/settings.png" alt="Stil seç penceresi" width="100%">
+
+Bütün görünüm ayarları tek pencerede: karo çizimi, düğmeler, kartlar, arka plan ve telefon. Solda kendi panon canlı değişir, sekmelerine dokunulmaz. Beğenirsen **Uygula**, beğenmezsen geri al.
+
+## Bir de bunlar var
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+- **Otomatik kur:** odaları ve cihazları seç, pano kurulsun
+- **Işık çubukları:** kaydır, parlaklık değişsin
+- **Anında tepki:** karo cihazın cevabını beklemez
+- **Kameralar:** karoda görüntü, dokununca canlı yayın
+- **Mevsime göre iklim:** yazın klima, kışın petek
+- **Evcil hayvan:** besleme takibi ve hatırlatma
+
+</td>
+<td width="50%" valign="top">
+
+- **1751 renkli simge**, Türkçe aramayla
+- **Herhangi bir kart:** Halo, Home Assistant ya da özel kartlar
+- **Yedek kontrol ve duvar anahtarları:** lamba cevap vermezse yedekten
+- **Koşullar ve şablonlar:** göster, gizle, renklendir, onay iste
+- **Işık efektleri:** [Light Effect Card](https://github.com/mendebur-lemur/lemur-light-effect-card) ile
+- **Türkçe ve İngilizce**
+
+</td>
+</tr>
+</table>
 
 ## Kurulum
 
@@ -93,7 +171,7 @@ Sayfayı bir kez yenile: pano kendiliğinden oluşturulur ve sol menüde görün
 
 ### 3. Panoyu oluştur
 
-2. adımda **Panoyu oluştur**'u kapattıysan ya da ikinci bir pano istiyorsan elle de oluşturabilirsin:
+İkinci adımda **Panoyu oluştur**'u kapattıysan ya da ikinci bir pano istiyorsan elle de oluşturabilirsin:
 
 1. **Ayarlar → Panolar → Pano ekle → Sıfırdan yeni pano oluştur**, bir ad ver (örneğin "Tablet") ve **Oluştur**.
 2. Yeni panoyu aç, sağ üstteki **✏️ (Düzenle)** düğmesine bas.
@@ -114,9 +192,43 @@ Tabletinde kiosk gibi kullanacaksan [Ayarlar](#ayarlar)'daki **Üst barı gizle*
 
 Hiçbir şeye dokunmadan da kullanabilirsin. Değiştirmek istersen sol menüden **Lemur Home Dashboard**'u aç. İlk değişiklikte otomatik düzen kaydedilir, sonra her şey buradan düzenlenir:
 
-![Yönetim panelinde düzenleme](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/admin.webp)
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/admin-panel.webp" alt="Yönetim paneli" width="100%">
 
-## Pano
+## Ayrıntılar
+
+Başlığa dokun, açılsın. Resimli anlatım için [Rehber](docs/REHBER.md); aynısı yönetim panelinde **⋯ → Rehber**’de.
+
+<details>
+<summary><b>Bütün özellikler</b></summary>
+
+- **Kendiliğinden kurulan pano.** Entegrasyonu eklerken pano da oluşturulur; hiçbir yapılandırma yazmazsın. Odalar Home Assistant alanlarından, ışıklar, senaryolar, klimalar, petekler, süpürge ve medya cihazları o alanlardan bulunur.
+- **Başka eklenti gerekmez.** Marketplace'ten (ya da HACS'tan) tek seferde kurulur; mushroom, card-mod, bubble-card ya da başka bir kart veya tema istemez. Lemur Halo kartları (iklim, süpürge, sensör, hava, enerji, güvenlik, oda, ışık) pakete gömülü gelir.
+- **Her şey yönetim panelinden.** Sol menüdeki **Lemur Home Dashboard** sayfasında sekmeleri, bölümleri, kolon genişliklerini ve hangi cihazın nerede duracağını düzenlersin; canlı önizleme gösterir, değişiklik evdeki bütün tabletlere aynı anda gelir. Her adım geri alınabilir. **Basit** modda yalnız temel ayarlar görünür, **Gelişmiş** modda boyutlar, renkler, koşullar ve kartlar açılır; karmaşık ayarların yanında **?** yardımı var.
+- **Canlı karolar.** Kapalı cihaz karoda sade çizimiyle durur; yanınca ya da çalışınca çizim canlanır, ışığı kendi renginde düşer, etrafı belirir. Işıklar, beyaz eşya, mutfak, iklim, medya, bahçe ve güvenlik için 230'dan fazla çizim var. Ayrıntısı [aşağıda](#canlı-karolar).
+- **Simge seçici.** Sekme, ışık ve düğme simgelerini listeden seçersin: önce o şeye uygun öneriler, aramada Home Assistant'ın bütün simgeleri. Türkçe de arayabilirsin (lamba, kanepe, tavan...).
+- **Kendi simge seti.** Panodaki bütün simgeler pakete gömülü 1751 renkli simgeden çizilir; sette olmayan bir `mdi:` adı yazarsan Home Assistant'ın düz simgesi çizilir. Varsayılan **Otomatik** stilde kapalı cihazlar gri, açıklar renkli görünür; istersen hepsi renkli ya da hepsi gri olabilir.
+- **Kaydırmalı ışık çubukları.** İstersen ışık bölümü kare karolar yerine yatay çubuklarla görünür: dokununca ışık açılır/kapanır, sağa-sola kaydırınca parlaklık değişir, çubuk parlaklık kadar ışığın renginde dolar. Sadece telefonda çubuk, tablette karo da seçilebilir.
+- **Işık penceresi.** Işık karosuna basılı tutunca büyük parlaklık çubuğu, beyaz tonlar, renk çemberi, hazır renkler, efektler ve (varsa) segmentlerle ışık penceresi açılır. İstersen ayarlardan Home Assistant'ın kendi penceresine geçersin.
+- **Anında tepki.** Işığa, prize ya da fana dokununca karo cihazın cevabını beklemeden değişir; açarken ışığın son renginde yanar. Cihaz başka bir şey bildirirse gerçek durum gösterilir.
+- **Besleme kartı.** Kedi, köpek, balık... için besleme hatırlatıcısı: zamanında yeşil, gecikince kırmızı; dokun "Besledim", gecikince telefona bildirim, istersen otomatik yemlik.
+- **Perde penceresi.** Perde karosuna basılı tutunca perdenin gerçek konumunu gösteren pencere çizimi, altında Aç, Durdur, Kapat. Altı tasarım (ortadan açılan, tek taraflı, panjur, stor, jaluzi, dikey stor); çizimi sürükleyerek konum ince ayarlanır, jaluzide kanat açısı da.
+- **Enerji takibi, başka eklentisiz.** Hazır Enerji sekmesi: evin anlık gücü, kategoriler, şu an en çok çekenler, günlük tüketim, son 24 saat; güneşli evde enerji akışı ve batarya. Güç ölçen cihazlar tek dokunuşla eklenir, ölçmeyenler için sanal ölçüm kurulur (ışık parlaklıkla, TV duruma göre, buzdolabı etiketteki yıllık kWh ile). Kademeli tarife, yıllık sınır ve faturalarla gerçek birim fiyat. Bildirim yok: "Klima 3 saattir açık" gibi ipuçları Halo'nun altında sessizce döner. Başka bir eklentideki tanımlar tek seferde aktarılır; ölçmeyen akıllı cihazlar bir kez prize takılarak öğretilir, ışık ölçümleri ortak havuzda paylaşılır.
+- **Kameralar.** Kameralar anlık görüntü karosu olarak görünür ve birkaç saniyede bir yenilenir; dokununca canlı görüntü açılır. Kamera kapalıysa ya da görüntü vermiyorsa karoda yazar.
+- **Kart seçici.** Halo kartları, Home Assistant kartları ve kurulu özel kartlar listeden seçilir; kartın kendi görsel düzenleyicisi ve canlı önizlemeyle eklenir.
+- **Yedek kontrol ve duvar anahtarları (Gelişmiş).** İki entegrasyonda görünen lambaya (ör. Govee LAN ve Matter) yedek seçilir: komut hızlı yoldan gider, lamba cevap vermezse yedekten tekrar gönderilir. Yalnız sinyal veren duvar rölesi bir lambaya bağlanır; internet ya da Wi-Fi gidip gelse de anahtar çalışır.
+- **İkinci satır ve şablon.** Karonun altına durum, son değişim ya da öznitelik; ad ve ikinci satırda Home Assistant şablonu. İstersen düğme çalışmadan önce onay sorar.
+- **Her ekrana uyar.** Pano ekranın boyutuna göre ölçeklenir; 16:10, 4:3 ve geniş ekranlarda aynı oranla görünür, eski tabletlerde (iOS 12) de akıcı çalışır. Telefonda, yatay tutulan telefonda ve dikey tutulan tablette kendi düzenine geçer.
+- **Otomatik kur.** Yönetim panelindeki … menüsünden açılır. Solda dolu bir hayali evin canlı önizlemesi var: evinde henüz birkaç cihaz olsa da panonun nereye varabileceğini görürsün. Sağda büyük seçenekler: hangi odalar sekme olsun, hangi cihazlar dahil olsun, tablet ve telefon için ayrı ayrı görünüm, arka plan ve ışık efektleri. Önizleme her seçimde değişir; Uygula panoyu kendi evinden kurar, beğenmezsen geri alırsın.
+- **Stil seç.** Üst çubukta, Ayarlar'ın yanında (Ayarlar'daki kart da buraya götürür). Görünüm ayarlarının hepsi burada: karo çizimi, senaryo ve oda düğmeleri, enerji kartları, arka plan (Koyu, Siyah, Renk, Resim, efekt renkleri), ışık ve iklim görünümü, telefon düzeni, Efektler düğmesi. Otomatik kurla aynı pencere, sekmelerine dokunmaz. Önizlemede ışık penceresini de açıp görebilirsin. Önizlemede kendi panonu ya da örnek evi görürsün; beğenirsen Uygula.
+- **Telefonda kendi düzeni.** Oda düğmeleri yana kayar, bölümler alt alta dizilir, düğmeler başparmak boyunda olur. İstersen odalar ya da kategoriler (Işıklar, İklim, Senaryolar) ekranın altına iner, ışıklar tek sıra olur, ışık penceresi alttan açılır.
+- **Mevsime göre iklim.** Yazın klimalar, kışın petekler gösterilir; otomatik ya da elle.
+- **Işık efektleri (isteğe bağlı).** [Lemur Light Effect Card](https://github.com/mendebur-lemur/lemur-light-effect-card) kuruluysa üst şeride Efektler düğmesi gelir, oynayan efekt karolarda görünür.
+- Türkçe ve İngilizce arayüz.
+
+</details>
+
+<details>
+<summary><b>Pano: bölümler ve dokunuşlar</b></summary>
 
 Üstte oda düğmeleri ve saat, altında kolonlar. Her kolon bir ya da birkaç bölümden oluşur:
 
@@ -134,19 +246,10 @@ Hiçbir şeye dokunmadan da kullanabilirsin. Değiştirmek istersen sol menüden
 
 Açık ışıklar kendi renginde çerçeveyle görünür, ulaşılamayan cihazlar soluk durur. Dokununca karo cihazın cevabını beklemez; ışığın son rengi bu tarayıcıda hatırlanır, cevap 5 saniyede gelmezse karo eski haline döner. Otomatik düzen ışık gruplarının üyelerini, segmentleri, gizli ve ayar varlıklarını, parametre isteyen scriptleri atlar.
 
-## Canlı karolar
+</details>
 
-![Canlı karolar: beyaz eşya, mutfak, iklim, medya, bahçe ve güvenlik](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/live-tiles.webp)
-
-Karoların çizimi **Stil seç → Karo çizimi**'nden seçilir (v0.38, şu an beta sürümünde; varsayılan Sade):
-
-- **Sade:** hareketsiz simge.
-- **Canlı simge:** cihaz çalışırken simgesi hareket eder, ışık kendi renginde parlar.
-- **Büyük karoda sahne / Her karoda sahne:** karo, cihazın ışığıyla aydınlanan küçük bir sahne olur. **Canlanan karo** kapalıyken yalnız cihazı gösterir, **Tam karo** sahneyi hep gösterir.
-
-Sahne simgeden, lambanın odası adından kendiliğinden bulunur; ikisi de öğe ayarından değiştirilir. Çizim tek bölümde ve tek karoda ayrıca seçilebilir. Zayıf tabletlerde pano kendiliğinden daha hafif çizime geçer.
-
-## Yönetim paneli
+<details>
+<summary><b>Yönetim paneli, Ayarlar ve Stil seç</b></summary>
 
 **Basit / Gelişmiş:** Üst çubuktaki anahtar. Basit modda (varsayılan) yalnız temel ayarlar görünür: sekme, bölüm, cihaz ekleme, ad, simge, görünüm ve dokununca ne olacağı. Gelişmiş modda boyutlar, renkler, koşullu görünürlük, özel eylemler, kartlar ve bölüm yerleşimi de açılır. Mod değişince ayar silinmez; basit modda gizlenen ayarlar çalışmaya devam eder. Karmaşık ayarların yanındaki **?** ne işe yaradığını ve nasıl ayarlandığını örnekle anlatır.
 
@@ -195,19 +298,23 @@ Sağ üstteki **Ayarlar** evdeki bütün tabletlere uygulanır. Görünümle ilg
 - *Sorun bildir:* sürüm ve cihaz bilgisiyle GitHub'da kayıt açar (oda, cihaz ya da kişi adı eklenmez).
 - *Yedek:* sekmeler, bölümler, ayarlar ve hayvanlar tek dosyada indirilir; geri yüklemeden önce onay sorulur.
 
-### Stil seç
+#### Stil seç
 
 Üst çubukta, Ayarlar'ın yanında. Solda önizleme (kendi panon ya da örnek ev, tablet ya da telefon), sağda büyük seçenekler; her seçim önizlemede anında görünür, **Uygula** hepsini birden kaydeder. Sekmelere dokunmaz, beğenmezsen geri al.
 
-- *Tablet:* ışıklar **Karo** ya da **Kaydırmalı çubuk**; iklim ve süpürge kartları **Halo** (büyük, halkalı kartlar) ya da **Sade** (her cihaz tek satır; karta dokununca genişler: hedef − +, aç/kapat, mod, fan, salınım ya da durdur, bul, emiş gücü).
+- *Karo çizimi:* sade, canlı simge ya da sahne; senaryo düğmeleri, oda düğmeleri ve enerji kartları (bkz. [Canlı karolar](#canlı-karolar)).
+- *Tablet:* ışıklar **Karo** ya da **Kaydırmalı çubuk**; iklim ve süpürge kartları **Halo** (büyük, halkalı kartlar), **Canlı** (aynı boyda, cihazın kendisi canlanır) ya da **Sade** (her cihaz tek satır; karta dokununca genişler: hedef − +, aç/kapat, mod, fan, salınım ya da durdur, bul, emiş gücü).
 - *Telefon:* gezinme (altta kategoriler, altta odalar, üstte odalar), ışıklar (tabletteki gibi, karo, tek sıra) ve ışık penceresinin alttan mı ortada mı açılacağı.
 - *Arka plan:* Efekt renkleri (varsayılan Meditasyon; Kutup ışığı, Ateş, Gün batımı, Okyanus ve 25 tane daha), Koyu, Siyah, istediğin bir renk ya da kendi resmin (`/local/zemin.jpg` gibi bir adres).
 - *Işık efektleri:* Light Effect Card kuruluysa Efektler düğmesi açılıp kapanır; kurulu değilse ne işe yaradığı ve nasıl kurulduğu anlatılır.
 - **Işık penceresi** düğmesi önizlemede bir ışığın penceresini açar.
 
-![Stil seç](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/settings.png)
+</details>
 
-## Işık penceresi
+<details>
+<summary><b>Işık penceresi</b></summary>
+
+### Işık penceresi
 
 Işık karosuna basılı tut. Üstte büyük parlaklık çubuğu (sürükle) ve güç düğmesi, altında sekmeler:
 
@@ -217,11 +324,12 @@ Işık karosuna basılı tut. Üstte büyük parlaklık çubuğu (sürükle) ve 
 
 Pencere geri tuşu, Esc ya da ✕ ile kapanır. Ayarlardan Home Assistant'ın kendi cihaz penceresine geçebilirsin.
 
-![Işık penceresi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/light-window.png)
+</details>
 
-## Perde penceresi
+<details>
+<summary><b>Perde penceresi</b></summary>
 
-![Perde penceresi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/tr/cover-window.webp)
+### Perde penceresi
 
 Perde karosuna basılı tut. Üstte ad ve durum (açılıyor, kapanıyor, yüzde kaç açık), ortada perdenin gerçek konumunu gösteren bir pencere çizimi, altında **Aç**, **Durdur**, **Kapat**. Perde hareket ederken aynı düğmeye yeniden basınca durur. Cihaz konum destekliyorsa çizimi parmağınla sürükleyerek konumu ince ayarlarsın.
 
@@ -229,7 +337,10 @@ Altı tasarım var: ortadan açılan perde, tek yönden açılan perde, panjur, 
 
 Otomatik düzende perdeler odasının sekmesinde ışıkların arkasında görünür.
 
-## Enerji
+</details>
+
+<details>
+<summary><b>Enerji: cihazlar, tarife, faturalar, öğretme</b></summary>
 
 Evin anlık gücü, kategoriler, şu an en çok çeken cihazlar, günlük tüketim, son 24 saat ve bekleme tüketimi; güneş enerjisi olan evde enerji akışı ve batarya. **+ Sekme → Enerji sekmesi** hepsini hazır bir sekmede kurar; tek tek kartlar bir bölüme **Enerji kartı** olarak da eklenir. Otomatik kur'da **Enerji** seçilirse sonda bir Enerji sekmesi açılır. Başka bir eklenti gerekmez.
 
@@ -240,8 +351,6 @@ Cihazlar ve kategoriler yönetim panelindeki **Enerji** sayfasından gelir. Orad
 - **Şu an en çok çekenler:** cihazlar anlık güce göre sıralanır (3-10 cihaz, kategoriyle süzülebilir, beklemedekiler gizlenebilir). Uzun süredir açık kalan cihazın satırı turuncu kenarlı.
 - **Günlük tüketim** (7 ya da 30 gün, kWh ya da para), **Son 24 saat** (kategori çizgileri ya da toplam) ve **Bekleme tüketimi**.
 - **Enerji akışı:** güneş, şebeke, ev ve batarya arasında o an akan güç; altında bugünkü üretim, kendi kullanımı ve şebekeye verilen. **Batarya:** doluluk, kWh, şarj ya da boşalma ve kalan süre.
-
-![Enerji sekmesi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/tr/energy.webp)
 
 **Enerji sayfası** (yönetim panelinin üst çubuğunda **Enerji**):
 
@@ -263,7 +372,10 @@ Cihazlar ve kategoriler yönetim panelindeki **Enerji** sayfasından gelir. Orad
 - **Aktar:** başka bir eklentiyle kurulmuş sanal güç cihazları ve grupları taranır; ne olacağı (kategoriler, cihazlar, türleri, eski ve yeni toplam) önce gösterilir, onaylanınca panele gelir ve Enerji ayarlarındaki eski girişlerin yerine panelin sensörleri geçer. O eklentide hiçbir şey değişmez; değerler uyuşunca kaldırılabilir.
 - **Veri kaynağı ve Görünüm:** Enerji ayarlarıyla eşleme (panel kendi cihaz, kategori ve güneş girişlerini yönetir, diğerlerine dokunmaz), evin toplam güç ve bekleme sensörü, Halo renk sınırları, ışık/priz karolarında anlık watt, tahmini değerleri ayırma ve ölçülmeyen karo.
 
-## Telefon
+</details>
+
+<details>
+<summary><b>Telefon düzeni</b></summary>
 
 Ekran 700 pikselden darsa, telefon yatay tutulmuşsa (yükseklik 500 pikselden az) ya da tablet dikey tutulmuşsa pano telefon düzenine geçer: oda düğmeleri yana kayan bir şerit olur, bölümler alt alta dizilir, senaryolar iki sütunda durur, sayfa aşağı kayar. Karo sayısı ekranın genişliğine göre artar (telefonda 3, dikey tablette 6). Işık bölümünü **Telefonda otomatik** yaparsan telefonda ışıklar iki sütun kaydırmalı çubuk olur. Ayrı bir pano gerekmez; aynı pano tablette tablet, telefonda telefon düzeniyle açılır.
 
@@ -276,9 +388,12 @@ Ekran 700 pikselden darsa, telefon yatay tutulmuşsa (yükseklik 500 pikselden a
 
 Bu seçenekler yönetim panelindeki **Telefon** önizlemesinde de görünür.
 
-![Telefon: altta kategoriler, canlı cihaz karoları, alttan açılan ışık penceresi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/phone.png)
+</details>
 
-## Işık efektleri (isteğe bağlı)
+<details>
+<summary><b>Işık efektleri (isteğe bağlı)</b></summary>
+
+### Işık efektleri (isteğe bağlı)
 
 [Lemur Light Effect Card](https://github.com/mendebur-lemur/lemur-light-effect-card) ayrıca kuruluysa pano onu kendiliğinden tanır, yönetim paneli de ilk açılışta haber verir:
 
@@ -290,7 +405,7 @@ Bu seçenekler yönetim panelindeki **Telefon** önizlemesinde de görünür.
 
 Kurulu değilse bu düğmeler panoda görünmez, başka hiçbir şey değişmez.
 
-![Efektler düğmesi ve oynayan efekt](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/effects.png)
+</details>
 
 ## Güncelleme
 
@@ -313,18 +428,6 @@ Güncellemeden sonra pano ya da yönetim paneli açıksa üstte "Yeni sürüm y�
 - **Pano HA düzenleyicisinde açılıyor ve değişiklikler panele yansımıyor.** Panoda "Kontrolü al" denmiş olabilir. Ham yapılandırma düzenleyicisinde içeriği yine [iki satırlık koda](#3-panoyu-oluştur) çevir.
 - **Bölüm sığmıyor.** Yönetim panelindeki önizleme sığmayan bölümü işaretler; öğe sayısını azalt, bölümü başka kolona taşı ya da kolonu genişlet.
 - **Hâlâ çözülmedi mi?** [Sorun bildir](https://github.com/mendebur-lemur/lemur-home-dashboard/issues); Home Assistant sürümünü, tarayıcıyı ve cihazı yazarsan hızlı bakarız.
-
-## Ekran görüntüleri
-
-| Ev sekmesi | Oda sekmesi |
-|---|---|
-| ![Ev sekmesi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/dashboard.png) | ![Oda sekmesi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/room.png) |
-| **Mutfak ve beyaz eşya** | **Bahçe ve güvenlik** |
-| ![Mutfak sekmesi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/kitchen.png) | ![Bahçe sekmesi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/garden.png) |
-| **Enerji** | **Telefon** |
-| ![Enerji](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/tr/energy.webp) | ![Telefon](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/phone.png) |
-| **Yönetim paneli** | **Otomatik kur** |
-| ![Yönetim paneli](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/admin.png) | ![Otomatik kur](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/auto-setup.png) |
 
 ## Lemur ailesi
 

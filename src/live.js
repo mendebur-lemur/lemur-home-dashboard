@@ -61,7 +61,7 @@ const LP_LV_MACH = /washer|washing|dryer|dishwasher|oven|stove|cooktop|microwave
 const LP_LV_HEAD = '<svg class="dz" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">';
 const LP_LV_AMB = /#(?:FFD24A|FFB13D|FFF1A8)/i, LP_LV_RGB = /rgb|rainbow|gradient|color|segment|pixel|fairy|christmas|party/;
 // ışık ailesinden simge mi (priz ya da anahtarla yanan lamba da öyle davranır)
-const LP_LV_LIGHT = /light|lamp|lantern|bulb|strip|led|spot|pendant|chandelier|ceiling|sconce|cove|candle|neon|halo|backlight|glow|panels|projector-ambient|downlight|recessed|wall-lines|studio-|niche|tree-|flood|bollard/;
+const LP_LV_LIGHT = /light|lamp|lantern|bulb|strip|led|spot(?!ify)|pendant|chandelier|ceiling|sconce|cove|candle|neon|halo|backlight|glow|panels|projector-ambient|downlight|recessed|wall-lines|studio-|niche|tree-|flood|bollard/;
 let LP_LV_N = 0;
 // SVG → { defs, parts: [öğe metni] }; beklenmeyen biçimde null (o zaman simge olduğu gibi kalır)
 function lpLvParts(svg) {

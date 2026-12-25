@@ -188,7 +188,7 @@ test('sunucu: restore komutu kayıtlı, ws_set ile aynı denetim (_check)', () =
 });
 
 test('telefonda pencere kaydırılmış sayfada da ekranda (.narrowv > .ov sabit)', () => {
-  assert.ok(/\.narrowv > \.ov \{ position: fixed; \}/.test(css));
+  assert.ok(/\.narrowv > \.ov[^{]*\{ position: fixed; \}/.test(css));
 });
 
 // gerçek STORE (src/store.js) + gerçek _bkWrite, ws_get / ws_set gibi davranan sahte sunucuyla (sayaçlar, conflict; değişiklik

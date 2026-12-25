@@ -48,6 +48,13 @@ function lpSelNow(R, b) {
   b.classList.add('sel');
 }
 function lpNextFrame(f) { if (window.requestAnimationFrame) requestAnimationFrame(() => setTimeout(f, 0)); else setTimeout(f, 16); }
+// Basılan parça dokunuş sürerken yerinden sökülürse (saniyede bir değişen kart yeniden yazılır) touchend öğeye ulaşmaz: dokunuş basılı
+// tutma sayılıyor, sonraki dokunuş yutuluyordu. Olaylar o zaman sökülen parçadan dinlenir
+function lpTouchKeep(el, e, H) {
+  const q = e.target, K = Object.keys(H);
+  const f = (x) => { if (!el.contains(q)) H[x.type](x); if (x.type !== 'touchmove' && !(x.targetTouches && x.targetTouches.length)) K.forEach((n) => q.removeEventListener(n, f)); };
+  K.forEach((n) => q.addEventListener(n, f, { passive: false }));
+}
 function lpPress(el, tap, hold) {
   let timer = null, held = false, moved = false, sx = 0, sy = 0, touched = 0;   // son dokunuşun zamanı: ardından gelen taklit fare olayları yok sayılır
   // dn: bu öğede basıldı; tid: basan parmak. Ekranda duran ikinci parmak sayılmaz (iki parmakla dokunuş iki komut gönderiyordu),
@@ -61,10 +68,13 @@ function lpPress(el, tap, hold) {
   };
   const cancel = () => { moved = true; clearTimeout(timer); el.classList.remove('down'); };
   const end = () => { const ok = dn && !held && !moved; dn = false; clearTimeout(timer); el.classList.remove('down'); if (ok) tap(); };
-  el.addEventListener('touchstart', (e) => { touched = Date.now(); if (dn && own(e.touches)) return; const p = (e.changedTouches && e.changedTouches[0]) || e.touches[0]; tid = p.identifier; start(p.clientX, p.clientY); }, { passive: true });
-  el.addEventListener('touchmove', (e) => { const p = own(e.touches); if (!p) return; if (Math.abs(p.clientX - sx) > 10 || Math.abs(p.clientY - sy) > 10) cancel(); }, { passive: true });
-  el.addEventListener('touchend', (e) => { if (e.cancelable) e.preventDefault(); if (e.changedTouches && !own(e.changedTouches)) return; end(); });
-  el.addEventListener('touchcancel', () => { dn = false; cancel(); });   // sayfa kaymaya başladı: basış bitti
+  el.addEventListener('touchstart', (e) => { touched = Date.now(); if (dn && own(e.touches)) return; const p = (e.changedTouches && e.changedTouches[0]) || e.touches[0]; tid = p.identifier; start(p.clientX, p.clientY); if (e.target && e.target !== el) lpTouchKeep(el, e, T); }, { passive: true });
+  const T = {
+    touchmove: (e) => { const p = own(e.touches); if (!p) return; if (Math.abs(p.clientX - sx) > 10 || Math.abs(p.clientY - sy) > 10) cancel(); },
+    touchend: (e) => { if (e.cancelable) e.preventDefault(); if (e.changedTouches && !own(e.changedTouches)) return; end(); },
+    touchcancel: () => { dn = false; cancel(); }   // sayfa kaymaya başladı: basış bitti
+  };
+  Object.keys(T).forEach((n) => el.addEventListener(n, T[n], { passive: n === 'touchmove' }));
   const tch = () => Date.now() - touched < 800;   // dokunmatik + fareli cihazda fare dokunuştan sonra da çalışsın (v0.35.2)
   el.addEventListener('mousedown', (e) => { if (tch() || e.button !== 0) return; start(e.clientX, e.clientY); });
   el.addEventListener('mouseup', () => { if (tch()) return; end(); });
@@ -99,10 +109,13 @@ function lpSlide(el, o) {
     if (mode === 'drag') { el.classList.remove('drag'); o.end(); } else if (!held && !mode) o.tap();
     mode = null;
   };
-  el.addEventListener('touchstart', (e) => { touched = Date.now(); if (dn && own(e.touches)) return; const p = (e.changedTouches && e.changedTouches[0]) || e.touches[0]; tid = p.identifier; begin(p.clientX, p.clientY); }, { passive: true });
-  el.addEventListener('touchmove', (e) => { const p = own(e.touches); if (p) move(p.clientX, p.clientY, e); }, { passive: false });
-  el.addEventListener('touchend', (e) => { if (e.cancelable) e.preventDefault(); if (e.changedTouches && !own(e.changedTouches)) return; end(); });
-  el.addEventListener('touchcancel', () => { dn = false; clearTimeout(timer); el.classList.remove('down'); if (mode === 'drag') { el.classList.remove('drag'); o.end(); } mode = 'scroll'; });
+  el.addEventListener('touchstart', (e) => { touched = Date.now(); if (dn && own(e.touches)) return; const p = (e.changedTouches && e.changedTouches[0]) || e.touches[0]; tid = p.identifier; begin(p.clientX, p.clientY); if (e.target && e.target !== el) lpTouchKeep(el, e, T); }, { passive: true });
+  const T = {
+    touchmove: (e) => { const p = own(e.touches); if (p) move(p.clientX, p.clientY, e); },
+    touchend: (e) => { if (e.cancelable) e.preventDefault(); if (e.changedTouches && !own(e.changedTouches)) return; end(); },
+    touchcancel: () => { dn = false; clearTimeout(timer); el.classList.remove('down'); if (mode === 'drag') { el.classList.remove('drag'); o.end(); } mode = 'scroll'; }
+  };
+  Object.keys(T).forEach((n) => el.addEventListener(n, T[n], { passive: false }));
   el.addEventListener('mousedown', (e) => {
     if (Date.now() - touched < 800 || e.button !== 0) return;
     begin(e.clientX, e.clientY);
@@ -185,6 +198,10 @@ function lpEnValOpen(card, id) {
   let fin = false; const un = lpEnSub(() => { if (fin || !ok()) return; fin = true; un(); open(); });
   setTimeout(() => { if (fin) return; fin = true; un(); open(); }, 8000);
 }
+// bir öğenin hatası (cihazın bozuk özniteliği) panonun geri kalanını durdurmasın; aynı hata günlüğe (errlog.js) bir kez yazılır
+const LP_OOPS = {};
+function lpOops(e) { const m = String((e && e.message) || e); if (LP_OOPS[m]) return; LP_OOPS[m] = 1; setTimeout(() => { throw e; }, 0); }
+const lpTry = (f) => (x, i) => { try { return f(x, i); } catch (e) { lpOops(e); return ''; } };
 function lpFire(node, type, detail) {
   if (type === 'hass-more-info' && detail && lpEnIsVirt(detail.entityId)) { lpEnGoTab(node._config ? node._config.profile || null : undefined); return; }   // sanal enerji değeri: Enerji sekmesine git
   const ev = new Event(type, { bubbles: true, composed: true });
@@ -448,11 +465,16 @@ function lpPhoneCfg() {
 function lpClimStyle() { const st = lpSettings(); return st.climate_style === 'rows' || st.climate_style === 'live' ? st.climate_style : 'halo'; }
 // Canlı: satırın kodu, sahnesi arkada (hafif çizim seçilen ekranda sahne yok, sade satır)
 const lpClimRow = () => lpClimStyle() !== 'halo', lpClimLive = () => lpClimStyle() === 'live' && !lpLvScreen();
+// oynat / duraklat (PLAY 16384, PAUSE 1) desteklemeyen oynatıcıya bu komut gitmez (HA geri çevirir)
+const lpMpPause = (st) => { const f = (st.attributes || {}).supported_features; return f === undefined || f === null || !!(+f & 16385); };
 // kontrol kartının tek renk düğme simgeleri (24×24, çizgi)
 const LP_CI = { power: 'M12 3V11M7 6.2A8 8 0 1 0 17 6.2', play: '!M8 5L19 12 8 19Z', pause: '!M7 5h3.6v14H7ZM13.4 5H17v14h-3.6Z', stop: '!M6.5 6.5h11v11h-11Z', dock: 'M4 11L12 4 20 11M6.5 9.5V20H17.5V9.5M12 9.5V16M9 13.2L12 16.2 15 13.2', pin: 'M12 21S5 14.5 5 9.5A7 7 0 0 1 19 9.5C19 14.5 12 21 12 21ZM12 12A2.5 2.5 0 1 0 12 7 2.5 2.5 0 0 0 12 12',
   cool: 'M12 3V21M4.2 7.5L19.8 16.5M4.2 16.5L19.8 7.5M9.5 4.5L12 7 14.5 4.5M9.5 19.5L12 17 14.5 19.5', heat: 'M12 3C13 7 18 9 18 14.5A6 6 0 0 1 6 14.5C6 12 7.5 10.5 8.5 9.5 9 11 10 11.5 10.5 11.5 10 8 11 5 12 3Z', auto: 'M5 12A7 7 0 0 1 17 7.2M17 3.5V7.5H13M19 12A7 7 0 0 1 7 16.8M7 20.5V16.5H11', dry: 'M12 3.5C15 7.5 18 10.5 18 14.5A6 6 0 0 1 6 14.5C6 10.5 9 7.5 12 3.5ZM9 15A3 3 0 0 0 12 18',
   fan: 'M12 12C8 10 8 4 12 4S15 9 12 12C14 8 20 8 20 12S15 15 12 12C16 14 16 20 12 20S9 15 12 12C10 16 4 16 4 12S9 9 12 12', wind: 'M3 9H14A2.8 2.8 0 1 0 11.5 5M3 13H18.5A2.6 2.6 0 1 1 16 17M3 17H10A2 2 0 1 1 8.2 20', updown: 'M8 20V5M4.5 8.5L8 5 11.5 8.5M16 4V19M12.5 15.5L16 19 19.5 15.5' };
+LP_CI.check = 'M5 12.5L10 17.5 19 7'; LP_CI.prev = '!M18 6v12L9 12ZM6 6h2v12H6Z'; LP_CI.next = '!M6 6v12L15 12ZM16 6h2v12h-2Z'; LP_CI.mute = 'M4 9.5H8L13 5.5V18.5L8 14.5H4ZM16.5 9.5L21 14.5M21 9.5L16.5 14.5';
 LP_CI.heat_cool = LP_CI.auto; LP_CI.fan_only = LP_CI.fan;
+// dar kartta durum satırının sığmayan parçası bütünüyle düşer, yarım kalmaz
+const lpCvSeg = (h) => h.split(' · ').map((x, i) => '<u>' + (i ? ' · ' : '') + x + '</u>').join('');
 const lpCi = (k) => { const p = LP_CI[k] || '', f = p.charAt(0) === '!'; return '<svg class="lpci" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (f ? p.slice(1) : p) + '"' + (f ? ' fill="currentColor" stroke="currentColor" stroke-width="1.5"' : ' fill="none" stroke="currentColor" stroke-width="2.1"') + ' stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
 // süpürgenin pili: seçilen sensör, cihazın özniteliği, sonra aynı adlı pil sensörü (Halo kartıyla aynı sıra)
 const lpVacIds = (it) => { const o = String(it.entity || '').split('.')[1]; return [it.battery_sensor, 'sensor.' + o + '_battery', 'sensor.' + o + '_battery_level']; };
@@ -483,8 +505,8 @@ function lpClimOn(hass, st) {
   else if (ms.length) hass.callService('climate', 'set_hvac_mode', { entity_id: st.entity_id, hvac_mode: ms.indexOf('cool') >= 0 ? 'cool' : ms[0] });
 }
 const LP_HVAC = {
-  tr: { off: 'Kapalı', heat: 'Isıtma', cool: 'Soğutma', auto: 'Otomatik', heat_cool: 'Otomatik', dry: 'Nem alma', fan_only: 'Fan' },
-  en: { off: 'Off', heat: 'Heat', cool: 'Cool', auto: 'Auto', heat_cool: 'Auto', dry: 'Dry', fan_only: 'Fan' } };
+  tr: { off: 'Kapalı', heat: 'Isıtma', cool: 'Soğutma', auto: 'Otomatik', heat_cool: 'Isıt / soğut', dry: 'Nem alma', fan_only: 'Fan' },
+  en: { off: 'Off', heat: 'Heat', cool: 'Cool', auto: 'Auto', heat_cool: 'Heat / cool', dry: 'Dry', fan_only: 'Fan' } };
 const LP_HACT = {
   tr: { heating: 'Isıtıyor', cooling: 'Soğutuyor', idle: 'Bekliyor', off: 'Kapalı', drying: 'Nem alıyor', fan: 'Fan çalışıyor', preheating: 'Isınıyor', defrosting: 'Buz çözüyor' },
   en: { heating: 'Heating', cooling: 'Cooling', idle: 'Idle', off: 'Off', drying: 'Drying', fan: 'Fan', preheating: 'Preheating', defrosting: 'Defrosting' } };
@@ -681,6 +703,7 @@ function lpSpan(it, c) {
 }
 // Izgaranın satır sayısı: öğeler sırayla, boşlukları dolduran (dense) yerleşimle; hepsi 1x1 ise ceil(n / c)
 function lpGridRows(items, c) {
+  if (!(c >= 1)) c = 1;   // sayı olmayan sütun sayısı (elle düzenlenmiş yedek) döngüyü bitirmiyordu
   const occ = [];
   const free = (r, x, w, h) => { for (let j = r; j < r + h; j++) for (let i = x; i < x + w; i++) if (occ[j] && occ[j][i]) return false; return true; };
   let rows = 0;
@@ -1010,6 +1033,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       tabs = vis.length ? vis : allTabs;
     }
     const tab = allTabs.filter((x) => x.id === (this._config && this._config.tab))[0] || tabs[0];
+    if (this._tabsO !== allTabs) { this._tabsO = allTabs; this._tabsN = (this._tabsN || 0) + 1; }   // son senaryo ve ışığı yanan oda öbür sekmelerin öğelerine de bakar
     this._tabName = tab ? tab.name || '' : '';
     if (!tab) { this.shadowRoot.innerHTML = ''; this._sig = null; return; }
     const season = lpSeason();
@@ -1034,7 +1058,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (e && lpEnIsVal(e.entity) && !(x && Array.isArray(x.extra))) vis.push(lpEnHaloExtra(e.entity, S).join(','));   // enerji Halo kartının yan değerleri (kullanılabilir olanlar)
     }));
     const canvas = lpSettings().canvas || {};
-    const sig = JSON.stringify([view, pc, lpLvScreen(), lpSettings().scene_form || 0, lpActLive() ? 1 : 0, lpNavLive(), this._cat ? [this._cat.cat, this._cat.room, this._cat.clim] : 0, season, lang, present, vis, tabs.map((x) => [x.id, x.name, x.icon, x.scene, x.room, x.temperature_sensor, x.humidity_sensor, x.presence_sensor, x.bg ? x.bg.mode + (x.bg.color || '') : 0]), JSON.stringify(lpSettings().bg || 0), lpHas('lemur-hd-climate-card'), LEC.installed(h), lpLecNav(h), lpIsPhone(this._config) && this._config.edit ? lpPhoneKey(this, this._config) : lpIsPhone(this._config), !!this._config.edit, !!this._config.read_only, this._config.selected || '', !!LP_LECI.map, lpIconMode(), lpIconTint(), lpIconTintLight(), lpLiveMode(), LP_MDIC.gen || 0, lpNavCfg(), lpClimStyle(), lpBrightCfg(), lpHeaderCfg(), lpEnBadge(), canvas.width || 0]);   // kanvas genişliği: karo sütun sayısı (tileGrid)
+    const sig = JSON.stringify([view, pc, lpLvScreen(), lpSettings().scene_form || 0, lpActLive(), lpNavLive(), lpActLive() === 'keep' || lpNavLive() === 'lit' ? this._tabsN : 0, lpSettings().en_live ? 1 : 0, this._cat ? [this._cat.cat, this._cat.room, this._cat.clim] : 0, season, lang, present, vis, tabs.map((x) => [x.id, x.name, x.icon, x.scene, x.room, x.temperature_sensor, x.humidity_sensor, x.presence_sensor, x.bg ? x.bg.mode + (x.bg.color || '') : 0]), JSON.stringify(lpSettings().bg || 0), lpHas('lemur-hd-climate-card'), LEC.installed(h), lpLecNav(h), lpIsPhone(this._config) && this._config.edit ? lpPhoneKey(this, this._config) : lpIsPhone(this._config), !!this._config.edit, !!this._config.read_only, this._config.selected || '', !!LP_LECI.map, lpIconMode(), lpIconTint(), lpIconTintLight(), lpLiveMode(), LP_MDIC.gen || 0, lpNavCfg(), lpClimStyle(), lpBrightCfg(), lpHeaderCfg(), lpEnBadge(), canvas.width || 0]);   // kanvas genişliği: karo sütun sayısı (tileGrid)
     if (lpEnBadge() && (this._enNoP || []).some((x) => lpEnTileP(h, x))) this._sig = null;   // rozetsiz bir karonun güç sensörü geldi
     let K = null;
     if (sig !== this._sig) { this._sig = sig; K = this._keep(view); this._build(view, tabs, lang, season); }
@@ -1087,6 +1111,8 @@ class LemurHomeDashboardCard extends HTMLElement {
       embeds.push({ tag: tag, cfg: Object.assign({ language: lang }, cfg), it: it || null });
       return '<div class="emb' + (it && LP_EMB_H[it.height] ? ' hfix' : '') + '" data-emb="' + (embeds.length - 1) + '"' + (it && LP_EMB_H[it.height] ? ' style="min-height:' + LP_EMB_H[it.height] + 'px"' : '') + (it ? hidA(it) : '') + mark(i) + '></div>';
     };
+    // canlı değer kartı (climate_style = live): Halo sensör kartının hesabı ve ayarları, solda değerin çizimi. _paintCv çizer
+    const cvs = [], cvEl = (it, hc) => { cvs.push({ it: it, hc: hc }); return '<div class="clr clv cvv" data-cv="' + (cvs.length - 1) + '"' + hidA(it) + mark(it._i) + '></div>'; };
     // görünümü değiştirilmiş varlık öğesi (düğme ya da satır): simge, ad, değer/durum. _paintEnt çizer
     const ents = [];
     const entEl = (it, look) => {
@@ -1105,7 +1131,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       const ic = lpIcon(icon, 'acti', 'color:' + esc(cc));
       if (look === 'row') return '<div class="vrow act" style="--sc:' + esc(cc) + ';' + lpItemStyle(it, 'row', 0) + '" data-scene="' + esc(s._fk || s.id) + ':' + it._i + '"' + hidA(it) + mark(it._i) + '>' + ic + '<span class="rn">' + txs(name) + '</span></div>';
       const ac = lpActLive() ? lpActType(it, name, icon) : '';
-      if (ac) return '<div class="tile act scn scn-s snq snap snact' + (ac === 'sengenel' ? ' scn-g' : '') + '" style="--sc:' + esc(cc) + ';' + lpActCols(ac, esc(cc)) + lpItemStyle(it, 'tile', c) + '" data-scene="' + esc(s._fk || s.id) + ':' + it._i + '"' + hidA(it) + mark(it._i) + '>' + lpScnBoxH(ac, 's') + (ac === 'sengenel' ? ic : '') + '<div class="nm">' + txs(name) + '</div></div>';
+      if (ac) return '<div class="tile act scn scn-s snq snap snact' + (ac === 'sengenel' ? ' scn-g' : '') + '" style="--sc:' + esc(cc) + ';' + lpActCols(ac, esc(cc), name) + lpItemStyle(it, 'tile', c) + '" data-scene="' + esc(s._fk || s.id) + ':' + it._i + '"' + hidA(it) + mark(it._i) + '>' + lpScnBoxH(ac, 's') + (ac === 'sengenel' ? ic : '') + '<div class="nm">' + txs(name) + '</div></div>';
       return '<div class="tile act" style="--sc:' + esc(cc) + ';' + lpItemStyle(it, 'tile', c) + '" data-scene="' + esc(s._fk || s.id) + ':' + it._i + '"' + hidA(it) + mark(it._i) + '>' + ic + '<div class="nm">' + txs(name) + '</div></div>';
     };
     const withIdx = (arr, norm) => (arr || []).map((x, i) => { const e = norm(x); return e ? Object.assign({ _i: i }, e) : null; }).filter(Boolean);
@@ -1114,41 +1140,41 @@ class LemurHomeDashboardCard extends HTMLElement {
     // Bölümde sadece karo varsa ızgara kutuyu doldurur (tablet panosundaki gibi); başka öğelerle birlikteyse karolar kare kalır.
     const tileGrid = (s, items, only) => {
       // Karo sayısı ayardaki kadar, ama sütun daraldıysa karolar 70 px'ten küçülmesin diye azalır (kanvas en az W piksel geniş)
-      const cw = (lpSettings().canvas || {}).width || 1280;   // _render'daki canvas bu fonksiyonda yok (PR #35'te karo çizen her pano boş kalıyordu)
+      const cw = +(lpSettings().canvas || {}).width || 1280;   // _render'daki canvas bu fonksiyonda yok (PR #35'te karo çizen her pano boş kalıyordu)
       const sumW = widths.reduce((a, b) => a + b, 0), ci = Math.max(0, Math.min(widths.length - 1, s.col || 0));
       const inner = (cw - 8 - 20 * widths.length) * widths[ci] / sumW / splits[ci] - 12 - 40;
       // kaydırmalı çubuklar: bölüm ayarı look = 'bar' (her yerde) ya da 'phone' (telefonda otomatik)
       // telefon seçeneği Işıklar: Tek sıra (her öğe bir satır, kaydırarak parlaklık) ya da Karo; yoksa bölümün ayarı
       const pl = phone ? (s._phLook || lpPhoneCfg().lights) : 'auto';   // bölümün telefona özel görünümü önce gelir
       if (pl === 'rows' || (pl !== 'tiles' && (s.look === 'bar' || (s.look === 'phone' && phone)))) {
-        const want = s.bar_columns || (items.length > 12 ? 3 : 2), bc = pl === 'rows' ? (s._phBc || 1) : phone ? Math.min(want, 2) : Math.max(1, Math.min(want, Math.floor((inner + 8) / 158)));
+        const want = s.bar_columns || (items.length > 12 ? 3 : 2), bc = pl === 'rows' ? (s._phBc || 1) : phone ? Math.min(want, 2) : Math.max(1, Math.min(want, Math.floor((inner + 8) / 158))) || 2;
         // tablette satırlar kutuyu doldurur ama bir çubuk kutunun altıda birinden uzun olmaz; telefonda ya da başka öğelerle birlikteyken sabit yükseklik
         const br = Math.max(6, lpGridRows(items, bc)), fillB = only && !phone;
         const dense = items.some((x) => x.size) ? ';grid-auto-flow:row dense' : '';
         return '<div class="bars' + (fillB ? '' : ' fixed') + '" data-sec="' + esc(s.id) + '" style="grid-template-columns:repeat(' + bc + ',minmax(0,1fr))' + (fillB ? ';grid-template-rows:repeat(' + br + ',minmax(60px,1fr))' : '') + dense + (typeof s.gap === 'number' ? ';grid-gap:' + s.gap + 'px' : '') + '">' +
-          items.map((it) => {
+          items.map(lpTry((it) => {
             if (it._val) return valTile(it, true, bc, s);
             if (it._act) return actEl(s, it, 'tile', bc);
             if (!it.entity) return '<div class="bar ph"' + lpStyleA(lpItemStyle(it, 'bar', bc)) + hidA(it) + mark(it._i) + '>' + lpIcon(it.icon || 'mdi:lightbulb') + '<div class="bt"><div class="nm">' + esc(it.name || '') + '</div></div></div>';
             tiles.push(it.entity); tileItems.push(it);
             return '<div class="bar" data-lv="' + lpLvOf(it, s) + '" data-light="' + esc(it.entity) + '" data-ti="' + (tileItems.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'bar', bc)) + hidA(it) + mark(it._i) + '><div class="bf"></div>' + (lpIsLecIcon(it.icon) ? lpIcon(it.icon) : '<span class="lic mdic"></span>') + '<div class="bt"><div class="nm"></div><div class="pc"></div></div></div>';
-          }).join('') + '</div>';
+          })).join('') + '</div>';
       }
       // 4 ve daha çok satırda satırlar kutuyu doldurur; daha azında karolar kare kalır, altı boş kalır.
       // Kare için padding yüzdesi kullanılıyor (genişliğe göre); aspect-ratio eski Safari'de yok.
-      const c = phone ? (s._phCols || Math.max(Math.min(s.tile_columns || 5, 3), Math.min(8, Math.floor(lpPhoneW(this) / 120)))) : Math.max(1, Math.min(s.tile_columns || 5, Math.floor((inner + 8) / 78))), r = lpGridRows(items, c), fill = !phone && (r >= 4 || !!s.fill);
+      const c = phone ? (s._phCols || Math.max(Math.min(s.tile_columns || 5, 3), Math.min(8, Math.floor(lpPhoneW(this) / 120)))) : Math.max(1, Math.min(s.tile_columns || 5, Math.floor((inner + 8) / 78))) || 5, r = lpGridRows(items, c), fill = !phone && (r >= 4 || !!s.fill);
       // başka öğelerle aynı kutudaysa karolar kalan yeri doldurur, gerekirse kısalır (kartlar kendi yüksekliğinde kalır)
       const gs = 'grid-template-columns:repeat(' + c + ',minmax(0,1fr));grid-template-rows:repeat(' + r + ',' + (fill ? (only ? 'minmax(84px,1fr)' : 'minmax(56px,1fr)') : '1fr') + ')' + (items.some((x) => x.size) ? ';grid-auto-flow:row dense' : '');
       const G = typeof s.gap === 'number' ? s.gap : 8, gs2 = gs + (typeof s.gap === 'number' ? ';grid-gap:' + G + 'px' : '');   // bölüm ayarı Aralık
       const open = fill ? '<div class="grid" data-sec="' + esc(s.id) + '" style="' + gs2 + '">'
         : '<div class="gsq" data-sec="' + esc(s.id) + '" style="padding-bottom:calc((100% - ' + (G * (c - 1)) + 'px) / ' + c + ' * ' + r + ' + ' + (G * (r - 1)) + 'px)"><div class="grid" style="' + gs2 + '">';
-      return open + items.map((it) => {
+      return open + items.map(lpTry((it) => {
         if (it._val) return valTile(it, false, c, s);
         if (it._act) return actEl(s, it, 'tile', c);
         if (!it.entity) return '<div class="tile ph"' + lpStyleA(lpItemStyle(it, 'tile', c)) + hidA(it) + mark(it._i) + '>' + lpIcon(it.icon || 'mdi:lightbulb') + '<div class="nm">' + esc(it.name || '') + '</div></div>';
         tiles.push(it.entity); tileItems.push(it);
         return '<div class="tile' + (lpWide(it, c) ? ' wide" data-wide="1' : '') + '" data-lv="' + lpLvOf(it, s) + '" data-fit="' + lpScnFit(it, c, lpLvOf(it, s)) + '" data-sf="' + lpSfOf(it, s) + '" data-light="' + esc(it.entity) + '" data-ti="' + (tileItems.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'tile', c)) + hidA(it) + mark(it._i) + '>' + (lpIsLecIcon(it.icon) ? lpIcon(it.icon) : '<span class="lic mdic"></span>') + '<div class="nm"></div>' + (it.secondary ? '<div class="sl"></div>' : '') + '</div>';
-      }).join('') + (fill ? '</div>' : '</div></div>');
+      })).join('') + (fill ? '</div>' : '</div></div>');
     };
     const sceneBtn = (s, it, i) => {
       const lecOn = LEC.installed(h), k = lpLecKind(it), c = it.color || '#5B8DEF';
@@ -1163,7 +1189,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       const name = it.name || (st ? st.attributes.friendly_name || it.entity : '');
       const icon = it.icon || (st && st.attributes.icon) || 'mdi:play';
       const ac = lpActLive() ? lpActType(it, name, icon) : '';
-      return '<div class="scene' + (k ? ' lec' + (lecOn ? '' : ' na') : '') + (ac ? ' snq snact' : '') + '" style="--sc:' + esc(c) + ';' + (ac ? lpActCols(ac, esc(c)) : '') + lpItemStyle(it, 'scene', 0) + '" data-scene="' + esc(s._fk || s.id) + ':' + i + '"' + lec + hidA(it) + mark(i) + '>' + (ac ? lpScnBoxH(ac, 'a') : '') + '<div class="si">' + (ac && ac !== 'sengenel' ? '' : lpIcon(icon, '', 'color:' + esc(c))) + '</div>' +
+      return '<div class="scene' + (k ? ' lec' + (lecOn ? '' : ' na') : '') + (ac ? ' snq snact' : '') + '" style="--sc:' + esc(c) + ';' + (ac ? lpActCols(ac, esc(c), name) : '') + lpItemStyle(it, 'scene', 0) + '" data-scene="' + esc(s._fk || s.id) + ':' + i + '"' + lec + hidA(it) + mark(i) + '>' + (ac ? lpScnBoxH(ac, 'a') : '') + '<div class="si">' + (ac && ac !== 'sengenel' ? '' : lpIcon(icon, '', 'color:' + esc(c))) + '</div>' +
         (it.secondary ? '<span class="s2w"><b>' + txs(name) + '</b><i class="ss" data-ss="' + (ssItems.push(it) - 1) + '"></i></span>' : '<span>' + txs(name) + '</span>') + '</div>';
     };
     const bodyOf = (s) => {
@@ -1213,8 +1239,8 @@ class LemurHomeDashboardCard extends HTMLElement {
         if (g.k === 'pet') return '<div class="pets">' + g.items.map((x) => '<div class="petc" data-pet="' + esc(x.pet) + '"' + hidA(x) + mark(x._i) + '></div>').join('') + '</div>';
         // satırlar: ince yatay satırlar, kutuya sığdığı kadar yan yana (en az 170 px)
         if (g.k === 'vrow') return '<div class="vrows' + (g.full ? ' vfull' : '') + '" style="grid-template-columns:repeat(' + (phone || g.full ? 1 : Math.max(1, Math.min(s.row_columns || 3, g.items.length))) + ',minmax(0,1fr))">' +
-          g.items.map((x) => (x._act ? actEl(s, x, 'row') : entEl(x, 'row'))).join('') + '</div>';
-        return g.items.map((x) => {
+          g.items.map(lpTry((x) => (x._act ? actEl(s, x, 'row') : entEl(x, 'row')))).join('') + '</div>';
+        return g.items.map(lpTry((x) => {
           if (x._k === 'scene') return sceneBtn(s, x, x._i);
           if (x._k === 'ebtn') return entEl(x, 'button');
           if (x._k === 'halo') {
@@ -1232,9 +1258,12 @@ class LemurHomeDashboardCard extends HTMLElement {
             if (hfx) hc.effect = hfx;
             const xi = ms.frame ? Object.assign({}, x, { _frame: hc.color || '#FF3737', _frameFx: hfx }) : x;
             if (cyS) xi._cy = 1;
+            if (lpClimLive() && lpHas('lemur-hd-sensor-card')) return cvEl(xi, hc);
             return emb('lemur-hd-sensor-card', hc, x.entity, x._i, xi);
           }
           if (x._k === 'energy') { ens.push(x); return '<div class="enc en-' + esc(x.energy) + (lpEnIsLook(x) ? ' enlook' : '') + '" data-en="' + (ens.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
+          // kart olarak eklenmiş Halo sensör kartı: canlı görünümde öbür değerlerle aynı
+          if (x._k === 'card' && lpClimLive() && lpHas('lemur-hd-sensor-card') && /^custom:lemur-(?:hd-)?sensor-card$/.test(x.card.type || '') && S[x.card.entity]) return cvEl(Object.assign({}, x, { entity: x.card.entity, name: x.name || x.card.name, icon: x.icon || x.card.icon }), Object.assign({}, x.card));
           if (x._k === 'card') { cards.push(x); return '<div class="emb hc' + (LP_EMB_H[x.height] ? ' hfix" style="min-height:' + LP_EMB_H[x.height] + 'px' : '') + '" data-hc="' + (cards.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
           if (x._k === 'sub') return '<div class="subt' + (x._catSub ? ' csub' : '') + '"' + hidA(x) + mark(x._i) + '>' + esc(x.subtitle) + '</div>';
           const c = Object.assign({}, x); delete c._i; delete c._k; delete c._val; delete c._hid; delete c._act; delete c._oth;
@@ -1242,8 +1271,9 @@ class LemurHomeDashboardCard extends HTMLElement {
           if (x._k === 'climate') return emb('lemur-hd-climate-card', Object.assign(c, { type: 'custom:lemur-hd-climate-card' }), x.entity, x._i, x._oth ? { _oth: true } : undefined);
           if (x._k === 'vacuum' && lpClimRow()) { clrs.push(x); return '<div class="clr vac" data-clr="' + (clrs.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
           if (x._k === 'vacuum') return emb('lemur-hd-vacuum-card', Object.assign(c, { type: 'custom:lemur-hd-vacuum-card' }), x.entity, x._i, x._oth ? { _oth: true } : undefined);
+          if (x._k === 'media' && lpClimLive()) { cvs.push({ it: x, m: 1 }); return '<div class="clr clv cvm1" data-cv="' + (cvs.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
           rows.push(x.entity); rowIt.push(x); return '<div class="row" data-row="' + esc(x.entity) + '" data-ri="' + (rowIt.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>';
-        }).join('');
+        })).join('');
       }).join('');
       // başlık biçimi: karo ya da düğmeyle başlayan bölüm büyük başlık, kartla başlayan küçük başlık
       const first = groups[0].k;
@@ -1427,6 +1457,8 @@ class LemurHomeDashboardCard extends HTMLElement {
     this._enNoP = lpEnBadge() ? this._tiles.filter((el) => !el._pw).map((el) => el.getAttribute('data-light')) : [];
     this._rows = []; R.querySelectorAll('[data-row]').forEach((el) => { el._item = el.hasAttribute('data-ri') ? rowIt[+el.getAttribute('data-ri')] : null; this._rows.push(el); });
     this._clrs = []; R.querySelectorAll('[data-clr]').forEach((el) => { el._item = clrs[+el.getAttribute('data-clr')]; this._clrs.push(el); if (!edit) this._clrBind(el); });
+    this._cvs = []; R.querySelectorAll('[data-cv]').forEach((el) => { el._sp = cvs[+el.getAttribute('data-cv')]; el._item = el._sp.it; this._cvs.push(el); if (!edit) this._cvBind(el); });
+    const cvW = []; cvs.forEach((x) => [x.it.entity].concat(x.hc ? x.hc.extra || [] : [], x.hc && x.hc.switch_entity ? [x.hc.switch_entity] : []).forEach((e) => { if (typeof e === 'string' && cvW.indexOf(e) < 0) cvW.push(e); }));
     const clrW = []; clrs.forEach((x) => [x.entity, x.temperature_sensor, x.humidity_sensor, x.outdoor_sensor].concat(x.entities || [], String(x.entity).indexOf('vacuum.') === 0 ? lpVacIds(x).filter((q) => S[q]) : []).forEach((e) => { if (typeof e === 'string' && clrW.indexOf(e) < 0) clrW.push(e); }));
     // LEC: karoların odaları da sorulur; efekt düğmesi olan odaların ışıkları izlenir (değişince oynayan efekt yeniden sorulur)
     tiles.forEach((id) => { const r = LEC.roomOf(id); if (r) lecRooms[r] = 1; });
@@ -1434,11 +1466,11 @@ class LemurHomeDashboardCard extends HTMLElement {
     this._lecRooms = Object.keys(lecRooms).filter((r) => LEC.hasRoom(r));
     const lecLights = [];
     this._lecRooms.forEach((r) => LEC.lightsOf(r).forEach((id) => { if (tiles.indexOf(id) < 0 && lecLights.indexOf(id) < 0) lecLights.push(id); }));
-    this._watched = tiles.concat(rows, clrW, lecLights, cams.map((x) => x.entity), vals.concat(ents, ssItems).map((x) => x.entity).filter((x) => x && tiles.indexOf(x) < 0), visW);
+    this._watched = tiles.concat(rows, clrW, cvW, lecLights, cams.map((x) => x.entity), vals.concat(ents, ssItems).map((x) => x.entity).filter((x) => x && tiles.indexOf(x) < 0), visW);
     this._navSensors = Array.prototype.slice.call(R.querySelectorAll('[data-nav-sensor]'));
     this._navSensors.forEach((el) => { const id = el.getAttribute('data-nav-sensor'); if (this._watched.indexOf(id) < 0) this._watched.push(id); });
     // oda düğmesi canlıysa: seçilen ya da ışığı yanan oda
-    this._navLv = nlv ? Array.prototype.slice.call(R.querySelectorAll('.snnv')).map((el) => { const x = tabs.filter((y) => y.id === el.getAttribute('data-nav'))[0]; return { el: el, sel: x.id === tab.id, l: nlv === 'lit' ? lpTabLit(x) : [] }; }) : [];
+    this._navLv = nlv ? Array.prototype.slice.call(R.querySelectorAll('.snnv')).map((el) => { const x = tabs.filter((y) => y.id === el.getAttribute('data-nav'))[0]; return { el: el, sel: x.id === tab.id, l: nlv === 'lit' ? lpTabLit(x, this._hass.states) : [] }; }) : [];
     this._actAll = lpActLive() === 'keep' && !edit ? lpActAll(tabs, S) : []; this._acts = [];
     this._actAll.forEach((o) => lpActIds(o.it).forEach((id) => { if (this._watched.indexOf(id) < 0) this._watched.push(id); }));
     this._navLv.forEach((o) => o.l.forEach((id) => { if (this._watched.indexOf(id) < 0) this._watched.push(id); }));
@@ -1483,7 +1515,7 @@ class LemurHomeDashboardCard extends HTMLElement {
         more(id);
       };
       const it = b._item || {};
-      const tap0 = () => { if ((!it.tap || it.tap === 'toggle') && this._ownCard(id, it)) return; if (!it.tap && id.indexOf('media_player.') === 0 && ['playing', 'paused', 'buffering'].indexOf((this._hass.states[id] || {}).state) >= 0) return this._hass.callService('media_player', 'media_play_pause', { entity_id: id }); if (!it.tap || it.tap === 'toggle') b._settle = null; this._act(it.tap, id, 'toggle'); };   // kaydırılan değer tutulurken kapatılan ışık yanık görünmesin
+      const tap0 = () => { if ((!it.tap || it.tap === 'toggle') && this._ownCard(id, it)) return; if (!it.tap && id.indexOf('media_player.') === 0 && ['playing', 'paused', 'buffering'].indexOf((this._hass.states[id] || {}).state) >= 0 && lpMpPause(this._hass.states[id])) return this._hass.callService('media_player', 'media_play_pause', { entity_id: id }); if (!it.tap || it.tap === 'toggle') b._settle = null; this._act(it.tap, id, 'toggle'); };   // kaydırılan değer tutulurken kapatılan ışık yanık görünmesin
       const tap = () => this._confirm(it, tap0);
       const hold2 = it.hold ? () => this._act(it.hold, id, undefined, true) : hold;   // öğede tap/hold verildiyse o
       if (!b._bar) { lpPress(b, tap, hold2); return; }
@@ -1552,7 +1584,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       this._act(it.action, it.entity);
     }), (() => { const it0 = sceneItem(b); return it0 && it0.hold ? () => this._act(it0.hold, it0.entity) : null; })()));
     R.querySelectorAll('[data-season]').forEach((b) => lpPress(b, () => { this._ssnT = Date.now(); STORE.season(this._previewProfile(lpSeason) === 'winter' ? 'summer' : 'winter'); }));
-    R.querySelectorAll('[data-fold]').forEach((b) => lpPress(b, () => { const o = !b.classList.contains('open'); b.classList.toggle('open', o); const bd = b.nextElementSibling; if (bd) bd.hidden = !o; lpFoldSet(b.getAttribute('data-fold'), o); }));
+    R.querySelectorAll('[data-fold]').forEach((b) => lpPress(b, () => { const o = !b.classList.contains('open'); b.classList.toggle('open', o); const bd = b.nextElementSibling; if (bd) bd.hidden = !o; lpFoldSet(b.getAttribute('data-fold'), o); if (o) this._cvFitSoon(); }));
     R.querySelectorAll('[data-navfx]').forEach((b) => lpPress(b, () => { if (this._config.demo) return; LEC.open(this._hass, tab.area); }));
     // telefon kategorileri: alttaki kategori, üstteki oda; ışıklarda sağa sola kaydırınca sonraki / önceki oda
     const goCat = (c, room) => { LP_PH.cat = c; LP_PH.room = room; this._sig = null; this._render(); try { window.scrollTo(0, 0); } catch (e) {} };
@@ -1965,7 +1997,8 @@ class LemurHomeDashboardCard extends HTMLElement {
     const k = el._lvk || (F && el._fit && !el._bar && (LP_SCN[it0.scene] || lpScnPick(F, ds, it0, this._scnNames(el, st), st)) ? F : '');
     if (!k) { if (el._scn) lpScnPaint(el, st, '', null, '', []); el.classList.remove('lvr'); return; }
     const d = ds; let w = null;
-    if (d === 'switch' || d === 'input_boolean') { if (el._lvp === undefined || !el._lvp) el._lvp = lpEnTileP(this._hass, st.entity_id) || null; w = el._lvp ? lpEnWSum(this._hass.states, el._lvp) : null; }
+    if (d === 'switch' || d === 'input_boolean') { if (!el._lvp) { el._lvp = lpEnTileP(this._hass, st.entity_id) || null; if (el._lvp) [].concat(el._lvp).forEach((x) => { if ((this._watched || []).indexOf(x) < 0) { this._watched.push(x); this._last[x] = this._hass.states[x]; } }); }   // güç sensörü de izlenir: makine başlayınca hareket başka bir cihazın değişmesini beklemesin
+      w = el._lvp ? lpEnWSum(this._hass.states, el._lvp) : null; }
     lpLivePaint(el, st, k, w); el._lvw = lpLiveRun(st, k, w);
     const fit = el._bar ? '' : el._fit || '';
     if (fit && !this._config.demo && !this._config.admin_preview) lpLvProbe(() => { this._sig = null; if (this._hass) this._render(); });
@@ -2101,6 +2134,7 @@ class LemurHomeDashboardCard extends HTMLElement {
   // ya da durdur, bul, emiş gücü (yalnız cihazın desteklediği). Hedef değişikliği bir an bekletilip tek komut gider;
   // birlikte kontrol edilen ikinci iklim cihazı (entities) aynı komutu alır.
   _paintClr(el) {
+    if (el._pd && this._pdWait(el, () => this._paintClr(el))) return;
     if (lpClimLive()) { this._paintClv(el); return; }
     const S = this._hass.states, lang = this._lang, it = el._item || {}, st = S[it.entity], vac = el.classList.contains('vac');
     const key = [st, S[it.temperature_sensor], S[it.humidity_sensor], el._tgt, el._menu, el._open, this._tx(it.name)].map((x) => (x && x.last_updated) || x).join('|');   // şablon adın sonucu sonradan gelir
@@ -2195,12 +2229,13 @@ class LemurHomeDashboardCard extends HTMLElement {
       const hum = lpNum(S[it.humidity_sensor]) !== null ? lpNum(S[it.humidity_sensor]) : (typeof a.current_humidity === 'number' ? a.current_humidity : null);
       // kapalıyken hedef bildirmeyen klima: son bilinen hedef soluk durur
       const tgt = typeof el._tgt === 'number' ? el._tgt : (typeof a.temperature === 'number' ? a.temperature : null); if (tgt !== null) el._ltg = tgt;
+      const rng = tgt === null && typeof a.target_temp_low === 'number' && typeof a.target_temp_high === 'number' ? f1(a.target_temp_low) + '–' + f1(a.target_temp_high) + '°' : '';   // iki hedefli (Otomatik) termostat
       sub = '<em>' + esc(na ? t(lang, 'unavailable') : a.hvac_action ? lpClW(LP_HACT, lang, a.hvac_action) : lpClW(LP_HVAC, lang, mode)) + '</em>' + (cur !== null ? ' · ' + f1(cur) + '°' : '') + (hum !== null ? ' · ' + lpEnPct(hum, lang) : '');
       const mf = Array.isArray(it.hvac_modes) ? it.hvac_modes : null, modes = (a.hvac_modes || []).filter((m) => m !== 'off' && (!mf || mf.indexOf(m) >= 0)), fans = a.fan_modes || [], cf = +a.supported_features || 0;   // Halo kartının seçenekleri burada da geçerli
       if (on ? !!(cf & 128) || (a.hvac_modes || []).indexOf('off') >= 0 : !!(cf & 256) || modes.length > 0) pw = main('pw', 'power', on, t(lang, 'cl_power'));
       const cf0 = na ? null : lpClimConf(this._hass, it, lang); if (cf0) conf = '<i class="cvc" style="--cf:rgb(' + esc(cf0.rgb) + ')">' + esc(cf0.w) + '</i>';
-      const tx = tgt !== null ? tgt : el._ltg, off = na || tgt === null ? ' disabled' : '';
-      if ((tgt !== null || cf & 1) && it.show_target !== false) cells.push('<div class="cvt"><button data-c="dn"' + off + '>−</button><b' + (on ? '' : ' class="dim"') + '>' + (typeof tx === 'number' ? f1(tx) + '°' : '–') + '</b><button data-c="up"' + off + '>+</button></div>');
+      const tx = tgt !== null ? tgt : on ? null : el._ltg, off = na || tgt === null ? ' disabled' : '';
+      if ((tgt !== null || rng || cf & 1) && it.show_target !== false) cells.push(rng ? '<div class="cvt rng"><b>' + rng + '</b></div>' : '<div class="cvt"><button data-c="dn"' + off + '>−</button><b' + (on ? '' : ' class="dim"') + '>' + (typeof tx === 'number' ? f1(tx) + '°' : '–') + '</b><button data-c="up"' + off + '>+</button></div>');
       const lm = on ? mode : lpClimLast()[it.entity] || '';   // kapalıyken: aç düğmesinin açacağı mod
       if (modes.length > 1 && it.show_hvac_modes !== false) cells.push(box('mode', LP_CI[lm] ? lm : 'auto', lm ? lpClW(LP_HVAC, lang, lm) : t(lang, 'cl_mode')));
       if (fans.length && it.show_fan_modes !== false) cells.push(box('fan', 'wind', lpClW(LP_FANW, lang, a.fan_mode || '–')));
@@ -2208,13 +2243,95 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (el._menu === 'fan') { opts = fans; curO = a.fan_mode; }
     }
     el.className = 'clr clv' + (vac ? ' vac' : '') + ' k-' + kind + (na ? ' na' : '');
-    W.innerHTML = '<div class="cv1"><b>' + esc(this._tx(it.name) || a.friendly_name || it.entity) + '</b><span>' + sub + '</span>' + conf + '</div>' + pw +
+    W.innerHTML = '<div class="cv1"><b>' + esc(this._tx(it.name) || a.friendly_name || it.entity) + '</b><span>' + lpCvSeg(sub) + '</span>' + conf + '</div>' + pw +
       '<div class="cvm' + (opts.length ? ' op' : '') + '">' + (opts.length ? opts.map((o) => '<button class="cvb' + (o === curO ? ' on' : '') + '" data-o="' + esc(o) + '">' + (omap === LP_HVAC && opts.length < 5 ? lpCi(o) : '') + '<span>' + esc(lpClW(omap, lang, o)) + '</span></button>').join('') : cells.join('')) + '</div>';
+    if (opts.length) { const q = W.querySelector('.cvm.op'), o = q && q.querySelector('.on'); if (o && q.scrollWidth > q.clientWidth) q.scrollLeft = o.offsetLeft - 24; }   // seçili seçenek görünür başlasın
     if (!st) { if (el._scn) { el.removeChild(el._scn); el._scn = null; } return; }
-    const k = it.icon || a.icon || (vac ? 'mdi:robot-vacuum' : '');
-    lpScnPaint(el, st, k, null, 'k', this._scnNames(el, st)); el.classList.toggle('lvr', !na && !!lpLiveRun(st, k || 'mdi:thermostat', null));
+    // simge oda simgesiyse (koltuk, masaüstü, yatak) kartta eşya değil cihazın kendisi çizilir
+    const k = lpScnClvK(it.icon || a.icon || '', vac) || (vac ? 'mdi:robot-vacuum' : '');
+    lpScnPaint(el, st, k, null, 'k', this._scnNames(el, st));
+    el.classList.toggle('lvr', !na && !!lpLiveRun(st, k || 'mdi:thermostat', null));
+  }
+  // canlı kartın sahnesi (değer ve medya); on: aydınlık: çizim yalnız türü değişince yeniden kurulur
+  _cvScn(el, ty, on, run) {
+    if (el._scnK !== ty || !el._scn) { if (el._scn && el._scn.parentNode) el.removeChild(el._scn); const b = document.createElement('div'); b.className = 'scnb sn-' + ty.replace(/^(hop|konsol).*/, '$1'); b.innerHTML = '<i class="snbg"></i>' + lpScnSvg(ty, 'k', ''); el.appendChild(b); el._scn = b; el._scnK = ty; }
+    el.classList.add('scn', 'scn-k', 'snq'); el.classList.toggle('snap', LP_SCN_LTS.indexOf(ty) < 0); el.classList.toggle('sno1', !!on); el.classList.toggle('lvr', !!run);
+  }
+  _paintCv(el) {
+    if (el._pd && this._pdWait(el, () => this._paintCv(el))) return;
+    const sp = el._sp, it = sp.it, h0 = this._hass, S = h0.states, lang = this._lang, st = S[it.entity]; if (sp.m) { this._paintCvm(el); return; }
+    const key = [st, this._tx(it.name)].concat((sp.hc.extra || []).map((x) => S[x]), S[sp.hc.switch_entity]).map((x) => (x && x.last_updated) || x).join('|') + (st && lpCyIs(st) ? lpCyLabel(h0, st, lang) : '');
+    if (el._key === key) return; el._key = key;
+    if (!el._clw) { el.innerHTML = '<div class="clw"></div>'; el._clw = el.firstChild; }
+    const cy = lpCyIs(st), a = (st && st.attributes) || {}, K = customElements.get('lemur-hd-sensor-card'); let m = null;
+    try { const o = Object.create(K.prototype), c = Object.assign({}, K.allDefaults()); Object.keys(sp.hc).forEach((k) => { if (sp.hc[k] !== undefined && sp.hc[k] !== null) c[k] = sp.hc[k]; }); o._config = c; o._hass = cy ? lpCyHass(h0, it.entity, lang) : h0; m = o.view(lang); } catch (e) { m = { name: it.entity, sec: [st ? lpValText(h0, st, lang) : ''], band: { rgb: '150,150,150' }, boxes: [] }; }
+    const na = !st || st.state === 'unavailable' || st.state === 'unknown', cs = String(sp.hc.color || ''), rgb = na ? 'rgb(125,132,144)' : cs ? (/^\d/.test(cs) ? 'rgb(' + cs + ')' : cs) : 'rgb(' + m.band.rgb + ')';
+    const nm = esc(this._tx(sp.hc.name || it.name) || m.name || it.entity), sec = m.sec.filter(Boolean), val = '<em>' + esc(sec[0] || '') + '</em>' + sec.slice(1).map((x) => ' · ' + esc(x)).join('');
+    const done = cy && st.state === 'done', run = cy && st.state === 'running', bx = (m.boxes || []).slice(0, 3);
+    el.style.setProperty('--clc', rgb); el.style.setProperty('--clg', rgb); el.style.setProperty('--sc1', rgb); el.style.setProperty('--sc3', 'rgb(240,244,250)');
+    el.className = 'clr clv cvv' + (na ? ' na' : '') + (bx.length ? '' : ' cvs') + (cy ? '' : ' cvq') + (done || it._frame ? ' cvfr' : '') + ((done && a.emptied_button && S[a.emptied_button]) || (sp.hc.switch_entity && S[sp.hc.switch_entity]) ? ' hp' : '');
+    const pr = run && a.avg_minutes > 0 && a.elapsed >= 0 ? Math.min(97, a.elapsed / a.avg_minutes * 100) : 0;
+    // değer: solda ad ve ne anlama geldiği (Konforlu, Zayıf...), sağda sayının kendisi; kartın tamamı değerin bölgesinin tek renginde
+    const lab = cy ? '' : na ? t(lang, 'unavailable') : m.sec.length > 1 ? m.sec[0] : '', vt = cy || na ? '' : String(m.sec[m.sec.length - 1] || ''), vm = /^([−\-\d.,]+)\s*(\S.*)$/.exec(vt);
+    el._clw.innerHTML = (cy ? '<div class="cv1"><b>' + nm + '</b><span>' + lpCvSeg(val) + '</span></div>' :
+      '<div class="cv1 cvx"><div class="cvt1"><div><b>' + nm + '</b>' + (lab ? '<span><em>' + esc(lab) + '</em></span>' : '') + '</div><strong>' + (vm && !/^\S+\s\d/.test(vm[2]) ? esc(vm[1]) + '<small>' + esc(vm[2]) + '</small>' : esc(vt)) + '</strong></div></div>') +
+      (done && a.emptied_button && S[a.emptied_button] ? '<button class="cvp on" data-c="empt" title="' + esc(lpCyT(lang, 'winNow')) + '">' + lpCi('check') + '</button>' : sp.hc.switch_entity && S[sp.hc.switch_entity] ? '<button class="cvp' + (S[sp.hc.switch_entity].state === 'on' ? ' on' : '') + '" data-c="sw">' + lpCi('power') + '</button>' : '') +
+      (bx.length ? '<div class="cvm">' + bx.map((x) => '<button class="cvb" data-c="x" data-x="' + esc(x.entity) + '" title="' + esc(x.title || '') + '"><span>' + esc(x.text) + '</span></button>').join('') + '</div>' : '') + (pr ? '<i class="cvpr" style="width:' + pr.toFixed(1) + '%"></i>' : '');
+    const bl = st && a.unit_of_measurement === '%' ? parseFloat(st.state) : NaN; el.style.setProperty('--pd', isNaN(bl) ? 0.7 : Math.max(0.05, Math.min(1, bl / 100)).toFixed(2));
+    this._cvScn(el, lpScnVal(st, it, m.name), !na && cy && st.state !== 'idle', run);
+    if (!cy) this._cvFitSoon();   // yeni değer daha uzun olabilir
+  }
+  _paintCvm(el) {
+    const it = el._sp.it, S = this._hass.states, lang = this._lang, st = S[it.entity], key = [st && st.last_updated, el._wait, el._v, this._tx(it.name)].join('|');
+    if (el._key === key) return; el._key = key;
+    if (!el._clw) { el.innerHTML = '<div class="clw"></div>'; el._clw = el.firstChild; }
+    const a = (st && st.attributes) || {}, s = st ? st.state : 'unavailable', na = s === 'unavailable' || s === 'unknown', f = +a.supported_features || 0, off = s === 'off' || s === 'standby', play = s === 'playing' || s === 'buffering', act = play || s === 'paused';
+    const btn = (c, ic, on) => '<button class="cvp' + (on ? ' on' : '') + (el._wait === c ? ' wait' : '') + '" data-c="' + c + '"' + (na ? ' disabled' : '') + '>' + lpCi(ic) + '</button>', box = (c, ic) => '<button class="cvb" data-c="' + c + '"' + (na ? ' disabled' : '') + '>' + lpCi(ic) + '</button>';
+    const pp = act && f & 16385, pw = off ? f & 128 : f & 256, main = pp ? btn('pp', play ? 'pause' : 'play', play) : pw ? btn('mpw', 'power', !off && !na) : !off && f & 16384 ? btn('pp', 'play') : '';
+    const vol = typeof el._v === 'number' ? el._v : typeof a.volume_level === 'number' ? a.volume_level : null, cells = [];
+    if (act && f & 16) cells.push(box('mprev', 'prev')); if (act && f & 32) cells.push(box('mnext', 'next'));
+    if (!off && f & 1028) cells.push('<div class="cvt"><button data-c="vdn">−</button><b' + (a.is_volume_muted ? ' class="dim"' : '') + '>' + (vol === null ? lpCi('mute') : lpEnPct(Math.round(vol * 100), lang)) + '</b><button data-c="vup">+</button></div>');
+    if (pp && pw && cells.length < 3) cells.push(box('mpw', 'power'));
+    const c = na || off ? '#7D8490' : '#8F9BFF', ti = [a.media_title, a.media_artist].filter(Boolean).join(' · ') || (act ? '' : a.app_name || a.source || '');
+    el.style.setProperty('--clc', c); el.style.setProperty('--clg', c); el.style.setProperty('--sc1', c); el.style.setProperty('--sc3', '#E6EAFF');
+    el.className = 'clr clv cvm1' + (na ? ' na' : '') + (cells.length ? '' : ' cvs') + (main ? ' hp' : '');
+    el._clw.innerHTML = '<div class="cv1"><b>' + esc(this._tx(it.name) || a.friendly_name || it.entity) + '</b><span><em>' + esc(na ? t(lang, 'unavailable') : lpValText(this._hass, st, lang)) + '</em></span>' + (ti ? '<span class="cvti">' + esc(ti) + '</span>' : '') + '</div>' + main + (cells.length ? '<div class="cvm">' + cells.join('') + '</div>' : '');
+    const k = lpEntIcon(st, it.icon) || '', ty = LP_SCN[it.scene] ? it.scene : st ? lpScnPick(k, 'media_player', it, this._scnNames(el, st), st) : 'hoparlor';
+    this._cvScn(el, LP_SCN[ty] ? ty : 'hoparlor', !na && !off, play);
+  }
+  // düğmeye basılıyken kart yeniden yazılmaz: basılan düğme değişince tıklama hiç gelmiyordu (saniyede bir değişen sensör)
+  _pdBind(el) {
+    el.addEventListener('mousedown', (e) => { if (e.target && e.target.closest && e.target.closest('[data-c], [data-o]')) el._pd = Date.now(); }, true);
+    el.addEventListener('click', () => { el._pd = 0; }, true);
+  }
+  _pdWait(el, f) {
+    if (Date.now() - el._pd > 600) return false;
+    if (!el._pt) el._pt = setTimeout(() => { el._pt = null; el._pd = 0; this._previewProfile(f); }, 620);
+    return true;
+  }
+  _cvBind(el) {
+    const it = el._item, id = it.entity;
+    lpPress(el, () => this._confirm(it, () => this._act(it.tap, id, 'more-info')), () => this._act(it.hold, id, 'more-info', true));
+    // mouseup durdurulmaz: kartın üstünde basılıp düğmede bırakılan fare kartı basılı bırakıyordu
+    ['touchstart', 'mousedown', 'pointerdown', 'touchend'].forEach((n) => el.addEventListener(n, (e) => { if (e.target && e.target.closest && e.target.closest('[data-c]')) e.stopPropagation(); }, true));
+    this._pdBind(el);
+    el.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-c]') : null; if (!b || b.disabled) return; e.stopPropagation(); e.preventDefault();
+      const c = b.getAttribute('data-c'), st = this._hass.states[id], a = (st && st.attributes) || {}, mp = (sv, d) => this._hass.callService('media_player', sv, Object.assign({ entity_id: id }, d || {}));
+      if (c === 'empt') { this._hass.callService('button', 'press', { entity_id: a.emptied_button }); return; }
+      if (c === 'sw') { this._hass.callService('homeassistant', 'toggle', { entity_id: el._sp.hc.switch_entity }); return; }
+      if (c === 'x') { this._act('more-info', b.getAttribute('data-x')); return; }
+      if (c === 'pp') mp('media_play_pause'); if (c === 'mpw') mp(st.state === 'off' || st.state === 'standby' ? 'turn_on' : 'turn_off'); if (c === 'mprev') mp('media_previous_track'); if (c === 'mnext') mp('media_next_track');
+      if (c === 'vdn' || c === 'vup') {
+        if (typeof a.volume_level !== 'number' || !(+a.supported_features & 4)) { mp(c === 'vup' ? 'volume_up' : 'volume_down'); return; }
+        el._v = Math.max(0, Math.min(1, Math.round((typeof el._v === 'number' ? el._v : a.volume_level) * 20 + (c === 'vup' ? 1 : -1)) / 20)); this._previewProfile(() => this._paintCv(el)); clearTimeout(el._vt); clearTimeout(el._vr); const v = el._v;   // önceki basışın geri dönüşü yeni değeri silmesin (boş ses düzeyi gidiyordu)
+        el._vt = setTimeout(() => { mp('volume_set', { volume_level: v }); el._vr = setTimeout(() => { el._v = null; this._previewProfile(() => this._paintCv(el)); }, 2500); }, 450); return;
+      }
+      el._wait = c; this._previewProfile(() => this._paintCv(el)); clearTimeout(el._wtm); el._wtm = setTimeout(() => { el._wait = null; this._previewProfile(() => this._paintCv(el)); }, 1500);
+    }, true);
   }
   _clrBind(el) {
+    this._pdBind(el);
     const vac = el.classList.contains('vac');
     const ids = () => { const it = el._item || {}; return [it.entity].concat(vac ? [] : (it.entities || []).filter((x) => typeof x === 'string' && x.indexOf('climate.') === 0)); };
     const call = (dom, svc, data) => this._hass.callService(dom, svc, Object.assign({ entity_id: ids() }, data || {}));
@@ -2266,7 +2383,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (c === 'vloc') { call('vacuum', 'locate'); return; }
       if (c === 'mode' || c === 'fan' || c === 'swing' || c === 'vfan') { el._menu = el._menu === c ? null : c; this._paintClr(el); return; }
       if (c === 'up' || c === 'dn') {
-        const step = a.target_temp_step || (a.temperature_unit === '°F' ? 1 : 0.5), lo = typeof a.min_temp === 'number' ? a.min_temp : 5, hi = typeof a.max_temp === 'number' ? a.max_temp : 35;
+        const step = +a.target_temp_step || ((a.temperature_unit || ((this._hass.config || {}).unit_system || {}).temperature) === '°F' ? 1 : 0.5), lo = typeof a.min_temp === 'number' ? a.min_temp : 5, hi = typeof a.max_temp === 'number' ? a.max_temp : 35;
         const base = typeof el._tgt === 'number' ? el._tgt : (typeof a.temperature === 'number' ? a.temperature : null); if (base === null) return;
         el._tgt = Math.max(lo, Math.min(hi, +(Math.round((base + (c === 'up' ? step : -step)) / step) * step).toFixed(2)));   // 0,1 adımda 22.200000000000003 gitmesin
         this._paintClr(el);
@@ -2417,6 +2534,23 @@ class LemurHomeDashboardCard extends HTMLElement {
   // çizimden sonra ölçüye bakan düzeltmeler (v0.32): yassı karo yan yana dizilir, kayan kutuda "aşağıda daha var" izi
   // ızgara başka bir boyutta çizildi (tablet döndü, önizleme kutusu sonradan boyutlandı): sütun sayısı artık farklı mı
   _gStale() { const T = this._gTab; return !!T && !!this._gC && this.isConnected && lpGridC(this, T) !== this._gC; }
+  // canlı kartların ölçüye bakan düzeni: dar kart (data-n) ve değeri adın altına inen kart (data-st). Önce yazılır, sonra hepsi birden ölçülür
+  _cvFit() {
+    const L = (this._clrs || []).concat(this._cvs || []).filter((el) => el.classList.contains('clv')); if (!L.length) return;
+    const w = L.map((el) => el.offsetWidth);
+    L.forEach((el, i) => { if (!w[i]) return; const n = w[i] < 250 ? '2' : w[i] < 350 ? '1' : ''; if (n) { if (el.getAttribute('data-n') !== n) el.setAttribute('data-n', n); } else if (el.hasAttribute('data-n')) el.removeAttribute('data-n'); });
+    const V = L.filter((el, i) => w[i] && el.querySelector('.cvt1')); V.forEach((el) => el.removeAttribute('data-st'));
+    V.map((el) => { const c = el.querySelector('.cvt1'), b = c.querySelector('b'); return c.scrollWidth > c.clientWidth + 1 || b.scrollWidth > b.clientWidth + 1; }).forEach((x, i) => { if (x) V[i].setAttribute('data-st', ''); });
+  }
+  _cvFitSoon() {
+    if (this._cvfT) return; const run = () => { this._cvfT = 0; try { this._cvFit(); } catch (e) {} };
+    this._cvfT = window.requestAnimationFrame ? requestAnimationFrame(run) : setTimeout(run, 30);
+  }
+  // halkanın içindeki ev çizimi halkanın boyuna göre: küçük halkada küçülür, yazıya yer kalmayacak kadar küçükse hiç çizilmez
+  _enHsFit(R) {
+    const L = Array.prototype.slice.call(R.querySelectorAll('.ensc.enhs')), H = L.map((q) => { const h = q.closest('.enhalo'); return h ? Math.min(h.offsetWidth, h.offsetHeight) : 0; });
+    L.forEach((q, i) => { const s = H[i], ph = !!q.closest('.phone'); if (!s) return; q.classList.toggle('no', s < (ph ? 170 : 225)); q.classList.toggle('sm', !ph && s < 300); });
+  }
   _postSoon() {
     if (this._postT) return;
     const run = () => { this._postT = 0; try { this._post(); } catch (e) {} };
@@ -2434,6 +2568,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       const flat = ultra && h < w * 0.48 + 30;
       if (flat !== el.classList.contains('autow')) { el.classList.toggle('autow', flat); el.classList.toggle('wide', flat); }
     });
+    this._cvFit(); this._enHsFit(R);
     // grafik küçük çizildiğinde eksen yazıları okunur kalsın (en çok 1,6 kat)
     Array.prototype.forEach.call(R.querySelectorAll('svg.ench2'), (sv) => {
       const vb = (sv.getAttribute('viewBox') || '').split(' '), w = sv.getBoundingClientRect().width, k = w && +vb[2] ? +vb[2] / w : 1;
@@ -2535,11 +2670,12 @@ class LemurHomeDashboardCard extends HTMLElement {
     const h = this._hass, M = lpEnGet(h, this._lang), ph = lpIsPhone(this._config);
     this._enIds = lpEnIds(M); this._enLast = {};
     this._enIds.forEach((id) => { this._enLast[id] = h.states[id]; });
-    this._ens.forEach((el) => {
+    this._ens.forEach(lpTry((el) => {
       const html = lpEnCard(h, M, el._item || {}, this._lang, ph);
-      if (el._html !== html) { el._html = html; el.innerHTML = html; }
-    });
+      if (el._html !== html) { el._html = html; el.innerHTML = html; if (lpEnCv()) { try { lpEnDress(el, M, h.states); } catch (e) {} } else el.classList.remove('enlv'); }
+    }));
     this._tipShow();
+    if (lpEnCv()) this._enHsFit(this.shadowRoot);
     if (this._enP && this._enP.draw) this._enP.draw();   // açık enerji penceresi de güncel kalsın
     // ipuçları birden fazlaysa 6 sn'de bir sıradakine geçilir (yeniden çizmeden)
     const many = this._ens.some((el) => el.querySelectorAll('.entip').length > 1);
@@ -2718,7 +2854,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       const seen = {};
       (this._watched || []).forEach((id) => { if (this._last[id] && S[id] !== this._last[id]) { const r = LEC.roomOf(id); if (r && !seen[r] && this._lecRooms.indexOf(r) >= 0) { seen[r] = 1; LEC.watch(h, r); } } });
     }
-    (this._tiles || []).forEach((el) => {
+    (this._tiles || []).forEach(lpTry((el) => {
       const id = el.getAttribute('data-light'), st = lpEff(S, id);
       if (this._last[id] !== S[id]) lpOptRemember(S[id]);   // değişmeyen ışık yeniden yazıya çevrilmesin
       const fb = lpFbAt(id);
@@ -2737,12 +2873,12 @@ class LemurHomeDashboardCard extends HTMLElement {
       lpTxt(el.querySelector('.nm'), this._tx(it.name) || a.friendly_name || id);
       if (st.state === 'unavailable') el.setAttribute('data-na', t(lang, 'unavailable')); else if (el.hasAttribute('data-na')) el.removeAttribute('data-na');
       lpTxt(el.querySelector('.sl'), this._sec2(it, st) || '');
-    });
+    }));
     // prizi ölçülen cihaz: durumu "açık" kalırken gücü değişirse (makine başladı, bitti) hareket de değişir
-    (this._tiles || []).forEach((el) => { if (el._lvm && el._lvp) { const st = lpEff(S, el.getAttribute('data-light')); if (st && el._lvk && lpLiveRun(st, el._lvk, lpEnWSum(S, el._lvp)) !== el._lvw) this._live(el, st); } });
-    if (this._navLv && this._navLv.length) this._navPaint(S);
-    if (this._acts && this._acts.length) this._actPaint(S);
-    (this._rows || []).forEach((el) => {
+    (this._tiles || []).forEach(lpTry((el) => { if (el._lvm && el._lvp) { const st = lpEff(S, el.getAttribute('data-light')); if (st && el._lvk && lpLiveRun(st, el._lvk, lpEnWSum(S, el._lvp)) !== el._lvw) this._live(el, st); } }));
+    lpTry(() => { if (this._navLv && this._navLv.length) this._navPaint(S); })();
+    lpTry(() => { if (this._acts && this._acts.length) this._actPaint(S); })();
+    (this._rows || []).forEach(lpTry((el) => {
       const id = el.getAttribute('data-row'), st = S[id];
       if (!st || this._last[id] === st) return;
       const a = st.attributes;
@@ -2752,25 +2888,26 @@ class LemurHomeDashboardCard extends HTMLElement {
       else txt = TXT[lang][st.state] ? t(lang, st.state) : lpValText(h, st, lang);
       el.className = 'row' + (st.state === 'playing' || st.state === 'on' ? ' on' : '');
       el.innerHTML = lpIcon(lpEntIcon(st)) + '<div class="rt"><div class="rn">' + esc(this._tx((el._item || {}).name) || a.friendly_name || id) + '</div><div class="rs">' + esc(txt) + '</div></div>';
-    });
-    (this._clrs || []).forEach((el) => this._paintClr(el));
-    (this._vals || []).forEach((el) => {
+    }));
+    (this._clrs || []).forEach(lpTry((el) => this._paintClr(el)));
+    (this._cvs || []).forEach(lpTry((el) => this._paintCv(el)));
+    (this._vals || []).forEach(lpTry((el) => {
       const id = el.getAttribute('data-val'), st = S[id];
       if (!st || (this._last[id] === st && el.getAttribute('data-p'))) return;
       el.setAttribute('data-p', '1');
       this._paintVal(el, st);
-    });
-    (this._pets || []).forEach((el) => lpPetPaint(el, lang, Date.now()));
-    (this._badges || []).forEach((el) => {
+    }));
+    (this._pets || []).forEach(lpTry((el) => lpPetPaint(el, lang, Date.now())));
+    (this._badges || []).forEach(lpTry((el) => {
       const w = lpEnWSum(S, el._pw), lst = S[el.getAttribute('data-light')], on = !!lst && LP_ON.indexOf(lst.state) >= 0;
       let b = el.querySelector('.enb');
       if (w === null || !(on || lpEnBadge() === 'always')) { if (b) b.parentNode.removeChild(b); return; }
       if (!b) { b = document.createElement('span'); b.className = 'enb'; el.appendChild(b); }
       lpTxt(b, w > 0 && w < 10 && Math.round(w) !== w ? lpEnNum(w, 1, lang) + ' W' : lpEnWs(w, lang));
       b.classList.toggle('off', !on);
-    });
+    }));
     if (this._ens && this._ens.length) this._enPaint(false);
-    (this._cams || []).forEach((el) => {
+    (this._cams || []).forEach(lpTry((el) => {
       const id = el.getAttribute('data-cam'), st = S[id];
       if (!st || this._last[id] === st) return;
       // görüntü yalnız Home Assistant'ın kendi adresinden (/api/camera_proxy/...): başka bir siteye istek gitmez
@@ -2779,10 +2916,10 @@ class LemurHomeDashboardCard extends HTMLElement {
       el.classList.toggle('na', off);
       lpTxt(el.querySelector('.cnm'), this._tx(it.name) || st.attributes.friendly_name || id);
       if (!off && el._pic !== pic) { el._pic = pic; el._at = 0; el._fail = 0; this._camLoad(el); }
-    });
-    (this._txEls || []).forEach((el) => lpTxt(el, this._tx(el.getAttribute('data-tx'))));
-    (this._ssEls || []).forEach((el) => { const it = el._item || {}; lpTxt(el, this._sec2(it, it.entity ? S[it.entity] : null) || ''); });
-    (this._ents || []).forEach((el) => {
+    }));
+    (this._txEls || []).forEach(lpTry((el) => lpTxt(el, this._tx(el.getAttribute('data-tx')))));
+    (this._ssEls || []).forEach(lpTry((el) => { const it = el._item || {}; lpTxt(el, this._sec2(it, it.entity ? S[it.entity] : null) || ''); }));
+    (this._ents || []).forEach(lpTry((el) => {
       const id = el.getAttribute('data-ent'), st = lpEff(S, id);
       lpOptRemember(S[id]);
       const fb = lpFbAt(id);
@@ -2790,7 +2927,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (!st || (this._last[id] === st && el.getAttribute('data-p'))) return;
       el.setAttribute('data-p', '1');
       this._paintEnt(el, st);
-    });
+    }));
     this._timers();
     (this._watched || []).forEach((id) => { this._last[id] = S[id]; });
     this._bbPaint();

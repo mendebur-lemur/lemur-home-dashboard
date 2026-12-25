@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const R = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const ICONS = JSON.parse(R('custom_components/lemur_home_dashboard/frontend/mdi-color.json'));
 const S = {}; const ctx = { lpSettings: () => S, lpCyIs: (st) => !!(st.attributes && st.attributes.lhd_cycle), lpSpan: (it, c) => { const m = /^(\d)x(\d)$/.exec(it.size || ''); return m ? [Math.min(+m[1], c), +m[2]] : [1, 1]; } };
-ctx.lhdKind = (it) => (it && !it.entity && it.action ? "scene" : "x"); vm.createContext(ctx); vm.runInContext(R('src/live.js') + R('src/scenes.js') + R('src/scenes2.js') + R('src/scenes3.js') + R('src/scenes4.js') + R('src/scenes5.js') + ';this.X = { RB: LP_SCN_RB, ROOM: LP_SCN_ROOM, ROOMED: LP_SCN_ROOMED, svg: lpScnSvg, BX: LP_SCN_BX, OWN: LP_SCN_OWN, LTS: LP_SCN_LTS, sf: lpSfOf, hw: lpScnHw, act: lpActPick, nav: lpNavPick, side: lpScnSide, cov: lpScnCov, cur: lpActCur, all: lpActAll, mark: lpActMark, ids: lpActIds, GR: LP_SCN_GR, idle: lpLiveIdle, hint: lpScnHint, pick: lpScnPick, white: lpScnWhite, screen: lpLvScreen, screenSet: lpLvScreenSet, bc: lpScnBc,  T: LP_LV_T, SCN: LP_SCN, DEV: LP_SCN_DEV2.concat(LP_SCN_DEV), LT: LP_SCN_LT, parts: lpLvParts, icon: lpLiveIcon, run: lpLiveRun, rgb: lpLiveRgb, type: lpScnType, fit: lpScnFit, svg: lpScnSvg, mode: lpLiveMode, of: lpLvOf, room: lpScnRoom, ROOM: LP_SCN_ROOM, RN: LP_SCN_RN, N: LP_SCN_N, roomed: LP_SCN_ROOMED };', ctx);
+ctx.lhdKind = (it) => (it && !it.entity && it.action ? "scene" : "x"); vm.createContext(ctx); vm.runInContext(R('src/live.js') + R('src/scenes.js') + R('src/scenes2.js') + R('src/scenes3.js') + R('src/scenes4.js') + R('src/scenes5.js') + R('src/scenes6.js') + ';this.X = { RB: LP_SCN_RB, ROOM: LP_SCN_ROOM, ROOMED: LP_SCN_ROOMED, svg: lpScnSvg, BX: LP_SCN_BX, MX: LP_SCN_MX, OWN: LP_SCN_OWN, LTS: LP_SCN_LTS, sf: lpSfOf, hw: lpScnHw, act: lpActPick, nav: lpNavPick, side: lpScnSide, cov: lpScnCov, cur: lpActCur, all: lpActAll, mark: lpActMark, ids: lpActIds, GR: LP_SCN_GR, idle: lpLiveIdle, hint: lpScnHint, pick: lpScnPick, white: lpScnWhite, screen: lpLvScreen, screenSet: lpLvScreenSet, bc: lpScnBc,  T: LP_LV_T, SCN: LP_SCN, DEV: LP_SCN_DEV2.concat(LP_SCN_DEV), LT: LP_SCN_LT, parts: lpLvParts, icon: lpLiveIcon, run: lpLiveRun, rgb: lpLiveRgb, type: lpScnType, fit: lpScnFit, svg: lpScnSvg, mode: lpLiveMode, of: lpLvOf, room: lpScnRoom, ROOM: LP_SCN_ROOM, RN: LP_SCN_RN, N: LP_SCN_N, roomed: LP_SCN_ROOMED };', ctx);
 const X = ctx.X, st = (id, s, a) => ({ entity_id: id, state: s, attributes: a || {} });
 test('her simge parçalarına ayrılır; tablodaki her ad sette var ve parça numaraları simgede bulunur', () => {
   Object.keys(ICONS).forEach((k) => assert.ok(X.parts(ICONS[k]), k));
@@ -93,7 +93,7 @@ test('sahne CSS: hareketler yalnız transform ve opacity; hareketi azalt kuralı
   K.forEach((k) => (k.match(/[;{]\s*([a-z-]+)\s*:/g) || []).forEach((x) => assert.match(x, /transform|opacity|animation-timing-function/, k.slice(0, 60))));
 });
 
-test('sahnelerde vector-effect yok (her karede bütün sayfayı yeniden yerleştiriyordu)', () => { assert.ok(!/vector-effect/.test(R('src/scenes.js') + R('src/scenes2.js') + R('src/scenes3.js') + R('src/scenes4.js') + R('src/scenes5.js'))); });
+test('sahnelerde vector-effect yok (her karede bütün sayfayı yeniden yerleştiriyordu)', () => { assert.ok(!/vector-effect/.test(R('src/scenes.js') + R('src/scenes2.js') + R('src/scenes3.js') + R('src/scenes4.js') + R('src/scenes5.js') + R('src/scenes6.js'))); });
 test('klima ve süpürge karosu: simgesi termostat olsa da türünden sahne', () => {
   const P = (id, s, a, k) => X.pick(k || 'mdi:thermostat', id.split('.')[0], {}, [], st(id, s, a));
   assert.equal(P('climate.a', 'heat', { hvac_modes: ['off', 'heat'] }), 'isitici'); assert.equal(P('climate.a', 'cool', { hvac_modes: ['off', 'heat', 'cool'] }), 'klima'); assert.equal(P('vacuum.a', 'docked', {}, 'mdi:x'), 'robot'); assert.equal(P('lock.a', 'locked', {}, 'mdi:x'), 'kilit'); assert.equal(P('switch.a', 'on', {}, 'mdi:x'), '');
@@ -115,13 +115,15 @@ test('kapalı hâl tek ölçüde: her sahnenin alanı ölçülü, hepsi aynı me
     const b = X.BX[k]; assert.ok(b && b.length === 4, k + ' ölçülmemiş (node dev/sahne_olc.js yaz)');
     ['s', 'b', 'w', 't'].forEach((f) => {
       const h = X.svg(k, f, ''), v = h.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number), m = h.match(/--at:translate\(([-\d.]+)px,([-\d.]+)px\) scale\(([\d.]+)\)/).slice(1).map(Number);
-      const cx = m[0] + m[2] * (b[0] + b[2] / 2), cy = m[1] + m[2] * (b[1] + b[3] / 2);
+      const o = X.MX[k] || 0.5, cx = m[0] + m[2] * (b[0] + b[2] * o), cy = m[1] + m[2] * (b[1] + b[3] / 2);
       assert.ok(Math.abs((cx - v[0]) / v[2] - 0.5) < 0.01 && Math.abs((cy - v[1]) / v[3] - (f === 'w' ? 0.5 : 0.42)) < 0.01, k + ' ' + f + ' ortada değil');
       assert.ok(b[2] * m[2] / v[2] < 0.67 && b[3] * m[2] / v[3] < 0.55, k + ' ' + f + ' taşıyor');
+      assert.ok(b[2] * m[2] / v[2] * Math.max(o, 1 - o) < 0.45, k + ' ' + f + ' kenara yaslanıyor');   // asıl cihaz ortada, yanındaki parça karonun içinde
       if (f === 's') sz[k] = Math.sqrt(b[2] * b[3]) * m[2] / v[2];
       if (X.LTS.indexOf(k) < 0 && X.OWN.indexOf(k) < 0) assert.ok(b[1] > v[1] && b[1] + b[3] < v[1] + v[3], k + ' ' + f + ' kesiliyor');
     });
   });
+  Object.keys(X.MX).forEach((k) => assert.ok(X.SCN[k] && X.MX[k] > 0.3 && X.MX[k] < 0.7, k));
   assert.ok(Math.abs(sz.camasir - sz.bulasik) < 0.02 && Math.abs(sz.camasir - sz.kurutma) < 0.05 && Math.abs(sz.camasir - sz.yazici) < 0.05);
 });
 
@@ -178,7 +180,7 @@ test('senaryo ve oda düğmesinin çizimi adından bulunur (TR, EN)', () => {
 test('senaryo ve oda düğmesi ayarları: panelde, profilde ve sunucuda aynı anahtarlar; varsayılan kapalı', () => {
   const A = R('src/admin.js'), P = R('custom_components/lemur_home_dashboard/safety.py'), T = R('src/store.js');
   ['act_live', 'nav_live'].forEach((k) => { assert.ok(P.indexOf('"' + k + '"') > 0, k); assert.ok(T.indexOf("'" + k + "'") > 0, k); });
-  assert.match(A, /seg\('act_live', s\.act_live === 'keep'/); assert.match(A, /data-f="tab\.scene"/); assert.match(A, /opt\('clim:live'/);
+  assert.match(A, /seg\('act_live', lpActOf\(s\.act_live, s\.live_icons\)/); assert.match(A, /data-f="tab\.scene"/); assert.match(A, /opt\('clim:live'/);
   assert.match(A, /if \(k === 'scene'\) \{ setS\('live', f\.live\); setS\('scene', f\.scene\); \}/);
 });
 
@@ -201,4 +203,49 @@ test('perde çeşidi: simgeden, addan, cihaz sınıfından; dikey storda yan', (
   assert.equal(X.cov('lhd:zebra-blind', '', '', true), 'storzebra'); assert.equal(X.cov('mdi:window-shutter', '', '', true), 'panjur'); assert.equal(X.cov('mdi:curtains', 'Salon Stor', '', true), 'stor'); assert.equal(X.cov('', 'Mutfak', 'shutter', false), 'panjur'); assert.equal(X.cov('mdi:curtains', 'Salon', 'curtain', true), '');
   const st = { entity_id: 'cover.x', state: 'open', attributes: {} }, p = (n, ic) => { const L = [n]; L.dev = []; return X.pick(ic || 'mdi:curtains', 'cover', { icon: ic || 'mdi:curtains' }, L, st); };
   assert.equal(p('Dikey stor sağ'), 'dikeystorsag'); assert.equal(p('Dikey stor sol'), 'dikeystor'); assert.equal(p('Sol perde'), 'perdesol'); assert.equal(p('Panjur', 'mdi:window-shutter'), 'panjur'); assert.equal(p('Tente'), 'tente');
+});
+
+test('canlı kart: oda simgesi verilmiş klima ve petekte eşya değil cihaz çizilir', () => {
+  const f = vm.runInContext('lpScnClvK', ctx);
+  ['mdi:desktop-tower-monitor', 'mdi:bed', 'mdi:sofa-outline', 'lhd:room-bathroom', ''].forEach((k) => assert.ok(['', 'klima', 'isitici'].indexOf(vm.runInContext('lpScnType', ctx)(f(k, false), 'climate')) >= 0, k));
+  assert.equal(f('mdi:radiator', false), 'mdi:radiator'); assert.equal(f('mdi:robot-vacuum', true), 'mdi:robot-vacuum'); assert.equal(f('mdi:desktop-tower-monitor', false), '');
+assert.ok(!/clv\.tall/.test(R('src/base.css'))); assert.match(R('src/base.css'), /\.box\.fill > \.clr\.clv \{[^}]*max-height: 150px/, 'kutuyu doldururken çok az uzar');
+});
+
+test('değer kartının çizimi: makine, evin gücü, cihaz sınıfı, ad, birim; elle seçilen önce gelir', () => {
+  const f = vm.runInContext('lpScnVal', ctx), st = (id, a, s) => ({ entity_id: id, state: s || '1', attributes: a || {} });
+  const v = (a, it, id) => f(st(id || 'sensor.x', a), it || {}, '');
+  assert.equal(v({ device_class: 'temperature' }), 'termometre'); assert.equal(v({ device_class: 'carbon_dioxide' }), 'havakalite'); assert.equal(v({}, {}, 'sensor.lhd_ev_power'), 'evguc'); assert.equal(v({ unit_of_measurement: 'kWh' }), 'enerji');
+  assert.equal(v({ friendly_name: 'Yem Saati' }, { icon: 'mdi:fish' }), 'balikyemi'); assert.equal(v({ friendly_name: 'KH' }), 'testtupu'); assert.equal(v({ friendly_name: 'Bilinmeyen' }), 'gosterge'); assert.equal(v({ device_class: 'temperature' }, { scene: 'nemolcer' }), 'nemolcer');
+});
+
+test('ikili sensörün çizimi cihaz sınıfından; öğede simge seçildiyse simgeden', () => {
+  const p = (dc, it) => { const L = ['X']; L.dev = []; return X.pick((it && it.icon) || 'mdi:water', 'binary_sensor', it || {}, L, { entity_id: 'binary_sensor.x', state: 'on', attributes: { device_class: dc } }); };
+  assert.equal(p('moisture'), 'sukacagi'); assert.equal(p('door'), 'kapi'); assert.equal(p('window'), 'pencere'); assert.equal(p('motion'), 'hareket'); assert.equal(p('door', { icon: 'mdi:garage' }) !== 'kapi', true);
+});
+
+test('hiç kapatılmayan ışık oda düğmesini yakmaz: eşitleme kutusu kendiliğinden, öbürleri öğe ayarından', () => {
+  const f = vm.runInContext('lpNoLit', ctx), L = vm.runInContext('lpTabLit', ctx);
+  assert.equal(f({ name: 'Sync Box' }), true); assert.equal(f({ name: 'Sync Box', nolit: false }), false); assert.equal(f({ name: 'Tavan' }), false); assert.equal(f({ name: 'Tavan', nolit: true }), true);
+  assert.deepEqual(Array.from(L({ sections: [{ entities: ['light.a', { entity: 'light.sync_box_govee' }, { entity: 'light.b', nolit: true }, { entity: 'light.c' }] }] }, { 'light.sync_box_govee': { entity_id: 'light.sync_box_govee', attributes: {} } })), ['light.a', 'light.c']);
+});
+
+test('enerji kartlarının çizimi addan bulunur; ayar profilde de geçerli', () => {
+  const f = vm.runInContext('lpEnScn', ctx);
+  assert.equal(f('Işıklar', 'mdi:lightbulb'), 'ampul'); assert.equal(f('Bilgisayar ve TV', ''), 'ekran'); assert.equal(f('Alt Kat PC', ''), 'oyunpc'); assert.equal(f('Beyaz Eşyalar', ''), 'buzdolabi'); assert.equal(f('Klima ve Kombi', ''), 'kombi'); assert.equal(f('Altyapı', ''), 'modem'); assert.equal(f('Diğer', 'mdi:lightning-bolt'), 'priz');
+  assert.ok(R('src/store.js').indexOf("'en_live'") > 0 && R('custom_components/lemur_home_dashboard/safety.py').indexOf('"en_live"') > 0);
+});
+
+test('kapalı çizimler küçük: kapalı pano kalabalık görünmesin', () => { assert.match(R('src/scenes.js'), /let LP_SCN_Q = 0\.72;/); });
+
+test('varsayılan: sahneli panoda senaryo basınca canlanır, seçilen oda canlanır; sade pano güncellemeyle değişmez; "off" sade', () => {
+  const a = vm.runInContext('lpActOf', ctx), n = vm.runInContext('lpNavOf', ctx);
+  assert.deepEqual([a(undefined, 'all'), a(undefined, ''), a('keep', 'all'), a('off', 'all'), a('flash', '')], ['flash', 'off', 'keep', 'off', 'flash']);
+  assert.deepEqual([n(undefined, 'all'), n(undefined, ''), n('lit', ''), n('off', 'all')], ['sel', 'off', 'lit', 'off']);
+});
+
+test('değer kartı tek renk: çizim, yazı ve zemin değerin bölgesinin renginde; sayı büyük', () => {
+  const c = R('src/base.css'), j = R('src/panel-card.js');
+  assert.match(c, /\.clv\.cvq:not\(\.na\) \.snr[^{]*\{ stroke: var\(--clc\) !important/); assert.match(c, /\.clv\.cvq:not\(\.na\) > \.scnb \.snbg \{ opacity: 0\.3/); assert.match(c, /\.cvx strong \{[^}]*font-size: 22px/);
+  assert.ok(!/LP_CV_V|cvsc/.test(c + j));
 });

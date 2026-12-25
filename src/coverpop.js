@@ -57,9 +57,14 @@ const LP_COV_CSS = `
 `;
 
 // perdenin tasarımı: öğede seçildiyse o, yoksa cihaz sınıfından
+// karodaki çizim (öğede scene) -> penceredeki tür ve yön
+const LP_COV_SCN = { stor: ['shade'], storzebra: ['shade'], plise: ['shade'], katlamali: ['shade'], tente: ['shade'], jaluzi: ['blind'], panjur: ['shutter'], garajkapi: ['shutter'], perde: ['center'], panelperde: ['side', 'l'],
+  perdesol: ['side', 'l'], perdesag: ['side', 'r'], bahcekapi: ['side', 'l'], dikeystor: ['vert', 'l'], dikeystorsag: ['vert', 'r'], dikeystoriki: ['vert', 'c'] };
+const lpCovScn = (it) => (it && typeof it.scene === 'string' && Object.prototype.hasOwnProperty.call(LP_COV_SCN, it.scene) ? LP_COV_SCN[it.scene] : null);
 function lpCovStyle(st, item) {
   const s = item && item.cover;
   if (LP_COV_STYLES.indexOf(s) >= 0) return s;
+  const c = lpCovScn(item); if (c) return c[0];   // karo için elle seçilen çizim: pencere de aynı perdeyi gösterir
   const dc = st && st.attributes ? st.attributes.device_class : '';
   if (dc === 'curtain') return 'center';
   if (dc === 'shade' || dc === 'awning') return 'shade';
@@ -70,7 +75,7 @@ function lpCovStyle(st, item) {
   return 'shutter';
 }
 function lpCovDir(style, item) {
-  const d = item && item.cover_dir;
+  const c = item && !item.cover && lpCovScn(item), d = (item && item.cover_dir) || (c && c[1]);
   if (style === 'vert') return d === 'l' || d === 'r' ? d : 'c';
   return d === 'r' ? 'r' : 'l';
 }

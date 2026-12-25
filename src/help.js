@@ -21,10 +21,10 @@ const LHD_HELP = {
       'If Home Assistant also has an automation for the same switch, turn it off; otherwise each press runs twice.'] },
   mode: {
     tr: ['Basit ve Gelişmiş mod', 'Basit modda yalnız temel ayarlar görünür: sekme, bölüm, cihaz ekleme, ad, simge, görünüm ve dokununca ne olacağı.',
-      'Gelişmiş modda boyutlar, renkler, koşullu görünürlük, özel eylemler, kartlar ve bölüm yerleşimi de açılır.',
+      'Gelişmiş modda simge ve yazı boyutu, renkler, koşullu görünürlük, özel eylemler, kartlar ve bölüm yerleşimi de açılır.',
       'Mod değişince hiçbir ayar silinmez: basit modda gizlenen ayarlar panoda çalışmaya devam eder. Seçim bu tarayıcıda hatırlanır.'],
     en: ['Simple and Advanced mode', 'Simple mode shows only the basics: tabs, sections, adding devices, name, icon, look and what a tap does.',
-      'Advanced mode also opens sizes, colours, conditional visibility, custom actions, cards and section layout.',
+      'Advanced mode also opens icon and text sizes, colours, conditional visibility, custom actions, cards and section layout.',
       'Switching never deletes anything: settings hidden in simple mode keep working on the dashboard. The choice is remembered in this browser.'] },
   look: {
     tr: ['Görünüm', 'Öğenin panoda hangi şekilde çizileceği.', '**Karo**: kare kutu, ışıkların yanında. **Düğme**: yatay düğme (senaryolar gibi), adın altında durum. **Satır**: ince, tek satır; simge, ad ve değer, kutuya yan yana üç tane sığar. **Halo**: sayısal değer Halo sensör kartı olarak (gelişmiş).',
@@ -40,7 +40,7 @@ const LHD_HELP = {
       'Yaygın Hue ve Govee ışıklarında, simge seçilmediyse biçim modelden bulunur. Tavan lambasının ana ışığı ve ambiyansı ayrıysa her biri için kendi çizimini seçebilirsin.',
       'Oyun konsolu ve hoparlörde biçim cihazın modelinden bulunur (dik, kutu, elde taşınan; silindir, küçük yuvarlak, soundbar...). Medya oynatıcı, klima, petek ve süpürge için önce Görünüm: Karo seç. Çalan oynatıcıya dokunmak duraklatır; klima, petek ve süpürgede kendi kartı pencerede açılır.'],
     en: ['Tile drawing', 'How the icon of the tile is drawn.',
-      'Same as dashboard: Settings → Look → Tile drawing (or the one chosen for the section).',
+      'Same as dashboard: Settings → Appearance → Tile drawing (or the one chosen for the section).',
       'Plain: an icon without motion. Live icon: the icon moves while the device runs and a light glows in its own colour. Scene: the tile becomes a small night scene lit by the device.',
       'Scene shape: Coming alive shows only a plain device while off and brings in the surroundings when it turns on. Full tile shows the scene while off too.',
       'The scene is found from the icon and the room from the name of the tile; if they are wrong, pick them from the Scene and Room lists.',
@@ -136,7 +136,7 @@ const LHD_HELP = {
 // Öğede basit modda görünmeyen bir ayar var mı (rozet ve uyarı için)
 function lhdItemAdv(it) {
   if (!it || typeof it !== 'object') return false;
-  const keys = ['size', 'icon_size', 'text_size', 'color_on', 'bg', 'zones', 'state_colors', 'visible', 'height', 'hold', 'icon_on', 'icon_off', 'card', 'subtitle'];
+  const keys = ['icon_size', 'text_size', 'color_on', 'bg', 'zones', 'state_colors', 'visible', 'height', 'hold', 'icon_on', 'icon_off', 'card', 'subtitle'];
   for (let i = 0; i < keys.length; i++) if (Object.prototype.hasOwnProperty.call(it, keys[i])) return true;
   if (it.entity && it.color) return true;
   if (it.look === 'halo') return true;

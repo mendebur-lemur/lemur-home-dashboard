@@ -73,12 +73,12 @@ Climate cards hold air conditioners and radiators: on/off, target temperature, m
 
 The media section holds TVs and speakers; a tap opens the device window.
 
-The vacuum card starts, pauses and sends it to the dock. In Choose a style pick **Halo** (big ring cards) or **Simple** (one row per device that expands when tapped). An open Simple row has big buttons: for a vacuum Start/Pause and Back to dock, with Stop, Locate and Suction below; for climate Power, Mode, Fan and Swing.
+The vacuum card starts, pauses and sends it to the dock. In Choose a style pick **Halo** (big ring cards), **Simple** (one row per device that expands when tapped) or **Live** (the device itself comes alive on the left). An open Simple row has big buttons: for a vacuum Start/Pause and Back to dock, with Stop, Locate and Suction below; for climate Power, Mode, Fan and Swing.
 
 **Options**
 
 - **Season** (Automatic · Summer · Winter): Air conditioners in summer, radiators in winter. Automatic: May to September is summer (Settings).
-- **Climate, vacuum and value cards** (Halo · Simple): Halo shows big ring cards; Simple shows one row per device that expands when tapped (Choose a style).
+- **Climate, vacuum and value cards** (Halo · Simple · Live): Halo shows big ring cards; Simple shows one row per device that expands when tapped; Live has the size of Halo with the device itself coming alive (Choose a style).
 - **Type** (Automatic · Air conditioner · Radiator): Whether a climate item is an air conditioner or a radiator (item ⚙).
 - **Temperature sensor**: The room temperature shown on the card; empty uses the device's own value.
 - **Humidity sensor**: The humidity shown on the card.
@@ -216,8 +216,8 @@ Your first change saves the automatic layout; from then on everything is edited 
 
 **Options**
 
-- **Simple**: Tab name, icon, area, number of columns (removing an empty column too); sections, devices, name, icon, look, on tap; on phones navigation, lights, framed/frameless, light window, hiding sections and items, a section's phone look (two per row too), collapsible groups, hiding a room button; Choose a style, icon style, turning on brightness on the clock and using it on phones, theme, top bar and sidebar.
-- **Advanced**: Also: free grid, columns inside a column, room background, item size, colour, condition, custom action and card settings, empty tiles and subtitles; phone-only room name and icon, tiles per row on phones, phone-only icon style, climate card and background; aligning room buttons to a column and their size; the box, icon and always-show options of brightness on the clock; canvas width; wall switches; the custom preview screen. Nothing is deleted.
+- **Simple**: Tab name, icon, area, number of columns (removing an empty column too); sections, devices, name, icon, look, tile size and drawing, on tap; on phones navigation, lights, framed/frameless, light window, hiding sections and items, a section's phone look (two per row too), collapsible groups, hiding a room button; Choose a style, icon style, turning on brightness on the clock and using it on phones, theme, top bar and sidebar.
+- **Advanced**: Also: free grid, columns inside a column, room background, icon and text size, colour, condition, custom action and card settings, empty tiles and subtitles; phone-only room name and icon, tiles per row on phones, phone-only icon style, climate card and background; aligning room buttons to a column and their size; the box, icon and always-show options of brightness on the clock; canvas width; wall switches; the custom preview screen. Nothing is deleted.
 - **Preview** (Tablet 16:10 · Tablet 4:3 · Wide 16:9 · Large portrait · Phone · Custom · This screen): The preview screen. Large portrait is drawn in the phone layout, like a real upright tablet. **Custom** (advanced): type your device resolution and the preview uses that ratio; on tablets the resolution as is (e.g. 2560 × 1600), on phones the width the browser sees (e.g. 412 × 915). This browser remembers it.
 - **Editing** (Tablet · Phone): Whether changes go to the tablet or only to phones.
 - **Undo**: Every change can be undone: the button in the preview's header, the notice after a change, or Ctrl+Z.
@@ -252,6 +252,7 @@ Drag tabs to reorder them. A tab tied to an area uses that room for the effect s
 - **Tab name**: The name on the room button.
 - **Icon**: The room button's icon.
 - **Area**: The tab's room: the effect screen and brightness on the clock use it.
+- **Drawing of the button**: The drawing in the top bar when room buttons are live; found from the name, changed here.
 - **Temperature sensor**: Temperature sensor shown as a small badge in the top right corner of the room button (e.g. 24.8°). Do not show hides the value.
 - **Humidity sensor**: Humidity sensor shown next to the temperature on the room button (e.g. 48%). On phones only the temperature is shown to save space.
 - **Presence sensor**: Presence or motion sensor that shows a soft, slowly breathing glow behind the room button’s icon when presence is detected. Sensors in this area are listed first; sensors from other areas can also be selected.
@@ -326,6 +327,8 @@ Type-specific settings live here too, such as the cover design or how often a ca
 - **Icon**: From the dashboard's icon set or an mdi:... name.
 - **Icon when on** (Icon when on · Icon when off): Separate icons for on and off on value items (advanced).
 - **Look** (Tile · Button · Row · Halo): How the item is drawn; the choices depend on its type.
+- **Tile drawing** (Same as dashboard · Plain · Live icon · Scene): The drawing of this tile can differ from the dashboard. **Scene** and **Room** are found automatically and can be picked from a list. Air conditioners, radiators, vacuums and media players also become tiles with **Look: Tile**.
+- **Do not count for the room button**: A light you never turn off (such as a TV sync box) does not make the room button look lit; shown when room buttons are set to "Rooms with a light on".
 - **On tap** (More info · Toggle · Call a service · Open a card in a window · Nothing · Advanced (YAML)): What a tap does.
 - **On hold**: What a long press does; same choices.
 - **Ask before running**: Asks "run it?" first; the question can be written.
@@ -466,15 +469,22 @@ You can also type an `mdi:...` name directly.
 
 **Choose a style** in the top bar. Preview on the left, big options on the right; each choice shows in the preview at once and **Apply** saves them together.
 
-**Tablet:** lights as tiles or sliders; climate and vacuum cards Halo or Simple; the window a long press on a light opens (try it in the preview). **Phone:** navigation, lights, light window.
+**Tile drawing:** tiles show a plain icon, a live icon or a small scene lit by the device. Scenario buttons, room buttons and energy cards can each be made live too. The drawing is found from the icon, name and model of the device; if it is wrong, change it in the item settings.
+
+**Tablet:** lights as tiles or sliders; climate and vacuum cards Halo, Simple or Live; the window a long press on a light opens (try it in the preview). **Phone:** navigation, lights, light window.
 
 **Background:** 30 effect colours, dark, black, any colour or your own picture.
 
 **Options**
 
 - **My home** (My home · Example home): Preview your own dashboard or the example home.
+- **Tile drawing** (Plain · Live icon · Scene on large tiles · Scene on every tile): How the inside of tiles is drawn; it can also be set for one section or one tile.
+- **Scene shape** (Coming alive · Full tile): Coming alive shows only the device while it is off; Full tile always shows the scene.
+- **Scenario buttons** (Plain · Alive when pressed · Last scenario stays alive): A scenario button comes alive briefly when pressed, or the last scenario stays alive until another one runs.
+- **Room buttons** (Plain · Selected room comes alive · Rooms with a light on): The drawing of the room in the top bar: the selected room, or every room with a light on, comes alive.
+- **Energy cards** (Standard · Live): A drawing of the device instead of the icon on energy cards; whatever draws power lights up.
 - **Tiles** (Tiles · Sliders): Lights on the tablet.
-- **Climate, vacuum and value cards** (Halo · Simple): Climate and vacuum cards on the tablet.
+- **Climate, vacuum and value cards** (Halo · Simple · Live): Climate and vacuum cards on the tablet. Live: the device itself comes alive on the left; media players, appliance tracking and values with the Halo look become cards in the same style.
 - **Holding a light** (Light window · HA dialog · Effect screen): The window a long press on a light opens; try it in the preview.
 - **Navigation** (Categories at the bottom · Rooms at the bottom · Rooms on top): Navigation, lights and light window on phones.
 - **Background** (Effect · Dark · Black · Colour · Image): The dashboard background.
@@ -513,7 +523,7 @@ Everything you change says "phone only". A section's name, column and devices ar
 
 **Settings** at the top right apply to every tablet in the home. The buttons on top jump to a part: Version, Dashboard, Appearance, Screen, Effects, Switches (advanced), Energy, Help, Backup.
 
-**Dashboard:** language, season, Recommended products. **Appearance:** a card that opens Choose a style, icon style, room buttons (advanced), brightness on the clock, HA theme. **Screen:** top bar and sidebar (see Full screen on a tablet), canvas (advanced).
+**Dashboard:** language, season, Recommended products. **Appearance:** a card that opens Choose a style, icon style, tile drawing, live scenario and room buttons, energy cards, drawings on this screen, place and size of the room buttons (advanced), brightness on the clock, HA theme. **Screen:** top bar and sidebar (see Full screen on a tablet), canvas (advanced).
 
 **Clock area:** turn the clock, date and weather on or off separately. Choose a Home Assistant source for weather. The date follows the device’s local time and the dashboard language. Brightness swiping still works with the clock hidden.
 
@@ -530,6 +540,7 @@ Version and updates at the top: install a new version from here. **Backup** down
 - **Season** (Automatic · Summer · Winter): Air conditioners in summer, radiators in winter. Automatic: May to September is summer.
 - **Recommended products** (Show · Hide): Shows or hides the Recommended button in the top bar.
 - **Icon style** (Automatic · Colourful · Flat · Single colour): How icons are coloured.
+- **On this screen** (Shared setting · Live icons at most · Plain): Only for this device: lighter drawing on a weak tablet. On a slow screen the dashboard switches to the lighter drawing by itself.
 - **Light colour on lights**: In Single colour, a light that is on keeps its own colour.
 - **Align room buttons to a column**: (Advanced) Room buttons end at the chosen column's right edge and share the space evenly.
 - **Room button size**: (Advanced) Width and height of room buttons (default 235 × 155).

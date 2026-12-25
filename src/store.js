@@ -185,7 +185,7 @@ const STORE = window.__LEMUR_HOME_DASHBOARD_STORE || (window.__LEMUR_HOME_DASHBO
 // Panonun ayarları. Otomatik kur önizlemesi (hayali ev) çizilirken kısa süre kendi seçimleriyle değiştirilir (LP_OVR.s)
 const LP_OVR = { s: null };
 const LP_PROF = { id: null };
-const LP_PROF_KEYS = ['canvas', 'kiosk', 'bg', 'background', 'theme_name', 'icon_style', 'icon_tint', 'icon_tint_light', 'live_icons', 'scene_form', 'act_live', 'nav_live',
+const LP_PROF_KEYS = ['canvas', 'kiosk', 'bg', 'background', 'theme_name', 'icon_style', 'icon_tint', 'icon_tint_light', 'live_icons', 'scene_form', 'act_live', 'nav_live', 'en_live',
   'climate_style', 'nav', 'header', 'bright', 'hold', 'lec_nav', 'lec_hold', 'lightpop', 'phone'];
 const lpProfHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 function lpProfile(data, id) {
@@ -257,7 +257,7 @@ function lpProfSplit(base, merged, over, linked) {
     if (lpProfHas(base, k)) b[k] = base[k]; else delete b[k];
     if (k === 'season' || !lpProfHas(merged, k)) return;
     const v = merged[k], a = base[k];
-    if (k !== 'phone' && lhdIsObj(v)) {
+    if (k !== 'phone' && k !== 'bg' && lhdIsObj(v)) {   // zemin bütün saklanır: yalnız farkı saklanınca anada zemin türü değişince profilin zemini yanlış türle okunuyordu
       const prev = lhdIsObj(a) ? a : {}, diff = {};
       lpProfSubkeys(k, v).forEach((x) => { if (!lpProfEqual(v[x], prev[x])) diff[x] = v[x]; });
       if (Object.keys(diff).length) o[k] = diff;

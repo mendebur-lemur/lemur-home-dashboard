@@ -89,7 +89,7 @@ test('Stil seç: değiştirilen zemin / iklim görünümü telefona özel eski s
 
 test('hayvan: ad en çok 60 karakter (emoji bölünmez), uygun olmayan simge kaydedilmez', () => {
   const pets = {};
-  const ctx = { STORE: { data: { pets: {} } }, lhdKind: () => 'pet', lhdClone: clone, lhdIsObj: (x) => !!x && typeof x === 'object' && !Array.isArray(x), lhdSafeFeederSvc: () => true, LHD_FEEDER_DOMAINS: [], LHD_TWIN_DOMAINS: [], lhdItemKey: () => '' };
+  const ctx = { STORE: { data: { pets: {} } }, lhdKind: () => 'pet', lhdImKind: () => 'pet', lhdClone: clone, lhdIsObj: (x) => !!x && typeof x === 'object' && !Array.isArray(x), lhdSafeFeederSvc: () => true, LHD_FEEDER_DOMAINS: [], LHD_TWIN_DOMAINS: [], lhdItemKey: () => '' };
   vm.createContext(ctx);
   const sl = adm.indexOf('const lhdSlug = '); vm.runInContext(adm.slice(sl, adm.indexOf(';\n', sl) + 2).replace('const lhdSlug', 'this.lhdSlug'), ctx);
   vm.runInContext('this.f = ' + method('_imSave') + '; this.g = ' + method('_imBuild') + ';', ctx);

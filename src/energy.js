@@ -929,7 +929,7 @@ function lpEnCard(h, M, it, lang, phone) {
     idx.forEach((i, j) => {
       const x = pl + j * cw + (cw - bw) / 2; let y = H - pb;
       const sc = Hd && dv[j] > tot[j] && dv[j] > 0 ? tot[j] / dv[j] : 1;   // cihazlar sayaçtan fazlaysa çubuk yine sayaç kadar
-      M.cats.forEach((c) => { const v = (M.days.cats[c.id][i] || 0) * f * sc, hh = v / mx * (H - pb - 8); if (hh <= 0) return; y -= hh; s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + c.color + '"/>'; });
+      M.cats.forEach((c) => { const v = (M.days.cats[c.id][i] || 0) * f * sc, hh = v / mx * (H - pb - 8); if (hh <= 0) return; y -= hh; s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + c.color + '"' + (i === N - 1 ? ' class="td"' : '') + '/>'; });
       if (Hd && tot[j] > dv[j]) { const hh = (tot[j] - dv[j]) / mx * (H - pb - 8); if (hh > 0) { y -= hh; s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + LP_EN_UNT_C + '"/>'; } }
       const d = new Date(M.days.t[i]), today = i === N - 1;
       const lab = n === 7 ? (today ? lpEnT(lang, 'todayD') : lpEnT(lang, 'wd')[d.getDay()]) : (j % 5 === 4 || today ? d.getDate() + '.' + (d.getMonth() + 1) : '');
@@ -951,6 +951,7 @@ function lpEnCard(h, M, it, lang, phone) {
       const pts = []; (x.a || []).forEach((v, i) => { if (v !== null) pts.push(X(i).toFixed(1) + ',' + Y(v).toFixed(1)); });
       if (pts.length < 2) return;
       if (tot) s += '<polygon points="' + X(0).toFixed(1) + ',' + (H - pb) + ' ' + pts.join(' ') + ' ' + X(n - 1).toFixed(1) + ',' + (H - pb) + '" fill="' + x.c + '" opacity=".18"/>';
+      if (!tot && lpEnCv()) s += '<polygon class="enar" points="' + pts[0].split(',')[0] + ',' + (H - pb) + ' ' + pts.join(' ') + ' ' + pts[pts.length - 1].split(',')[0] + ',' + (H - pb) + '" fill="' + x.c + '"/>';
       s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + x.c + '" stroke-width="2" stroke-linejoin="round"/>';
     });
     for (let q = 0; q <= 4; q++) { const tt = new Date(M.hist.t0 + q * 6 * 3600000); s += '<text x="' + X(q * (n - 1) / 4).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="' + (q === 0 ? 'start' : q === 4 ? 'end' : 'middle') + '">' + ('0' + tt.getHours()).slice(-2) + ':' + ('0' + tt.getMinutes()).slice(-2) + '</text>'; }

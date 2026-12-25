@@ -160,14 +160,14 @@
     "Senaryo düğmeleri bir betiği, sahneyi ya da otomasyonu tek dokunuşla çalıştırır; her birinin kendi rengi ve simgesi var.",
     "İklim kartlarında klima ve petekler: aç/kapat, hedef sıcaklık, mod ve fan. **Mevsim** ayarına göre yazın klimalar, kışın petekler görünür.",
     "Medya bölümünde TV ve hoparlörler; dokununca cihaz penceresi açılır.",
-    "Süpürge kartı başlatır, duraklatır, istasyona gönderir. Stil seç'te **Halo** (büyük halkalı kartlar) ya da **Sade** (her cihaz tek satır, dokununca genişler) seçilir. Açık Sade satırda düğmeler büyük: süpürgede Başlat/Duraklat ve İstasyona dön, altında Durdur, Bul, Emiş; iklimde Güç, Mod, Fan, Salınım."
+    "Süpürge kartı başlatır, duraklatır, istasyona gönderir. Stil seç'te **Halo** (büyük halkalı kartlar) ya da **Sade** (her cihaz tek satır, dokununca genişler) ya da **Canlı** (solda cihazın kendisi canlanır) seçilir. Açık Sade satırda düğmeler büyük: süpürgede Başlat/Duraklat ve İstasyona dön, altında Durdur, Bul, Emiş; iklimde Güç, Mod, Fan, Salınım."
    ],
    "en": [
     "Scenes, climate, vacuum and media",
     "Scene buttons run a script, scene or automation with one tap; each has its own colour and icon.",
     "Climate cards hold air conditioners and radiators: on/off, target temperature, mode and fan. Depending on the **Season** setting, air conditioners show in summer and radiators in winter.",
     "The media section holds TVs and speakers; a tap opens the device window.",
-    "The vacuum card starts, pauses and sends it to the dock. In Choose a style pick **Halo** (big ring cards) or **Simple** (one row per device that expands when tapped). An open Simple row has big buttons: for a vacuum Start/Pause and Back to dock, with Stop, Locate and Suction below; for climate Power, Mode, Fan and Swing."
+    "The vacuum card starts, pauses and sends it to the dock. In Choose a style pick **Halo** (big ring cards), **Simple** (one row per device that expands when tapped) or **Live** (the device itself comes alive on the left). An open Simple row has big buttons: for a vacuum Start/Pause and Back to dock, with Stop, Locate and Suction below; for climate Power, Mode, Fan and Swing."
    ],
    "opts": [
     {
@@ -184,10 +184,11 @@
      "k": "clSt",
      "v": [
       "clHalo",
-      "clRows"
+      "clRows",
+      "clLive"
      ],
-     "tr": "Halo büyük halkalı kartlar; Sade her cihazı tek satırda gösterir, dokununca genişler (Stil seç).",
-     "en": "Halo shows big ring cards; Simple shows one row per device that expands when tapped (Choose a style)."
+     "tr": "Halo büyük halkalı kartlar; Sade her cihazı tek satırda gösterir, dokununca genişler; Canlı Halo boyundadır, cihazın kendisi canlanır (Stil seç).",
+     "en": "Halo shows big ring cards; Simple shows one row per device that expands when tapped; Live has the size of Halo with the device itself coming alive (Choose a style)."
     },
     {
      "k": "kind",
@@ -626,13 +627,13 @@
    "opts": [
     {
      "k": "modeSimple",
-     "tr": "Sekme adı, simgesi, alanı, kolon sayısı (boş kolonu kaldırma dahil); bölüm, cihaz, ad, simge, görünüm, dokununca; telefonda gezinme, ışıklar, çerçeveli/çerçevesiz, ışık penceresi, bölüm ve öğe gizleme, bölümün telefon görünümü (ikili sıra dahil), katlanır gruplar, oda düğmesini gizleme; Stil seç, simge stili, saatte parlaklığı açma ve telefonda kullanma, tema, üst bar ve yan menü.",
-     "en": "Tab name, icon, area, number of columns (removing an empty column too); sections, devices, name, icon, look, on tap; on phones navigation, lights, framed/frameless, light window, hiding sections and items, a section's phone look (two per row too), collapsible groups, hiding a room button; Choose a style, icon style, turning on brightness on the clock and using it on phones, theme, top bar and sidebar."
+     "tr": "Sekme adı, simgesi, alanı, kolon sayısı (boş kolonu kaldırma dahil); bölüm, cihaz, ad, simge, görünüm, karo boyutu ve çizimi, dokununca; telefonda gezinme, ışıklar, çerçeveli/çerçevesiz, ışık penceresi, bölüm ve öğe gizleme, bölümün telefon görünümü (ikili sıra dahil), katlanır gruplar, oda düğmesini gizleme; Stil seç, simge stili, saatte parlaklığı açma ve telefonda kullanma, tema, üst bar ve yan menü.",
+     "en": "Tab name, icon, area, number of columns (removing an empty column too); sections, devices, name, icon, look, tile size and drawing, on tap; on phones navigation, lights, framed/frameless, light window, hiding sections and items, a section's phone look (two per row too), collapsible groups, hiding a room button; Choose a style, icon style, turning on brightness on the clock and using it on phones, theme, top bar and sidebar."
     },
     {
      "k": "modeAdv",
-     "tr": "Ayrıca: serbest ızgara, kolon içi sütunlar, odanın arka planı, öğe boyutu, renk, koşul, özel eylem ve kart ayarları, boş karo ve alt başlık; telefona özel oda adı ve simgesi, telefonda satırdaki karo, telefona özel simge stili, iklim kartı ve zemin; oda düğmelerini kolona hizalama ve boyutu; saatte parlaklığın kutu, simge ve hep göster seçenekleri; kanvas genişliği; duvar anahtarları; özel önizleme ekranı. Hiçbir ayar silinmez.",
-     "en": "Also: free grid, columns inside a column, room background, item size, colour, condition, custom action and card settings, empty tiles and subtitles; phone-only room name and icon, tiles per row on phones, phone-only icon style, climate card and background; aligning room buttons to a column and their size; the box, icon and always-show options of brightness on the clock; canvas width; wall switches; the custom preview screen. Nothing is deleted."
+     "tr": "Ayrıca: serbest ızgara, kolon içi sütunlar, odanın arka planı, simge ve yazı boyutu, renk, koşul, özel eylem ve kart ayarları, boş karo ve alt başlık; telefona özel oda adı ve simgesi, telefonda satırdaki karo, telefona özel simge stili, iklim kartı ve zemin; oda düğmelerini kolona hizalama ve boyutu; saatte parlaklığın kutu, simge ve hep göster seçenekleri; kanvas genişliği; duvar anahtarları; özel önizleme ekranı. Hiçbir ayar silinmez.",
+     "en": "Also: free grid, columns inside a column, room background, icon and text size, colour, condition, custom action and card settings, empty tiles and subtitles; phone-only room name and icon, tiles per row on phones, phone-only icon style, climate card and background; aligning room buttons to a column and their size; the box, icon and always-show options of brightness on the clock; canvas width; wall switches; the custom preview screen. Nothing is deleted."
     },
     {
      "k": "preview",
@@ -692,8 +693,20 @@
     "Choose the profile with `profile:` in the dashboard's strategy configuration, and if you reuse a deleted profile's ID by creating a profile with the same name, dashboards bound to that ID show the new profile."
    ],
    "opts": [
-    { "k": "profNew", "v": ["profCopy", "profLink"], "tr": "Yeni profilin düzenini seç.", "en": "Choose the layout for the new profile." },
-    { "k": "profDash", "tr": "Profili Home Assistant kenar çubuğundan aç.", "en": "Open the profile from the Home Assistant sidebar." }
+    {
+     "k": "profNew",
+     "v": [
+      "profCopy",
+      "profLink"
+     ],
+     "tr": "Yeni profilin düzenini seç.",
+     "en": "Choose the layout for the new profile."
+    },
+    {
+     "k": "profDash",
+     "tr": "Profili Home Assistant kenar çubuğundan aç.",
+     "en": "Open the profile from the Home Assistant sidebar."
+    }
    ]
   },
   {
@@ -724,6 +737,11 @@
      "k": "area",
      "tr": "Sekmenin odası: efekt ekranı ve saatte parlaklık bu odayı kullanır.",
      "en": "The tab's room: the effect screen and brightness on the clock use it."
+    },
+    {
+     "k": "nvScene",
+     "tr": "Oda düğmeleri canlıyken üst şeritteki çizim; adından bulunur, buradan değiştirilir.",
+     "en": "The drawing in the top bar when room buttons are live; found from the name, changed here."
     },
     {
      "k": "tSensor",
@@ -1043,6 +1061,22 @@
      ],
      "tr": "Öğenin çizimi; türüne göre seçenekler değişir.",
      "en": "How the item is drawn; the choices depend on its type."
+    },
+    {
+     "k": "lvItem",
+     "v": [
+      "lvInh",
+      "lvOffI",
+      "lvIcons",
+      "lvScn"
+     ],
+     "tr": "Bu karonun çizimi panodakinden farklı olabilir. **Sahne** ve **Oda** kendiliğinden bulunur, listeden de seçilir. Klima, petek, süpürge ve oynatıcı da **Görünüm: Karo** ile karo olur.",
+     "en": "The drawing of this tile can differ from the dashboard. **Scene** and **Room** are found automatically and can be picked from a list. Air conditioners, radiators, vacuums and media players also become tiles with **Look: Tile**."
+    },
+    {
+     "k": "nlL",
+     "tr": "Hiç kapatmadığın bir ışık (ör. TV eşitleme kutusu) oda düğmesini yanık göstermez; oda düğmeleri \"Işığı yanan oda canlanır\" iken görünür.",
+     "en": "A light you never turn off (such as a TV sync box) does not make the room button look lit; shown when room buttons are set to \"Rooms with a light on\"."
     },
     {
      "k": "tapL",
@@ -1543,13 +1577,15 @@
    "tr": [
     "Stil seç",
     "Üst çubuktaki **Stil seç**. Solda önizleme, sağda büyük seçenekler; her seçim önizlemede anında görünür, **Uygula** hepsini birden kaydeder.",
-    "**Tablet:** ışıklar karo ya da çubuk; iklim ve süpürge kartları Halo ya da Sade; ışığa basılı tutunca açılan pencere (seçince önizlemede denenir). **Telefon:** gezinme, ışıklar, ışık penceresi.",
+    "**Karo çizimi:** karolar sade simge, canlı simge ya da cihazın ışığıyla aydınlanan küçük bir sahne olur. Senaryo düğmeleri, oda düğmeleri ve enerji kartları da ayrı ayrı canlı yapılabilir. Çizim cihazın simgesinden, adından ve modelinden kendiliğinden bulunur; yanlışsa öğenin ayarından değiştirilir.",
+    "**Tablet:** ışıklar karo ya da çubuk; iklim ve süpürge kartları Halo, Sade ya da Canlı; ışığa basılı tutunca açılan pencere (seçince önizlemede denenir). **Telefon:** gezinme, ışıklar, ışık penceresi.",
     "**Arka plan:** 30 efekt renk, koyu, siyah, istediğin renk ya da kendi resmin."
    ],
    "en": [
     "Choose a style",
     "**Choose a style** in the top bar. Preview on the left, big options on the right; each choice shows in the preview at once and **Apply** saves them together.",
-    "**Tablet:** lights as tiles or sliders; climate and vacuum cards Halo or Simple; the window a long press on a light opens (try it in the preview). **Phone:** navigation, lights, light window.",
+    "**Tile drawing:** tiles show a plain icon, a live icon or a small scene lit by the device. Scenario buttons, room buttons and energy cards can each be made live too. The drawing is found from the icon, name and model of the device; if it is wrong, change it in the item settings.",
+    "**Tablet:** lights as tiles or sliders; climate and vacuum cards Halo, Simple or Live; the window a long press on a light opens (try it in the preview). **Phone:** navigation, lights, light window.",
     "**Background:** 30 effect colours, dark, black, any colour or your own picture."
    ],
    "opts": [
@@ -1561,6 +1597,55 @@
      ],
      "tr": "Önizlemede kendi panon ya da örnek ev.",
      "en": "Preview your own dashboard or the example home."
+    },
+    {
+     "k": "lvT",
+     "v": [
+      "lvOff",
+      "lvIcons",
+      "lvScenes",
+      "lvAll"
+     ],
+     "tr": "Karoların içi nasıl çizilsin; bölümde ve tek karoda ayrıca seçilebilir.",
+     "en": "How the inside of tiles is drawn; it can also be set for one section or one tile."
+    },
+    {
+     "k": "sfT",
+     "v": [
+      "sfCalm",
+      "sfFull"
+     ],
+     "tr": "Canlanan karo kapalıyken yalnız cihazı gösterir; Tam karo sahneyi hep gösterir.",
+     "en": "Coming alive shows only the device while it is off; Full tile always shows the scene."
+    },
+    {
+     "k": "actT",
+     "v": [
+      "lvOff",
+      "actOn",
+      "actKeep"
+     ],
+     "tr": "Senaryo düğmesi basınca kısa süre canlanır ya da son senaryo, başka biri çalışana kadar canlı kalır.",
+     "en": "A scenario button comes alive briefly when pressed, or the last scenario stays alive until another one runs."
+    },
+    {
+     "k": "nvT",
+     "v": [
+      "lvOff",
+      "nvSel",
+      "nvLit"
+     ],
+     "tr": "Üst şeritte odanın çizimi: seçilen oda ya da içinde ışık açık olan her oda canlanır.",
+     "en": "The drawing of the room in the top bar: the selected room, or every room with a light on, comes alive."
+    },
+    {
+     "k": "enlT",
+     "v": [
+      "enlOff",
+      "enlOn"
+     ],
+     "tr": "Enerji kartlarında simge yerine cihazın çizimi; o an elektrik çeken aydınlanır.",
+     "en": "A drawing of the device instead of the icon on energy cards; whatever draws power lights up."
     },
     {
      "k": "lookTile",
@@ -1575,10 +1660,11 @@
      "k": "clSt",
      "v": [
       "clHalo",
-      "clRows"
+      "clRows",
+      "clLive"
      ],
-     "tr": "Tablette iklim ve süpürge kartları.",
-     "en": "Climate and vacuum cards on the tablet."
+     "tr": "Tablette iklim ve süpürge kartları. Canlı: solda cihazın kendisi canlanır; medya oynatıcı, makine takibi ve Halo görünümlü değerler de aynı görünümde kart olur.",
+     "en": "Climate and vacuum cards on the tablet. Live: the device itself comes alive on the left; media players, appliance tracking and values with the Halo look become cards in the same style."
     },
     {
      "k": "hold",
@@ -1737,7 +1823,7 @@
    "tr": [
     "Ayarlar",
     "Sağ üstteki **Ayarlar** evdeki bütün tabletlere uygulanır. En üstteki düğmelerle bölümlere atlanır: Sürüm, Pano, Görünüm, Ekran, Efektler, Anahtarlar (gelişmiş), Enerji, Yardım, Yedek.",
-    "**Pano:** dil, mevsim, Önerilen ürünler. **Görünüm:** Stil seç'e giden kart, simge stili, oda düğmeleri (gelişmiş), saatte parlaklık, HA teması. **Ekran:** üst bar ve yan menü (bkz. Tablette tam ekran), kanvas (gelişmiş).",
+    "**Pano:** dil, mevsim, Önerilen ürünler. **Görünüm:** Stil seç'e giden kart, simge stili, karo çizimi, canlı senaryo ve oda düğmeleri, enerji kartları, bu ekrandaki çizimler, oda düğmelerinin yeri ve boyu (gelişmiş), saatte parlaklık, HA teması. **Ekran:** üst bar ve yan menü (bkz. Tablette tam ekran), kanvas (gelişmiş).",
     "**Saat alanı:** saat, tarih ve hava durumu ayrı ayrı açılıp kapatılır. Hava durumu için bir Home Assistant kaynağı seç. Tarih, cihazın yerel saatine ve panonun diline göre gösterilir. Saat kapalı olsa da saatte parlaklık kaydırması çalışır.",
     "**Işık penceresi (gelişmiş):** bir ışığa basılı tutunca açılan penceredeki hazır beyaz tonları ve hazır renkler buradan değiştirilir. Beyaz tonunda Kelvin değerini yaz (1500 - 9000, en çok 6 düğme). Hazır renkte bir renge dokun; seçiciden ya da kodunu (#RRGGBB) yazarak değiştir, artı ile yenisini ekle (en çok 12). Varsayılana dön eski listeyi geri getirir.",
     "**Saatte parlaklık:** saatin olduğu alanı sağa sola kaydırınca o sekmenin odasında açık bütün ışıkların parlaklığı birlikte değişir; en sola çekince kapanırlar, hepsi kapalıyken kaydırınca en son kapatılanlar açılır. Telefonda ve dikey tablette sayfa adı ile saatin olduğu satır kaydırılır.",
@@ -1746,7 +1832,7 @@
    "en": [
     "Settings",
     "**Settings** at the top right apply to every tablet in the home. The buttons on top jump to a part: Version, Dashboard, Appearance, Screen, Effects, Switches (advanced), Energy, Help, Backup.",
-    "**Dashboard:** language, season, Recommended products. **Appearance:** a card that opens Choose a style, icon style, room buttons (advanced), brightness on the clock, HA theme. **Screen:** top bar and sidebar (see Full screen on a tablet), canvas (advanced).",
+    "**Dashboard:** language, season, Recommended products. **Appearance:** a card that opens Choose a style, icon style, tile drawing, live scenario and room buttons, energy cards, drawings on this screen, place and size of the room buttons (advanced), brightness on the clock, HA theme. **Screen:** top bar and sidebar (see Full screen on a tablet), canvas (advanced).",
     "**Clock area:** turn the clock, date and weather on or off separately. Choose a Home Assistant source for weather. The date follows the device’s local time and the dashboard language. Brightness swiping still works with the clock hidden.",
     "**Light window (advanced):** change the preset white tones and preset colors in the window that opens when you hold a light. For a white tone type the Kelvin value (1500 - 9000, up to 6 buttons). For a preset color tap it, then use the picker or type its code (#RRGGBB); add one with the plus (up to 12). Back to default restores the original list.",
     "**Brightness on the clock:** swipe the clock area left or right and every light that is on in that tab's room changes brightness together; all the way left turns them off, and swiping while all are off turns the last ones back on. On phones and upright tablets swipe the row with the page name and the clock.",
@@ -1797,6 +1883,16 @@
      ],
      "tr": "Simgelerin renklendirilmesi.",
      "en": "How icons are coloured."
+    },
+    {
+     "k": "lvScr",
+     "v": [
+      "lvScrAll",
+      "lvScrIc",
+      "lvOff"
+     ],
+     "tr": "Yalnız bu cihazda geçerli: zayıf tablette daha hafif çizim. Yavaş ekranda pano kendiliğinden hafif çizime geçer.",
+     "en": "Only for this device: lighter drawing on a weak tablet. On a slow screen the dashboard switches to the lighter drawing by itself."
     },
     {
      "k": "icTintL",

@@ -11,7 +11,7 @@ const src = fs.readFileSync(path.join(__dirname, '../src/energy.js'), 'utf8') + 
 const SET = { s: {} };
 const ctx = {
   window: {}, SET: SET, STORE: { data: {} },
-  lpSettings: () => SET.s,
+  lpEnCv: () => false, lpSettings: () => SET.s,
   esc: (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]),
   upper: (lang, s) => String(s).toUpperCase(),
   pickLang: () => 'tr',

@@ -138,6 +138,7 @@ class LemurCardPopup {
     (haEl && haEl.shadowRoot ? haEl.shadowRoot : document.body).appendChild(this._host);
     if (typeof p.html === 'string') R.querySelector('.cb').innerHTML = p.html;   // hazır içerik (ör. son beslemeler)
     else lpMountCard(R.querySelector('.cb'), p.card, () => this._h, lang, (el) => { this._els.push(el); });
+    if (typeof lpPauseUnder === 'function') lpPauseUnder(true);   // arkadaki panonun hareketi durur (ışık penceresi gibi)
     requestAnimationFrame(() => requestAnimationFrame(() => this._host.classList.add('in')));
   }
   set hass(h) { this._h = h; if (!this._closed) this._els.forEach((e) => { try { e.hass = h; } catch (x) {} }); }   // bozuk kart panonun güncellemesini durdurmasın
@@ -145,6 +146,7 @@ class LemurCardPopup {
     if (this._closed) return;
     this._closed = true;
     if (LP_CPOP.cur === this) LP_CPOP.cur = null;
+    if (typeof lpPauseUnder === 'function') lpPauseUnder(false);
     window.removeEventListener('keydown', this._key, true);
     window.removeEventListener('popstate', this._pop);
     if (this._pushed && !fromNav) { try { if (history.state && history.state.lhdPop) history.back(); } catch (e) {} }   // açıkken başka sayfaya geçildiyse geri gidilmez
