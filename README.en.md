@@ -6,11 +6,14 @@ A ready-made, full-screen home dashboard for Home Assistant. Add the integration
 
 ![Lemur Home Dashboard in use](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/demo.webp)
 
+*The [live tiles](#live-tiles) in the picture come with v0.38, currently in beta.*
+
 **Quick install:** [Open in Marketplace](https://my.home-assistant.io/redirect/hacs_repository/?owner=mendebur-lemur&repository=lemur-home-dashboard&category=integration) (opens in HACS before Home Assistant 2026.11) → Download → restart Home Assistant → [add the integration](https://my.home-assistant.io/redirect/config_flow_start/?domain=lemur_home_dashboard) → reload the page; the dashboard is ready in the sidebar. Step-by-step guide [below](#installation).
 
 - **A dashboard that sets itself up.** Adding the integration also creates the dashboard; you write no configuration. Rooms come from your Home Assistant areas; lights, scenes, air conditioners, radiators, vacuums and media players are found in those areas.
 - **No other add-ons needed.** One install from Marketplace (or HACS); no mushroom, card-mod, bubble-card or any other card or theme. The Lemur Halo cards (climate, vacuum, sensor, weather, energy, security, room, light) are bundled.
 - **Everything from the admin panel.** In the **Lemur Home Dashboard** page in the sidebar you edit tabs, sections, column widths and where each device goes; a live preview shows the result, and changes reach every tablet in the house at once. Every step can be undone. **Simple** mode shows only the basics, **Advanced** mode adds sizes, colours, conditions and cards; complex settings have a **?** help next to them.
+- **Live tiles.** A device that is off sits on its tile as a plain drawing; when it turns on the drawing comes alive, its light falls in its own colour and the surroundings appear. There are 109 scenes for lights, appliances, kitchen, climate, media, garden and security. Details [below](#live-tiles).
 - **Icon picker.** Choose tab, light and button icons from a list: suggestions that fit first, all Home Assistant icons when you search.
 - **Its own icon set.** Every icon on the dashboard is drawn from 1751 built-in colourful icons; an `mdi:` name that isn't in the set is drawn with Home Assistant's flat icon. In the default **Automatic** style, devices that are off are grey and devices that are on are colourful; you can also make them all colourful or all grey.
 - **Slider light bars.** A lights section can show horizontal bars instead of square tiles: tap to toggle, swipe sideways to change brightness, and the bar fills to the brightness in the light's colour. Bars on phones only, tiles on tablets, is an option too.
@@ -42,6 +45,7 @@ A ready-made, full-screen home dashboard for Home Assistant. Add the integration
   - [3. Create the dashboard](#3-create-the-dashboard)
   - [4. Edit in the admin panel](#4-edit-in-the-admin-panel)
 - [The dashboard](#the-dashboard)
+- [Live tiles](#live-tiles)
 - [Admin panel](#admin-panel)
   - [Settings](#settings)
 - [Light window](#light-window)
@@ -129,6 +133,18 @@ Room buttons and a clock at the top, columns below. Each column holds one or mor
 | **Pet** | Feeding card: last feeding, next feeding and a colour for the status | "Fed"; hold: recent feedings |
 
 Lights that are on get a frame in their own colour; unavailable devices are dimmed. A tap does not wait for the device; each light's last colour is remembered in the browser, and if there is no reply within 5 seconds the tile goes back. The automatic layout skips light group members, segments, hidden and config entities, and scripts that need input.
+
+## Live tiles
+
+![Live tiles: appliances, kitchen, climate, media, garden and security](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/live-tiles.webp)
+
+Choose how tiles are drawn under **Choose a style → Tile drawing** (v0.38, currently in beta; the default is Plain):
+
+- **Plain:** an icon without motion.
+- **Live icon:** the icon moves while the device runs and a light glows in its own colour.
+- **Scene on large tiles / Scene on every tile:** the tile becomes a small scene lit by the device. **Coming alive** shows only the device while it is off, **Full tile** always shows the scene.
+
+The scene is found from the icon and the room of a light from its name; both can be changed in the item settings. The drawing can also be set for one section or one tile. On weak tablets the dashboard switches to a lighter drawing by itself.
 
 ## Admin panel
 
@@ -260,7 +276,7 @@ The **Choose a style → Phone** options are independent of each other, so any c
 
 These options also show in the **Phone** preview of the admin panel.
 
-![Phone: categories at the bottom, simple climate rows, light window from the bottom](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/phone.png)
+![Phone: categories at the bottom, live device tiles, light window from the bottom](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/phone.png)
 
 ## Light effects (optional)
 
@@ -303,8 +319,10 @@ After an update, if the dashboard or the admin panel is open, a "A new version i
 | Home tab | Room tab |
 |---|---|
 | ![Home tab](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/dashboard.png) | ![Room tab](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/room.png) |
+| **Kitchen and appliances** | **Garden and security** |
+| ![Kitchen tab](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/kitchen.png) | ![Garden tab](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/garden.png) |
 | **Energy** | **Phone** |
-| ![Energy](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/en/energy.webp) | ![Phone](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/en/phone.webp) |
+| ![Energy](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/en/energy.webp) | ![Phone](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/phone.png) |
 | **Admin panel** | **Auto setup** |
 | ![Admin panel](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/admin.png) | ![Auto setup](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/auto-setup.png) |
 

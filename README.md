@@ -6,11 +6,14 @@ Home Assistant için hazır, tam ekran ev panosu. Entegrasyonu ekle; odaların, 
 
 ![Lemur Home Dashboard kullanımda](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/demo.webp)
 
+*Görüntüdeki [canlı karolar](#canlı-karolar) v0.38 ile geliyor, şu an beta sürümünde.*
+
 **Hızlı kurulum:** [Marketplace'te aç](https://my.home-assistant.io/redirect/hacs_repository/?owner=mendebur-lemur&repository=lemur-home-dashboard&category=integration) (Home Assistant 2026.11 öncesinde HACS'ta açılır) → İndir → Home Assistant'ı yeniden başlat → [entegrasyonu ekle](https://my.home-assistant.io/redirect/config_flow_start/?domain=lemur_home_dashboard) → sayfayı yenile; pano kenar çubuğunda hazır. Adım adım anlatım [aşağıda](#kurulum).
 
 - **Kendiliğinden kurulan pano.** Entegrasyonu eklerken pano da oluşturulur; hiçbir yapılandırma yazmazsın. Odalar Home Assistant alanlarından, ışıklar, senaryolar, klimalar, petekler, süpürge ve medya cihazları o alanlardan bulunur.
 - **Başka eklenti gerekmez.** Marketplace'ten (ya da HACS'tan) tek seferde kurulur; mushroom, card-mod, bubble-card ya da başka bir kart veya tema istemez. Lemur Halo kartları (iklim, süpürge, sensör, hava, enerji, güvenlik, oda, ışık) pakete gömülü gelir.
 - **Her şey yönetim panelinden.** Sol menüdeki **Lemur Home Dashboard** sayfasında sekmeleri, bölümleri, kolon genişliklerini ve hangi cihazın nerede duracağını düzenlersin; canlı önizleme gösterir, değişiklik evdeki bütün tabletlere aynı anda gelir. Her adım geri alınabilir. **Basit** modda yalnız temel ayarlar görünür, **Gelişmiş** modda boyutlar, renkler, koşullar ve kartlar açılır; karmaşık ayarların yanında **?** yardımı var.
+- **Canlı karolar.** Kapalı cihaz karoda sade çizimiyle durur; yanınca ya da çalışınca çizim canlanır, ışığı kendi renginde düşer, etrafı belirir. Işıklar, beyaz eşya, mutfak, iklim, medya, bahçe ve güvenlik için 109 sahne var. Ayrıntısı [aşağıda](#canlı-karolar).
 - **Simge seçici.** Sekme, ışık ve düğme simgelerini listeden seçersin: önce o şeye uygun öneriler, aramada Home Assistant'ın bütün simgeleri. Türkçe de arayabilirsin (lamba, kanepe, tavan...).
 - **Kendi simge seti.** Panodaki bütün simgeler pakete gömülü 1751 renkli simgeden çizilir; sette olmayan bir `mdi:` adı yazarsan Home Assistant'ın düz simgesi çizilir. Varsayılan **Otomatik** stilde kapalı cihazlar gri, açıklar renkli görünür; istersen hepsi renkli ya da hepsi gri olabilir.
 - **Kaydırmalı ışık çubukları.** İstersen ışık bölümü kare karolar yerine yatay çubuklarla görünür: dokununca ışık açılır/kapanır, sağa-sola kaydırınca parlaklık değişir, çubuk parlaklık kadar ışığın renginde dolar. Sadece telefonda çubuk, tablette karo da seçilebilir.
@@ -42,6 +45,7 @@ Home Assistant için hazır, tam ekran ev panosu. Entegrasyonu ekle; odaların, 
   - [3. Panoyu oluştur](#3-panoyu-oluştur)
   - [4. Yönetim panelinde düzenle](#4-yönetim-panelinde-düzenle)
 - [Pano](#pano)
+- [Canlı karolar](#canlı-karolar)
 - [Yönetim paneli](#yönetim-paneli)
   - [Ayarlar](#ayarlar)
 - [Işık penceresi](#işık-penceresi)
@@ -129,6 +133,18 @@ Hiçbir şeye dokunmadan da kullanabilirsin. Değiştirmek istersen sol menüden
 | **Evcil hayvan** | Besleme kartı: son besleme, sıradaki besleme ve renkle durum | "Besledim"; basılı tut: son beslemeler |
 
 Açık ışıklar kendi renginde çerçeveyle görünür, ulaşılamayan cihazlar soluk durur. Dokununca karo cihazın cevabını beklemez; ışığın son rengi bu tarayıcıda hatırlanır, cevap 5 saniyede gelmezse karo eski haline döner. Otomatik düzen ışık gruplarının üyelerini, segmentleri, gizli ve ayar varlıklarını, parametre isteyen scriptleri atlar.
+
+## Canlı karolar
+
+![Canlı karolar: beyaz eşya, mutfak, iklim, medya, bahçe ve güvenlik](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/live-tiles.webp)
+
+Karoların çizimi **Stil seç → Karo çizimi**'nden seçilir (v0.38, şu an beta sürümünde; varsayılan Sade):
+
+- **Sade:** hareketsiz simge.
+- **Canlı simge:** cihaz çalışırken simgesi hareket eder, ışık kendi renginde parlar.
+- **Büyük karoda sahne / Her karoda sahne:** karo, cihazın ışığıyla aydınlanan küçük bir sahne olur. **Canlanan karo** kapalıyken yalnız cihazı gösterir, **Tam karo** sahneyi hep gösterir.
+
+Sahne simgeden, lambanın odası adından kendiliğinden bulunur; ikisi de öğe ayarından değiştirilir. Çizim tek bölümde ve tek karoda ayrıca seçilebilir. Zayıf tabletlerde pano kendiliğinden daha hafif çizime geçer.
 
 ## Yönetim paneli
 
@@ -260,7 +276,7 @@ Ekran 700 pikselden darsa, telefon yatay tutulmuşsa (yükseklik 500 pikselden a
 
 Bu seçenekler yönetim panelindeki **Telefon** önizlemesinde de görünür.
 
-![Telefon: altta kategoriler, sade iklim satırları, alttan açılan ışık penceresi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/phone.png)
+![Telefon: altta kategoriler, canlı cihaz karoları, alttan açılan ışık penceresi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/phone.png)
 
 ## Işık efektleri (isteğe bağlı)
 
@@ -303,8 +319,10 @@ Güncellemeden sonra pano ya da yönetim paneli açıksa üstte "Yeni sürüm y�
 | Ev sekmesi | Oda sekmesi |
 |---|---|
 | ![Ev sekmesi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/dashboard.png) | ![Oda sekmesi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/room.png) |
+| **Mutfak ve beyaz eşya** | **Bahçe ve güvenlik** |
+| ![Mutfak sekmesi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/kitchen.png) | ![Bahçe sekmesi](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/garden.png) |
 | **Enerji** | **Telefon** |
-| ![Enerji](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/tr/energy.webp) | ![Telefon](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/tr/phone.webp) |
+| ![Enerji](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/tr/energy.webp) | ![Telefon](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/phone.png) |
 | **Yönetim paneli** | **Otomatik kur** |
 | ![Yönetim paneli](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/admin.png) | ![Otomatik kur](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/tr/auto-setup.png) |
 
