@@ -49,3 +49,7 @@ test('çubukta kilit ve alarm durumu HA çevirisiyle; bilinen durumlar değişme
   assert.equal(paint('light.a', 'unavailable', 'tr', h), 'Ulaşılamıyor');
   assert.equal(paint('lock.kapi', 'locked', 'en', {}), 'locked');   // eski HA: biçimleyici yok, eskisi gibi
 });
+
+test('alçak enerji kartında rakamların altı kesilmez; yalnız kısa kartta', () => {
+  assert.match(css, /@container \(max-height: 160px\) \{ \.elbox4 b \{ line-height: 1\.15; flex: 0 0 auto; \} \}/);
+});

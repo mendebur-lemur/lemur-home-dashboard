@@ -127,10 +127,21 @@ function lpBarVal(st) {
   if (st.state !== 'on') return 0;
   if (d === 'light' && typeof a.brightness === 'number') return Math.max(1, Math.round(a.brightness / 2.55));
   if (d === 'fan' && typeof a.percentage === 'number') return a.percentage;
-  return 100;
+  return d === 'light' ? lpBriLast(st) : 100;
+}
+// parlaklığını bildirmeyen yanan ışık (Home Assistant yeni başladı, ışık yalnız "açık" dedi): panodan gönderilen ya da en son bilinen değer.
+// %100 sayılıyordu: kaydırıcı %45'e çekilip bırakılınca 3 sn sonra %100'e zıplıyordu
+function lpBriLast(st) {
+  const m = lpOptMem()[st.entity_id];
+  return m && m.brightness > 0 ? Math.min(100, Math.max(1, Math.round(m.brightness / 2.55))) : 100;
+}
+function lpBriSent(h, id, pct) {
+  const st = h && h.states[id]; if (!st || h.lhdDemo || !(pct > 0) || typeof (st.attributes || {}).brightness === 'number') return;
+  lpOptMem()[id] = Object.assign({}, lpOptMem()[id], { brightness: Math.round(pct * 2.55) }); lpOptSave();
 }
 function lpBarSet(h, id, v) {
   const d = id.split('.')[0];
+  if (d === 'light') lpBriSent(h, id, v);
   if (d === 'light') return v > 0 ? h.callService('light', 'turn_on', { entity_id: id, brightness_pct: v }) : h.callService('light', 'turn_off', { entity_id: id });
   if (d === 'cover') return h.callService('cover', 'set_cover_position', { entity_id: id, position: v });
   if (d === 'fan') return v > 0 ? h.callService('fan', 'set_percentage', { entity_id: id, percentage: v }) : h.callService('fan', 'turn_off', { entity_id: id });
@@ -281,10 +292,14 @@ function lpOptRemember(st) {
   if (typeof a.brightness === 'number') o.brightness = a.brightness;
   if (typeof a.color_mode === 'string') o.color_mode = a.color_mode;
   const M = lpOptMem(), id = st.entity_id;
+  // renk ve parlaklığını henüz bildirmeyen ışık bilineni silmesin
+  if (M[id] && (a.color_mode === 'unknown' || !a.color_mode)) ['rgb_color', 'brightness', 'color_mode'].forEach((k) => { if (M[id][k] !== undefined && (o[k] === undefined || k === 'color_mode')) o[k] = M[id][k]; });
   if (M[id] && JSON.stringify(M[id]) === JSON.stringify(o)) return;
-  M[id] = o;
+  M[id] = o; lpOptSave();
+}
+function lpOptSave() {
   clearTimeout(LP_OPT.t);
-  LP_OPT.t = setTimeout(() => { try { localStorage.setItem('lhd-light-mem', JSON.stringify(M)); } catch (e) {} }, 2000);
+  LP_OPT.t = setTimeout(() => { try { localStorage.setItem('lhd-light-mem', JSON.stringify(lpOptMem())); } catch (e) {} }, 2000);
 }
 // dokunuşta beklenen durumu hazırla; aç/kapat edilebilen bir cihaz değilse false
 function lpOptToggle(h, id) {
@@ -2292,7 +2307,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (send && typeof v === 'number' && L.length && !(this._config && this._config.demo)) {
         this._bbHold = { v: v, until: Date.now() + 3000 };
         if (v === 0) this._hass.callService('light', 'turn_off', { entity_id: L });
-        else this._hass.callService('light', 'turn_on', { entity_id: L, brightness_pct: v });
+        else { L.forEach((id) => lpBriSent(this._hass, id, v)); this._hass.callService('light', 'turn_on', { entity_id: L, brightness_pct: v }); }
         setTimeout(() => this._bbPaint(), 3100);
       }
       this._bbPaint();

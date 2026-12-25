@@ -829,6 +829,7 @@
 .elbox4 > div { background: var(--lp-card); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 .elbox4 b { font-size: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .elbox4 span { font-size: 12px; color: var(--lp-text2); }
+@container (max-height: 160px) { .elbox4 b { line-height: 1.15; flex: 0 0 auto; } }   /* alçak kartta rakamların altı kesiliyordu */
 .eltime { position: relative; height: 40px; flex: 0 0 auto; }
 .eltime i { position: absolute; display: block; }
 .eltime .a { left: 0; right: 0; top: 16px; height: 8px; border-radius: 5px; background: rgba(255, 255, 255, 0.07); }

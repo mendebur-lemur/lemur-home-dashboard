@@ -270,10 +270,31 @@ function lpEnMergeStats(old, add, ids, cut, drop) {
   });
   return out;
 }
+// gün dilimleri HA'nın saatlik kayıtlarından gelir, süren saat içlerinde yoktur ("bugün" bir saate kadar geriydi, gece yarısından
+// sonra ilk saat 0). Son kayıttaki sayaç değeriyle sensörün şimdiki değeri arası bugüne eklenir: ek istek yok, eldeki veri değişmez
+const LP_EN_KWH = { kWh: 1, Wh: 0.001, MWh: 1000 };
+function lpEnLive(r, ids, S) {
+  if (!r || !S) return r;
+  const now = Date.now(), d0 = new Date(now).setHours(0, 0, 0, 0), near = (t) => Math.abs(t - d0) < 43200000, out = Object.assign({}, r);
+  let t0 = 0, tl = 0;
+  ids.forEach((id) => { const L = r[id], x = L && L[L.length - 1]; if (!x) return; const t = lpEnStT(x); if (near(t)) t0 = t; else if (t > tl) tl = t; });
+  if (!t0) t0 = tl && near(tl + 86400000) ? tl + 86400000 : d0;
+  ids.forEach((id) => {
+    const L = r[id], x = L && L[L.length - 1], st = S[id], a = (st && st.attributes) || {}, f = LP_EN_KWH[a.unit_of_measurement];
+    if (!x || typeof x.state !== 'number' || !st || !f) return;
+    const v = parseFloat(st.state) * f, t = lpEnStT(x), td = near(t);
+    if (!isFinite(v) || t < t0 - 97200000 || (!td && now - d0 < 600000)) return;   // günün ilk 10 dakikası: dünün son saati henüz yazılmadı
+    let d = v - x.state;
+    if (d < 0) d = v < x.state * 0.9 && v < 5 && (a.state_class !== 'total' || a.last_reset) ? v : 0;   // sayaç sıfırlandı
+    if (!(d > 0) || d > LP_EN_MAX_STEP) return;
+    out[id] = td ? L.slice(0, -1).concat([Object.assign({}, x, { change: (isFinite(x.change) ? Math.max(0, x.change) : 0) + d })]) : L.concat([{ start: t0, change: d, state: v }]);
+  });
+  return out;
+}
 function lpEnDayQ(conn, ids) {
   const from = lpEnDayFrom(), Q = LP_EN.dq;
   if (Q && Q.from === from && Date.now() - Q.at < 60000 && ids.every((x) => Q.ids.indexOf(x) >= 0)) return Q.p;
-  const ask = (start) => lpEnStat(conn, { type: 'recorder/statistics_during_period', start_time: new Date(start).toISOString(), period: 'day', statistic_ids: ids, types: ['change'], units: { energy: 'kWh' } });
+  const ask = (start) => lpEnStat(conn, { type: 'recorder/statistics_during_period', start_time: new Date(start).toISOString(), period: 'day', statistic_ids: ids, types: ['change', 'state'], units: { energy: 'kWh' } });
   const K = LP_EN.dk, okK = K && K.from === from && Date.now() - K.full < LP_EN_FULL_MS && ids.every((x) => K.ids.indexOf(x) >= 0);
   const cut = okK ? lpEnCutStart(K.data, ids, 2) : null;   // son 3 gün dilimi yeniden istenir (bugün, dün, önceki gün)
   const p = cut !== null
@@ -293,7 +314,7 @@ function lpEn5m(conn, ids, t0) {
   }
   return ask(t0).then((r) => { LP_EN.h5 = { ids: ids.slice(), data: Object.assign({}, r || {}), full: Date.now() }; return r; });
 }
-function lpEnYearFetch(conn, M) {
+function lpEnYearFetch(conn, M, S) {
   const Y = LP_EN.yr, q = lpEnYearIds(M), key = q.src + q.ids.join(',');
   const y = new Date().getFullYear();
   if (!q.ids.length || (Y && Y.key === key && Y.y === y && Date.now() - Y.at < LP_EN_YR_MS)) return Promise.resolve();
@@ -305,7 +326,7 @@ function lpEnYearFetch(conn, M) {
   const pk = cids.join(','), old = Y && Y.key === key && Y.y === y && Y.pk === pk && Date.now() - Y.pat < LP_EN_FULL_MS ? Y : null;
   const dp = old ? null : cids.length ? lpEnStat(conn, { type: 'recorder/statistics_during_period', start_time: p0.toISOString(), end_time: a.toISOString(), period: 'month', statistic_ids: cids, types: ['change'], units: { energy: 'kWh' } }).catch(() => null) : Promise.resolve(null);
   const ask = (from, to, period) => lpEnStat(conn, { type: 'recorder/statistics_during_period', start_time: from.toISOString(), end_time: to ? to.toISOString() : undefined, period: period, statistic_ids: q.ids, types: ['change'], units: { energy: 'kWh' } });
-  return Promise.all([lpEnDayQ(conn, q.ids), old ? null : ask(p0, a, 'month'), dp]).then((r) => {
+  return Promise.all([lpEnDayQ(conn, q.ids).then((x) => lpEnLive(x, q.ids, S)), old ? null : ask(p0, a, 'month'), dp]).then((r) => {
     const days = {}; let first = 0;
     q.ids.forEach((id) => ((r[0] && r[0][id]) || []).forEach((x) => { const t = st(x); if (!isFinite(x.change)) return; days[t] = (days[t] || 0) + Math.max(0, x.change); if (t >= a.getTime() - 43200000 && (!first || t < first)) first = t; }));   // days: Ocak'ta Aralık'ın son günleri de (fatura dönemi yılbaşını aşar)
     let prev = 0, pfirst = 0; q.ids.forEach((id) => { const L = (r[1] && r[1][id]) || []; prev += sum(L); L.forEach((x) => { const t = st(x); if (!pfirst || t < pfirst) pfirst = t; }); });
@@ -610,7 +631,7 @@ function lpEnHist(conn, S, M) {
       M.hist = { t0: t0, step: step, cats: cats, total: total, devs: devs, ser: ser };
     }).catch(() => {});
 }
-function lpEnDays(conn, M) {
+function lpEnDays(conn, M, S) {
   const of = (c) => (c.e ? [c.e] : (c.es || [])), ids = [];
   M.cats.forEach((c) => of(c).forEach((x) => { if (x && ids.indexOf(x) < 0) ids.push(x); }));
   const sun = lpEnSunE(); if (sun && ids.indexOf(sun) < 0) ids.push(sun);
@@ -622,8 +643,8 @@ function lpEnDays(conn, M) {
   const d0 = new Date(); d0.setHours(0, 0, 0, 0);
   const days = []; for (let i = LP_EN_DAYS - 1; i >= 0; i--) { const d = new Date(d0.getTime()); d.setDate(d.getDate() - i); days.push(d.getTime()); }
   return lpEnDayQ(conn, ids)
-    .then((r) => {
-      const cats = {};
+    .then((r0) => {
+      const cats = {}, r = lpEnLive(r0, ids, S);
       ids.forEach((id) => {
         const a = days.map(() => 0);
         ((r && r[id]) || []).forEach((p) => {
@@ -697,15 +718,15 @@ function lpEnEnsure(h) {
   const pp = conn.sendMessagePromise({ type: 'energy/get_prefs' }).catch((e) => (was && !(e && e.code === 'not_found') ? LP_EN.prefs || null : null));   // not_found: ayar hiç yapılmamış; başka hatada eldeki kalır
   // v0.29.5: panelin kendi cihaz listesi varsa model enerji ayarını beklemez; 24 saat ve günlük grafik hemen istenir
   const M0 = LM ? lpEnModel(h, null) : null;
-  const early = M0 && M0.cats.length ? Promise.all([lpEnHist(conn, h.states || {}, M0), lpEnDays(conn, M0)]) : null;
+  const early = M0 && M0.cats.length ? Promise.all([lpEnHist(conn, h.states || {}, M0), lpEnDays(conn, M0, h.states)]) : null;
   pp.then((prefs) => {
     LP_EN.prefs = prefs || null;   // yönetim panelinde bulunan cihazlar için (grup toplamları hariç tutulur)
     const M = M0 || lpEnModel(h, prefs);
     if (M0) M.price = lpEnModel(h, prefs).price;
     if (!LP_EN.m) { M.partial = true; LP_EN.m = M; lpEnFire(); }   // kartlar ve anlık değerler hemen; grafikler gelince dolar
     // ev sayacı yalnız Home Assistant'ın Enerji ayarındaysa (şebeke) erken istenen günlük veride yoktu: ayar gelince bir daha
-    if (early) return Promise.all([early, lpEnYearFetch(conn, M), lpEnHourFetch(conn, M)]).then(() => (lpEnHomeIds(M) && M.days && !M.days.mall ? lpEnDays(conn, M) : null)).then(() => M);
-    return M.cats.length || lpEnSunE() || lpEnYearIds(M).ids.length ? Promise.all([lpEnHist(conn, h.states || {}, M), lpEnDays(conn, M), lpEnYearFetch(conn, M), lpEnHourFetch(conn, M)]).then(() => M) : M;
+    if (early) return Promise.all([early, lpEnYearFetch(conn, M, h.states), lpEnHourFetch(conn, M)]).then(() => (lpEnHomeIds(M) && M.days && !M.days.mall ? lpEnDays(conn, M, h.states) : null)).then(() => M);
+    return M.cats.length || lpEnSunE() || lpEnYearIds(M).ids.length ? Promise.all([lpEnHist(conn, h.states || {}, M), lpEnDays(conn, M, h.states), lpEnYearFetch(conn, M, h.states), lpEnHourFetch(conn, M)]).then(() => M) : M;
   }).then((M) => {
     // istek başarısızsa (Home Assistant yeniden başlıyor) eldeki veri silinmez, 1 dakika sonra yeniden sorulur
     const bad = !!M.bad, wd = was && was.days; delete M.bad;

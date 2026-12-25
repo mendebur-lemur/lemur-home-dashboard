@@ -364,7 +364,7 @@ class LemurLightPopup {
       let pct = 0, last = 0, sent = null;
       const gate = this._gate();
       // tek dokunuş basışta gönderir; bırakışta aynı değer yeniden gönderilmez (v0.35.1: her dokunuşta iki çağrı gidiyordu); parmak dururken de
-      const send = (fin) => { if (sent === pct || (!fin && gate.busy())) return; last = Date.now(); sent = pct; gate.wait(pct <= 0 ? this._call('turn_off', id, {}) : this._call('turn_on', id, { brightness_pct: pct })); };
+      const send = (fin) => { if (sent === pct || (!fin && gate.busy())) return; last = Date.now(); sent = pct; lpBriSent(this._h, id, pct); gate.wait(pct <= 0 ? this._call('turn_off', id, {}) : this._call('turn_on', id, { brightness_pct: pct })); };
       lpDrag(sl, (p, first) => {
         if (first) sent = null;
         this._dragging = true; sl.classList.add('drag');
@@ -490,7 +490,7 @@ class LemurLightPopup {
     Array.prototype.forEach.call(R.querySelectorAll('[data-sl]'), (sl) => {
       const st = this._eff(sl.getAttribute('data-sl'));
       const on = !!st && st.state === 'on', a = (st && st.attributes) || {};
-      let pct = on ? (typeof a.brightness === 'number' ? Math.max(1, Math.round(a.brightness / 2.55)) : 100) : 0;
+      let pct = on ? (typeof a.brightness === 'number' ? Math.max(1, Math.round(a.brightness / 2.55)) : lpBriLast(st)) : 0;
       // bırakılan değer, ışığın yeni durumu gelene kadar tutulur: HA yavaşken dolgu ara değerlere geri zıplıyordu (v0.33)
       if (sl._settle) { if (Date.now() < sl._settle.until && Math.abs(sl._settle.v - pct) > 1) pct = sl._settle.v; else sl._settle = null; }
       const rgb = on && a.rgb_color && (a.rgb_color[0] + a.rgb_color[1] + a.rgb_color[2]) > 12 ? 'rgb(' + a.rgb_color.join(',') + ')' : '';
