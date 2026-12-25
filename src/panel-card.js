@@ -998,7 +998,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (e && lpEnIsVal(e.entity) && !(x && Array.isArray(x.extra))) vis.push(lpEnHaloExtra(e.entity, S).join(','));   // enerji Halo kartının yan değerleri (kullanılabilir olanlar)
     }));
     const canvas = lpSettings().canvas || {};
-    const sig = JSON.stringify([view, pc, lpLvScreen(), this._cat ? [this._cat.cat, this._cat.room, this._cat.clim] : 0, season, lang, present, vis, tabs.map((x) => [x.id, x.name, x.icon, x.temperature_sensor, x.humidity_sensor, x.presence_sensor, x.bg ? x.bg.mode + (x.bg.color || '') : 0]), JSON.stringify(lpSettings().bg || 0), lpHas('lemur-hd-climate-card'), LEC.installed(h), lpLecNav(h), lpIsPhone(this._config) && this._config.edit ? lpPhoneKey(this, this._config) : lpIsPhone(this._config), !!this._config.edit, !!this._config.read_only, this._config.selected || '', !!LP_LECI.map, lpIconMode(), lpIconTint(), lpIconTintLight(), lpLiveMode(), LP_MDIC.gen || 0, lpNavCfg(), lpClimStyle(), lpBrightCfg(), lpHeaderCfg(), lpEnBadge(), canvas.width || 0]);   // kanvas genişliği: karo sütun sayısı (tileGrid)
+    const sig = JSON.stringify([view, pc, lpLvScreen(), lpSettings().scene_form || 0, this._cat ? [this._cat.cat, this._cat.room, this._cat.clim] : 0, season, lang, present, vis, tabs.map((x) => [x.id, x.name, x.icon, x.temperature_sensor, x.humidity_sensor, x.presence_sensor, x.bg ? x.bg.mode + (x.bg.color || '') : 0]), JSON.stringify(lpSettings().bg || 0), lpHas('lemur-hd-climate-card'), LEC.installed(h), lpLecNav(h), lpIsPhone(this._config) && this._config.edit ? lpPhoneKey(this, this._config) : lpIsPhone(this._config), !!this._config.edit, !!this._config.read_only, this._config.selected || '', !!LP_LECI.map, lpIconMode(), lpIconTint(), lpIconTintLight(), lpLiveMode(), LP_MDIC.gen || 0, lpNavCfg(), lpClimStyle(), lpBrightCfg(), lpHeaderCfg(), lpEnBadge(), canvas.width || 0]);   // kanvas genişliği: karo sütun sayısı (tileGrid)
     if (lpEnBadge() && (this._enNoP || []).some((x) => lpEnTileP(h, x))) this._sig = null;   // rozetsiz bir karonun güç sensörü geldi
     let K = null;
     if (sig !== this._sig) { this._sig = sig; K = this._keep(view); this._build(view, tabs, lang, season); }
@@ -1044,7 +1044,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       vals.push(it);
       const ic = lpIsLecIcon(it.icon) ? lpIcon(it.icon) : '<span class="lic mdic"></span>';
       if (bar) return '<div class="bar val" data-lv="' + lpLvOf(it, sc) + '" data-val="' + esc(it.entity) + '" data-vi="' + (vals.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'bar', c)) + hidA(it) + mark(it._i) + '>' + ic + '<div class="bt"><div class="nm"></div><div class="pc"></div></div></div>';
-      return '<div class="tile val' + (lpEnIsVal(it.entity) ? ' entl' : '') + (c && lpWide(it, c) ? ' wide" data-wide="1' : '') + '" data-lv="' + lpLvOf(it, sc) + '" data-fit="' + lpScnFit(it, c, lpLvOf(it, sc)) + '" data-val="' + esc(it.entity) + '" data-vi="' + (vals.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'val', c)) + hidA(it) + mark(it._i) + '>' + ic + '<div class="vl"></div><div class="nm"></div>' + (it.secondary ? '<div class="sl"></div>' : '') + '</div>';
+      return '<div class="tile val' + (lpEnIsVal(it.entity) ? ' entl' : '') + (c && lpWide(it, c) ? ' wide" data-wide="1' : '') + '" data-lv="' + lpLvOf(it, sc) + '" data-fit="' + lpScnFit(it, c, lpLvOf(it, sc)) + '" data-sf="' + lpSfOf(it, sc) + '" data-val="' + esc(it.entity) + '" data-vi="' + (vals.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'val', c)) + hidA(it) + mark(it._i) + '>' + ic + '<div class="vl"></div><div class="nm"></div>' + (it.secondary ? '<div class="sl"></div>' : '') + '</div>';
     };
     const emb = (tag, cfg, id, i, it) => {
       if (!lpHas(tag)) { rows.push(id); return '<div class="row" data-row="' + esc(id) + '"' + mark(i) + '></div>'; }
@@ -1109,7 +1109,7 @@ class LemurHomeDashboardCard extends HTMLElement {
         if (it._act) return actEl(s, it, 'tile', c);
         if (!it.entity) return '<div class="tile ph"' + lpStyleA(lpItemStyle(it, 'tile', c)) + hidA(it) + mark(it._i) + '>' + lpIcon(it.icon || 'mdi:lightbulb') + '<div class="nm">' + esc(it.name || '') + '</div></div>';
         tiles.push(it.entity); tileItems.push(it);
-        return '<div class="tile' + (lpWide(it, c) ? ' wide" data-wide="1' : '') + '" data-lv="' + lpLvOf(it, s) + '" data-fit="' + lpScnFit(it, c, lpLvOf(it, s)) + '" data-light="' + esc(it.entity) + '" data-ti="' + (tileItems.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'tile', c)) + hidA(it) + mark(it._i) + '>' + (lpIsLecIcon(it.icon) ? lpIcon(it.icon) : '<span class="lic mdic"></span>') + '<div class="nm"></div>' + (it.secondary ? '<div class="sl"></div>' : '') + '</div>';
+        return '<div class="tile' + (lpWide(it, c) ? ' wide" data-wide="1' : '') + '" data-lv="' + lpLvOf(it, s) + '" data-fit="' + lpScnFit(it, c, lpLvOf(it, s)) + '" data-sf="' + lpSfOf(it, s) + '" data-light="' + esc(it.entity) + '" data-ti="' + (tileItems.length - 1) + '"' + lpStyleA(lpItemStyle(it, 'tile', c)) + hidA(it) + mark(it._i) + '>' + (lpIsLecIcon(it.icon) ? lpIcon(it.icon) : '<span class="lic mdic"></span>') + '<div class="nm"></div>' + (it.secondary ? '<div class="sl"></div>' : '') + '</div>';
       }).join('') + (fill ? '</div>' : '</div></div>');
     };
     const sceneBtn = (s, it, i) => {
@@ -1378,9 +1378,9 @@ class LemurHomeDashboardCard extends HTMLElement {
     this._cams = []; R.querySelectorAll('[data-cam]').forEach((el) => { el._item = cams[+el.getAttribute('data-cmi')]; el._at = 0; this._cams.push(el); });
     clearInterval(this._camT); this._camT = this._cams.length ? setInterval(() => this._camTick(), 1000) : null;
     this._ents = []; R.querySelectorAll('[data-ent]').forEach((el) => { el._item = ents[+el.getAttribute('data-ei')]; this._ents.push(el); });
-    this._vals = []; R.querySelectorAll('[data-val]').forEach((el) => { el._item = vals[+el.getAttribute('data-vi')]; el._bar = el.classList.contains('bar'); el._wide = el.hasAttribute('data-wide'); el._fit = el.getAttribute('data-fit'); el._lvm = el.getAttribute('data-lv') || ''; this._vals.push(el); });
+    this._vals = []; R.querySelectorAll('[data-val]').forEach((el) => { el._item = vals[+el.getAttribute('data-vi')]; el._bar = el.classList.contains('bar'); el._wide = el.hasAttribute('data-wide'); el._fit = el.getAttribute('data-fit'); el._sf = el.getAttribute('data-sf'); el._lvm = el.getAttribute('data-lv') || ''; this._vals.push(el); });
     this._postSoon();
-    this._tiles = []; R.querySelectorAll('[data-light]').forEach((el) => { el._item = tileItems[+el.getAttribute('data-ti')]; el._bar = el.classList.contains('bar'); el._wide = el.hasAttribute('data-wide'); el._fit = el.getAttribute('data-fit'); el._lvm = el.getAttribute('data-lv') || ''; this._tiles.push(el); });
+    this._tiles = []; R.querySelectorAll('[data-light]').forEach((el) => { el._item = tileItems[+el.getAttribute('data-ti')]; el._bar = el.classList.contains('bar'); el._wide = el.hasAttribute('data-wide'); el._fit = el.getAttribute('data-fit'); el._sf = el.getAttribute('data-sf'); el._lvm = el.getAttribute('data-lv') || ''; this._tiles.push(el); });
     // ışık / priz karosunda watt rozeti (Enerji sayfası → Görünüm): karonun güç sensörü izlenir
     this._badges = [];
     if (lpEnBadge()) this._tiles.forEach((el) => { const p = lpEnTileP(h, el.getAttribute('data-light')); if (p) { el._pw = p; this._badges.push(el); } });

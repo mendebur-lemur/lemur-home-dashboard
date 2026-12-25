@@ -35,11 +35,13 @@ const LHD_HELP = {
     tr: ['Karo çizimi', 'Karonun simgesi nasıl çizilsin.',
       'Panodaki gibi: Ayarlar → Görünüm → Karo çizimi (ya da bölümde seçilen).',
       'Sade: hareketsiz simge. Canlı simge: cihaz çalışırken simgesi hareket eder, ışık kendi renginde parlar. Sahne: karo, cihazın ışığıyla aydınlanan küçük bir gece sahnesi olur.',
+      'Sahnenin biçimi: Canlanan karo kapalıyken yalnız cihazı sade gösterir, açılınca etrafı belirir. Tam karo sahneyi kapalıyken de gösterir.',
       'Sahne simgeden, oda karonun adından kendiliğinden bulunur; yanlışsa Sahne ve Oda listelerinden seç.',
       'Oyun konsolu ve hoparlörde biçim cihazın modelinden bulunur (dik, kutu, elde taşınan; silindir, küçük yuvarlak, soundbar...). Medya oynatıcı, klima, petek ve süpürge için önce Görünüm: Karo seç. Çalan oynatıcıya dokunmak duraklatır; klima, petek ve süpürgede kendi kartı pencerede açılır.'],
     en: ['Tile drawing', 'How the icon of the tile is drawn.',
       'Same as dashboard: Settings → Look → Tile drawing (or the one chosen for the section).',
       'Plain: an icon without motion. Live icon: the icon moves while the device runs and a light glows in its own colour. Scene: the tile becomes a small night scene lit by the device.',
+      'Scene shape: Coming alive shows only a plain device while off and brings in the surroundings when it turns on. Full tile shows the scene while off too.',
       'The scene is found from the icon and the room from the name of the tile; if they are wrong, pick them from the Scene and Room lists.',
       'For game consoles and speakers the shape comes from the model of the device (upright, box, handheld; cylinder, small round, soundbar...). For a media player, air conditioner, radiator or vacuum first choose Look: Tile. A tap pauses a playing player; for climate and vacuum it opens their own card in a window.'] },
   size: {

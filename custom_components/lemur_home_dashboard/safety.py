@@ -20,7 +20,7 @@ PET_KINDS = ("cat", "dog", "fish", "bird", "rabbit", "turtle", "other")
 MAX_PETS = 50
 FEED_MIN_SECONDS = 60
 PROFILE_SETTING_KEYS: tuple[str, ...] = (
-    "canvas", "kiosk", "bg", "background", "theme_name", "icon_style", "icon_tint", "icon_tint_light", "live_icons",
+    "canvas", "kiosk", "bg", "background", "theme_name", "icon_style", "icon_tint", "icon_tint_light", "live_icons", "scene_form",
     "climate_style", "nav", "header", "bright", "hold", "lec_nav", "lec_hold", "lightpop", "phone",
 )
 

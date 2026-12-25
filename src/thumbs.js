@@ -76,6 +76,16 @@ function lhdThLive(m) {
   const s = m === 'icons' ? g((x, y, i) => lamp(x, y, i % 2 === 0)) : m === 'scenes' ? sofa(2, 2, 50, 42, '#FFB454') + lamp(54, 2, true) + lamp(54, 24, false) : m === 'all' ? g((x, y, i) => sofa(x, y, 24, 20, ['#FFB454', '#A06BFF', '#4FA8FF', '#4FE0A5', '#FFB454', '#FF5FA8'][i])) : g((x, y) => lamp(x, y, false));
   return '<svg class="th" style="width:80px;height:46px" viewBox="0 0 80 46" aria-hidden="true">' + s + '</svg>';
 }
+// sahne biçiminin küçük resmi: solda kapalı, sağda açık karo
+function lhdThForm(m) {
+  const box = (x, c, f) => '<rect x="' + (x + 0.5) + '" y="4.5" width="36" height="37" rx="6" fill="' + f + '" stroke="' + (c || 'rgba(255,255,255,.12)') + '"/>', ln = (x) => '<path d="M' + (x + 11) + ' 37h14" stroke="#c9ced8" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".8"/>';
+  const lamp = (x, y, k, c) => '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><path d="M-7 0H7V2Q7 4 5 4H-5Q-7 4-7 2Z" fill="' + c + '"/>', off = (x) => lamp(x + 18.5, 15, 1.1, '#8b94a4') + '<path d="M0 7V10M-6 7L-8 10M6 7L8 10" stroke="#8b94a4" stroke-width="1.4" stroke-linecap="round"/></g>';
+  const room = (x, y, k, lit) => lamp(x, y, k, lit ? '#FFF1D0' : '#4a5364') + (lit ? '<path d="M-6 4H6L14 23H-14Z" fill="#FFB454" fill-opacity=".45"/>' : '') + '<path d="M-9 23V17H-6V14H6V17H9V23Z" fill="#1d2431" stroke="' + (lit ? '#FFE9C2' : '#4a5364') + '" stroke-width=".9"/></g>';
+  const O = '#FFB454', D = '#0b0e15';
+  const L = m === 'full' ? box(1, '', D) + room(19.5, 8, 1.1, false) : box(1, '', '#171b24') + off(1);
+  const R = box(43, O, D) + room(61.5, 8, 1.1, true);
+  return '<svg class="th" style="width:80px;height:46px" viewBox="0 0 80 46" aria-hidden="true">' + L + ln(1) + R + ln(43) + '</svg>';
+}
 // resimli seçim: attr(değer) düğmenin özniteliklerini verir; opts [değer, ad, ipucu?, hazır resim?]; hiç resim yoksa düz seçim
 function lhdSegX(attr, cur, opts, key) {
   const th = opts.map((o) => (o[3] !== undefined ? o[3] : (key ? lhdTh(key + ':' + o[0]) : '')));

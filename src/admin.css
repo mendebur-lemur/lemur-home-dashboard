@@ -449,6 +449,9 @@ label.btn { cursor: pointer; }
 .ako.on { border-color: var(--ac); background: var(--acs); box-shadow: inset 0 0 0 1px var(--ac); }
 .ako .akoi { width: 30px; height: 30px; margin-bottom: 4px; }
 .ako b { font-size: 15px; font-weight: 600; } .ako span { font-size: 12.5px; color: var(--mu); line-height: 1.3; }
+/* dört seçenek: geniş ekranda öteki kartlarla aynı boyda yan yana, darda 2×2 */
+.akgrid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1960px) { .akgrid.four { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
 .akgrid.rooms .ako { min-height: 64px; flex-direction: row; align-items: center; gap: 10px; }
 .akgrid.rooms .ako .akoi { margin: 0; }
 .akft { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--ln); }
@@ -786,7 +789,7 @@ div.ensr:hover { background: var(--s1); }
 .lvgo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 4px; }
 .lvgo .btn { margin-left: auto; }
 .vseg button.on { border-color: var(--ac); background: var(--acs); color: var(--tx); }
-.vseg button > span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vseg button > span { max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.2; overflow-wrap: break-word; text-align: center; }
 .vseg svg.th { width: 64px; height: 40px; display: block; flex: none; }
 .vseg .thh { width: 76px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .thh b { display: flex; align-items: center; gap: 3px; min-width: 0; font-weight: 600; color: var(--tx2); background: rgba(255,255,255,.07); border-radius: 5px; position: relative; }

@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const R = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const ICONS = JSON.parse(R('custom_components/lemur_home_dashboard/frontend/mdi-color.json'));
 const S = {}; const ctx = { lpSettings: () => S, lpCyIs: (st) => !!(st.attributes && st.attributes.lhd_cycle), lpSpan: (it, c) => { const m = /^(\d)x(\d)$/.exec(it.size || ''); return m ? [Math.min(+m[1], c), +m[2]] : [1, 1]; } };
-vm.createContext(ctx); vm.runInContext(R('src/live.js') + R('src/scenes.js') + R('src/scenes2.js') + ';this.X = { GR: LP_SCN_GR, idle: lpLiveIdle, hint: lpScnHint, pick: lpScnPick, white: lpScnWhite, screen: lpLvScreen, screenSet: lpLvScreenSet, bc: lpScnBc,  T: LP_LV_T, SCN: LP_SCN, DEV: LP_SCN_DEV2.concat(LP_SCN_DEV), LT: LP_SCN_LT, parts: lpLvParts, icon: lpLiveIcon, run: lpLiveRun, rgb: lpLiveRgb, type: lpScnType, fit: lpScnFit, svg: lpScnSvg, mode: lpLiveMode, of: lpLvOf, room: lpScnRoom, ROOM: LP_SCN_ROOM, RN: LP_SCN_RN, N: LP_SCN_N, roomed: LP_SCN_ROOMED };', ctx);
+vm.createContext(ctx); vm.runInContext(R('src/live.js') + R('src/scenes.js') + R('src/scenes2.js') + ';this.X = { RB: LP_SCN_RB, ROOM: LP_SCN_ROOM, ROOMED: LP_SCN_ROOMED, svg: lpScnSvg, BX: LP_SCN_BX, OWN: LP_SCN_OWN, LTS: LP_SCN_LTS, sf: lpSfOf, GR: LP_SCN_GR, idle: lpLiveIdle, hint: lpScnHint, pick: lpScnPick, white: lpScnWhite, screen: lpLvScreen, screenSet: lpLvScreenSet, bc: lpScnBc,  T: LP_LV_T, SCN: LP_SCN, DEV: LP_SCN_DEV2.concat(LP_SCN_DEV), LT: LP_SCN_LT, parts: lpLvParts, icon: lpLiveIcon, run: lpLiveRun, rgb: lpLiveRgb, type: lpScnType, fit: lpScnFit, svg: lpScnSvg, mode: lpLiveMode, of: lpLvOf, room: lpScnRoom, ROOM: LP_SCN_ROOM, RN: LP_SCN_RN, N: LP_SCN_N, roomed: LP_SCN_ROOMED };', ctx);
 const X = ctx.X, st = (id, s, a) => ({ entity_id: id, state: s, attributes: a || {} });
 test('her simge parçalarına ayrılır; tablodaki her ad sette var ve parça numaraları simgede bulunur', () => {
   Object.keys(ICONS).forEach((k) => assert.ok(X.parts(ICONS[k]), k));
@@ -104,3 +104,32 @@ test('Stil seç: karo çizimi önizlemeye ve kayda gider; Sade ayarı siler', ()
 });
 
 test('paketle gelmeyen yazı tipi adı kullanılmaz (bilgisayarda eksik harfli kopyası kurulu olabilir)', () => { assert.ok(!/font-family:[^;]*Archivo/.test(R('src/admin.css') + R('src/base.css'))); });
+
+test('sahne biçimi: öğe, bölüm, pano sırasıyla; bilinmeyen değer yok sayılır, varsayılan kapalıyken sade', () => {
+  assert.equal(X.sf({}, {}), 'calm'); S.scene_form = 'full'; assert.equal(X.sf({}, {}), 'full'); assert.equal(X.sf({}, { form: 'calm' }), 'calm'); assert.equal(X.sf({ form: 'full' }, { form: 'calm' }), 'full'); S.scene_form = 'win'; assert.equal(X.sf({}, {}), 'calm'); S.scene_form = '<x>'; assert.equal(X.sf({ form: 'q' }, null), 'calm'); delete S.scene_form;
+});
+
+test('kapalı hâl tek ölçüde: her sahnenin alanı ölçülü, hepsi aynı merkezde ve benzer büyüklükte; açıkken cihaz kesilmez', () => {
+  const names = Object.keys(X.SCN).filter((k) => k !== 'genel'), sz = {};
+  names.forEach((k) => {
+    const b = X.BX[k]; assert.ok(b && b.length === 4, k + ' ölçülmemiş (node dev/sahne_olc.js yaz)');
+    ['s', 'b', 'w', 't'].forEach((f) => {
+      const h = X.svg(k, f, ''), v = h.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number), m = h.match(/--at:translate\(([-\d.]+)px,([-\d.]+)px\) scale\(([\d.]+)\)/).slice(1).map(Number);
+      const cx = m[0] + m[2] * (b[0] + b[2] / 2), cy = m[1] + m[2] * (b[1] + b[3] / 2);
+      assert.ok(Math.abs((cx - v[0]) / v[2] - 0.5) < 0.01 && Math.abs((cy - v[1]) / v[3] - (f === 'w' ? 0.5 : 0.42)) < 0.01, k + ' ' + f + ' ortada değil');
+      assert.ok(b[2] * m[2] / v[2] < 0.67 && b[3] * m[2] / v[3] < 0.55, k + ' ' + f + ' taşıyor');
+      if (f === 's') sz[k] = Math.sqrt(b[2] * b[3]) * m[2] / v[2];
+      if (X.LTS.indexOf(k) < 0 && X.OWN.indexOf(k) < 0) assert.ok(b[1] > v[1] && b[1] + b[3] < v[1] + v[3], k + ' ' + f + ' kesiliyor');
+    });
+  });
+  assert.ok(Math.abs(sz.camasir - sz.bulasik) < 0.02 && Math.abs(sz.camasir - sz.kurutma) < 0.05 && Math.abs(sz.camasir - sz.yazici) < 0.05);
+});
+
+test('odası bilinen lamba kapalıyken de odasını belli eder; oda bilinmiyorsa yalnız lamba', () => {
+  assert.deepEqual(Object.keys(X.RB).sort(), Object.keys(X.ROOM).sort());
+  X.ROOMED.forEach((t) => {
+    assert.ok(!/class="snk"/.test(X.svg(t, 's', '')), t);
+    const seen = new Set(Object.keys(X.ROOM).map((r) => { const h = X.svg(t, 's', r), k = h.match(/<g class="snk" style="--at:translate\([^)]+\) scale\(([\d.]+)\)[^>]*>(.{40})/); assert.ok(k && +k[1] > 0.5, t + ' ' + r); return h.slice(h.indexOf('snk')); }));
+    assert.equal(seen.size, Object.keys(X.ROOM).length);
+  });
+});
