@@ -66,7 +66,7 @@ test('teker teker gelen cihazlar: ilki hemen, kalanı yarım saniyede bir topluc
 });
 
 test('sade iklim satırı: şablon adın sonradan gelen sonucu yazılır', () => {
-  const E = env({ STORE: { data: null }, lpEntIcon: () => '', lpEnPct: (v) => v + '%' }); let name = '…', html = '', n = 0;
+  const E = env({ STORE: { data: null }, lpSettings: () => ({}), lpLvScreen: () => '', lpEntIcon: () => '', lpEnPct: (v) => v + '%' }); let name = '…', html = '', n = 0;
   const el = node(); Object.defineProperty(el, 'innerHTML', { get: () => html, set: (x) => { html = x; n++; } }); el._item = { entity: 'climate.k', name: '{{ x }}' };
   const c = E.card({ _hass: { states: { 'climate.k': { state: 'heat', last_updated: '1', attributes: { hvac_modes: ['heat', 'off'] } } } }, _tx: () => name });
   c._paintClr(el); assert.match(html, /<b>…<\/b>/);

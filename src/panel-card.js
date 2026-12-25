@@ -445,7 +445,43 @@ function lpPhoneCfg() {
   return { nav: p.nav === 'rooms' || p.nav === 'top' ? p.nav : 'cats', lights: p.lights === 'tiles' || p.lights === 'rows' ? p.lights : 'auto', sheet: p.sheet !== false, flat: p.flat === true };
 }
 // iklim kartlarının stili (ayar climate_style): 'halo' (varsayılan, Halo iklim kartı) ya da 'rows' (sade satır: durum, hedef, mod, fan, salınım)
-function lpClimStyle() { const st = lpSettings(); return st.climate_style === 'rows' ? 'rows' : 'halo'; }
+function lpClimStyle() { const st = lpSettings(); return st.climate_style === 'rows' || st.climate_style === 'live' ? st.climate_style : 'halo'; }
+// Canlı: satırın kodu, sahnesi arkada (hafif çizim seçilen ekranda sahne yok, sade satır)
+const lpClimRow = () => lpClimStyle() !== 'halo', lpClimLive = () => lpClimStyle() === 'live' && !lpLvScreen();
+// kontrol kartının tek renk düğme simgeleri (24×24, çizgi)
+const LP_CI = { power: 'M12 3V11M7 6.2A8 8 0 1 0 17 6.2', play: '!M8 5L19 12 8 19Z', pause: '!M7 5h3.6v14H7ZM13.4 5H17v14h-3.6Z', stop: '!M6.5 6.5h11v11h-11Z', dock: 'M4 11L12 4 20 11M6.5 9.5V20H17.5V9.5M12 9.5V16M9 13.2L12 16.2 15 13.2', pin: 'M12 21S5 14.5 5 9.5A7 7 0 0 1 19 9.5C19 14.5 12 21 12 21ZM12 12A2.5 2.5 0 1 0 12 7 2.5 2.5 0 0 0 12 12',
+  cool: 'M12 3V21M4.2 7.5L19.8 16.5M4.2 16.5L19.8 7.5M9.5 4.5L12 7 14.5 4.5M9.5 19.5L12 17 14.5 19.5', heat: 'M12 3C13 7 18 9 18 14.5A6 6 0 0 1 6 14.5C6 12 7.5 10.5 8.5 9.5 9 11 10 11.5 10.5 11.5 10 8 11 5 12 3Z', auto: 'M5 12A7 7 0 0 1 17 7.2M17 3.5V7.5H13M19 12A7 7 0 0 1 7 16.8M7 20.5V16.5H11', dry: 'M12 3.5C15 7.5 18 10.5 18 14.5A6 6 0 0 1 6 14.5C6 10.5 9 7.5 12 3.5ZM9 15A3 3 0 0 0 12 18',
+  fan: 'M12 12C8 10 8 4 12 4S15 9 12 12C14 8 20 8 20 12S15 15 12 12C16 14 16 20 12 20S9 15 12 12C10 16 4 16 4 12S9 9 12 12', wind: 'M3 9H14A2.8 2.8 0 1 0 11.5 5M3 13H18.5A2.6 2.6 0 1 1 16 17M3 17H10A2 2 0 1 1 8.2 20', updown: 'M8 20V5M4.5 8.5L8 5 11.5 8.5M16 4V19M12.5 15.5L16 19 19.5 15.5' };
+LP_CI.heat_cool = LP_CI.auto; LP_CI.fan_only = LP_CI.fan;
+const lpCi = (k) => { const p = LP_CI[k] || '', f = p.charAt(0) === '!'; return '<svg class="lpci" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (f ? p.slice(1) : p) + '"' + (f ? ' fill="currentColor" stroke="currentColor" stroke-width="1.5"' : ' fill="none" stroke="currentColor" stroke-width="2.1"') + ' stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+// süpürgenin pili: seçilen sensör, cihazın özniteliği, sonra aynı adlı pil sensörü (Halo kartıyla aynı sıra)
+const lpVacIds = (it) => { const o = String(it.entity || '').split('.')[1]; return [it.battery_sensor, 'sensor.' + o + '_battery', 'sensor.' + o + '_battery_level']; };
+function lpVacBat(S, it, a) { const L = lpVacIds(it), n = (id) => lpNum(S[id]); const s0 = n(L[0]); if (s0 !== null) return s0; if (typeof a.battery_level === 'number') return a.battery_level; const s1 = n(L[1]); return s1 !== null ? s1 : n(L[2]); }
+// konfor seviyesi: hesap Halo iklim kartının kendisinden alınır (gömülü kart), öğede eşik ya da renk ayarı varsa o da geçerli olur
+const LP_CONF = {
+  tr: { very_cold: 'Çok soğuk', cold: 'Serin', cool: 'Serin', comfort: 'Konforlu', comfortable: 'Konforlu', humid: 'Nemli', dry: 'Kuru', warm: 'Biraz sıcak', hot: 'Sıcak' },
+  en: { very_cold: 'Very cold', cold: 'Cool', cool: 'Cool', comfort: 'Comfortable', comfortable: 'Comfortable', humid: 'Humid', dry: 'Dry', warm: 'A bit warm', hot: 'Hot' } };
+function lpClimConf(hass, it, lang) {
+  try {
+    const K = customElements.get('lemur-hd-climate-card'), o = Object.create(K.prototype);
+    const D = K.allDefaults(), c = Object.assign({}, D); Object.keys(it).forEach((k) => { if (it[k] !== undefined && it[k] !== null) c[k] = it[k]; });
+    o._config = c; o._hass = hass;
+    const m = o._model(); if (m.t === null || m.lost || !m.main) return null;
+    const zk = m.tone[m.tone.length - 1], w = LP_CONF[lang === 'tr' ? 'tr' : 'en'][m.kind === 'ac' ? m.label : zk];
+    let rgb = m.band.rgb; try { rgb = o._haloStyle({ tone: [zk] }, m.band).rgb || rgb; } catch (e) {}
+    return w ? { w: w, rgb: rgb } : null;
+  } catch (e) { return null; }
+}
+// klimanın son çalıştığı mod (bu ekranda görülen); aç düğmesi onunla açar. HA'nın turn_on'u bazı cihazlarda ilk modu seçiyor
+const LP_CL = { m: null };
+function lpClimLast() { if (!LP_CL.m) { try { LP_CL.m = JSON.parse(localStorage.getItem('lhd-clim') || '{}') || {}; } catch (e) { LP_CL.m = {}; } } return LP_CL.m; }
+function lpClimKeep(id, mode) { const m = lpClimLast(); if (m[id] === mode) return; m[id] = mode; try { localStorage.setItem('lhd-clim', JSON.stringify(m)); } catch (e) {} }
+function lpClimOn(hass, st) {
+  const a = st.attributes || {}, ms = (a.hvac_modes || []).filter((m) => m !== 'off'), last = lpClimLast()[st.entity_id];
+  if (last && ms.indexOf(last) >= 0) hass.callService('climate', 'set_hvac_mode', { entity_id: st.entity_id, hvac_mode: last });
+  else if ((+a.supported_features || 0) & 256) hass.callService('climate', 'turn_on', { entity_id: st.entity_id });
+  else if (ms.length) hass.callService('climate', 'set_hvac_mode', { entity_id: st.entity_id, hvac_mode: ms.indexOf('cool') >= 0 ? 'cool' : ms[0] });
+}
 const LP_HVAC = {
   tr: { off: 'Kapalı', heat: 'Isıtma', cool: 'Soğutma', auto: 'Otomatik', heat_cool: 'Otomatik', dry: 'Nem alma', fan_only: 'Fan' },
   en: { off: 'Off', heat: 'Heat', cool: 'Cool', auto: 'Auto', heat_cool: 'Auto', dry: 'Dry', fan_only: 'Fan' } };
@@ -998,7 +1034,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (e && lpEnIsVal(e.entity) && !(x && Array.isArray(x.extra))) vis.push(lpEnHaloExtra(e.entity, S).join(','));   // enerji Halo kartının yan değerleri (kullanılabilir olanlar)
     }));
     const canvas = lpSettings().canvas || {};
-    const sig = JSON.stringify([view, pc, lpLvScreen(), lpSettings().scene_form || 0, this._cat ? [this._cat.cat, this._cat.room, this._cat.clim] : 0, season, lang, present, vis, tabs.map((x) => [x.id, x.name, x.icon, x.temperature_sensor, x.humidity_sensor, x.presence_sensor, x.bg ? x.bg.mode + (x.bg.color || '') : 0]), JSON.stringify(lpSettings().bg || 0), lpHas('lemur-hd-climate-card'), LEC.installed(h), lpLecNav(h), lpIsPhone(this._config) && this._config.edit ? lpPhoneKey(this, this._config) : lpIsPhone(this._config), !!this._config.edit, !!this._config.read_only, this._config.selected || '', !!LP_LECI.map, lpIconMode(), lpIconTint(), lpIconTintLight(), lpLiveMode(), LP_MDIC.gen || 0, lpNavCfg(), lpClimStyle(), lpBrightCfg(), lpHeaderCfg(), lpEnBadge(), canvas.width || 0]);   // kanvas genişliği: karo sütun sayısı (tileGrid)
+    const sig = JSON.stringify([view, pc, lpLvScreen(), lpSettings().scene_form || 0, lpActLive() ? 1 : 0, lpNavLive(), this._cat ? [this._cat.cat, this._cat.room, this._cat.clim] : 0, season, lang, present, vis, tabs.map((x) => [x.id, x.name, x.icon, x.scene, x.room, x.temperature_sensor, x.humidity_sensor, x.presence_sensor, x.bg ? x.bg.mode + (x.bg.color || '') : 0]), JSON.stringify(lpSettings().bg || 0), lpHas('lemur-hd-climate-card'), LEC.installed(h), lpLecNav(h), lpIsPhone(this._config) && this._config.edit ? lpPhoneKey(this, this._config) : lpIsPhone(this._config), !!this._config.edit, !!this._config.read_only, this._config.selected || '', !!LP_LECI.map, lpIconMode(), lpIconTint(), lpIconTintLight(), lpLiveMode(), LP_MDIC.gen || 0, lpNavCfg(), lpClimStyle(), lpBrightCfg(), lpHeaderCfg(), lpEnBadge(), canvas.width || 0]);   // kanvas genişliği: karo sütun sayısı (tileGrid)
     if (lpEnBadge() && (this._enNoP || []).some((x) => lpEnTileP(h, x))) this._sig = null;   // rozetsiz bir karonun güç sensörü geldi
     let K = null;
     if (sig !== this._sig) { this._sig = sig; K = this._keep(view); this._build(view, tabs, lang, season); }
@@ -1068,6 +1104,8 @@ class LemurHomeDashboardCard extends HTMLElement {
       const icon = it.icon || (st && st.attributes.icon) || 'mdi:play';
       const ic = lpIcon(icon, 'acti', 'color:' + esc(cc));
       if (look === 'row') return '<div class="vrow act" style="--sc:' + esc(cc) + ';' + lpItemStyle(it, 'row', 0) + '" data-scene="' + esc(s._fk || s.id) + ':' + it._i + '"' + hidA(it) + mark(it._i) + '>' + ic + '<span class="rn">' + txs(name) + '</span></div>';
+      const ac = lpActLive() ? lpActType(it, name, icon) : '';
+      if (ac) return '<div class="tile act scn scn-s snq snap snact' + (ac === 'sengenel' ? ' scn-g' : '') + '" style="--sc:' + esc(cc) + ';' + lpActCols(ac, esc(cc)) + lpItemStyle(it, 'tile', c) + '" data-scene="' + esc(s._fk || s.id) + ':' + it._i + '"' + hidA(it) + mark(it._i) + '>' + lpScnBoxH(ac, 's') + (ac === 'sengenel' ? ic : '') + '<div class="nm">' + txs(name) + '</div></div>';
       return '<div class="tile act" style="--sc:' + esc(cc) + ';' + lpItemStyle(it, 'tile', c) + '" data-scene="' + esc(s._fk || s.id) + ':' + it._i + '"' + hidA(it) + mark(it._i) + '>' + ic + '<div class="nm">' + txs(name) + '</div></div>';
     };
     const withIdx = (arr, norm) => (arr || []).map((x, i) => { const e = norm(x); return e ? Object.assign({ _i: i }, e) : null; }).filter(Boolean);
@@ -1124,7 +1162,8 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (st && (!it.name || !it.icon) && visW.indexOf(it.entity) < 0) visW.push(it.entity);   // ad / simge HA'dan: değişince imza yeniden hesaplanır
       const name = it.name || (st ? st.attributes.friendly_name || it.entity : '');
       const icon = it.icon || (st && st.attributes.icon) || 'mdi:play';
-      return '<div class="scene' + (k ? ' lec' + (lecOn ? '' : ' na') : '') + '" style="--sc:' + esc(c) + ';' + lpItemStyle(it, 'scene', 0) + '" data-scene="' + esc(s._fk || s.id) + ':' + i + '"' + lec + hidA(it) + mark(i) + '><div class="si">' + lpIcon(icon, '', 'color:' + esc(c)) + '</div>' +
+      const ac = lpActLive() ? lpActType(it, name, icon) : '';
+      return '<div class="scene' + (k ? ' lec' + (lecOn ? '' : ' na') : '') + (ac ? ' snq snact' : '') + '" style="--sc:' + esc(c) + ';' + (ac ? lpActCols(ac, esc(c)) : '') + lpItemStyle(it, 'scene', 0) + '" data-scene="' + esc(s._fk || s.id) + ':' + i + '"' + lec + hidA(it) + mark(i) + '>' + (ac ? lpScnBoxH(ac, 'a') : '') + '<div class="si">' + (ac && ac !== 'sengenel' ? '' : lpIcon(icon, '', 'color:' + esc(c))) + '</div>' +
         (it.secondary ? '<span class="s2w"><b>' + txs(name) + '</b><i class="ss" data-ss="' + (ssItems.push(it) - 1) + '"></i></span>' : '<span>' + txs(name) + '</span>') + '</div>';
     };
     const bodyOf = (s) => {
@@ -1199,9 +1238,9 @@ class LemurHomeDashboardCard extends HTMLElement {
           if (x._k === 'card') { cards.push(x); return '<div class="emb hc' + (LP_EMB_H[x.height] ? ' hfix" style="min-height:' + LP_EMB_H[x.height] + 'px' : '') + '" data-hc="' + (cards.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
           if (x._k === 'sub') return '<div class="subt' + (x._catSub ? ' csub' : '') + '"' + hidA(x) + mark(x._i) + '>' + esc(x.subtitle) + '</div>';
           const c = Object.assign({}, x); delete c._i; delete c._k; delete c._val; delete c._hid; delete c._act; delete c._oth;
-          if (x._k === 'climate' && lpClimStyle() === 'rows') { clrs.push(x); return '<div class="clr" data-clr="' + (clrs.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
+          if (x._k === 'climate' && lpClimRow()) { clrs.push(x); return '<div class="clr" data-clr="' + (clrs.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
           if (x._k === 'climate') return emb('lemur-hd-climate-card', Object.assign(c, { type: 'custom:lemur-hd-climate-card' }), x.entity, x._i, x._oth ? { _oth: true } : undefined);
-          if (x._k === 'vacuum' && lpClimStyle() === 'rows') { clrs.push(x); return '<div class="clr vac" data-clr="' + (clrs.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
+          if (x._k === 'vacuum' && lpClimRow()) { clrs.push(x); return '<div class="clr vac" data-clr="' + (clrs.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
           if (x._k === 'vacuum') return emb('lemur-hd-vacuum-card', Object.assign(c, { type: 'custom:lemur-hd-vacuum-card' }), x.entity, x._i, x._oth ? { _oth: true } : undefined);
           rows.push(x.entity); rowIt.push(x); return '<div class="row" data-row="' + esc(x.entity) + '" data-ri="' + (rowIt.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>';
         }).join('');
@@ -1242,7 +1281,8 @@ class LemurHomeDashboardCard extends HTMLElement {
 
     // Lemur Light Effect Card kuruluysa üst şeridin sonunda "Efektler": efekt ekranını bu sekmenin odasıyla açar (ayarlardan kapatılabilir)
     const navFx = lpLecNav(h) ? '<div class="navb fxb" data-navfx><div class="ni">' + lpIcon('mdi:creation') + '</div><div class="nn">' + esc(t(lang, 'effects')) + '</div></div>' : '';
-    const navBtns = tabs.map((x) => '<div class="navb' + (x.id === tab.id ? ' sel' : '') + '" data-nav="' + esc(x.id) + '"><div class="ni">' + lpIcon(x.icon || 'mdi:home-outline') + '</div><div class="nn">' + esc(x.name) + '</div>' + lpTabSensors(x) + '</div>').join('');
+    const nlv = lpNavLive(), nvT = (x) => (nlv ? lpNavType(x) : null);
+    const navBtns = tabs.map((x) => { const q = nvT(x); return '<div class="navb' + (x.id === tab.id ? ' sel' : '') + (q ? ' snq snnv' + (LP_SCN_LTS.indexOf(q[0]) < 0 ? ' snap' : '') : nlv ? ' snnb' : '') + '"' + (q ? ' style="--sc1:' + (LP_SCN_BC[q[0]] || '#FFB454') + ';--sc3:#FFE9C2"' : '') + ' data-nav="' + esc(x.id) + '">' + (q ? lpScnBoxH(q[0], 'n', q[1]) : '') + '<div class="ni">' + (q ? '' : lpIcon(x.icon || 'mdi:home-outline')) + '</div><div class="nn">' + esc(x.name) + '</div>' + lpTabSensors(x) + '</div>'; }).join('');
     const hc = this._header = lpHeaderCfg(), headerHtml = this._headerLast = this._headerHtml();
     const hiClass = hc.date || hc.weather ? ' hasinfo' : '';
     const clock0 = '<div class="clock' + (hc.date || hc.weather ? ' hinfo' + (!phone && (lpNavCfg().h || 155) >= 130 ? ' hwr' : '') : '') + '"' + (!headerHtml ? ' hidden' : '') + '>' + headerHtml + '</div>';
@@ -1387,7 +1427,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     this._enNoP = lpEnBadge() ? this._tiles.filter((el) => !el._pw).map((el) => el.getAttribute('data-light')) : [];
     this._rows = []; R.querySelectorAll('[data-row]').forEach((el) => { el._item = el.hasAttribute('data-ri') ? rowIt[+el.getAttribute('data-ri')] : null; this._rows.push(el); });
     this._clrs = []; R.querySelectorAll('[data-clr]').forEach((el) => { el._item = clrs[+el.getAttribute('data-clr')]; this._clrs.push(el); if (!edit) this._clrBind(el); });
-    const clrW = []; clrs.forEach((x) => [x.entity, x.temperature_sensor, x.humidity_sensor].concat(x.entities || []).forEach((e) => { if (typeof e === 'string' && clrW.indexOf(e) < 0) clrW.push(e); }));
+    const clrW = []; clrs.forEach((x) => [x.entity, x.temperature_sensor, x.humidity_sensor, x.outdoor_sensor].concat(x.entities || [], String(x.entity).indexOf('vacuum.') === 0 ? lpVacIds(x).filter((q) => S[q]) : []).forEach((e) => { if (typeof e === 'string' && clrW.indexOf(e) < 0) clrW.push(e); }));
     // LEC: karoların odaları da sorulur; efekt düğmesi olan odaların ışıkları izlenir (değişince oynayan efekt yeniden sorulur)
     tiles.forEach((id) => { const r = LEC.roomOf(id); if (r) lecRooms[r] = 1; });
     if (!LEC.rooms && !this._config.demo) LEC.load(h);   // HA açılırken LEC pano çizildikten sonra yüklendi: odaları şimdi alınır (gelince yeniden çizilir)
@@ -1397,6 +1437,11 @@ class LemurHomeDashboardCard extends HTMLElement {
     this._watched = tiles.concat(rows, clrW, lecLights, cams.map((x) => x.entity), vals.concat(ents, ssItems).map((x) => x.entity).filter((x) => x && tiles.indexOf(x) < 0), visW);
     this._navSensors = Array.prototype.slice.call(R.querySelectorAll('[data-nav-sensor]'));
     this._navSensors.forEach((el) => { const id = el.getAttribute('data-nav-sensor'); if (this._watched.indexOf(id) < 0) this._watched.push(id); });
+    // oda düğmesi canlıysa: seçilen ya da ışığı yanan oda
+    this._navLv = nlv ? Array.prototype.slice.call(R.querySelectorAll('.snnv')).map((el) => { const x = tabs.filter((y) => y.id === el.getAttribute('data-nav'))[0]; return { el: el, sel: x.id === tab.id, l: nlv === 'lit' ? lpTabLit(x) : [] }; }) : [];
+    this._actAll = lpActLive() === 'keep' && !edit ? lpActAll(tabs, S) : []; this._acts = [];
+    this._actAll.forEach((o) => lpActIds(o.it).forEach((id) => { if (this._watched.indexOf(id) < 0) this._watched.push(id); }));
+    this._navLv.forEach((o) => o.l.forEach((id) => { if (this._watched.indexOf(id) < 0) this._watched.push(id); }));
     if (hc.weather && hc.entity && this._watched.indexOf(hc.entity) < 0) this._watched.push(hc.entity);
     this._badges.forEach((el) => [].concat(el._pw).forEach((x) => { if (this._watched.indexOf(x) < 0) this._watched.push(x); }));
     if (!edit && LEC.installed(h)) this._lecRooms.forEach((r) => LEC.query(h, r));
@@ -1486,8 +1531,10 @@ class LemurHomeDashboardCard extends HTMLElement {
     // değer karosu: dokun → öğenin tap'i (varsayılan cihaz penceresi), basılı tut → hold'u (varsayılan cihaz penceresi)
     this._vals.forEach((b) => { const id = b.getAttribute('data-val'), it = b._item || {}; lpPress(b, () => this._confirm(it, () => this._act(it.tap, id, 'more-info')), () => this._act(it.hold, id, 'more-info', true)); });
     const sceneItem = (b) => { const v = b.getAttribute('data-scene'), k = v.lastIndexOf(':'), p = [v.slice(0, k), v.slice(k + 1)]; let s = (tab.sections || []).filter((x) => x.id === p[0])[0]; (tab.sections || []).forEach((x) => (x._folds || []).forEach((F) => { if (F._fk === p[0]) s = F; })); const it = s && s.entities && s.entities[+p[1]]; return typeof it === 'string' ? { entity: it } : it; };
+    if (this._actAll.length) this._acts = Array.prototype.slice.call(R.querySelectorAll('.snact')).map((b) => { b._acD = () => this._actPaint(this._hass.states); return { el: b, key: lpActKey(sceneItem(b)) }; });
     R.querySelectorAll('[data-scene]').forEach((b) => lpPress(b, () => this._confirm(sceneItem(b), () => {
-      b.classList.remove('ran'); void b.offsetWidth; b.classList.add('ran'); setTimeout(() => b.classList.remove('ran'), 900);   // v0.32: çalıştığı görünsün
+      if (lpActLive()) lpActMark(sceneItem(b));
+      lpActRun(b); if (this._acts.length) this._actPaint(this._hass.states, b); b.classList.remove('ran'); void b.offsetWidth; b.classList.add('ran'); setTimeout(() => b.classList.remove('ran'), 900);   // v0.32: çalıştığı görünsün
       const it = sceneItem(b);
       if (it && it.tap) { this._act(it.tap, it.entity); return; }   // öğede dokunma eylemi verildiyse o
       if (it && it.entity && !it.action) {   // düğme olarak eklenmiş betik, sahne, otomasyon, buton
@@ -1880,6 +1927,8 @@ class LemurHomeDashboardCard extends HTMLElement {
     // renk verilmiş öğede simge tek renk (currentColor) çizilir, rengi CSS'ten (--ic)
     const lv = !flat && el.classList && (el.classList.contains('tile') || el.classList.contains('bar')) ? el._lvm || '' : '';   // canlı simge yalnız karo ve çubukta (lpLvOf)
     el._lvk = lv ? k : '';
+    // simge sette yok: canlı simgesi olmaz ama sahnesi adından, cihazından ya da elle seçimden bulunabilir
+    el._lvf = flat && el.classList && el.classList.contains('tile') && el._lvm ? own : '';
     const key = flat ? 'ha:' + own : (mono ? k + '#m' : k) + (lv ? '#l' : ''), same = old.getAttribute('data-n') === key;
     const svg = flat || same ? '' : (mono ? lpMono(k) : lpMdicGet(k));
     if (pre) { const missed = !!LP_MDIC.miss; LP_MDIC.miss = m0 || missed; if (missed) return old; }
@@ -1893,10 +1942,29 @@ class LemurHomeDashboardCard extends HTMLElement {
     return old;
   }
   // canlı simge ve sahne (live.js, scenes.js): karo çizildikten hemen sonra, aynı karede (sınıf yeniden yazılsa da hareket baştan başlamaz)
+  // son çalışan senaryo canlı kalır (hareketsiz); yenisi başlayınca eskisi söner. now: şu an basılan düğme, HA'dan zamanı gelene kadar
+  _actPaint(S, now) {
+    const cur = lpActCur(this._actAll, S);
+    this._acts.forEach((o) => { const el = o.el, on = now ? false : o.key === cur; el._keep = on; if (el._acT) return; el.classList.toggle('sno1', on); });
+  }
+  // oda düğmeleri: seçilen oda (ya da ışığı yanan oda) sahnesiyle canlanır; ışığın rengi en parlak lambadan
+  _navPaint(S) {
+    const lit = lpNavLive() === 'lit';
+    this._navLv.forEach((o) => {
+      let on = o.sel, c = null;
+      if (lit && o.l.length) { const L = o.l.map((id) => lpEff(S, id)).filter((x) => x && x.state === 'on'); on = L.length > 0; L.sort((a, b) => (b.attributes.brightness || 0) - (a.attributes.brightness || 0)); if (on) { const g = lpLiveRgb(L[0]), q = g ? [g[0], g[2]] : lpScnWhite(L[0].attributes); c = q; } }
+      else if (lit) on = o.sel;
+      if (c && c.join() !== o.c) { o.c = c.join(); o.el.style.setProperty('--sc1', c[0]); o.el.style.setProperty('--sc3', c[1]); }
+      if (o.on === on) return; const first = o.on === undefined; o.on = on;
+      const f = () => { o.el.classList.toggle('sno1', o.on); o.el.classList.toggle('lvr', o.on && o.sel); };
+      if (first && on && o.sel && !lit) requestAnimationFrame(() => requestAnimationFrame(f)); else f();
+    });
+  }
   _live(el, st) {
-    const k = el._lvk;
+    const F = el._lvf || '', ds = st.entity_id.split('.')[0], it0 = el._item || {};
+    const k = el._lvk || (F && el._fit && !el._bar && (LP_SCN[it0.scene] || lpScnPick(F, ds, it0, this._scnNames(el, st), st)) ? F : '');
     if (!k) { if (el._scn) lpScnPaint(el, st, '', null, '', []); el.classList.remove('lvr'); return; }
-    const d = st.entity_id.split('.')[0]; let w = null;
+    const d = ds; let w = null;
     if (d === 'switch' || d === 'input_boolean') { if (el._lvp === undefined || !el._lvp) el._lvp = lpEnTileP(this._hass, st.entity_id) || null; w = el._lvp ? lpEnWSum(this._hass.states, el._lvp) : null; }
     lpLivePaint(el, st, k, w); el._lvw = lpLiveRun(st, k, w);
     const fit = el._bar ? '' : el._fit || '';
@@ -2033,6 +2101,7 @@ class LemurHomeDashboardCard extends HTMLElement {
   // ya da durdur, bul, emiş gücü (yalnız cihazın desteklediği). Hedef değişikliği bir an bekletilip tek komut gider;
   // birlikte kontrol edilen ikinci iklim cihazı (entities) aynı komutu alır.
   _paintClr(el) {
+    if (lpClimLive()) { this._paintClv(el); return; }
     const S = this._hass.states, lang = this._lang, it = el._item || {}, st = S[it.entity], vac = el.classList.contains('vac');
     const key = [st, S[it.temperature_sensor], S[it.humidity_sensor], el._tgt, el._menu, el._open, this._tx(it.name)].map((x) => (x && x.last_updated) || x).join('|');   // şablon adın sonucu sonradan gelir
     if (el._key === key) return;
@@ -2096,6 +2165,55 @@ class LemurHomeDashboardCard extends HTMLElement {
     el.className = cls + ' k-' + kind + (na ? ' na' : '');
     el.innerHTML = h;
   }
+  // canlı kart (climate_style = live): düzeni ve boyu Halo kartıyla aynı. Solda cihazın sahnesi, yanında ad ve durum, sağ üstte tek ana düğme
+  // (klimada aç / kapat, süpürgede başlat / duraklat), altta en çok üç kutu. Mod ve fan kutusuna dokununca seçenekler aynı satırda çıkar, kart büyümez
+  _paintClv(el) {
+    const S = this._hass.states, lang = this._lang, it = el._item || {}, st = S[it.entity], vac = el.classList.contains('vac');
+    const key = [st, S[it.temperature_sensor], S[it.humidity_sensor], S[it.outdoor_sensor], vac ? lpVacBat(S, it, (st && st.attributes) || {}) : 0, el._tgt, el._menu, el._wait, this._tx(it.name)].map((x) => (x && x.last_updated) || x).join('|');
+    if (el._key === key) return;
+    el._key = key;
+    let W = el._clw; if (!W || W.parentNode !== el) { el.innerHTML = '<div class="clw"></div>'; W = el._clw = el.firstChild; el._scn = null; }   // sahne kalıcı: yazılar yenilenirken hareket baştan başlamaz
+    const a = (st && st.attributes) || {}, mode = st ? st.state : 'unavailable', na = mode === 'unavailable' || mode === 'unknown';
+    const f1 = (x) => (Math.round(x * 10) / 10).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB'), wt = (c) => (el._wait === c ? ' wait' : '');
+    const main = (c, icon, on, tip) => '<button class="cvp' + (on ? ' on' : '') + wt(c) + '" data-c="' + c + '" title="' + esc(tip) + '"' + (na ? ' disabled' : '') + '>' + lpCi(icon) + '</button>';
+    const box = (c, icon, label, x) => '<button class="cvb' + wt(c) + '" data-c="' + c + '"' + (na ? ' disabled' : x || '') + '>' + lpCi(icon) + (label ? '<span>' + esc(label) + '</span>' : '') + '</button>';
+    let sub, conf = '', pw = '', cells = [], opts = [], curO = null, omap = LP_FANW, kind = 'off';
+    if (vac) {
+      const busy = mode === 'cleaning', vf = a.supported_features === undefined || a.supported_features === null ? 0xFFFFFF : (+a.supported_features || 0), fs = vf & 32 && it.show_fan_speed !== false ? a.fan_speed_list || [] : [], bt = lpVacBat(S, it, a);
+      kind = busy ? 'cool' : mode === 'error' ? 'err' : mode === 'returning' ? 'heat' : 'off';
+      sub = '<em>' + esc(na ? t(lang, 'unavailable') : lpClW(LP_VAC, lang, mode)) + '</em>' + (typeof bt === 'number' ? ' · ' + lpEnPct(Math.round(bt), lang) : '');
+      const m = busy ? (vf & 4 ? 'vpause' : vf & 8 ? 'vstop' : '') : (vf & 8192 ? 'vstart' : '');
+      if (m) pw = main(m, m === 'vpause' ? 'pause' : m === 'vstop' ? 'stop' : 'play', busy, t(lang, m === 'vpause' ? 'cl_pause' : m === 'vstop' ? 'cl_stop' : 'cl_start'));
+      if (vf & 8 && m !== 'vstop' && it.show_stop !== false) cells.push(box('vstop', 'stop', '', /^(cleaning|paused|returning)$/.test(mode) ? '' : ' disabled'));
+      if (vf & 16 && it.show_return !== false) cells.push(box('vdock', 'dock', '', mode === 'docked' ? ' disabled' : ''));
+      if (fs.length) cells.push(box('vfan', 'fan', lpClW(LP_FANW, lang, a.fan_speed || '–'))); else if (vf & 512 && it.show_locate !== false) cells.push(box('vloc', 'pin', ''));
+      if (el._menu === 'vfan') { opts = fs; curO = a.fan_speed; }
+    } else {
+      const on = !na && mode !== 'off'; if (on) lpClimKeep(it.entity, mode);
+      kind = !on ? 'off' : /cool/.test(mode) || a.hvac_action === 'cooling' ? 'cool' : /heat/.test(mode) || a.hvac_action === 'heating' ? 'heat' : mode === 'dry' ? 'dry' : 'fan';
+      const cur = lpNum(S[it.temperature_sensor]) !== null ? lpNum(S[it.temperature_sensor]) : (typeof a.current_temperature === 'number' ? a.current_temperature : null);
+      const hum = lpNum(S[it.humidity_sensor]) !== null ? lpNum(S[it.humidity_sensor]) : (typeof a.current_humidity === 'number' ? a.current_humidity : null);
+      // kapalıyken hedef bildirmeyen klima: son bilinen hedef soluk durur
+      const tgt = typeof el._tgt === 'number' ? el._tgt : (typeof a.temperature === 'number' ? a.temperature : null); if (tgt !== null) el._ltg = tgt;
+      sub = '<em>' + esc(na ? t(lang, 'unavailable') : a.hvac_action ? lpClW(LP_HACT, lang, a.hvac_action) : lpClW(LP_HVAC, lang, mode)) + '</em>' + (cur !== null ? ' · ' + f1(cur) + '°' : '') + (hum !== null ? ' · ' + lpEnPct(hum, lang) : '');
+      const mf = Array.isArray(it.hvac_modes) ? it.hvac_modes : null, modes = (a.hvac_modes || []).filter((m) => m !== 'off' && (!mf || mf.indexOf(m) >= 0)), fans = a.fan_modes || [], cf = +a.supported_features || 0;   // Halo kartının seçenekleri burada da geçerli
+      if (on ? !!(cf & 128) || (a.hvac_modes || []).indexOf('off') >= 0 : !!(cf & 256) || modes.length > 0) pw = main('pw', 'power', on, t(lang, 'cl_power'));
+      const cf0 = na ? null : lpClimConf(this._hass, it, lang); if (cf0) conf = '<i class="cvc" style="--cf:rgb(' + esc(cf0.rgb) + ')">' + esc(cf0.w) + '</i>';
+      const tx = tgt !== null ? tgt : el._ltg, off = na || tgt === null ? ' disabled' : '';
+      if ((tgt !== null || cf & 1) && it.show_target !== false) cells.push('<div class="cvt"><button data-c="dn"' + off + '>−</button><b' + (on ? '' : ' class="dim"') + '>' + (typeof tx === 'number' ? f1(tx) + '°' : '–') + '</b><button data-c="up"' + off + '>+</button></div>');
+      const lm = on ? mode : lpClimLast()[it.entity] || '';   // kapalıyken: aç düğmesinin açacağı mod
+      if (modes.length > 1 && it.show_hvac_modes !== false) cells.push(box('mode', LP_CI[lm] ? lm : 'auto', lm ? lpClW(LP_HVAC, lang, lm) : t(lang, 'cl_mode')));
+      if (fans.length && it.show_fan_modes !== false) cells.push(box('fan', 'wind', lpClW(LP_FANW, lang, a.fan_mode || '–')));
+      if (el._menu === 'mode') { opts = ['cool', 'heat', 'heat_cool', 'auto', 'dry', 'fan_only'].filter((m) => modes.indexOf(m) >= 0); curO = mode; omap = LP_HVAC; }
+      if (el._menu === 'fan') { opts = fans; curO = a.fan_mode; }
+    }
+    el.className = 'clr clv' + (vac ? ' vac' : '') + ' k-' + kind + (na ? ' na' : '');
+    W.innerHTML = '<div class="cv1"><b>' + esc(this._tx(it.name) || a.friendly_name || it.entity) + '</b><span>' + sub + '</span>' + conf + '</div>' + pw +
+      '<div class="cvm' + (opts.length ? ' op' : '') + '">' + (opts.length ? opts.map((o) => '<button class="cvb' + (o === curO ? ' on' : '') + '" data-o="' + esc(o) + '">' + (omap === LP_HVAC && opts.length < 5 ? lpCi(o) : '') + '<span>' + esc(lpClW(omap, lang, o)) + '</span></button>').join('') : cells.join('')) + '</div>';
+    if (!st) { if (el._scn) { el.removeChild(el._scn); el._scn = null; } return; }
+    const k = it.icon || a.icon || (vac ? 'mdi:robot-vacuum' : '');
+    lpScnPaint(el, st, k, null, 'k', this._scnNames(el, st)); el.classList.toggle('lvr', !na && !!lpLiveRun(st, k || 'mdi:thermostat', null));
+  }
   _clrBind(el) {
     const vac = el.classList.contains('vac');
     const ids = () => { const it = el._item || {}; return [it.entity].concat(vac ? [] : (it.entities || []).filter((x) => typeof x === 'string' && x.indexOf('climate.') === 0)); };
@@ -2103,6 +2221,20 @@ class LemurHomeDashboardCard extends HTMLElement {
     el.addEventListener('click', (e) => this._previewProfile(() => {
       const b = e.target && e.target.closest ? e.target.closest('[data-c], [data-o]') : null;
       const it = el._item || {}, st = this._hass.states[it.entity];
+      if (el._clw) {
+        // canlı kart: boş yerine dokununca ayrıntı penceresi; basılan düğme cihaz cevap verene kadar yanıp söner; açık seçenek satırı kendiliğinden kapanır
+        clearTimeout(el._mtm);
+        if (!b) { if (el._menu) { el._menu = null; this._paintClr(el); } else if (st) this._ownCard(it.entity, it); return; }
+        if (!st || b.disabled) return;
+        const c1 = b.getAttribute('data-c'), wait = (w) => { el._wait = w; this._paintClr(el); clearTimeout(el._wtm); const u = st.last_updated, q = (n) => { el._wtm = setTimeout(() => { const s2 = this._hass.states[it.entity]; if (n && s2 && s2.last_updated === u) { q(n - 1); return; } el._wait = null; this._previewProfile(() => this._paintClr(el)); }, 500); }; q(12); };
+        if (b.getAttribute('data-o') === null && !/^(mode|fan|vfan)$/.test(c1)) el._menu = null;
+        if (/^(mode|fan|vfan)$/.test(c1)) el._mtm = setTimeout(() => { el._menu = null; this._previewProfile(() => this._paintClr(el)); }, 7000);
+        if (b.getAttribute('data-o') !== null) wait(el._menu);
+        if (c1 === 'pw' && st.state === 'off') {   // son kullanılan modla açılır (hedef, fan cihazda kalır)
+          ids().forEach((x) => { const s2 = this._hass.states[x]; if (s2 && s2.state === 'off') lpClimOn(this._hass, s2); }); wait('pw'); return;
+        }
+        if (/^(pw|vstart|vpause|vstop|vdock|vloc)$/.test(c1)) wait(c1);
+      }
       if (!b || !st) { if (!b) { el._open = !el._open; el._menu = null; this._paintClr(el); } return; }
       const a = st.attributes, c = b.getAttribute('data-c'), o = b.getAttribute('data-o');
       if (o !== null) {
@@ -2608,6 +2740,8 @@ class LemurHomeDashboardCard extends HTMLElement {
     });
     // prizi ölçülen cihaz: durumu "açık" kalırken gücü değişirse (makine başladı, bitti) hareket de değişir
     (this._tiles || []).forEach((el) => { if (el._lvm && el._lvp) { const st = lpEff(S, el.getAttribute('data-light')); if (st && el._lvk && lpLiveRun(st, el._lvk, lpEnWSum(S, el._lvp)) !== el._lvw) this._live(el, st); } });
+    if (this._navLv && this._navLv.length) this._navPaint(S);
+    if (this._acts && this._acts.length) this._actPaint(S);
     (this._rows || []).forEach((el) => {
       const id = el.getAttribute('data-row'), st = S[id];
       if (!st || this._last[id] === st) return;

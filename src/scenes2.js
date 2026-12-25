@@ -332,11 +332,15 @@ const LP_SCN_DEV2 = [];
 Object.keys(LP_PK).forEach((g) => { const p = LP_PK[g]; Object.assign(LP_SCN, p.scn); Object.assign(LP_SCN_N, p.names); Object.assign(LP_SCN_BC, p.bc); p.dev.forEach((r) => LP_SCN_DEV2.push(r)); });
 // yönetim panelindeki sahne listesinin grupları: [tr, en, sahneler]; listede olmayan sahne kalmamalı (test denetler)
 const LP_SCN_GR = [['Genel', 'General', ['genel']],
-  ['Işıklar', 'Lights', ['tavan', 'hale', 'gizli', 'spot', 'sarkit', 'lamba', 'ayakli', 'masa', 'duvar', 'tv', 'masaustu', 'koltuk', 'yatak', 'mutfak', 'mutfakust', 'merdiven', 'perdelik', 'dis']],
-  ['Perde ve kapılar', 'Covers and doors', ['perde', 'garajkapi', 'bahcekapi', 'kilit']],
+  ['Işıklar', 'Lights', ['tavan', 'hale', 'gizli', 'spot', 'sarkit', 'lamba', 'ayakli', 'masa', 'duvar', 'tv', 'masaustu', 'koltuk', 'yatak', 'mutfak', 'mutfakust', 'merdiven', 'perdelik', 'dis', 'duvaryika', 'duvaryikasol', 'duvaryikasag', 'gardrop', 'ayna', 'lavabo', 'tvunite', 'copkutusu']],
+  ['Akıllı ışıklar', 'Smart lights', ['ampul', 'kase', 'egikkure', 'isikbar', 'isikbarsol', 'isikbarsag', 'cubuklamba', 'cubukmasa', 'tvtup', 'tavanhale', 'tavanana', 'tavanamb', 'tavanhalekare', 'tavananakare', 'tavanambkare', 'spotbar', 'dalga', 'uckollu', 'fenerlamba', 'fanus', 'mantar', 'altigen', 'cizgi', 'neonhalat', 'isikperde', 'piksel', 'gokyuzu']],
+  ['Dış ve süs ışıkları', 'Outdoor and festive lights', ['sacak', 'yukariasagi', 'yukariasagikutu', 'duvarpanel', 'fenerduvar', 'fenerdirek', 'lineerspot', 'babalamba', 'bahcespot', 'projektor', 'ampuldizi', 'perisik', 'yilbasi']],
+  ['Perde ve kapılar', 'Covers and doors', ['perde', 'perdesol', 'perdesag', 'stor', 'storzebra', 'jaluzi', 'plise', 'katlamali', 'dikeystor', 'dikeystorsag', 'dikeystoriki', 'panelperde', 'panjur', 'tente', 'garajkapi', 'bahcekapi', 'kilit']],
   ['Isıtma ve hava', 'Climate and air', ['klima', 'kombi', 'isitici', 'yagliradyator', 'yerdenisitma', 'ufoisitici', 'soba', 'ates', 'havlupan', 'battaniye', 'fan', 'ayaklifan', 'tavanfani', 'kulefan', 'banyofani', 'hava', 'nemlendirici', 'nemalma', 'difuzor']],
   ['Mutfak', 'Kitchen', ['kahve', 'cezve', 'caydanlik', 'ketil', 'firin', 'ocak', 'mikrodalga', 'airfryer', 'pisirici', 'ekmekkizart', 'blender', 'davlumbaz', 'buzdolabi', 'dondurucu', 'bulasik', 'sebil']],
   ['Temizlik ve bakım', 'Cleaning and care', ['camasir', 'kurutma', 'utu', 'robot', 'dikeysupurge', 'dus', 'kuvet', 'sackurutma', 'disfirca', 'tarti', 'masaj', 'kosubandi', 'sukacak']],
   ['Ses, ekran ve oyun', 'Sound, screens and games', ['ekran', 'projeksiyon', 'hoparlor', 'hopsilindir', 'hopkure', 'hopkompakt', 'hopsoundbar', 'hopkule', 'hoptasinir', 'pikap', 'radyo', 'konsoldik', 'konsolkutu', 'konsolel', 'konsolretro']],
   ['Bilgisayar ve enerji', 'Computers and energy', ['oyunpc', 'dizustu', 'sunucu', 'modem', 'yazicikagit', 'yazici', 'priz', 'pil', 'aracsarj', 'gunespaneli']],
-  ['Bahçe, güvenlik ve hayvanlar', 'Garden, security and pets', ['cimbicme', 'sulama', 'havuz', 'fiskiye', 'barbeku', 'evbitki', 'kamera', 'zil', 'siren', 'mamakabi', 'supinari', 'kedikumu', 'akvaryum']]];
+  ['Bahçe, güvenlik ve hayvanlar', 'Garden, security and pets', ['cimbicme', 'sulama', 'havuz', 'fiskiye', 'barbeku', 'evbitki', 'kamera', 'zil', 'siren', 'mamakabi', 'supinari', 'kedikumu', 'akvaryum']],
+  ['Ev', 'House', ['evim', 'enerji']],
+  ['Senaryolar', 'Scenarios', ['senac', 'senkapa', 'sengunluk', 'sengunaydin', 'sengece', 'senuyku', 'senfilm', 'senokuma', 'senrahat', 'senyemek', 'senromantik', 'senparti', 'senefekt', 'senodak', 'sencekim', 'sengeldim', 'sencikis', 'sentatil', 'senmisafir', 'senkahve', 'senbalkon', 'senaksam', 'senoyun', 'sentoplanti', 'senbebek', 'sendogum', 'senyoga', 'senhava', 'senguvenlik', 'sengenel']]];

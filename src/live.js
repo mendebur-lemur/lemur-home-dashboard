@@ -9,12 +9,13 @@ const LP_LVS = { v: undefined };
 function lpLvScreenRaw() { if (LP_LVS.v === undefined) { try { LP_LVS.v = localStorage.getItem('lhd-live') || ''; } catch (e) { LP_LVS.v = ''; } } return LP_LVS.v; }
 function lpLvScreen() { const v = lpLvScreenRaw().replace('auto:', ''); return v === 'off' || v === 'icons' ? v : ''; }
 function lpLvScreenSet(v) { LP_LVS.v = v || ''; try { if (v) localStorage.setItem('lhd-live', v); else localStorage.removeItem('lhd-live'); } catch (e) {} }
-// ölçüm: 2 saniyelik kare sayısı; pencere görünürken, üç ölçümün üçü de saniyede 20 karenin altındaysa yavaş sayılır
+// ölçüm: 2 saniyelik kare sayısı; pencere görünürken, üç ölçümün üçü de saniyede 20 karenin altındaysa yavaş sayılır.
+// Saniyede 3 karenin altı yavaşlık değil: tarayıcı arkada kalan pencereyi kısmıştır; o ölçüm sayılmaz, sonra yeniden bakılır
 function lpLvProbe(done) {
   if (LP_LVS.p || lpLvScreenRaw() || typeof requestAnimationFrame !== 'function') return; LP_LVS.p = 1; let bad = 0, k = 0;
   const go = () => {
     if (document.hidden) { setTimeout(go, 15000); return; }
-    let n = 0; const t0 = performance.now(), f = () => { n++; const dt = performance.now() - t0; if (dt < 2000) requestAnimationFrame(f); else { k++; if (!document.hidden && n / dt * 1000 < 20) bad++; if (bad < k) return; if (k < 3) setTimeout(go, 12000); else { lpLvScreenSet('auto:icons'); done(); } } };
+    let n = 0; const t0 = performance.now(), f = () => { n++; const dt = performance.now() - t0; if (dt < 2000) requestAnimationFrame(f); else { const hz = n / dt * 1000; if (document.hidden || hz < 3) { setTimeout(go, 60000); return; } k++; if (hz < 20) bad++; if (bad < k) return; if (k < 3) setTimeout(go, 12000); else { lpLvScreenSet('auto:icons'); done(); } } };
     requestAnimationFrame(f);
   };
   setTimeout(go, 8000);

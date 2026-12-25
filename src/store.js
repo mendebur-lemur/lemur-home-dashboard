@@ -185,7 +185,7 @@ const STORE = window.__LEMUR_HOME_DASHBOARD_STORE || (window.__LEMUR_HOME_DASHBO
 // Panonun ayarları. Otomatik kur önizlemesi (hayali ev) çizilirken kısa süre kendi seçimleriyle değiştirilir (LP_OVR.s)
 const LP_OVR = { s: null };
 const LP_PROF = { id: null };
-const LP_PROF_KEYS = ['canvas', 'kiosk', 'bg', 'background', 'theme_name', 'icon_style', 'icon_tint', 'icon_tint_light', 'live_icons', 'scene_form',
+const LP_PROF_KEYS = ['canvas', 'kiosk', 'bg', 'background', 'theme_name', 'icon_style', 'icon_tint', 'icon_tint_light', 'live_icons', 'scene_form', 'act_live', 'nav_live',
   'climate_style', 'nav', 'header', 'bright', 'hold', 'lec_nav', 'lec_hold', 'lightpop', 'phone'];
 const lpProfHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 function lpProfile(data, id) {

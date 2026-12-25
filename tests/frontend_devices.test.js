@@ -11,7 +11,7 @@ const css = fs.readFileSync(path.join(__dirname, '../src/base.css'), 'utf8');
 const pick = (src, re) => { const m = src.match(re); assert.ok(m, 'bulunamadı: ' + re); return m[0]; };
 
 function klass(method, extra) {
-  const ctx = Object.assign({ esc: (s) => String(s), t: (l, k) => k, lpClW: (m, l, v) => v, LP_VAC: {}, LP_FANW: {}, LP_HVAC: {}, LP_HACT: {}, lpEnPct: (v) => v + '%',
+  const ctx = Object.assign({ lpClimLive: () => false, esc: (s) => String(s), t: (l, k) => k, lpClW: (m, l, v) => v, LP_VAC: {}, LP_FANW: {}, LP_HVAC: {}, LP_HACT: {}, lpEnPct: (v) => v + '%',
     lpNum: () => null, lpIcon: () => '', lpEntIcon: () => '' }, extra || {});
   vm.createContext(ctx);
   vm.runInContext(pick(panel, /const LP_NOTOG = [^\n]*\n/) + 'class X {' + method + '}; this.X = X;', ctx);
@@ -69,4 +69,13 @@ test('sade satırdaki iklim: kapatılamayan cihazda Güç çıkmaz', () => {
 
 test('medya satırı kutudan taşmaz (esnek öğe en küçük boyu)', () => {
   assert.ok(/\n\.row \{[^}]*min-width: 0/.test(css));
+});
+
+test('canlı klima kartı: aç, son çalıştığı modla açar; görülmediyse turn_on, o da yoksa ilk uygun mod', () => {
+  const a = panel.indexOf('const LP_CL = '), z = panel.indexOf('const LP_HVAC = {'), calls = [], mem = {};
+  const c = { localStorage: { getItem: (k) => mem[k] || null, setItem: (k, v) => { mem[k] = v; } } }; vm.createContext(c); vm.runInContext(panel.slice(a, z) + ';this.on = lpClimOn; this.keep = lpClimKeep', c);
+  const H = { callService: (d, s, x) => calls.push([s, x.hvac_mode || '']) }, st = (f) => ({ entity_id: 'climate.a', state: 'off', attributes: { hvac_modes: ['off', 'heat', 'cool'], supported_features: f } });
+  c.on(H, st(385)); c.on(H, st(1)); c.keep('climate.a', 'heat'); c.on(H, st(385));
+  assert.deepStrictEqual(calls, [['turn_on', ''], ['set_hvac_mode', 'cool'], ['set_hvac_mode', 'heat']]);
+  assert.ok(/heat/.test(mem['lhd-clim']), 'son mod bu ekranda saklanır');
 });
