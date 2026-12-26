@@ -703,7 +703,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     el.addEventListener('blur', () => setTimeout(() => { if (this._bgWait === el) { this._bgWait = null; this._renderBg(); } }, 300), { once: true });
   }
   _histSync() {
-    const open = !!this._modal;
+    const open = this._winOpen();
     if (open && !this._hp) { try { history.pushState(Object.assign({}, history.state, { lhdAdm: 1 }), ''); this._hp = true; } catch (e) {} }
     else if (!open && this._hp) { this._hp = false; try { history.back(); } catch (e) {} }
     this._hpNav = false;
@@ -714,7 +714,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (this._menu) { this._menu = null; return this._render(); }
     if (this._modal === 'icon' && this._ip && this._ip.kind === 'im' && this._im) { this._ip = null; this._modal = 'item'; return this._render(); }
     if (this._modal === 'cardedit' && this._ce && this._ce.im) { this._im = this._ce.im; this._ce = null; this._modal = 'item'; return this._render(); }
-    if (this._modal === 'energy') {
+    if (this._vis('energy')) {
       if (this._lrn) { this._lrn = null; return this._render(); }
       if (this._enAddM) { this._enAddM = null; return this._render(); }
       if (this._enE) return this._enEClose(false);
@@ -725,6 +725,12 @@ class LemurHomeDashboardAdmin extends HTMLElement {
   }
   // cihaz formu: yazılan bir şey varsa dışarı dokunma ya da Esc ilk seferde kapatmaz, uyarır (İptal ve × hemen kapatır)
   // taslağın karşılaştırma özeti: geçmişten öneri, deneme bildirimi ve kart için seçilen sekme / bölüm kaydedilecek şey değil
+  // hangi sayfa ekranda (settings | energy | item): yeni panel bunları pencerede değil sağdaki listede gösterir (src/yonet.js)
+  _vis(k) { return this._modal === k; }
+  _winOpen() { return !!this._modal; }
+  _escable() { return !!(this._modal || this._menu || this._help); }
+  // açık pencerede geri al / yinele kısayolu kapalı: altta liste kayarsa kayıt başka öğeye yazılıyordu
+  _keyLock() { return ['item', 'icon', 'cardpick', 'cardedit', 'pick'].indexOf(this._modal) >= 0; }
   _enSig(f) { return JSON.stringify(f, (k, v) => (k === 'sug' || k === 'test' || k === 'tab' || k === 'sec' ? undefined : v)); }
   _enEClose(sure) {
     const D = this._enE; if (!D) return;
@@ -738,10 +744,10 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (!this._key) {
       this._key = (e) => {
         const typing = e.composedPath && e.composedPath()[0] && /INPUT|SELECT|TEXTAREA/.test(e.composedPath()[0].tagName || '');
-        const lock = ['item', 'icon', 'cardpick', 'cardedit', 'pick'].indexOf(this._modal) >= 0;   // açık öğe penceresinin altında liste kayarsa kayıt başka öğeye yazılıyordu
+        const lock = this._keyLock();
         if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typing && !lock && this._undo.length) { e.preventDefault(); this._undoIt(); }
         else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z')) && !typing && !lock && this._redo && this._redo.length) { e.preventDefault(); this._redoIt(); }
-        if (e.key === 'Escape' && (this._modal || this._menu || this._help)) { e.preventDefault(); this._esc(); }
+        if (e.key === 'Escape' && this._escable()) { e.preventDefault(); this._esc(); }
       };
     }
     window.addEventListener('keydown', this._key);
@@ -1156,7 +1162,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     const d = STORE.data;
     this._lastJson = JSON.stringify(d);   // kendi değişikliğimiz: abonelikten gelince yeniden çizme
     STORE.subs.forEach((f) => { try { f(d); } catch (e) {} });
-    if (key === 'settings' && this._modal === 'energy' && this._hass) {   // sayaç, güneş/batarya ya da tarife değiştiyse veriyi hemen yenile
+    if (key === 'settings' && (this._modal === 'energy' || (this._vis && this._vis('energy'))) && this._hass) {   // sayaç, güneş/batarya ya da tarife değiştiyse veriyi hemen yenile
       const k2 = JSON.stringify([lpEnMeter(), lpEnSolar(), lpEnCfg().price_mode || '']);
       if (this._enKey !== k2) { const first = this._enKey === undefined; this._enKey = k2; if (!first) { LP_EN.at = 0; LP_EN.yr = null; LP_EN.tou = null; setTimeout(() => lpEnEnsure(this._hass), 50); } }
     }
@@ -1583,7 +1589,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     else if (U.st === 'err') { sub += ' · <span class="uerr">' + t('updErr', { e: U.err }) + '</span>'; ctl = '<button class="btn" data-updcheck>' + t('updAgain') + '</button>'; }
     return '<div class="srow upd" style="flex-wrap:wrap"><div class="t"><b>' + t('updT') + '</b><span>' + sub + '</span></div><div class="ubtn">' + ctl + '</div></div>';
   }
-  _updSet(o) { this._upd = Object.assign({}, this._upd, o); if (this._modal === 'settings') this._render(); }
+  _updSet(o) { this._upd = Object.assign({}, this._upd, o); if (this._vis('settings')) this._render(); }
   // yedek kontrol adayları: aynı alanda, adı aynı (govee / matter / parantez içi ekler hariç) başka bir lamba ya da anahtar
   _twinCands(eid) {
     const H = this._hass, E = H.entities || {}, D = H.devices || {}, S = H.states;
@@ -1607,7 +1613,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     // aynı anahtarı kullanan açık otomasyonlar (HA'nın "ilgili öğeler" araması; bir kez sorulur)
     const C = this._wallAutos || (this._wallAutos = {});
     const autos = (sw) => {
-      if (!C[sw]) { C[sw] = []; this._hass.callWS({ type: 'search/related', item_type: 'entity', item_id: sw }).then((r) => { C[sw] = (r && r.automation) || []; if (C[sw].length && this._modal === 'settings') this._render(); }).catch(() => {}); }
+      if (!C[sw]) { C[sw] = []; this._hass.callWS({ type: 'search/related', item_type: 'entity', item_id: sw }).then((r) => { C[sw] = (r && r.automation) || []; if (C[sw].length && this._vis('settings')) this._render(); }).catch(() => {}); }
       return C[sw].filter((x) => S[x] && S[x].state === 'on');
     };
     const sws = ents(LHD_WALL_DOMAINS), lights = ents(LHD_TWIN_DOMAINS);
@@ -2028,40 +2034,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     const tabsShown = phE ? lhdOrderBy(tabs, PTB.order) : tabs;
     const rooms = '<div class="rooms' + (phE ? ' phl' : '') + '"' + (linked ? '' : ' data-dl="tabs" data-dir="x"') + '>' + tabsShown.map((x) => '<div class="rb' + (x.id === this._tab ? ' on' : '') + (phE && PTH[x.id] ? ' phoff' : '') + '" data-tab="' + esc(x.id) + '"' + (linked ? '' : ' data-di data-handle') + '>' + lpIcon((phE && PTI[x.id]) || x.icon || 'mdi:door') + esc((phE && PTN[x.id]) || x.name) + '</div>').join('') +
       (phE || linked ? '' : '<div class="rb add" data-a="addtab"><ha-icon class="s18" icon="mdi:plus"></ha-icon>' + t('addTab') + '</div>') + '</div>';
-    const AR = this._areas();
-    const areaOpts = '<option value="">' + t('noArea') + '</option>' + (tab && tab.area && !AR[tab.area] ? '<option value="' + esc(tab.area) + '" selected>' + t('arGoneOpt', { a: tab.area }) + '</option>' : '') + Object.keys(AR).map((a) => '<option value="' + esc(a) + '"' + (tab && tab.area === a ? ' selected' : '') + '>' + esc(this._area(a)) + '</option>').join('');
-    const W = tab ? lpWeights(tab) : LP_DEFAULT_COLS, wsum = W.reduce((a, b) => a + b, 0), SP = lpSplits(tab, W.length);
-    const rpanelPh = !linked && tab ? '<div class="rpanel phr' + (tabsShown[0] && tabsShown[0].id === tab.id ? ' first' : '') + '">' +
-      (!this._adv() && !PTN[tab.id] && !PTI[tab.id] ? '' :
-      '<div class="fld" style="flex:1 1 180px"><label>' + t('phTabName') + (PTN[tab.id] ? ' <i class="phb">' + t('phOwn') + '</i>' : '') + '</label><input class="inp" data-phtn="' + esc(tab.id) + '" value="' + esc(PTN[tab.id] || '') + '" placeholder="' + esc(tab.name || '') + '"></div>' +
-      '<div class="fld" style="flex:1 1 200px"><label>' + t('phTabIcon') + (PTI[tab.id] ? ' <i class="phb">' + t('phOwn') + '</i>' : '') + '</label><div class="iconin"><div class="pv">' + lpIcon(PTI[tab.id] || tab.icon || 'mdi:door') + '</div><input class="inp" data-phti="' + esc(tab.id) + '" value="' + esc(PTI[tab.id] || '') + '" placeholder="' + esc(tab.icon || 'mdi:door') + '"><button class="btn sm ic" data-ip="phtab" title="' + t('iconPick') + '"><ha-icon class="s16" icon="mdi:shape-outline"></ha-icon></button></div></div>') +
-      '<div class="fld"><label>' + t('phTabShow') + '</label><div class="seg"><button data-phtabh="0"' + (PTH[tab.id] ? '' : ' class="on"') + '>' + t('phShown') + '</button><button data-phtabh="1"' + (PTH[tab.id] ? ' class="on"' : '') + '>' + t('phHidden') + '</button></div></div>' +
-      ((PTN[tab.id] || PTI[tab.id] || PTH[tab.id]) ? '<button class="btn sm" data-a="phrestab">' + t('phReset') + '</button>' : '') +
-      '<div class="hint" style="flex:1 1 100%">' + (PTH[tab.id] ? t('phTabHidden') + ' ' : '') + t('phTabNote') + '</div></div>' : '';
-    const rpanel = linked ? '' : phE ? rpanelPh : tab ? '<div class="rpanel' + (tabs[0] && tabs[0].id === tab.id ? ' first' : '') + '">' +
-      '<div class="fld" style="flex:1 1 180px"><label>' + t('tabName') + '</label><input class="inp" data-f="tab.name" value="' + esc(tab.name || '') + '"></div>' +
-      '<div class="fld" style="flex:1 1 200px"><label>' + t('icon') + '</label><div class="iconin"><div class="pv">' + lpIcon(tab.icon || 'mdi:door') + '</div><input class="inp" data-f="tab.icon" value="' + esc(tab.icon || '') + '" placeholder="mdi:sofa-outline"><button class="btn sm ic" data-ip="tab" title="' + t('iconPick') + '"><ha-icon class="s16" icon="mdi:shape-outline"></ha-icon></button></div></div>' +
-      '<div class="fld" style="flex:1 1 160px"><label title="' + t('arHelp') + '">' + t('area') + '</label><select class="inp" data-f="tab.area">' + areaOpts + '</select></div>' +
-      // oda düğmesindeki sıcaklık / nem / varlık sensörleri: gelişmiş ayar; biri seçiliyse basit modda da görünür (ayar gizli kalmasın)
-      (lpNavLive() || tab.scene || tab.room ? '<div class="fld" style="flex:1 1 180px"><label>' + t('nvScene') + '</label>' + this._scnSel(tab.scene, false, 'data-f="tab.scene"') + '</div><div class="fld" style="flex:1 1 140px"><label>' + t('lvRoom') + '</label><select class="inp" data-f="tab.room"><option value="">' + t('lvPickAuto') + '</option>' + Object.keys(LP_SCN_RN).map((x) => '<option value="' + x + '"' + (tab.room === x ? ' selected' : '') + '>' + esc(lpScnName(LP_SCN_RN, x, this._lang)) + '</option>').join('') + '</select></div>' : '') +
-      ((this._adv() || LP_TAB_SENSORS.some((k) => typeof tab[k] === 'string' && tab[k])) ? this._tabSensorsHtml(tab) : '') +
-      ((this._adv() || (tab.bg && tab.bg.mode)) ? (() => {   // odaya özel arka plan (v0.29.2)
-        const B = tab.bg || {}, k = B.mode === 'fx' ? 'fx:' + B.fx : B.mode === 'color' ? 'color:' + String(B.color || '').toLowerCase() : B.mode || '';
-        const b1 = (v, css, title) => '<button class="phsw' + (k === v ? ' on' : '') + '" data-tabbg="' + esc(v) + '" style="background:' + esc(css) + '" title="' + esc(title) + '"></button>';
-        return '<div class="fld" style="flex:1 1 100%"><label>' + t('tabBg') + (k ? ' <i class="phb">' + t('tabBgOwn') + '</i>' : '') + '</label><div class="phbgs"><button class="phsw same' + (k ? '' : ' on') + '" data-tabbg="">' + t('tabBgSame') + '</button>' +
-          b1('dark', '#0b0e15', this._t('phDark')) + b1('black', '#000', this._t('phBlack')) + LHD_BG_COLORS.map((c) => b1('color:' + c, c, c)).join('') +
-          LP_BG_FX.map((f) => b1('fx:' + f[0], lpFxSwatch(f[3]), this._lang === 'tr' ? f[1] : f[2])).join('') + '</div><div class="hint">' + t('tabBgT') + '</div></div>';
-      })() : '') +
-      (!this._adv() && tab.layout !== 'grid' ? '' : '<div class="fld"><label>' + t('layout') + '</label><div class="acts"><div class="seg"><button data-a="laycols"' + (tab.layout === 'grid' ? '' : ' class="on"') + '>' + t('layCols') + '</button><button data-a="laygrid"' + (tab.layout === 'grid' ? ' class="on"' : '') + '>' + t('layGrid') + '</button></div>' +
-        (tab.layout === 'grid' ? '<div class="seg"><button data-a="gfit"' + (tab.gfit === false ? '' : ' class="on"') + '>' + t('gFit') + '</button><button data-a="gscr"' + (tab.gfit === false ? ' class="on"' : '') + '>' + t('gScr') + '</button></div>' + (tab.gfit === false ? '' : '<div class="seg" title="' + t('gRowsT') + '">' + [8, 10, 12, 16, 20].map((n) => '<button data-grows="' + n + '"' + ((+tab.grows || 12) === n ? ' class="on"' : '') + '>' + n + '</button>').join('') + '</div>') + '<button class="btn sm" data-a="gfill" title="' + t('gFillT') + '"><ha-icon class="s16" icon="mdi:arrow-expand-all"></ha-icon>' + t('gFill') + '</button>' + (tab.gm_own ? '<button class="btn sm" data-a="gmauto" title="' + t('gmAutoT') + '">' + t('gmAuto') + '</button>' : '') : '') + '</div>' + (tab.layout === 'grid' ? '<div class="hint">' + t('layGridT') + '</div>' : '') + '</div>') +
-      (tab.layout === 'grid' ? '' : '<div class="fld"><label title="' + t('colHint') + '">' + t('cols') + ' · ' + W.map((x) => Math.round(x / wsum * 100)).join(' / ') + '</label><div class="acts">' +
-        '<button class="btn sm ic" data-a="coldel" title="' + t('colDel') + '"' + (W.length < 2 ? ' disabled' : '') + '><ha-icon class="s16" icon="mdi:minus"></ha-icon></button>' +
-        '<span class="btn sm" style="pointer-events:none;min-width:38px">' + W.length + '</span>' +
-        '<button class="btn sm ic" data-a="coladd" title="' + t('colAdd') + '"' + (W.length >= LHD_MAXCOLS ? ' disabled' : '') + '><ha-icon class="s16" icon="mdi:plus"></ha-icon></button>' +
-        (W.length === 3 ? '<button class="btn sm" data-a="coltab">' + t('colTab') + '</button>' : '') + '<button class="btn sm" data-a="coleq">' + t('colEq') + '</button></div></div>' +
-      (!this._adv() ? '' : '<div class="fld"><label title="' + t('splitsT') + '">' + t('splits') + this._hb('splits') + '</label><div class="acts">' + SP.map((v, i) => '<div class="seg"><button disabled style="opacity:.6">' + esc(this._colName(i, W.length)) + '</button>' + [1, 2, 3].map((n) => '<button data-split="' + i + ':' + n + '"' + (v === n ? ' class="on"' : (!lhdCanSplit(tab, i, n, this._cw()) ? ' disabled title="' + esc(t('splitNarrow')) + '"' : '')) + '>' + n + '</button>').join('') + '</div>').join('') + '</div></div>')) +
-      (tab.area && AR[tab.area] ? '<button class="btn sm" data-a="refill" title="' + t('refillT') + '"><ha-icon class="s16" icon="mdi:auto-fix"></ha-icon>' + t('refill') + '</button>' : '') +
-      '<button class="btn sm dan' + (this._ask === 'deltab' ? ' ask' : '') + '" data-a="deltab"' + (tabs.length < 2 ? ' disabled' : '') + '><ha-icon class="s16" icon="mdi:trash-can-outline"></ha-icon>' + (this._ask === 'deltab' ? t('sure') : t('delTab')) + '</button>' + this._tabArHtml(tab) + '</div>' : '';
+    const W = tab ? lpWeights(tab) : LP_DEFAULT_COLS, SP = lpSplits(tab, W.length);
+    const rpanel = this._rpanelHtml(tabs, tabsShown, tab, linked, phE);
 
     const ncols = W.length;
     const colName = (s) => tab.layout === 'grid' ? (() => { const gp = s.g || (lpGridPos(tab, 12, (tab.sections || []).map((x) => x.id))[s.id] || {}); return this._t('gPos', { w: gp.w || '?', h: gp.h || '?' }); })() : this._colName(Math.min(s.col || 0, ncols - 1), ncols) + (SP[Math.min(s.col || 0, ncols - 1)] > 1 ? ' · ' + (Math.min(s.sub || 0, SP[Math.min(s.col || 0, ncols - 1)] - 1) + 1) : '');
@@ -2095,8 +2069,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       '<button class="btn ic pvundo" data-a="redo" title="' + t('redoK') + '"' + (this._redo && this._redo.length ? '' : ' disabled') + '><ha-icon class="s16" icon="mdi:redo"></ha-icon></button></div><div class="pvbox"><div class="pvc"></div></div></div>';
 
     // yeniden çizimde odaktaki alan ve imleç korunur
-    const act = R.activeElement, keyOf = (el) => { if (!el || !el.getAttribute) return null; const n = ['data-f', 'data-if', 'data-sf', 'data-q', 'data-bgurl', 'data-imf', 'data-enf', 'data-enst', 'data-encf', 'data-enq', 'data-cyv', 'data-cyd', 'data-prof'].filter((k) => el.hasAttribute(k))[0]; return n ? '[' + n + (el.getAttribute(n) ? '="' + el.getAttribute(n) + '"' : '') + ']' : null; };
-    const focusKey = keyOf(act), selS = act && act.selectionStart, selE = act && act.selectionEnd;
+    const refocus = this._keepFocus(R), act = R.activeElement;
     // LEC kuruluysa bir kez: efektlerin nerede olduğunu anlatan bilgi kutusu ("Tamam" deyince kaybolur)
     const st0 = this._settings();
     const lecInfo = LEC.installed(this._hass) && !st0.lec_seen ? '<div class="lecinfo" data-lecinfo><ha-icon icon="mdi:creation"></ha-icon><div class="t"><b>' + t('lecInfoT') + '</b><span>' + t('lecInfo') + '</span></div>' +
@@ -2129,8 +2102,57 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (this._modal === 'auto') this._akMount();
     this._ceMount();
     this._bind(tabs, tab, sec);
-    if (focusKey && !(focusKey === '[data-prof]' && this._profDialogMode)) { const el = R.querySelector(focusKey); if (el && el.focus) { el.focus(); try { if (selS !== null && selS !== undefined) el.setSelectionRange(selS, selE); } catch (x) {} } }
+    refocus();
     if (gone) this._toast(this._t('profGone'), false); else this._toastKeep(now0);
+  }
+
+  // seçili odanın ayarları (telefon düzenlenirken telefona özel olanlar)
+  _rpanelHtml(tabs, tabsShown, tab, linked, phE) {
+    const t = (k, v) => esc(this._t(k, v)), PTB = this._phTabs();
+    const PTN = lhdIsObj(PTB.names) ? PTB.names : {}, PTI = lhdIsObj(PTB.icons) ? PTB.icons : {}, PTH = lhdIsObj(PTB.hide) ? PTB.hide : {};
+    const AR = this._areas();
+    const areaOpts = '<option value="">' + t('noArea') + '</option>' + (tab && tab.area && !AR[tab.area] ? '<option value="' + esc(tab.area) + '" selected>' + t('arGoneOpt', { a: tab.area }) + '</option>' : '') + Object.keys(AR).map((a) => '<option value="' + esc(a) + '"' + (tab && tab.area === a ? ' selected' : '') + '>' + esc(this._area(a)) + '</option>').join('');
+    const W = tab ? lpWeights(tab) : LP_DEFAULT_COLS, wsum = W.reduce((a, b) => a + b, 0), SP = lpSplits(tab, W.length);
+    const rpanelPh = !linked && tab ? '<div class="rpanel phr' + (tabsShown[0] && tabsShown[0].id === tab.id ? ' first' : '') + '">' +
+      (!this._adv() && !PTN[tab.id] && !PTI[tab.id] ? '' :
+      '<div class="fld" style="flex:1 1 180px"><label>' + t('phTabName') + (PTN[tab.id] ? ' <i class="phb">' + t('phOwn') + '</i>' : '') + '</label><input class="inp" data-phtn="' + esc(tab.id) + '" value="' + esc(PTN[tab.id] || '') + '" placeholder="' + esc(tab.name || '') + '"></div>' +
+      '<div class="fld" style="flex:1 1 200px"><label>' + t('phTabIcon') + (PTI[tab.id] ? ' <i class="phb">' + t('phOwn') + '</i>' : '') + '</label><div class="iconin"><div class="pv">' + lpIcon(PTI[tab.id] || tab.icon || 'mdi:door') + '</div><input class="inp" data-phti="' + esc(tab.id) + '" value="' + esc(PTI[tab.id] || '') + '" placeholder="' + esc(tab.icon || 'mdi:door') + '"><button class="btn sm ic" data-ip="phtab" title="' + t('iconPick') + '"><ha-icon class="s16" icon="mdi:shape-outline"></ha-icon></button></div></div>') +
+      '<div class="fld"><label>' + t('phTabShow') + '</label><div class="seg"><button data-phtabh="0"' + (PTH[tab.id] ? '' : ' class="on"') + '>' + t('phShown') + '</button><button data-phtabh="1"' + (PTH[tab.id] ? ' class="on"' : '') + '>' + t('phHidden') + '</button></div></div>' +
+      ((PTN[tab.id] || PTI[tab.id] || PTH[tab.id]) ? '<button class="btn sm" data-a="phrestab">' + t('phReset') + '</button>' : '') +
+      '<div class="hint" style="flex:1 1 100%">' + (PTH[tab.id] ? t('phTabHidden') + ' ' : '') + t('phTabNote') + '</div></div>' : '';
+    return linked ? '' : phE ? rpanelPh : tab ? '<div class="rpanel' + (tabs[0] && tabs[0].id === tab.id ? ' first' : '') + '">' +
+      '<div class="fld" style="flex:1 1 180px"><label>' + t('tabName') + '</label><input class="inp" data-f="tab.name" value="' + esc(tab.name || '') + '"></div>' +
+      '<div class="fld" style="flex:1 1 200px"><label>' + t('icon') + '</label><div class="iconin"><div class="pv">' + lpIcon(tab.icon || 'mdi:door') + '</div><input class="inp" data-f="tab.icon" value="' + esc(tab.icon || '') + '" placeholder="mdi:sofa-outline"><button class="btn sm ic" data-ip="tab" title="' + t('iconPick') + '"><ha-icon class="s16" icon="mdi:shape-outline"></ha-icon></button></div></div>' +
+      '<div class="fld" style="flex:1 1 160px"><label title="' + t('arHelp') + '">' + t('area') + '</label><select class="inp" data-f="tab.area">' + areaOpts + '</select></div>' +
+      // oda düğmesindeki sıcaklık / nem / varlık sensörleri: gelişmiş ayar; biri seçiliyse basit modda da görünür (ayar gizli kalmasın)
+      (lpNavLive() || tab.scene || tab.room ? '<div class="fld" style="flex:1 1 180px"><label>' + t('nvScene') + '</label>' + this._scnSel(tab.scene, false, 'data-f="tab.scene"') + '</div><div class="fld" style="flex:1 1 140px"><label>' + t('lvRoom') + '</label><select class="inp" data-f="tab.room"><option value="">' + t('lvPickAuto') + '</option>' + Object.keys(LP_SCN_RN).map((x) => '<option value="' + x + '"' + (tab.room === x ? ' selected' : '') + '>' + esc(lpScnName(LP_SCN_RN, x, this._lang)) + '</option>').join('') + '</select></div>' : '') +
+      ((this._adv() || LP_TAB_SENSORS.some((k) => typeof tab[k] === 'string' && tab[k])) ? this._tabSensorsHtml(tab) : '') +
+      ((this._adv() || (tab.bg && tab.bg.mode)) ? (() => {   // odaya özel arka plan (v0.29.2)
+        const B = tab.bg || {}, k = B.mode === 'fx' ? 'fx:' + B.fx : B.mode === 'color' ? 'color:' + String(B.color || '').toLowerCase() : B.mode || '';
+        const b1 = (v, css, title) => '<button class="phsw' + (k === v ? ' on' : '') + '" data-tabbg="' + esc(v) + '" style="background:' + esc(css) + '" title="' + esc(title) + '"></button>';
+        return '<div class="fld" style="flex:1 1 100%"><label>' + t('tabBg') + (k ? ' <i class="phb">' + t('tabBgOwn') + '</i>' : '') + '</label><div class="phbgs"><button class="phsw same' + (k ? '' : ' on') + '" data-tabbg="">' + t('tabBgSame') + '</button>' +
+          b1('dark', '#0b0e15', this._t('phDark')) + b1('black', '#000', this._t('phBlack')) + LHD_BG_COLORS.map((c) => b1('color:' + c, c, c)).join('') +
+          LP_BG_FX.map((f) => b1('fx:' + f[0], lpFxSwatch(f[3]), this._lang === 'tr' ? f[1] : f[2])).join('') + '</div><div class="hint">' + t('tabBgT') + '</div></div>';
+      })() : '') +
+      (!this._adv() && tab.layout !== 'grid' ? '' : '<div class="fld"><label>' + t('layout') + '</label><div class="acts"><div class="seg"><button data-a="laycols"' + (tab.layout === 'grid' ? '' : ' class="on"') + '>' + t('layCols') + '</button><button data-a="laygrid"' + (tab.layout === 'grid' ? ' class="on"' : '') + '>' + t('layGrid') + '</button></div>' +
+        (tab.layout === 'grid' ? '<div class="seg"><button data-a="gfit"' + (tab.gfit === false ? '' : ' class="on"') + '>' + t('gFit') + '</button><button data-a="gscr"' + (tab.gfit === false ? ' class="on"' : '') + '>' + t('gScr') + '</button></div>' + (tab.gfit === false ? '' : '<div class="seg" title="' + t('gRowsT') + '">' + [8, 10, 12, 16, 20].map((n) => '<button data-grows="' + n + '"' + ((+tab.grows || 12) === n ? ' class="on"' : '') + '>' + n + '</button>').join('') + '</div>') + '<button class="btn sm" data-a="gfill" title="' + t('gFillT') + '"><ha-icon class="s16" icon="mdi:arrow-expand-all"></ha-icon>' + t('gFill') + '</button>' + (tab.gm_own ? '<button class="btn sm" data-a="gmauto" title="' + t('gmAutoT') + '">' + t('gmAuto') + '</button>' : '') : '') + '</div>' + (tab.layout === 'grid' ? '<div class="hint">' + t('layGridT') + '</div>' : '') + '</div>') +
+      (tab.layout === 'grid' ? '' : '<div class="fld"><label title="' + t('colHint') + '">' + t('cols') + ' · ' + W.map((x) => Math.round(x / wsum * 100)).join(' / ') + '</label><div class="acts">' +
+        '<button class="btn sm ic" data-a="coldel" title="' + t('colDel') + '"' + (W.length < 2 ? ' disabled' : '') + '><ha-icon class="s16" icon="mdi:minus"></ha-icon></button>' +
+        '<span class="btn sm" style="pointer-events:none;min-width:38px">' + W.length + '</span>' +
+        '<button class="btn sm ic" data-a="coladd" title="' + t('colAdd') + '"' + (W.length >= LHD_MAXCOLS ? ' disabled' : '') + '><ha-icon class="s16" icon="mdi:plus"></ha-icon></button>' +
+        (W.length === 3 ? '<button class="btn sm" data-a="coltab">' + t('colTab') + '</button>' : '') + '<button class="btn sm" data-a="coleq">' + t('colEq') + '</button></div></div>' +
+      (!this._adv() ? '' : '<div class="fld"><label title="' + t('splitsT') + '">' + t('splits') + this._hb('splits') + '</label><div class="acts">' + SP.map((v, i) => '<div class="seg"><button disabled style="opacity:.6">' + esc(this._colName(i, W.length)) + '</button>' + [1, 2, 3].map((n) => '<button data-split="' + i + ':' + n + '"' + (v === n ? ' class="on"' : (!lhdCanSplit(tab, i, n, this._cw()) ? ' disabled title="' + esc(t('splitNarrow')) + '"' : '')) + '>' + n + '</button>').join('') + '</div>').join('') + '</div></div>')) +
+      (tab.area && AR[tab.area] ? '<button class="btn sm" data-a="refill" title="' + t('refillT') + '"><ha-icon class="s16" icon="mdi:auto-fix"></ha-icon>' + t('refill') + '</button>' : '') +
+      '<button class="btn sm dan' + (this._ask === 'deltab' ? ' ask' : '') + '" data-a="deltab"' + (tabs.length < 2 ? ' disabled' : '') + '><ha-icon class="s16" icon="mdi:trash-can-outline"></ha-icon>' + (this._ask === 'deltab' ? t('sure') : t('delTab')) + '</button>' + this._tabArHtml(tab) + '</div>' : '';
+  }
+
+  // yeniden çizimde odaktaki alan ve imleç: çizimden önce çağrılır, dönen işlev çizimden sonra odağı geri verir
+  _keepFocus(R) {
+    const act = R.activeElement, keyOf = (el) => { if (!el || !el.getAttribute) return null; const n = ['data-f', 'data-if', 'data-sf', 'data-q', 'data-bgurl', 'data-imf', 'data-enf', 'data-enst', 'data-encf', 'data-enq', 'data-ys', 'data-cyv', 'data-cyd', 'data-prof'].filter((k) => el.hasAttribute(k))[0]; return n ? '[' + n + (el.getAttribute(n) ? '="' + el.getAttribute(n) + '"' : '') + ']' : null; };
+    const focusKey = keyOf(act), selS = act && act.selectionStart, selE = act && act.selectionEnd;
+    return () => {
+      if (focusKey && !(focusKey === '[data-prof]' && this._profDialogMode)) { const el = R.querySelector(focusKey); if (el && el.focus) { el.focus(); try { if (selS !== null && selS !== undefined) el.setSelectionRange(selS, selE); } catch (x) {} } }
+    };
   }
 
   // telefon görünümü: Stil seç'in telefon adımı (gezinme, ışıklar, ışık penceresi) ve telefona özel zemin, simge stili, iklim kartları
@@ -2312,7 +2334,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
   // Ayarlar settings.energy'de (src/energy.js başındaki açıklama), tahmini cihazlar data.estimates'te (entegrasyon sensörlerini kurar).
   _enOpen(view) {
     this._modal = 'energy'; this._menu = null; this._env = view || this._env || 'sum';
-    if (!this._enU) this._enU = lpEnSub(() => { if (this._modal === 'energy') this._render(); });
+    if (!this._enU) this._enU = lpEnSub(() => { if (this._vis('energy')) this._render(); });
     this._enKey = JSON.stringify([lpEnMeter(), lpEnSolar(), lpEnCfg().price_mode || '']);
     LP_EN.at = 0; lpEnEnsure(this._hass);
     this._lrnStartPoll();
@@ -2490,7 +2512,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     const er = ed.querySelector('.imerr'); if (er && !this._enErr) er.parentNode.removeChild(er);
   }
   // tam çizim biraz sonra (alandan çıkarken basılan düğmenin tıklaması bitsin)
-  _enLater() { clearTimeout(this._enLT); this._enLT = setTimeout(() => { if (this._modal === 'energy') this._render(); }, 350); }
+  _enLater() { clearTimeout(this._enLT); this._enLT = setTimeout(() => { if (this._vis('energy')) this._render(); }, 350); }
   // düzenleyici açılınca görünsün (listenin üstünde)
   _enTop() { const ed = this.shadowRoot && this.shadowRoot.querySelector('.enm .ened'); if (ed && ed.scrollIntoView) ed.scrollIntoView({ block: 'nearest' }); }
   // ---- Öğren: bir cihazı güç ölçen bir prizle ölç (ışıkta tam tablo, diğerlerinde durumlara göre). Ölçüm Home Assistant'ta sürer (learn.py) ----
@@ -2498,7 +2520,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
   _lrnRun(id) { const S = this._lrnS || {}; return S[id] || null; }
   _lrnPoll() {
     if (this._lrnBusy || !this._hass) return;
-    if (this._modal !== 'energy') { clearInterval(this._lrnT); this._lrnT = null; return; }
+    if (!this._vis('energy')) { clearInterval(this._lrnT); this._lrnT = null; return; }
     this._lrnBusy = true;
     this._hass.connection.sendMessagePromise({ type: 'lemur_home_dashboard/learn_status' }).then((r) => {
       this._lrnBusy = false;
@@ -2512,7 +2534,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
   _lrnWatch() {
     clearInterval(this._lrnW);
     this._lrnW = setInterval(() => {
-      const L = this._lrn; if (!L || L.step !== 'prep' || this._modal !== 'energy') { clearInterval(this._lrnW); this._lrnW = null; return; }
+      const L = this._lrn; if (!L || L.step !== 'prep' || !this._vis('energy')) { clearInterval(this._lrnW); this._lrnW = null; return; }
       const iv = L.iv, w = L.plug ? lpEnW(this._hass.states, L.plug) : null; this._lrnIv();
       if (iv !== L.iv || w !== L.lw) { L.lw = w; const R = this.shadowRoot, act = R && R.activeElement; if (!act || !act.hasAttribute || !act.hasAttribute('data-lrf')) this._render(); }
     }, 1000);
@@ -3733,6 +3755,34 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     }).join('')).join('') + lecHtml;
   }
 
+  // Cihaz ekle'de seçilenler bölüme: betik ve sahne renkli düğme olur, enerji değeri bölüme uyan görünümle gelir
+  _pickTo(S, ids) {
+    S.entities = S.entities || [];
+    const nBtn = () => S.entities.filter((x) => lhdKind(x) === 'scene').length;
+    ids.forEach((id) => {
+      if (id.indexOf('lec:') === 0) {
+        const p = id.split(':'), room = p[1], effect = p.slice(2).join(':');
+        S.entities.push({ name: effect, icon: 'mdi:creation', color: LHD_COLORS[nBtn() % LHD_COLORS.length], action: { service: LP_LEC_DOMAIN + '.play', data: { room: room, effect: effect } } });
+        return;
+      }
+      if (id.indexOf('lecstop:') === 0) {
+        S.entities.push({ name: this._t('lecStop'), icon: 'mdi:stop-circle-outline', color: '#E5484D', action: { service: LP_LEC_DOMAIN + '.stop', data: { room: id.slice(8) } } });
+        return;
+      }
+      const d = id.split('.')[0], st = this._hass.states[id];
+      // betik, sahne, otomasyon, buton: renkli düğme olur (ad, simge, renk düzenlenebilir)
+      if (d === 'script' || d === 'scene' || d === 'automation' || d === 'button' || d === 'input_button') {
+        const sv = d === 'automation' ? 'automation.trigger' : (d === 'button' || d === 'input_button') ? d + '.press' : d + '.turn_on';
+        S.entities.push({ name: this._ename(id), icon: (st && st.attributes.icon) || (d === 'script' ? 'mdi:play-circle-outline' : d === 'scene' ? 'mdi:palette-outline' : d === 'automation' ? 'mdi:robot' : 'mdi:gesture-tap-button'),
+          color: LHD_COLORS[nBtn() % LHD_COLORS.length], action: { service: sv, target: id } });
+        return;
+      }
+      if (lpCyIs(st)) { S.entities.push(lpCyItem(id)); return; }   // makine durumu: hazır Halo görünümüyle (src/cycle.js)
+      if (lpEnIsVal(id)) { const lk = this._enFit(S); S.entities.push(lk ? { entity: id, look: lk } : id); return; }   // enerji değeri bölüme uyan görünümle
+      S.entities.push(d === 'climate' ? this._climateItem(id) : id);
+    });
+  }
+
   // simge seçicinin bağlamı: sekme → oda simgeleri, ışık bölümü → lambalar, senaryo → senaryolar
   _iconCtx() {
     const ip = this._ip || {};
@@ -3870,14 +3920,18 @@ class LemurHomeDashboardAdmin extends HTMLElement {
   }
 
   // ---- önizleme: panonun kendi kartı, düzenleme modunda, tasarım boyutunda çizilip kutuya sığdırılır ----
+  _pvSel(sid) { this._sec = sid; this._ask = null; this._render(); }
+  _pvTab(id) { this._tab = id; this._sec = null; this._ask = null; this._render(); }
+  _pvItem(sid, i) { const sc = this._curSec(this._curTab(this._work())), L = (sc && sc.entities) || []; if (sc && sc.id === sid && L[i] !== undefined) this._imOpen(i, L[i], false); }
+  _pvCfgX() { return {}; }
   _mountPreview(tab, sec) {
     const box = this.shadowRoot.querySelector('.pvc'); if (!box || !tab) return;
     if (!this._pv) {
       this._pv = document.createElement('lemur-home-dashboard-card');
-      this._pv.addEventListener('lhd-select', (e) => { this._sec = e.detail.section; this._ask = null; this._render(); });
+      this._pv.addEventListener('lhd-select', (e) => this._pvSel(e.detail.section));
       // seçili kutudaki öğeye tıklandı: öğe ayarı (dişliyle aynı pencere)
-      this._pv.addEventListener('lhd-item', (e) => { const sc = this._curSec(this._curTab(this._work())), L = (sc && sc.entities) || [], i = e.detail.idx; if (sc && sc.id === e.detail.section && L[i] !== undefined) this._imOpen(i, L[i], false); });
-      this._pv.addEventListener('lhd-tab', (e) => { this._tab = e.detail.tab; this._sec = null; this._ask = null; this._render(); });
+      this._pv.addEventListener('lhd-item', (e) => this._pvItem(e.detail.section, e.detail.idx));
+      this._pv.addEventListener('lhd-tab', (e) => this._pvTab(e.detail.tab));
       // önizlemede sürükle-bırak ya da boyutlandırma: kart yeni sekme ayarını verir, burada kaydedilir (geri alınabilir)
       this._pv.addEventListener('lhd-coldel', (e) => {   // önizlemede boş kolonun 'Kolonu kaldır' düğmesi (v0.29.1)
         const i = e.detail.col, tabs0 = this._work(), tb = this._curTab(tabs0), tid = tb && tb.id; if (!tid) return;
@@ -3915,6 +3969,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       this._pv.addEventListener('lhd-change', (e) => { const nt = e.detail.tab; this._edit((T) => { const i = T.map((x) => x.id).indexOf(nt.id); if (i >= 0) { lhdFitSplits(nt, this._cw()); T[i] = nt; } }); });
     }
     const cfg = { type: 'custom:lemur-home-dashboard-card', admin_preview: true, profile: this._prof || undefined, tab: tab.id, edit: true, read_only: this._profLinked(), selected: sec ? sec.id : '', phone: this._scrPh(this._screenKey()) };
+    Object.assign(cfg, this._pvCfgX());
     if (cfg.phone && this._pvFoldsOn()) cfg.folds = true;   // telefon önizlemesinde katlanır gruplar telefondaki gibi
     this._pvPh = cfg.phone;   // önizleme hangi düzende çizildi (özel ekranda telefon/tablet değişince yeniden çizmek için)
     if (!this._pvCfg || JSON.stringify(this._pvCfg) !== JSON.stringify(cfg)) { this._pvCfg = cfg; this._pv.setConfig(cfg); }
@@ -4191,32 +4246,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       if (act === 'pick') { this._modal = 'pick'; this._picked = []; this._q = ''; this._pf = 'all'; return this._render(); }
       if (act === 'pickadd') {
         const ids = this._picked.slice(); this._modal = null; this._picked = []; this._q = '';
-        return editSec((S) => {
-          S.entities = S.entities || [];
-          const nBtn = () => S.entities.filter((x) => lhdKind(x) === 'scene').length;
-          ids.forEach((id) => {
-            if (id.indexOf('lec:') === 0) {
-              const p = id.split(':'), room = p[1], effect = p.slice(2).join(':');
-              S.entities.push({ name: effect, icon: 'mdi:creation', color: LHD_COLORS[nBtn() % LHD_COLORS.length], action: { service: LP_LEC_DOMAIN + '.play', data: { room: room, effect: effect } } });
-              return;
-            }
-            if (id.indexOf('lecstop:') === 0) {
-              S.entities.push({ name: this._t('lecStop'), icon: 'mdi:stop-circle-outline', color: '#E5484D', action: { service: LP_LEC_DOMAIN + '.stop', data: { room: id.slice(8) } } });
-              return;
-            }
-            const d = id.split('.')[0], st = this._hass.states[id];
-            // betik, sahne, otomasyon, buton: renkli düğme olur (ad, simge, renk düzenlenebilir)
-            if (d === 'script' || d === 'scene' || d === 'automation' || d === 'button' || d === 'input_button') {
-              const sv = d === 'automation' ? 'automation.trigger' : (d === 'button' || d === 'input_button') ? d + '.press' : d + '.turn_on';
-              S.entities.push({ name: this._ename(id), icon: (st && st.attributes.icon) || (d === 'script' ? 'mdi:play-circle-outline' : d === 'scene' ? 'mdi:palette-outline' : d === 'automation' ? 'mdi:robot' : 'mdi:gesture-tap-button'),
-                color: LHD_COLORS[nBtn() % LHD_COLORS.length], action: { service: sv, target: id } });
-              return;
-            }
-            if (lpCyIs(st)) { S.entities.push(lpCyItem(id)); return; }   // makine durumu: hazır Halo görünümüyle (src/cycle.js)
-            if (lpEnIsVal(id)) { const lk = this._enFit(S); S.entities.push(lk ? { entity: id, look: lk } : id); return; }   // enerji değeri bölüme uyan görünümle
-            S.entities.push(d === 'climate' ? this._climateItem(id) : id);
-          });
-        });
+        return editSec((S) => this._pickTo(S, ids));
       }
       const ipb = g('[data-ip]');
       if (ipb) {
@@ -4656,7 +4686,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       if (el.hasAttribute && el.hasAttribute('data-bgurl')) {
         const u = el.value.trim();
         // resim gerçekten açılıyor mu: açılmazsa uyarı (zemin yine kaydedilir, dosya sonradan konabilir)
-        if (u) { const im = new Image(); im.onload = () => { if (this._bgBad) { this._bgBad = false; this._render(); } }; im.onerror = () => { this._bgBad = true; if (this._modal === 'settings') this._render(); }; im.src = u; }
+        if (u) { const im = new Image(); im.onload = () => { if (this._bgBad) { this._bgBad = false; this._render(); } }; im.onerror = () => { this._bgBad = true; if (this._vis('settings')) this._render(); }; im.src = u; }
         return this._bgSet(u ? { mode: 'img', url: u } : null, true);
       }
     });
@@ -4787,8 +4817,14 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     return it;
   }
   _imOpen(idx, raw, isNew) {
+    if (!this._imLoad(idx, raw, isNew)) return;
+    this._modal = 'item'; this._menu = null; this._render();
+    if (this._im) this._im.f0 = JSON.stringify(this._im.f);   // dokunulmamış taslak (kayıtta değişmeyen alanlar asıl hâliyle yazılsın)
+  }
+  // öğeden taslak (this._im)
+  _imLoad(idx, raw, isNew) {
     const tab = this._curTab(this._work()), sec = this._curSec(tab);
-    if (!tab || !sec) return;
+    if (!tab || !sec) return false;
     const it = typeof raw === 'string' ? { entity: raw } : lhdClone(raw || {});
     const f = { name: it.name || '', icon: it.icon || '', icon_on: it.icon_on || '', icon_off: it.icon_off || '', size: it.size || '', icon_size: it.icon_size || '', text_size: it.text_size || '',
       look: it.look || '', live: it.live || '', scene: it.scene || '', room: it.room || '', body: it.body || '', form: it.form || '', color: it.color || '', color_on: it.color_on || '', bg: it.bg || '', height: it.height ? String(it.height) : '', subtitle: it.subtitle || '',
@@ -4841,8 +4877,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     const vl = v ? (v.not !== undefined ? v.not : (v.states !== undefined ? v.states : v.state)) : null;
     f.visV = vl === null || vl === undefined ? '' : [].concat(vl).join(', ');
     this._im = { tab: tab.id, sec: sec.id, idx: idx, isNew: !!isNew, raw: it, src: JSON.stringify(raw), ro: lhdIsObj(raw), f: f, err: '' };
-    this._modal = 'item'; this._menu = null; this._render();
-    if (this._im) this._im.f0 = JSON.stringify(this._im.f);   // dokunulmamış taslak (kayıtta değişmeyen alanlar asıl hâliyle yazılsın)
+    return true;
   }
   _imHtml() {
     const M = this._im; if (!M) return '';
@@ -5159,7 +5194,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     } catch (e) { if (dry) throw e; M.err = e.message; this._render(); return undefined; }
     return it;
   }
-  _imPut(M, it) {
+  // keep: öğe ayarları açık kalır (yeni panelde her değişiklik hemen kaydedilir)
+  _imPut(M, it, keep) {
     const f = M.f;
     // yedek kontrol bütün ev için tutulur (öğeye değil lambaya bağlı)
     if (it.entity && LHD_TWIN_DOMAINS.indexOf(it.entity.split('.')[0]) >= 0) {
@@ -5168,14 +5204,14 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     }
     if (lhdIsObj(M.raw) && typeof M.raw.pk === 'string' && M.raw.pk && lhdIsObj(it)) it.pk = M.raw.pk;   // ikizin telefon anahtarı (enerji kartı yeniden kuruluyor)
     if (it.entity && Object.keys(it).length === 1 && !(M.ro && JSON.stringify(it) === JSON.stringify(M.raw))) it = it.entity;   // sade kalsın (asıl kayıt { entity } ise o biçimde)
-    this._modal = null; this._im = null;
+    if (!keep) { this._modal = null; this._im = null; }
     this._edit((T) => {
       const x = T.filter((y) => y.id === M.tab)[0], S = x && (x.sections || []).filter((z) => z.id === M.sec)[0]; if (!S) return;
       S.entities = S.entities || [];
       // pencere açıkken başka ekran listeyi değiştirdiyse öğe yeni yerinde bulunur; silindiyse başkasının üstüne yazılmaz
       if (!M.isNew && M.src !== undefined) { const J = S.entities.map((y) => JSON.stringify(y)); if (J[M.idx] !== M.src) M.idx = J.indexOf(M.src); }
       if (M.isNew) S.entities.push(it); else if (M.idx >= 0 && M.idx < S.entities.length) S.entities[M.idx] = it;
-    });
+    }, null, !!keep);
     if (M.idx < 0 && !M.isNew) return this._toast(this._t('errConflict'), false);
     const S1 = M.isNew ? null : this._work().map((T) => (T.sections || []).filter((z) => z.id === M.sec)[0]).filter((z) => z)[0];
     if (!M.isNew) this._phRekey(M.sec, lhdItemKey(M.raw), lhdItemKey(it), !!S1 && (S1.entities || []).some((x, j) => j !== M.idx && lhdItemKey(x) === lhdItemKey(M.raw)));   // telefonda gizli / gruptaki öğe adı, simgesi ya da kartı değişince de öyle kalsın

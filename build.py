@@ -75,6 +75,19 @@ _adm = (src / "admin.js").read_text(encoding="utf-8")
 def _dict(block):
     return {m.group(1): m.group(2).replace("\\'", "'") for m in re.finditer(r"(\w+): '((?:[^'\\]|\\.)*)'", block)}
 UI = {"tr": _dict(_adm[_adm.index("  tr: {"):_adm.index("  en: {")]), "en": _dict(_adm[_adm.index("  en: {"):_adm.index("\n};", _adm.index("  en: {"))])}
+# yeni panelin karşılıkları (src/yonet.js: YTT, LHD_YW): rehberdeki adlar ekrandakiyle aynı olsun (oda, kutu, sütun)
+_yon = (src / "yonet.js").read_text(encoding="utf-8"); _ytt = _yon[_yon.index("const YTT = {"):_yon.index("const LHD_YW")]
+for _l, _b in (("tr", _ytt[:_ytt.index("\n  en: {")]), ("en", _ytt[_ytt.index("\n  en: {"):])):
+    _over = _dict(_b)
+    for _k, _v in list(UI[_l].items()):
+        if _k in _over: UI[_l][_k] = _over[_k]
+        elif _l == "tr":
+            _v = re.sub(r"([Ss])ekme(nin|ler|lerin|yi|ye|de|deki|den|si)?(?![a-zçğıöşü])", lambda m: ("O" if m[1] == "S" else "o") + "da" + {"nin": "nın", "ler": "lar", "lerin": "ların", "yi": "yı", "ye": "ya", "de": "da", "deki": "daki", "den": "dan", "si": "sı"}.get(m[2], ""), _v)
+            _v = re.sub(r"([Bb])ölüm(ün|ler|de|deki|e)?(?![a-zçğıöşü])", lambda m: ("K" if m[1] == "B" else "k") + "utu" + {"ün": "nun", "ler": "lar", "de": "da", "deki": "daki", "e": "ya"}.get(m[2], ""), _v)
+            UI[_l][_k] = re.sub(r"([Kk])olon(un|lar|a|u|da)?(?![a-zçğıöşü])", lambda m: ("S" if m[1] == "K" else "s") + "ütun" + (m[2] or ""), _v)
+        else:
+            _v = re.sub(r"\b([Tt])ab(s?)\b", lambda m: ("R" if m[1] == "T" else "r") + "oom" + m[2], _v)
+            UI[_l][_k] = re.sub(r"\b([Ss])ection(s?)\b", lambda m: ("B" if m[1] == "S" else "b") + "ox" + ("es" if m[2] else ""), _v)
 for _st in guide["steps"]:
     for _o in _st.get("opts", []):
         for _k in ([_o["k"]] if _o.get("k") else []) + [x for x in _o.get("v", []) if not x.startswith("=")]:
@@ -84,8 +97,8 @@ for _st in guide["steps"]:
 def guide_md(lang):
     other = {"tr": ("GUIDE.md", "English"), "en": ("REHBER.md", "Türkçe")}[lang]
     title = {"tr": "Lemur Home Dashboard rehberi", "en": "Lemur Home Dashboard guide"}[lang]
-    intro = {"tr": "Panonun yapabildiği her şey, sırayla. Aynı rehber yönetim panelinde **⋯ → Rehber**'de de var.",
-             "en": "Everything the dashboard can do, in order. The same guide is in the admin panel under **⋯ → Guide**."}[lang]
+    intro = {"tr": "Panonun yapabildiği her şey, sırayla. Aynı rehber yönetim panelinde **Ayarlar → Yardım**'da da var. 0.39 ve sonrasını anlatır; daha eski sürüm için [0.38 rehberi](https://github.com/mendebur-lemur/lemur-home-dashboard/blob/v0.38.0/docs/REHBER.md).",
+             "en": "Everything the dashboard can do, in order. The same guide is in the admin panel under **Settings → Help**. It covers 0.39 and later; for older versions see the [0.38 guide](https://github.com/mendebur-lemur/lemur-home-dashboard/blob/v0.38.0/docs/GUIDE.md)."}[lang]
     out = ["# " + title, "", intro + " [" + other[1] + "](" + other[0] + ")", ""]
     last = None
     for i, st in enumerate(guide["steps"], 1):
@@ -128,7 +141,7 @@ for _it in picks["items"]:
 # MAIN, ADMIN'deki bir adı kullanamaz; kullanırsa derleme durur (o parça MAIN'e taşınır).
 import jstok
 MAIN = ("i18n.js", "safe.js", "store.js", "autodash.js", "mdic.js", "live.js", "scenes.js", "scenes2.js", "scenes3.js", "scenes4.js", "scenes5.js", "scenes6.js", "lec.js", "defaults.js", "scale.js", "strategy.js", "tpl.js", "panel-card.js", "lightpop.js", "coverpop.js", "cardpop.js", "pet.js", "energy.js", "enlooks.js", "enplus.js", "enrep.js", "cycle.js", "admin-host.js")
-ADMIN = ("changes.js", "demohome.js", "yaml.js", "help.js", "thumbs.js", "picks.js", "admin.js")
+ADMIN = ("changes.js", "demohome.js", "yaml.js", "help.js", "thumbs.js", "picks.js", "admin.js", "resim.js", "mini.js", "bilgi.js", "yonet.js")
 _rd = lambda f: (src / f).read_text(encoding="utf-8")
 head = f"""const PANEL_VERSION = '{version}';
 const LP_ICON_HASH = '{ICON_HASH["mdi-color.json"]}', LP_LECI_HASH = '{ICON_HASH["lec-icons.json"]}';
@@ -136,7 +149,7 @@ const CSS = {json.dumps(css, ensure_ascii=False)};
 """
 parts = [_rd(f) for f in MAIN]
 adm_parts = ["const LHD_GUIDE = " + json.dumps(guide, ensure_ascii=False) + ";", "const LHD_PICKS = " + json.dumps(picks, ensure_ascii=False) + ";",
-             "const ADMIN_CSS = " + json.dumps(admin_css, ensure_ascii=False) + ";"] + [_rd(f) for f in ADMIN]
+             "const ADMIN_CSS = " + json.dumps(admin_css, ensure_ascii=False) + ";", "const YONET_CSS = " + json.dumps(_rd("yonet.css"), ensure_ascii=False) + ";"] + [_rd(f) for f in ADMIN]
 _mt, _at = jstok.tokens(head + "\n".join(parts)), jstok.tokens("\n".join(adm_parts))
 _mn, _an = jstok.top_names(_mt), jstok.top_names(_at)
 _bad = sorted(set(_an) & (jstok.used(_mt) - set(_mn)))
@@ -205,7 +218,7 @@ adm = f"""/*! Lemur Home Dashboard yönetim paneli v{version} | GPL-3.0 */
 window.__LEMUR_HD_ADMIN = {{ v: '{version}', boot: (core) => {{
 const {{ {", ".join(CORE)} }} = core;
 {chr(10).join(adm_parts)}
-return LemurHomeDashboardAdmin;
+return LemurHomeDashboardYonet;
 }} }};
 }})();
 """

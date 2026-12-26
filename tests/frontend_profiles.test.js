@@ -310,7 +310,7 @@ for (const preview of [false, true]) {
 
 test('profil rehberi iki dilde strateji seçimini ve kimliği yeniden kullanmayı açıklar', () => {
   const guide = JSON.parse(rd('guide.json'));
-  const section = guide.steps.find((step) => step.en[0] === 'Dashboard profiles');
-  assert.match(section.tr.join(' '), /`profile:`.*aynı adla.*kimliğini.*yeniden.*yeni profili gösterir/);
-  assert.match(section.en.join(' '), /`profile:`.*reuse.*ID.*same name.*show the new profile/);
+  const section = guide.steps.find((step) => step.id === 'profiles');
+  assert.match(section.tr.join(' '), /`profile:`.*aynı adla.*kimliğini.*yeniden.*yeni düzeni gösterir/);
+  assert.match(section.en.join(' '), /`profile:`.*reuse.*ID.*same name.*show the new layout/);
 });

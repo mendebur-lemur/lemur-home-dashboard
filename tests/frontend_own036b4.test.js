@@ -111,8 +111,9 @@ test('Halo kartının üstündeki katman: makine durumu ve enerji değerinde hep
 });
 
 test('önizleme: seçili kutudaki öğeye tıklamak öğe ayarını açar; telefon ve kategori önizlemesinde açmaz', () => {
-  assert.ok(/hit\.hasAttribute\('data-idx'\) && !tab\._ph && !tab\._cvs && sid && sid === this\._config\.selected\) return lpFire\(this, 'lhd-item', \{ section: sid, idx: \+hit\.getAttribute\('data-idx'\) \}\);\n\s+lpFire\(this, 'lhd-select'/.test(panel));
-  assert.ok(/addEventListener\('lhd-item', \(e\) => \{ const sc = this\._curSec\(this\._curTab\(this\._work\(\)\)\), L = \(sc && sc\.entities\) \|\| \[\], i = e\.detail\.idx; if \(sc && sc\.id === e\.detail\.section && L\[i\] !== undefined\) this\._imOpen\(i, L\[i\], false\); \}\)/.test(admin));
+  assert.ok(/hit\.hasAttribute\('data-idx'\) && !tab\._ph && !tab\._cvs && sid && \(sid === this\._config\.selected \|\| this\._config\.pick\)\) return lpFire\(this, 'lhd-item', \{ section: sid, idx: \+hit\.getAttribute\('data-idx'\) \}\);\n\s+lpFire\(this, 'lhd-select'/.test(panel));
+  assert.ok(/addEventListener\('lhd-item', \(e\) => this\._pvItem\(e\.detail\.section, e\.detail\.idx\)\)/.test(admin));
+  assert.ok(/_pvItem\(sid, i\) \{ const sc = this\._curSec\(this\._curTab\(this\._work\(\)\)\), L = \(sc && sc\.entities\) \|\| \[\]; if \(sc && sc\.id === sid && L\[i\] !== undefined\) this\._imOpen\(i, L\[i\], false\); \}/.test(admin));
 });
 
 test('yeni kodda ?. ve ?? yok (ES2017)', () => {

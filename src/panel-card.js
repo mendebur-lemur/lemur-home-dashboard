@@ -1912,7 +1912,7 @@ class LemurHomeDashboardCard extends HTMLElement {
         if (pk[0] && pk[0] !== tab._cvs.cur) lpFire(this, 'lhd-tab', { tab: pk[0] });
       }
       // seçili kutudaki öğeye tıklamak öğe ayarını açar (ilk tıklama kutuyu seçer). Telefon ve kategori önizlemesinde sıra kayıtlı sırayla aynı olmayabilir: yalnız tablet düzeninde
-      if (hit && hit.hasAttribute('data-idx') && !tab._ph && !tab._cvs && sid && sid === this._config.selected) return lpFire(this, 'lhd-item', { section: sid, idx: +hit.getAttribute('data-idx') });
+      if (hit && hit.hasAttribute('data-idx') && !tab._ph && !tab._cvs && sid && (sid === this._config.selected || this._config.pick)) return lpFire(this, 'lhd-item', { section: sid, idx: +hit.getAttribute('data-idx') });
       lpFire(this, 'lhd-select', { section: sid });
     });
   }

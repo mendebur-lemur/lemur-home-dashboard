@@ -33,6 +33,7 @@ function lhdTh(key) {
     // iklim kartı
     case 'clim:': s = R(8, 8, 48, 24, D, 5) + C(22, 20, 7, G, 3) + R(34, 15, 16, 4, G, 1) + R(34, 22, 10, 3, D, 1); break;
     case 'clim:halo': s = R(8, 4, 48, 32, D, 5) + C(32, 20, 10, A, 3.5) + R(28, 18, 8, 4, '#fff', 1); break;
+    case 'clim:live': s = R(8, 6, 48, 28, D, 5) + [0, 1, 2, 3].map((i) => R(14 + i * 5, 14, 3, 13, A, 1.5)).join('') + R(38, 14, 12, 4, '#fff', 1) + R(38, 22, 12, 4, G, 2); break;
     case 'clim:rows': s = R(8, 8, 48, 10, D, 3) + R(8, 22, 48, 10, D, 3) + C(14, 13, 2.5, A) + R(20, 11, 18, 4, G, 1) + C(14, 27, 2.5, G) + R(20, 25, 18, 4, G, 1); break;
     // kutu: doldur, hizala, aralık
     case 'fill:': s = R(10, 3, 44, 34, D, 4) + R(14, 7, 36, 6, G, 2) + R(14, 15, 36, 6, G, 2); break;

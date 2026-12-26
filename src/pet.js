@@ -79,8 +79,10 @@ function lpPetPart(pet, rec, now, just) {
   return !pet || isNaN(last) || isNaN(due) ? 0 : just ? 1 : due <= now ? 0 : Math.max(0, Math.min(1, (due - now) / Math.max(1, due - last)));
 }
 const lpPetSoft = (rgb) => 'rgb(' + rgb.split(',').map((x) => Math.round(+x * 0.78 + 52)).join(',') + ')';
+// ayar panelindeki örnek kartların hayvanları: { id: [hayvan, besleme] }
+const LP_PET_DEMO = {};
 function lpPetPaint(el, lang, now) {
-  const D = STORE.data || {}, id = el.getAttribute('data-pet'), pet = (D.pets || {})[id], rec = (D.feed || {})[id];
+  const D = STORE.data || {}, id = el.getAttribute('data-pet'), dm = LP_PET_DEMO[id], pet = dm ? dm[0] : (D.pets || {})[id], rec = dm ? dm[1] : (D.feed || {})[id];
   const just = !!(el._fedAt && now - el._fedAt < 10000);
   const st = pet ? (just ? 'ok' : lpPetStatus(pet, rec, now)) : 'never';
   const key = st + '|' + (just ? 1 : 0) + '|' + lang + '|' + JSON.stringify([pet, rec]) + '|' + Math.floor(now / 30000);

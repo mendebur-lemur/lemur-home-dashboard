@@ -1,20 +1,20 @@
 {
- "_note": "Rehber: yönetim panelinde (⋯ → Rehber, Ayarlar → Yardım) ve GitHub'da docs/REHBER.md, docs/GUIDE.md. build.py bunlardan ikisini de üretir. Görseller docs/guide/<dil>/<id>.webp; panel onları sürüme sabit GitHub adresinden yükler, kurulum dosyasına girmez. **kalın** yazılabilir. Seçenekler (opts): k = panelin yazı anahtarı (etiket panelden gelir; build.py anahtar yoksa durur), l = elle etiket, v = seçenekler (anahtar ya da =yazı, iki dilde farklıysa =tr|en).",
+ "_note": "Rehber: yönetim panelinde (Ayarlar → Yardım) ve GitHub'da docs/REHBER.md, docs/GUIDE.md. build.py bunlardan ikisini de üretir. Görseller docs/guide/<dil>/<id>.webp; panel onları sürüme sabit GitHub adresinden yükler, kurulum dosyasına girmez. **kalın** yazılabilir. Seçenekler (opts): k = panelin yazı anahtarı (etiket panelden gelir; build.py anahtar yoksa durur), l = elle etiket, v = seçenekler (anahtar ya da =yazı, iki dilde farklıysa =tr|en).",
  "steps": [
   {
    "id": "dashboard",
    "group": "use",
    "tr": [
     "Pano bir bakışta",
-    "Üstte oda düğmeleri ve saat, altında kolonlar. Her kolonda bir ya da birkaç bölüm var: ışıklar, senaryolar, iklim, süpürge, medya, kameralar, değerler ve kartlar.",
-    "Pano evindeki alanlardan kendiliğinden kurulur: bir **Ev** sekmesi (bütün evin ışıkları, senaryolar ve kontroller) ve her oda için bir sekme. Hiçbir şeye dokunmadan kullanabilirsin.",
-    "Oda düğmesine dokununca o odanın sekmesi açılır. Sekmede o odanın ışıkları, perdeleri, iklim cihazları ve odaya özel senaryolar durur."
+    "Üstte oda düğmeleri ve saat, altında sütunlar. Her sütunda bir ya da birkaç kutu var: ışıklar, senaryolar, iklim, süpürge, medya, kameralar, değerler ve kartlar.",
+    "Pano evindeki alanlardan kendiliğinden kurulur: bir **Ev** sayfası (bütün evin ışıkları, senaryolar ve kontroller) ve her oda için ayrı bir sayfa. Hiçbir şeye dokunmadan kullanabilirsin.",
+    "Oda düğmesine dokununca o odanın sayfası açılır. Orada o odanın ışıkları, perdeleri, iklim cihazları ve odaya özel senaryolar durur."
    ],
    "en": [
     "The dashboard at a glance",
-    "Room buttons and the clock at the top, columns below. Each column holds one or more sections: lights, scenes, climate, vacuum, media, cameras, values and cards.",
-    "The dashboard builds itself from the areas in your home: a **Home** tab (lights, scenes and controls of the whole home) and one tab per room. You can use it without touching anything.",
-    "Tap a room button to open that room's tab, with its lights, covers, climate devices and room scenes."
+    "Room buttons and the clock at the top, columns below. Each column holds one or more boxes: lights, scenes, climate, vacuum, media, cameras, values and cards.",
+    "The dashboard builds itself from the areas in your home: a **Home** page (lights, scenes and controls of the whole home) and one page per room. You can use it without touching anything.",
+    "Tap a room button to open the page of that room, with its lights, covers, climate devices and room scenes."
    ]
   },
   {
@@ -23,14 +23,14 @@
    "tr": [
     "Işıklar",
     "Karoya dokun: ışık anında açılır ya da kapanır. Açık ışık kendi renginde çerçeveyle görünür, ulaşılamayan cihaz soluk durur.",
-    "**Kaydırmalı** görünümde her ışık yatay bir çubuktur: dokun aç/kapat, sağa sola kaydır parlaklık. Aynı bölümde priz, perde ve fan da olabilir; perdede kaydırınca konum, fanda hız değişir.",
-    "Karo mu çubuk mu olacağını Stil seç'ten ya da bölümün ayarından seçersin."
+    "**Kaydırmalı** görünümde her ışık yatay bir çubuktur: dokun aç/kapat, sağa sola kaydır parlaklık. Aynı kutuda priz, perde ve fan da olabilir; perdede kaydırınca konum, fanda hız değişir.",
+    "Karo mu çubuk mu olacağını **Görünüm → Işıklar nasıl dursun?** satırından ya da kutunun ayarından seçersin."
    ],
    "en": [
     "Lights",
     "Tap a tile: the light turns on or off at once. A light that is on gets a frame in its own colour; an unavailable device is dimmed.",
-    "In the **Sliders** look every light is a horizontal bar: tap to toggle, slide left or right for brightness. Plugs, covers and fans can sit in the same section; sliding a cover sets its position, a fan its speed.",
-    "Choose tiles or sliders in Choose a style or in the section's settings."
+    "In the **Sliders** look every light is a horizontal bar: tap to toggle, slide left or right for brightness. Plugs, covers and fans can sit in the same box; sliding a cover sets its position, a fan its speed.",
+    "Choose tiles or sliders under **Look** or in the settings of the box."
    ],
    "opts": [
     {
@@ -77,13 +77,13 @@
    "group": "use",
    "tr": [
     "Işık penceresi",
-    "Işık karosuna basılı tut. Üstte büyük parlaklık çubuğu ve güç düğmesi, altında sekmeler:",
+    "Işık karosuna basılı tut. Üstte büyük parlaklık çubuğu ve güç düğmesi, altında iki bölme:",
     "**Renk:** 2200 K ile 6500 K arası beyaz tonlar, renk çemberi ve hazır renkler. **Efekt:** ışığın kendi efektleri. **Segment:** segmentli şerit ve lambalarda tek tek segmente renk.",
     "Pencere dışarı dokununca, geri tuşuyla, Esc ya da ✕ ile kapanır. Telefonda alttan açılır, aşağı çekince kapanır."
    ],
    "en": [
     "Light window",
-    "Long press a light tile. A big brightness bar and a power button at the top, tabs below:",
+    "Long press a light tile. A big brightness bar and a power button at the top, two views below:",
     "**Colour:** white tones from 2200 K to 6500 K, a colour wheel and ready colours. **Effect:** the light's own effects. **Segment:** colour single segments of strips and lamps that have them.",
     "Close it by tapping outside, with the back button, Esc or ✕. On phones it slides up from the bottom and closes when pulled down."
    ],
@@ -95,13 +95,13 @@
       "hHa",
       "hLec"
      ],
-     "tr": "Işık karosuna basılı tutunca ne açılsın (Stil seç → Tablet).",
-     "en": "What opens on a long press of a light tile (Choose a style → Tablet)."
+     "tr": "Işık karosuna basılı tutunca ne açılsın (Görünüm → Işık penceresi).",
+     "en": "What opens on a long press of a light tile (Look → Light popup)."
     },
     {
      "k": "phSheet",
-     "tr": "Telefonda pencere ekranın altından gelir, aşağı çekince kapanır (Stil seç → Telefon).",
-     "en": "On phones the window slides up from the bottom and closes when pulled down (Choose a style → Phone)."
+     "tr": "Telefonda pencere ekranın altından gelir, aşağı çekince kapanır (Görünüm → Telefonda).",
+     "en": "On phones the window slides up from the bottom and closes when pulled down (Look → On the phone)."
     }
    ]
   },
@@ -111,14 +111,14 @@
    "tr": [
     "Perde penceresi",
     "Perde karosuna basılı tut. Ortadaki çizim perdenin gerçek konumunu gösterir, altında **Aç**, **Durdur**, **Kapat**. Perde hareket ederken aynı düğmeye yeniden basınca durur; çizimi sürükleyerek konumu ince ayarlarsın.",
-    "Altı tasarım var: ortadan açılan perde, tek yönden açılan perde, panjur, stor, jaluzi ve dikey stor. Perdenin ⚙ ayarında çizimli kartlardan seçilir.",
-    "Jaluzi ve dikey storda kanat açısı için ikinci bir sıra çıkar. Kanatları ayrı bir motor döndürüyorsa ⚙'de **Kanat açısı motoru** olarak seçilir."
+    "Altı tasarım var: ortadan açılan perde, tek yönden açılan perde, panjur, stor, jaluzi ve dikey stor. Perdeye panelde dokun, **Perdenin çizimi** satırından seç.",
+    "Jaluzi ve dikey storda kanat açısı için ikinci bir sıra çıkar. Kanatları ayrı bir motor döndürüyorsa aynı yerde **Kanat açısı motoru** olarak seçilir."
    ],
    "en": [
     "Cover window",
     "Long press a cover tile. The drawing shows the cover at its real position, with **Open**, **Stop**, **Close** below. While it moves, pressing the same button again stops it; drag the drawing to fine-tune the position.",
-    "There are six designs: center opening curtain, one-side curtain, shutter, roller shade, venetian blind and vertical blind. Pick one from the drawings in the cover's ⚙ settings.",
-    "Venetian and vertical blinds get a second row for the slat angle. If a separate motor turns the slats, pick it as the **Slat angle motor** in ⚙."
+    "There are six designs: center opening curtain, one-side curtain, shutter, roller shade, venetian blind and vertical blind. Tap the cover in the panel and pick one from the drawings.",
+    "Venetian and vertical blinds get a second row for the slat angle. If a separate motor turns the slats, pick it as the **Slat angle motor** there."
    ],
    "opts": [
     {
@@ -159,15 +159,15 @@
     "Senaryolar, iklim, süpürge ve medya",
     "Senaryo düğmeleri bir betiği, sahneyi ya da otomasyonu tek dokunuşla çalıştırır; her birinin kendi rengi ve simgesi var.",
     "İklim kartlarında klima ve petekler: aç/kapat, hedef sıcaklık, mod ve fan. **Mevsim** ayarına göre yazın klimalar, kışın petekler görünür.",
-    "Medya bölümünde TV ve hoparlörler; dokununca cihaz penceresi açılır.",
-    "Süpürge kartı başlatır, duraklatır, istasyona gönderir. Stil seç'te **Halo** (büyük halkalı kartlar) ya da **Sade** (her cihaz tek satır, dokununca genişler) ya da **Canlı** (solda cihazın kendisi canlanır) seçilir. Açık Sade satırda düğmeler büyük: süpürgede Başlat/Duraklat ve İstasyona dön, altında Durdur, Bul, Emiş; iklimde Güç, Mod, Fan, Salınım."
+    "Medya kutusunda TV ve hoparlörler; dokununca cihaz penceresi açılır.",
+    "Süpürge kartı başlatır, duraklatır, istasyona gönderir. **Görünüm → İklim kartları**'nda **Halo** (büyük halkalı kartlar) ya da **Sade** (her cihaz tek satır, dokununca genişler) ya da **Canlı** (solda cihazın kendisi canlanır) seçilir. Açık Sade satırda düğmeler büyük: süpürgede Başlat/Duraklat ve İstasyona dön, altında Durdur, Bul, Emiş; iklimde Güç, Mod, Fan, Salınım."
    ],
    "en": [
     "Scenes, climate, vacuum and media",
     "Scene buttons run a script, scene or automation with one tap; each has its own colour and icon.",
     "Climate cards hold air conditioners and radiators: on/off, target temperature, mode and fan. Depending on the **Season** setting, air conditioners show in summer and radiators in winter.",
-    "The media section holds TVs and speakers; a tap opens the device window.",
-    "The vacuum card starts, pauses and sends it to the dock. In Choose a style pick **Halo** (big ring cards), **Simple** (one row per device that expands when tapped) or **Live** (the device itself comes alive on the left). An open Simple row has big buttons: for a vacuum Start/Pause and Back to dock, with Stop, Locate and Suction below; for climate Power, Mode, Fan and Swing."
+    "The media box holds TVs and speakers; a tap opens the device window.",
+    "The vacuum card starts, pauses and sends it to the dock. Under **Look → Climate cards** pick **Halo** (big ring cards), **Simple** (one row per device that expands when tapped) or **Live** (the device itself comes alive on the left). An open Simple row has big buttons: for a vacuum Start/Pause and Back to dock, with Stop, Locate and Suction below; for climate Power, Mode, Fan and Swing."
    ],
    "opts": [
     {
@@ -177,8 +177,8 @@
       "sSum",
       "sWin"
      ],
-     "tr": "İklim bölümünde yazın klimalar, kışın petekler. Otomatik: Mayıs-Eylül yaz (Ayarlar).",
-     "en": "Air conditioners in summer, radiators in winter. Automatic: May to September is summer (Settings)."
+     "tr": "İklim kutusunda yazın klimalar, kışın petekler. Otomatik: Mayıs-Eylül yaz (Görünüm → Üst şerit).",
+     "en": "Air conditioners in summer, radiators in winter. Automatic: May to September is summer (Look → Top strip)."
     },
     {
      "k": "clSt",
@@ -187,8 +187,8 @@
       "clRows",
       "clLive"
      ],
-     "tr": "Halo büyük halkalı kartlar; Sade her cihazı tek satırda gösterir, dokununca genişler; Canlı Halo boyundadır, cihazın kendisi canlanır (Stil seç).",
-     "en": "Halo shows big ring cards; Simple shows one row per device that expands when tapped; Live has the size of Halo with the device itself coming alive (Choose a style)."
+     "tr": "Halo büyük halkalı kartlar; Sade her cihazı tek satırda gösterir, dokununca genişler; Canlı Halo boyundadır, cihazın kendisi canlanır (Görünüm → İklim kartları).",
+     "en": "Halo shows big ring cards; Simple shows one row per device that expands when tapped; Live has the size of Halo with the device itself coming alive (Look → Climate cards)."
     },
     {
      "k": "kind",
@@ -197,8 +197,8 @@
       "k_ac",
       "k_radiator"
      ],
-     "tr": "İklim öğesinin türü (öğe ⚙).",
-     "en": "Whether a climate item is an air conditioner or a radiator (item ⚙)."
+     "tr": "İklim öğesinin türü (öğe ayarı).",
+     "en": "Whether a climate item is an air conditioner or a radiator (item settings)."
     },
     {
      "k": "tSensor",
@@ -233,15 +233,15 @@
    "group": "use",
    "tr": [
     "Kameralar",
-    "Kamera karosu anlık görüntüyü gösterir ve birkaç saniyede bir yeniler (öğe ayarından 5 sn ile 1 dk arası). Sekme ekranda değilken görüntü yenilenmez.",
+    "Kamera karosu anlık görüntüyü gösterir ve birkaç saniyede bir yeniler (öğe ayarından 5 sn ile 1 dk arası). Oda ekranda değilken görüntü yenilenmez.",
     "Karoya dokununca canlı görüntü ekrana sığan en büyük pencerede açılır.",
-    "**+ Sekme → Kameralar sekmesi** evdeki bütün kameraları tek sekmede toplar; satırda kaç kamera olacağı seçilir."
+    "**Ekle → Oda ekle → Kameralar sayfası** evdeki bütün kameraları tek sayfada toplar; satırda kaç kamera olacağı seçilir."
    ],
    "en": [
     "Cameras",
-    "A camera tile shows a snapshot and refreshes it every few seconds (5 s to 1 min in the item settings). It does not refresh while the tab is not on screen.",
+    "A camera tile shows a snapshot and refreshes it every few seconds (5 s to 1 min in the item settings). It does not refresh while the room is not on screen.",
     "Tap the tile and the live view opens in the largest window that fits the screen.",
-    "**+ Tab → Cameras tab** gathers every camera in one tab; choose how many cameras sit in a row."
+    "**Add → Add a room → Cameras page** gathers every camera on one page; choose how many cameras sit in a row."
    ],
    "opts": [
     {
@@ -252,13 +252,13 @@
       "=30 sn|30 s",
       "=1 dk|1 min"
      ],
-     "tr": "Tek kameranın görüntü yenileme aralığı (öğe ⚙).",
-     "en": "How often one camera refreshes (item ⚙)."
+     "tr": "Tek kameranın görüntü yenileme aralığı (öğe ayarı).",
+     "en": "How often one camera refreshes (item settings)."
     },
     {
      "k": "camRefS",
-     "tr": "Bölümdeki bütün kameralar için aynı ayar (bölüm ayarı).",
-     "en": "The same setting for every camera in the section (section settings)."
+     "tr": "Kutudaki bütün kameralar için aynı ayar (kutu ayarı).",
+     "en": "The same setting for every camera in the box (box settings)."
     },
     {
      "k": "camCols",
@@ -274,8 +274,8 @@
     },
     {
      "k": "camTab",
-     "tr": "+ Sekme menüsünde: bütün kameralar tek sekmede.",
-     "en": "In the + Tab menu: every camera in one tab."
+     "tr": "Ekle → Oda ekle: bütün kameralar tek sayfada.",
+     "en": "Add → Add a room: every camera on one page."
     }
    ]
   },
@@ -286,14 +286,14 @@
     "Besleme kartı",
     "Evcil hayvanların için besleme takibi: her N saatte bir ya da günün belli saatlerinde.",
     "Kart zamanında yeşil, yaklaşınca sarı, zamanı gelince turuncu, gecikince kırmızı. Dokununca \"Besledim\" kaydedilir (10 sn içinde yeniden dokununca geri alınır), basılı tutunca son beslemeler açılır.",
-    "Gecikince bildirim gönderebilir ve isteğe bağlı otomatik yemliği çalıştırabilir. Bölüme **Evcil hayvan** olarak eklenir.",
+    "Gecikince bildirim gönderebilir ve isteğe bağlı otomatik yemliği çalıştırabilir. Kutuya **Evcil hayvan** olarak eklenir.",
     "Home Assistant'ta her hayvan için \"<ad> besleme\" durumu ve \"<ad> besledim\" düğmesi oluşur; otomasyonlarda kullanılabilir."
    ],
    "en": [
     "Feeding card",
     "Feeding tracking for your pets: every N hours or at set times of day.",
     "The card is green on time, yellow when it is close, orange when it is due and red when late. Tap to log \"Fed\" (tap again within 10 s to undo), long press for the last feedings.",
-    "It can send a notification when late and run an automatic feeder. Add it to a section as a **Pet**.",
+    "It can send a notification when late and run an automatic feeder. Add it to a box as a **Pet**.",
     "For every pet Home Assistant gets a \"<name> feeding\" state and a \"<name> fed\" button to use in automations."
    ],
    "opts": [
@@ -347,8 +347,8 @@
     },
     {
      "k": "petFeeder",
-     "tr": "(Gelişmiş) \"Besledim\"e basınca bir servis de çalışır (ör. yemlik düğmesi).",
-     "en": "(Advanced) Runs a service when you log a feeding (e.g. a feeder button)."
+     "tr": "\"Besledim\"e basınca bir servis de çalışır (ör. yemlik düğmesi).",
+     "en": "Runs a service when you log a feeding (e.g. a feeder button)."
     }
    ]
   },
@@ -357,19 +357,19 @@
    "group": "use",
    "tr": [
     "Enerji",
-    "Evin anlık gücü, kategoriler, şu an en çok çeken cihazlar, günlük tüketim ve son 24 saat tek sekmede; güneş enerjisi ya da batarya olan evde enerji akışı ve batarya. Cihazlar ve kategoriler panelin Enerji sayfasından gelir (yoksa Home Assistant'ın Enerji ayarlarındaki \"Cihaz tüketimi\" listesinden); grafikler Home Assistant'ın kendi kayıtlarından.",
+    "Evin anlık gücü, kategoriler, şu an en çok çeken cihazlar, günlük tüketim ve son 24 saat tek sayfada; güneş enerjisi ya da batarya olan evde enerji akışı ve batarya. Cihazlar ve kategoriler panelin Enerji sayfasından gelir (yoksa Home Assistant'ın Enerji ayarlarındaki \"Cihaz tüketimi\" listesinden); grafikler Home Assistant'ın kendi kayıtlarından.",
     "Halo halkası tüketime göre yeşilden kırmızıya döner. Kategori karosuna dokununca o kategorinin cihazları, cihaz satırına dokununca cihaz penceresi açılır. Bekleme kartı hiçbir şey kullanılmıyorken evin çektiği gücü ve yıllık karşılığını gösterir.",
-    "**+ Sekme → Enerji sekmesi** hazır bir sekme kurar. Kartlar bir bölüme **Enerji kartı** ile tek tek de eklenir. Her kartın beş görünümü var; seçerken her biri senin verinle küçük önizleme olarak çizilir. Kutu küçülünce kart sadeleşir.",
-    "Enerji değerleri her bölüme eklenebilir: evin şu anki gücü, bugünkü tüketim, bugünün ve bu ayın tutarı, dönem sonu tahmini, yılın toplamı, ölçülmeyen pay, her odanın gücü ve bugünkü tüketimi. Enerji kartı menüsünün üstünde ya da Cihaz ekle → Enerji'de. Bölüme uyan görünümle gelir: ışıkların yanında karo, senaryoların yanında düğme, iklim kartlarının yanında Halo.",
+    "**Ekle → Oda ekle → Enerji sayfası** hazır bir sayfa kurar. Kartlar bir kutuya **Enerji kartı** ile tek tek de eklenir. Her kartın beş görünümü var; seçerken her biri senin verinle küçük önizleme olarak çizilir. Kutu küçülünce kart sadeleşir.",
+    "Enerji değerleri her kutuya eklenebilir: evin şu anki gücü, bugünkü tüketim, bugünün ve bu ayın tutarı, dönem sonu tahmini, yılın toplamı, ölçülmeyen pay, her odanın gücü ve bugünkü tüketimi. Ekle → Kart ekle ya da Cihaz ekle → Enerji'de. Kutuya uyan görünümle gelir: ışıkların yanında karo, senaryoların yanında düğme, iklim kartlarının yanında Halo.",
     "Evin ve odaların toplamı Home Assistant'ta gerçek sensördür (sensor.lhd_ev_power, sensor.lhd_oda_<oda>_power ve _energy); otomasyonlarda kullanılır. Işık ve priz karolarının köşesinde anlık watt da gösterilebilir (Enerji → Görünüm ve veri → Işık karosunda watt); ışık grubunda bu, gruptaki ışıkların toplamıdır.",
     "**İpuçları** bildirim göndermez: Halo'nun altında tek satırda sırayla döner (ör. \"Klima 3 saattir açık\"), ilgili cihazın satırının kenarı turuncu olur. Dokununca cihaz açılır, basılı tutunca o ipucu o ekranda bir daha görünmez."
    ],
    "en": [
     "Energy",
-    "Home power now, categories, the devices drawing the most right now, daily usage and the last 24 hours in one tab; with solar or a battery, the energy flow and the battery. Devices and categories come from the dashboard's Energy page (or, without them, from \"Individual devices\" in Home Assistant's Energy settings); the charts from Home Assistant's own history.",
+    "Home power now, categories, the devices drawing the most right now, daily usage and the last 24 hours on one page; with solar or a battery, the energy flow and the battery. Devices and categories come from the dashboard's Energy page (or, without them, from \"Individual devices\" in Home Assistant's Energy settings); the charts from Home Assistant's own history.",
     "The Halo ring turns from green to red with usage. Tap a category tile for that category's devices, tap a device row for its more-info window. The standby card shows what the home draws when nothing is in use, and what that adds up to in a year.",
-    "**+ Tab → Energy tab** sets up a ready tab. Cards can also be added one by one to a section with **Energy card**. Every card has five looks; while choosing, each is drawn as a small preview with your data. When the box gets small the card shows less.",
-    "Energy values can go into any section: home power now, today's usage, today's and this month's cost, the period-end estimate, the year's total, the share not measured, and each room's power and usage today. Find them at the top of the Energy card menu or in Add device → Energy. They come in the look that fits the section: a tile next to lights, a button next to scenes, a Halo next to climate cards.",
+    "**Add → Add a room → Energy page** sets up a ready page. Cards can also be added one by one to a box with **Energy card**. Every card has five looks; while choosing, each is drawn as a small preview with your data. When the box gets small the card shows less.",
+    "Energy values can go into any box: home power now, today's usage, today's and this month's cost, the period-end estimate, the year's total, the share not measured, and each room's power and usage today. Find them under Add → Add a card or Add a device → Energy. They come in the look that fits the box: a tile next to lights, a button next to scenes, a Halo next to climate cards.",
     "The home and room totals are real sensors in Home Assistant (sensor.lhd_ev_power, sensor.lhd_oda_<room>_power and _energy) that automations can use. Light and plug tiles can also show live watts in their corner (Energy → Look and data → Watts on light tiles); for a light group it is the sum of its lights.",
     "**Tips** send no notifications: they rotate in one line under the Halo (e.g. \"AC on for 3 hours\") and the related device's row gets an orange edge. Tap to open the device; hold and that tip won't show again on that screen."
    ],
@@ -389,8 +389,8 @@
       "=Ev sayacı|Home meter",
       "=İpuçları|Tips"
      ],
-     "tr": "Bölüme Enerji kartı olarak eklenir; öğe ⚙ ile türü değişir. Akış ve batarya kartları Enerji sayfasında güneş ya da batarya açılınca dolar.",
-     "en": "Added to a section as an Energy card; change its kind with the item ⚙. The flow and battery cards fill once solar or a battery is turned on on the Energy page."
+     "tr": "Kutuya Enerji kartı olarak eklenir; öğe ayarında **Ne göstersin** satırından türü değişir. Akış ve batarya kartları Enerji sayfasında güneş ya da batarya açılınca dolar.",
+     "en": "Added to a box as an Energy card; change its kind in the item settings. The flow and battery cards fill once solar or a battery is turned on on the Energy page."
     },
     {
      "k": "enLook",
@@ -493,13 +493,13 @@
     },
     {
      "k": "addEnVals",
-     "tr": "Enerji kartı menüsünün üstünde: seçilen değer bölüme uyan görünümle, öteki öğelerle aynı boyda eklenir.",
-     "en": "At the top of the Energy card menu: the chosen value is added in the look that fits the section, the same size as the other items."
+     "tr": "Kart ekle satırında: seçilen değer kutuya uyan görünümle, öteki öğelerle aynı boyda eklenir.",
+     "en": "Under Add a card: the chosen value is added in the look that fits the box, the same size as the other items."
     },
     {
      "k": "enTab",
-     "tr": "+ Sekme menüsünde: hazır Enerji sekmesi.",
-     "en": "In the + Tab menu: a ready Energy tab."
+     "tr": "Ekle → Oda ekle: hazır Enerji sayfası.",
+     "en": "Add → Add a room: a ready Energy page."
     }
    ]
   },
@@ -508,30 +508,30 @@
    "group": "use",
    "tr": [
     "Işık efektleri (isteğe bağlı)",
-    "Lemur Light Effect Card ayrıca kuruluysa pano onu kendiliğinden tanır: üst şeritte **Efektler** düğmesi çıkar, dokununca efekt ekranı o sekmenin odasıyla açılır.",
+    "Lemur Light Effect Card ayrıca kuruluysa pano onu kendiliğinden tanır: üst şeritte **Efektler** düğmesi çıkar, dokununca efekt ekranı o oda için açılır.",
     "Senaryolara efekt düğmeleri eklenebilir; odada efekt oynarken ışık karoları efektin renkleriyle parlar.",
     "Kurulu değilse bu düğmeler görünmez, başka hiçbir şey değişmez."
    ],
    "en": [
     "Light effects (optional)",
-    "If Lemur Light Effect Card is installed too, the dashboard finds it by itself: an **Effects** button appears in the top bar and opens the effect screen for that tab's room.",
+    "If Lemur Light Effect Card is installed too, the dashboard finds it by itself: an **Effects** button appears in the top bar and opens the effect screen for that room.",
     "Effect buttons can be added to scenes; while an effect plays, the room's light tiles glow in its colours.",
     "If it is not installed these buttons do not show and nothing else changes."
    ],
    "opts": [
     {
      "k": "lecNav",
-     "tr": "Üst şeritte efekt ekranını açan düğme (Stil seç → Işık efektleri).",
-     "en": "The button in the top bar that opens the effect screen (Choose a style → Light effects)."
+     "tr": "Üst şeritte efekt ekranını açan düğme (Görünüm → Efekt düğmesi).",
+     "en": "The button in the top bar that opens the effect screen (Look → Effects button)."
     },
     {
      "k": "navFx",
-     "tr": "(Gelişmiş) Oda düğmeleri kolona hizalıyken Efektler de hizalı alanda dursun (Ayarlar).",
-     "en": "(Advanced) Keep Effects inside the aligned area when room buttons are aligned to a column (Settings)."
+     "tr": "Oda düğmeleri sütuna hizalıyken Efektler de hizalı alanda dursun (Görünüm → Üst şerit).",
+     "en": "Keep Effects inside the aligned area when room buttons are aligned to a column (Look → Top strip)."
     },
     {
      "k": "lecOpen",
-     "tr": "Senaryo bölümüne eklenen, efekt ekranını açan düğme.",
+     "tr": "Senaryo kutusuna eklenen, efekt ekranını açan düğme.",
      "en": "A scene button that opens the effect screen."
     },
     {
@@ -541,8 +541,8 @@
     },
     {
      "k": "hLec",
-     "tr": "Işığa basılı tutunca doğrudan efekt ekranı (Stil seç → Tablet → Işığa basılı tutunca).",
-     "en": "A long press on a light opens the effect screen directly (Choose a style → Tablet → Holding a light)."
+     "tr": "Işığa basılı tutunca doğrudan efekt ekranı (Görünüm → Işık penceresi).",
+     "en": "A long press on a light opens the effect screen directly (Look → Light popup)."
     }
    ]
   },
@@ -552,18 +552,18 @@
    "tr": [
     "Telefonda",
     "Aynı pano telefonda kendiliğinden telefon düzenine geçer; ayrı bir pano gerekmez. Dikey tablette de aynı düzen kullanılır.",
-    "Gezinme altta kategorilerle (Işıklar, İklim, Senaryolar, Kameralar, Enerji), altta odalarla ya da üstte odalarla olabilir. Işıklar karo ya da tek sıra; bölüm bölüm ikili sıra da seçilir. Işık penceresi alttan açılır.",
-    "Telefonda bölüm kutularının çerçevesi ince, ışıklara ve düğmelere daha çok yer kalır. İstersen bölümler çerçevesiz olur: kutular çizilmez, başlıklar küçük etiket olur.",
+    "Gezinme altta kategorilerle (Işıklar, İklim, Senaryolar, Kameralar, Enerji), altta odalarla ya da üstte odalarla olabilir. Işıklar karo ya da tek sıra; kutu kutu ikili sıra da seçilir. Işık penceresi alttan açılır.",
+    "Telefonda kutu kutularının çerçevesi ince, ışıklara ve düğmelere daha çok yer kalır. İstersen kutular çerçevesiz olur: kutular çizilmez, başlıklar küçük etiket olur.",
     "Işıklar kategorisinde üstteki oda şeridinde sağa sola kaydırarak odalar arasında geçilir; **Tümü** bütün evin ışıklarıdır. Saatte parlaklık açıksa üstteki sayfa adı ile saatin olduğu satır sağa sola kaydırılır; bu satırda kaydırınca oda değişmez.",
-    "Gezinme, ışıklar ve ışık penceresi **Stil seç → Telefon**'da; çerçevesiz bölümler yönetim panelinde **Düzenlenen: Telefon → Telefon görünümü**'nde. Tablet hiçbirinden etkilenmez."
+    "Hepsi yönetim panelinde **Görünüm → Telefonda** satırında. Tablet hiçbirinden etkilenmez."
    ],
    "en": [
     "On phones",
     "The same dashboard switches to a phone layout by itself; no second dashboard needed. Upright tablets use the same layout.",
-    "Navigation can be categories at the bottom (Lights, Climate, Scenes, Cameras, Energy), rooms at the bottom or rooms at the top. Lights as tiles or one per row; section by section also two per row. The light window slides up from the bottom.",
-    "On phones the section boxes have thin frames, which leaves more room for lights and buttons. Sections can also be frameless: no boxes are drawn and titles become small labels.",
+    "Navigation can be categories at the bottom (Lights, Climate, Scenes, Cameras, Energy), rooms at the bottom or rooms at the top. Lights as tiles or one per row; box by box also two per row. The light window slides up from the bottom.",
+    "On phones the box boxes have thin frames, which leaves more room for lights and buttons. Boxes can also be frameless: no boxes are drawn and titles become small labels.",
     "In the Lights category swipe the room strip on top to move between rooms; **All** shows every light in the home. With brightness on the clock on, swipe the row with the page name and the clock; swiping there does not change the room.",
-    "Navigation, lights and the light window are in **Choose a style → Phone**; frameless sections are in the admin panel under **Editing: Phone → Phone look**. The tablet is not affected."
+    "All of these are in the admin panel under **Look → On the phone**. The tablet is not affected."
    ],
    "opts": [
     {
@@ -597,13 +597,13 @@
       "phFlat0",
       "phFlat1"
      ],
-     "tr": "Çerçevesiz: telefonda bölüm kutuları çizilmez, başlıklar küçük etiket olur; ışıklara daha çok yer kalır (Telefon görünümü).",
-     "en": "Frameless: on phones section boxes are not drawn and titles become small labels; more room for lights (Phone look)."
+     "tr": "Çerçevesiz: telefonda kutu kutuları çizilmez, başlıklar küçük etiket olur; ışıklara daha çok yer kalır (Görünüm → Telefonda).",
+     "en": "Frameless: on phones box boxes are not drawn and titles become small labels; more room for lights (Look → On the phone)."
     },
     {
      "k": "bbPh",
-     "tr": "Saatte parlaklık telefonda ve dikey tablette de çalışsın (Ayarlar).",
-     "en": "Brightness on the clock works on phones and upright tablets too (Settings)."
+     "tr": "Saatte parlaklık telefonda ve dikey tablette de çalışsın (Görünüm → Üst şerit).",
+     "en": "Brightness on the clock works on phones and upright tablets too (Look → Top strip)."
     }
    ]
   },
@@ -612,29 +612,19 @@
    "group": "edit",
    "tr": [
     "Yönetim paneli",
-    "Sol menüdeki **Lemur Home Dashboard** (yalnız yöneticiler görür). Üstte sekmeler, solda canlı önizleme, sağda seçili sekmenin bölümleri.",
-    "Üst şeritte: Yıldız ver, Önerilen ürünler, Basit/Gelişmiş, Stil seç, Enerji, Ayarlar ve ⋯ (Rehber, Otomatik kur, Stil seç, Otomatik düzene dön). **Geri al** önizlemenin başlığında, ekran seçiminin yanında; Ctrl+Z de çalışır.",
-    "İlk değişiklikte otomatik düzen kaydedilir, sonra her şey buradan düzenlenir.",
-    "**Basit** modda günlük düzen için gerekenler görünür; **Gelişmiş** ince ayarları da açar. Gelişmiş bir ayar kullanıldıysa basit modda da görünür; gizlendiği için hiçbir ayar kaybolmaz ya da değişmez. Karmaşık ayarların yanındaki **?** örnekle anlatır."
+    "Sol menüdeki **Lemur Home Dashboard** (yalnız yöneticiler görür). Solda panon durur, sağda dört kategori: **Ekle**, **Görünüm**, **Enerji**, **Ayarlar**. Satıra dokununca içeriği yerinde açılır.",
+    "Panodaki bir şeyi değiştirmek için **ona dokun**: karo, kutu ya da üstteki oda düğmesi. Ayarları sağda açılır.",
+    "Kaydet düğmesi yok: her değişiklik hemen kaydedilir, açık tabletler kendiliğinden yenilenir. **Geri al** ve **ileri al** sağ üstte; Ctrl+Z de çalışır.",
+    "Aradığını bulamazsan üstteki kutuya yaz: \"saat\", \"renk\", \"yedek\"... Her ayarın köşesindeki **i** ne yaptığını panonun küçük bir örneğiyle gösterir."
    ],
    "en": [
     "Admin panel",
-    "**Lemur Home Dashboard** in the sidebar (admins only). Tabs at the top, a live preview on the left, the selected tab's sections on the right.",
-    "The top bar has Star, Recommended, Simple/Advanced, Choose a style, Energy, Settings and ⋯ (Guide, Auto setup, Choose a style, Back to automatic layout). **Undo** is in the preview's header next to the screen choice; Ctrl+Z works too.",
-    "Your first change saves the automatic layout; from then on everything is edited here.",
-    "**Simple** mode shows what everyday layout needs; **Advanced** also opens the fine tuning. An advanced setting that is in use still shows in simple mode; nothing is lost or changed by being hidden. The **?** next to harder settings explains them with an example."
+    "**Lemur Home Dashboard** in the sidebar (only admins see it). Your dashboard is on the left, four categories on the right: **Add**, **Look**, **Energy**, **Settings**. Tap a row and its content opens in place.",
+    "To change something on the dashboard, **tap it**: a tile, a box or a room button on top. Its settings open on the right.",
+    "There is no Save button: every change is saved at once and open tablets refresh by themselves. **Undo** and **redo** are at the top right; Ctrl+Z works too.",
+    "If you cannot find something, type it in the box on top: \"clock\", \"colour\", \"backup\"... The **i** in the corner of every setting shows what it does with a small sample of the dashboard."
    ],
    "opts": [
-    {
-     "k": "modeSimple",
-     "tr": "Sekme adı, simgesi, alanı, kolon sayısı (boş kolonu kaldırma dahil); bölüm, cihaz, ad, simge, görünüm, karo boyutu ve çizimi, dokununca; telefonda gezinme, ışıklar, çerçeveli/çerçevesiz, ışık penceresi, bölüm ve öğe gizleme, bölümün telefon görünümü (ikili sıra dahil), katlanır gruplar, oda düğmesini gizleme; Stil seç, simge stili, saatte parlaklığı açma ve telefonda kullanma, tema, üst bar ve yan menü.",
-     "en": "Tab name, icon, area, number of columns (removing an empty column too); sections, devices, name, icon, look, tile size and drawing, on tap; on phones navigation, lights, framed/frameless, light window, hiding sections and items, a section's phone look (two per row too), collapsible groups, hiding a room button; Choose a style, icon style, turning on brightness on the clock and using it on phones, theme, top bar and sidebar."
-    },
-    {
-     "k": "modeAdv",
-     "tr": "Ayrıca: serbest ızgara, kolon içi sütunlar, odanın arka planı, simge ve yazı boyutu, renk, koşul, özel eylem ve kart ayarları, boş karo ve alt başlık; telefona özel oda adı ve simgesi, telefonda satırdaki karo, telefona özel simge stili, iklim kartı ve zemin; oda düğmelerini kolona hizalama ve boyutu; saatte parlaklığın kutu, simge ve hep göster seçenekleri; kanvas genişliği; duvar anahtarları; özel önizleme ekranı. Hiçbir ayar silinmez.",
-     "en": "Also: free grid, columns inside a column, room background, icon and text size, colour, condition, custom action and card settings, empty tiles and subtitles; phone-only room name and icon, tiles per row on phones, phone-only icon style, climate card and background; aligning room buttons to a column and their size; the box, icon and always-show options of brightness on the clock; canvas width; wall switches; the custom preview screen. Nothing is deleted."
-    },
     {
      "k": "preview",
      "v": [
@@ -646,8 +636,8 @@
       "scr_custom",
       "scr_here"
      ],
-     "tr": "Önizleme ekranı. Büyük dikey, gerçek dikey tablet gibi telefon düzeninde çizilir. **Özel** (gelişmiş): cihazının çözünürlüğünü yaz, önizleme o oranla çizilir; tablette çözünürlük olduğu gibi (ör. 2560 × 1600), telefonda tarayıcının gördüğü genişlik (ör. 412 × 915). Değer bu tarayıcıda hatırlanır.",
-     "en": "The preview screen. Large portrait is drawn in the phone layout, like a real upright tablet. **Custom** (advanced): type your device resolution and the preview uses that ratio; on tablets the resolution as is (e.g. 2560 × 1600), on phones the width the browser sees (e.g. 412 × 915). This browser remembers it."
+     "tr": "Önizleme ekranı. Büyük dikey, gerçek dikey tablet gibi telefon düzeninde çizilir. **Özel**: cihazının çözünürlüğünü yaz, önizleme o oranla çizilir; tablette çözünürlük olduğu gibi (ör. 2560 × 1600), telefonda tarayıcının gördüğü genişlik (ör. 412 × 915). Değer bu tarayıcıda hatırlanır.",
+     "en": "The preview screen. Large portrait is drawn in the phone layout, like a real upright tablet. **Custom**: type your device resolution and the preview uses that ratio; on tablets the resolution as is (e.g. 2560 × 1600), on phones the width the browser sees (e.g. 412 × 915). This browser remembers it."
     },
     {
      "k": "edMode",
@@ -655,13 +645,13 @@
       "edTab",
       "edPh"
      ],
-     "tr": "Değişikliklerin tablete mi yalnız telefona mı yazılacağı.",
-     "en": "Whether changes go to the tablet or only to phones."
+     "tr": "Panonun altındaki Tablet / Telefon düğmesi: Telefon seçiliyken değişiklikler yalnız telefona gider.",
+     "en": "The Tablet / Phone switch below the dashboard: with Phone selected, changes go to phones only."
     },
     {
      "k": "undo",
-     "tr": "Her değişiklik geri alınır: önizlemenin başlığındaki düğme, değişiklikten sonra çıkan bildirim ya da Ctrl+Z.",
-     "en": "Every change can be undone: the button in the preview's header, the notice after a change, or Ctrl+Z."
+     "tr": "Her değişiklik geri alınabilir: sağ üstteki ok, değişiklikten sonra çıkan bildirim ya da Ctrl+Z.",
+     "en": "Every change can be undone: the arrow at the top right, the notice after a change, or Ctrl+Z."
     },
     {
      "k": "starB",
@@ -679,18 +669,18 @@
    "id": "profiles",
    "group": "edit",
    "tr": [
-    "Pano profilleri",
-    "İlk profili **⋯** menüsündeki **Yeni profil…** ile oluştur; sonra üst bardaki profil seçicisinden bir profil aç. Profilin görünümünü ve ölçeğini değiştirirken önizleme de seçili profili gösterir.",
-    "**Ana düzeni kopyala** bağımsız sekmeler ve telefon düzeni oluşturur. **Ana düzeni kullan** seçilirse sekme ve bölümler ana panoyla birlikte değişir. Bunları ayrı düzenlemek için **Düzeni ayır**'a dokun.",
-    "Ayarlar'da **Profile özel ayarlar** bölümünden bir farkı silip ana değere dönebilirsin. **Profili yönet** menüsünden bu profile bağlı bir Home Assistant panosu oluşturabilirsin.",
-    "Profil, panonun strateji yapılandırmasındaki `profile:` alanından seçilir ve aynı adla oluşturulan yeni bir profil silinen profilin kimliğini yeniden kullanırsa eski kimliğe bağlı panolar yeni profili gösterir."
+    "Birden çok tablet",
+    "Mutfaktaki tablet salondakinden farklı görünebilir. **Ayarlar → Birden çok tablet → Yeni tablet düzeni…** ile başla; sonra panonun altındaki seçiciden hangi düzeni değiştireceğini seç.",
+    "**Ana düzeni kopyala** bağımsız odalar ve telefon düzeni oluşturur. **Ana düzeni kullan** seçilirse odalar ve kutular ana panoyla birlikte değişir; ayırmak istersen **Düzeni ayır**'a dokun.",
+    "**Bu tablet için pano oluştur** düzeni Home Assistant'ın kenar çubuğuna ayrı bir pano olarak ekler; tablette onu aç. Aynı satırdan bir farkı silip ana değere dönebilirsin.",
+    "Düzen, panonun strateji yapılandırmasındaki `profile:` alanından seçilir. Silinen bir düzenle aynı adla yeni bir düzen açarsan onun kimliğini yeniden kullanır; eski kimliğe bağlı panolar yeni düzeni gösterir."
    ],
    "en": [
-    "Dashboard profiles",
-    "Create the first profile with **New profile…** in the **⋯** menu, then choose a profile from the profile picker in the top bar. The preview shows the selected profile as you change its appearance and scale.",
-    "**Copy main layout** creates independent tabs and a phone layout. **Use main layout** keeps the tabs and sections in sync with the main dashboard. Choose **Make layout separate** to edit them independently.",
-    "Under **Profile overrides** in Settings, you can remove an override to use the main value. Open **Manage profile** to create a Home Assistant dashboard linked to the profile.",
-    "Choose the profile with `profile:` in the dashboard's strategy configuration, and if you reuse a deleted profile's ID by creating a profile with the same name, dashboards bound to that ID show the new profile."
+    "More than one tablet",
+    "The tablet in the kitchen can look different from the one in the living room. Start with **Settings → More than one tablet → New tablet layout…**; then pick the layout to change from the selector below the dashboard.",
+    "**Copy main layout** makes independent rooms and a phone layout. With **Use main layout**, rooms and boxes change together with the main dashboard; tap **Make layout separate** to separate them.",
+    "**Create a dashboard for this tablet** adds the layout to the Home Assistant sidebar as its own dashboard; open that one on the tablet. In the same row you can remove a difference and go back to the main value.",
+    "The layout is chosen by the `profile:` field in the strategy configuration of the dashboard. A new layout can reuse the ID of a deleted one if it has the same name; dashboards linked to the old ID then show the new layout."
    ],
    "opts": [
     {
@@ -712,14 +702,16 @@
   {
    "group": "edit",
    "tr": [
-    "Sekmeler",
-    "Üstte sekmeler, altında seçili sekmenin ayarları. Her sekme panonun üst şeridinde bir oda düğmesidir.",
-    "Sekmeler sürüklenerek sıralanır. Bir alana bağlı sekme, efekt ekranında ve saatte parlaklıkta o odayı kullanır."
+    "Odalar",
+    "Üst şeritteki her düğme bir odadır. **Ekle → Oda ekle** evindeki odaları listeler; dokununca cihazlarıyla birlikte gelir. **Ekle → Odaların sırası** düğmeleri sürükleyerek sıralar.",
+    "Bir oda düğmesine panelde dokununca o odanın ayarları açılır: adı, simgesi, düğmesinde ne yazacağı, arka planı, sütunları.",
+    "Home Assistant alanına bağlı oda, efekt ekranında ve saatte parlaklıkta o alanı kullanır."
    ],
    "en": [
-    "Tabs",
-    "Tabs on top, the selected tab's settings below. Every tab is a room button in the dashboard's top bar.",
-    "Drag tabs to reorder them. A tab tied to an area uses that room for the effect screen and brightness on the clock."
+    "Rooms",
+    "Every button in the top strip is a room. **Add → Add a room** lists the rooms in your home; tap one and it comes with its devices. **Add → Order of rooms** sorts the buttons by dragging.",
+    "Tap a room button in the panel to open the settings of that room: its name, icon, what its button shows, its background and its columns.",
+    "A room linked to a Home Assistant area uses that area for the effect screen and for brightness on the clock."
    ],
    "id": "tabs",
    "opts": [
@@ -735,8 +727,8 @@
     },
     {
      "k": "area",
-     "tr": "Sekmenin odası: efekt ekranı ve saatte parlaklık bu odayı kullanır.",
-     "en": "The tab's room: the effect screen and brightness on the clock use it."
+     "tr": "Odanın bağlı olduğu Home Assistant alanı: efekt ekranı ve saatte parlaklık onu kullanır.",
+     "en": "The Home Assistant area of the room: the effect screen and brightness on the clock use it."
     },
     {
      "k": "nvScene",
@@ -763,13 +755,13 @@
      "v": [
       "tabBgSame"
      ],
-     "tr": "(Gelişmiş) Bu sekmeye özel arka plan: renk ya da efekt. **Genel** Stil seç'teki zemini kullanır. Telefona özel zemin seçildiyse telefonda o geçerli.",
-     "en": "(Advanced) A background for this tab only: a colour or an effect. **General** uses the background from Choose a style. A phone-only background wins on phones."
+     "tr": "Bu odaya özel arka plan: renk ya da efekt. **Panodaki gibi** Görünüm → Arka plan'daki zemini kullanır. Telefona özel zemin seçildiyse telefonda o geçerli.",
+     "en": "A background for this room only: a colour or an effect. **Same as the dashboard** uses the one from Look → Background. A phone-only background wins on phones."
     },
     {
      "k": "refill",
-     "tr": "Seçili alanın cihazlarıyla sekmeyi baştan kurar.",
-     "en": "Rebuilds the tab from the devices of the chosen area."
+     "tr": "Seçili alanın cihazlarıyla odayı baştan kurar.",
+     "en": "Rebuilds the room from the devices of the chosen area."
     },
     {
      "k": "layout",
@@ -777,8 +769,8 @@
       "layCols",
       "layGrid"
      ],
-     "tr": "(Gelişmiş) Serbest ızgarada kutu ⠿ ile taşınır, sağ alt köşesinden büyütülür; ötekiler yer açar. Sütunlar'a dönünce eski düzen yerinde. Bölüm listesinde kolon yerine kutunun boyu yazar.",
-     "en": "(Advanced) In the free grid a box moves by its ⠿ handle and resizes from its lower right corner; the others make room. Back in Columns the old layout is still there. The section list shows the box size instead of the column."
+     "tr": "Serbest ızgarada kutu ⠿ ile taşınır, sağ alt köşesinden büyütülür; ötekiler yer açar. Sütunlar'a dönünce eski düzen yerinde.",
+     "en": "In the free grid a box moves by its ⠿ handle and resizes from its lower right corner; the others make room. Back in Columns the old layout is still there."
     },
     {
      "k": "gFit",
@@ -801,7 +793,7 @@
     },
     {
      "k": "cols",
-     "tr": "1 ile 6 arası kolon; − ve + son kolonu kaldırır ya da ekler, genişlikler önizlemedeki çizgilerden sürüklenir. Boş kolon panoda çizilmez; düzenlemede içindeki **Bu kolonu kaldır** ortadaki boş kolonu da kaldırır, öbür kolonlar yerinde kalır.",
+     "tr": "1 ile 6 arası sütun; − ve + son sütunu kaldırır ya da ekler, genişlikler önizlemedeki çizgilerden sürüklenir. Boş sütun panoda çizilmez; düzenlemede içindeki **Bu sütunu kaldır** ortadaki boş sütunu da kaldırır, öbür sütunlar yerinde kalır.",
      "en": "1 to 6 columns; − and + remove or add the last column, drag the lines in the preview for widths. An empty column is not drawn on the dashboard; while editing, **Remove this column** inside it removes it, even in the middle, and the other columns stay."
     },
     {
@@ -810,13 +802,13 @@
       "colTab",
       "colEq"
      ],
-     "tr": "Hazır kolon oranları; Tablet düzeni yalnız 3 kolonda.",
+     "tr": "Hazır sütun oranları; Tablet düzeni yalnız 3 sütunda.",
      "en": "Ready column ratios; Tablet layout only with 3 columns."
     },
     {
      "k": "splits",
-     "tr": "Bir kolonu kendi içinde 2-3 sütuna böler (gelişmiş).",
-     "en": "Splits a column into 2-3 columns of its own (advanced)."
+     "tr": "Bir sütunu kendi içinde 2-3 sütuna böler.",
+     "en": "Splits a column into 2-3 columns of its own."
     },
     {
      "k": "addTab",
@@ -826,34 +818,34 @@
       "camTab",
       "enTab"
      ],
-     "tr": "Yeni sekme.",
-     "en": "A new tab."
+     "tr": "Yeni oda ya da hazır sayfa.",
+     "en": "A new room or a ready page."
     },
     {
      "k": "delTab",
-     "tr": "Sekmeyi siler (önce sorar, geri alınabilir).",
-     "en": "Deletes the tab (asks first, can be undone)."
+     "tr": "Odayı panodan kaldırır (önce sorar, geri alınabilir).",
+     "en": "Removes the room from the dashboard (asks first, can be undone)."
     }
    ]
   },
   {
    "group": "edit",
    "tr": [
-    "Otomatik kur",
-    "**⋯ → Otomatik kur** panoyu evdeki alanlardan ve cihazlardan baştan kurar. Seçimleri yaparken sonucu önizlemede görürsün.",
-    "Önizleme hayali bir evden; uygulayınca pano senin odalarınla ve cihazlarınla kurulur."
+    "Panoyu kur",
+    "**Ekle** kategorisinin üstündeki **Başla** ya da **Ayarlar → Yedek → Panoyu baştan kur** üç adımda sorar: hangi odalar ve cihazlar gelsin, nasıl görünsün, telefonda nasıl olsun.",
+    "Soldaki önizleme hayali bir evden; bitince pano senin odalarınla ve cihazlarınla kurulur. Beğenmezsen geri alabilirsin, ayarların kalır."
    ],
    "en": [
-    "Auto setup",
-    "**⋯ → Auto setup** builds the dashboard from the areas and devices in your home. You see the result in the preview while choosing.",
-    "The preview uses an imaginary home; applying builds the dashboard with your own rooms and devices."
+    "Set up the dashboard",
+    "**Start** at the top of the **Add** category, or **Settings → Backup → Set up from scratch**, asks in three steps: which rooms and devices to bring, how it should look, and how it works on the phone.",
+    "The preview on the left is a made-up home; when you finish, the dashboard is built with your own rooms and devices. If you do not like it, undo it; your settings stay."
    ],
    "id": "autosetup",
    "opts": [
     {
      "k": "akRooms",
-     "tr": "Her seçilen oda bir sekme olur.",
-     "en": "Every selected room becomes a tab."
+     "tr": "Seçilen her oda üst şeritte bir düğme olur.",
+     "en": "Every room you pick becomes a button in the top strip."
     },
     {
      "k": "akHome",
@@ -862,8 +854,8 @@
     },
     {
      "k": "akOther",
-     "tr": "Seçilmeyen odaların ve alanı olmayan cihazların sekmesi.",
-     "en": "A tab for unselected rooms and devices without an area."
+     "tr": "Seçilmeyen odaların ve alanı olmayan cihazların sayfası.",
+     "en": "The page for rooms you did not pick and devices without an area."
     },
     {
      "k": "akWhat",
@@ -876,8 +868,8 @@
       "akK",
       "akE"
      ],
-     "tr": "Sekmelere hangi bölümler girsin; Enerji seçilirse sonda bir Enerji sekmesi açılır.",
-     "en": "Which sections go into the tabs; with Energy an Energy tab is added at the end."
+     "tr": "Odalara hangi kutular girsin; Enerji seçilirse sonda bir Enerji sayfası açılır.",
+     "en": "Which boxes the rooms get; with Energy selected, an Energy page comes at the end."
     },
     {
      "k": "akLook",
@@ -943,8 +935,8 @@
     },
     {
      "k": "akGo",
-     "tr": "Mevcut sekmelerin yerine geçer; ayarlar kalır, geri al ile dönülür.",
-     "en": "Replaces the current tabs; settings stay and undo brings them back."
+     "tr": "Mevcut odaların yerine geçer; ayarlar kalır, geri al ile dönülür.",
+     "en": "Replaces the current rooms; settings stay and undo brings them back."
     }
    ]
   },
@@ -953,15 +945,15 @@
    "group": "edit",
    "tr": [
     "Cihaz eklemek",
-    "Bölümde **Ekle**'ye bas. Seçicide evdeki bütün cihazlar listelenir; üstteki süzgeçle (Işık ve anahtar, Senaryolar, Değerler, Enerji, İklim, Süpürge, Medya, Kameralar) daraltılır.",
-    "Birden fazla cihaz tek seferde eklenir. Betik, sahne ve otomasyonlar renkli düğme olur; sensörler değer karosu.",
-    "**Kart** düğmesi Halo kartlarını, Home Assistant kartlarını ve kurulu özel kartları listeler. **Enerji kartı** enerji kartlarını ve bölüme uyan enerji değerlerini açar."
+    "**Ekle → Cihaz ekle** evdeki cihazları odalarına göre listeler. Dokunduğun cihaz türüne uyan kutuya gider; uygun kutu yoksa kendiliğinden açılır.",
+    "Belli bir kutuya eklemek için panoda o kutuya dokun, sonra **Cihaz ekle**. Üstteki süzgeç listeyi daraltır: ışıklar, senaryolar, değerler, iklim...",
+    "**Kart ekle** satırında mama saati, enerji kartları, hazır kartlar ve ara başlık var. **Kutu ekle** yeni bir çerçeve açar."
    ],
    "en": [
     "Adding devices",
-    "Press **Add** in a section. The picker lists every device in the home; the filter on top (Lights and switches, Scenes, Values, Energy, Climate, Vacuum, Media, Cameras) narrows it.",
-    "Add several at once. Scripts, scenes and automations become coloured buttons; sensors become value tiles.",
-    "The **Card** button lists Halo cards, Home Assistant cards and installed custom cards. **Energy card** opens the energy cards and the energy values that fit the section."
+    "**Add → Add a device** lists the devices in your home by room. The device you tap goes to the box that fits its kind; if there is none, one is made.",
+    "To add to a certain box, tap that box on the dashboard first, then **Add a device**. The filter on top narrows the list: lights, scenarios, values, climate...",
+    "**Add a card** has the feeding card, energy cards, ready-made cards and a small heading. **Add a box** opens a new frame."
    ],
    "opts": [
     {
@@ -982,8 +974,8 @@
     },
     {
      "k": "addDev",
-     "tr": "Evdeki cihazlardan seç; birden fazla tek seferde.",
-     "en": "Pick from the home's devices; several at once."
+     "tr": "Evdeki cihazlardan seç; dokunduğun hemen eklenir.",
+     "en": "Pick from the devices in your home; the one you tap is added at once."
     },
     {
      "k": "addCard",
@@ -997,13 +989,13 @@
     },
     {
      "k": "addEn",
-     "tr": "Enerji kartı ya da bölüme uyan bir enerji değeri; menü önizlemeli.",
-     "en": "An energy card or an energy value that fits the section; the menu has previews."
+     "tr": "Enerji kartı ya da kutuya uyan bir enerji değeri; menü önizlemeli.",
+     "en": "An energy card or an energy value that fits the box; the menu has previews."
     },
     {
      "k": "addSub",
-     "tr": "(Gelişmiş) Bölümün içinde küçük bir ara başlık.",
-     "en": "(Advanced) A small heading inside the section."
+     "tr": "Kutunun içinde küçük bir ara başlık.",
+     "en": "A small heading inside the box."
     },
     {
      "k": "addPh",
@@ -1011,8 +1003,8 @@
       "addPh",
       "addScPh"
      ],
-     "tr": "(Gelişmiş) Yer tutan boş karo ya da düğme (sonra ⚙ ile eylem verilir).",
-     "en": "(Advanced) A placeholder tile or button (give it an action in ⚙)."
+     "tr": "Yer tutan boş karo ya da düğme; sonra dokunup eylem verilir.",
+     "en": "A placeholder tile or button; tap it afterwards to give it an action."
     }
    ]
   },
@@ -1020,16 +1012,16 @@
    "id": "item",
    "group": "edit",
    "tr": [
-    "Öğe ayarları",
-    "Her öğenin yanındaki ⚙: ad, simge, **Görünüm** (karo, düğme, satır), **Dokununca** ve **Basılı tutunca** ne olacağı.",
-    "Dokununca ya da basılı tutunca: cihaz penceresi, aç/kapat, servis çalıştır, pencerede kart aç ya da hiçbir şey.",
-    "Perdelerde tasarım, kameralarda yenileme sıklığı gibi türe özel ayarlar da burada."
+    "Karonun ayarları",
+    "Panoda bir karoya, düğmeye ya da karta dokun: ayarları sağda açılır. **Ad ve simge**, **Boyut**, **Dokununca**, **Biçim**, **Çizim**, **Renk**... Her değişiklik hemen kaydedilir ve solda görünür.",
+    "Dokununca ya da basılı tutunca: cihaz penceresi, aç / kapat, servis çalıştır, pencerede kart aç ya da hiçbir şey.",
+    "Perdenin çizimi, kameranın yenileme sıklığı gibi türe özel ayarlar da burada. En altta **Panodan kaldır** var; geri alınabilir."
    ],
    "en": [
-    "Item settings",
-    "The ⚙ next to every item: name, icon, **Look** (tile, button, row), what a **Tap** and a **Long press** do.",
-    "Tap or long press: device window, toggle, run a service, open a card in a window or nothing.",
-    "Type-specific settings live here too, such as the cover design or how often a camera refreshes."
+    "Settings of a tile",
+    "Tap a tile, a button or a card on the dashboard: its settings open on the right. **Name and icon**, **Size**, **When tapped**, **Shape**, **Drawing**, **Color**... Every change is saved at once and shows on the left.",
+    "On tap or on hold: device window, turn on / off, run a service, open a card in a window, or nothing.",
+    "Settings for one kind only, such as the drawing of a cover or how often a camera refreshes, are here too. **Remove from the dashboard** is at the bottom and can be undone."
    ],
    "opts": [
     {
@@ -1048,8 +1040,8 @@
       "iconOn",
       "iconOff"
      ],
-     "tr": "Değer öğesinde açıkken ve kapalıyken ayrı simge (gelişmiş).",
-     "en": "Separate icons for on and off on value items (advanced)."
+     "tr": "Değer öğesinde açıkken ve kapalıyken ayrı simge.",
+     "en": "Separate icons for on and off on value items."
     },
     {
      "k": "lookL",
@@ -1108,7 +1100,7 @@
    "group": "edit",
    "tr": [
     "Enerji sayfası",
-    "Üst çubuktaki **Enerji** kendi sayfasında açılır: Özet, Cihazlar, Kategoriler, Ev sayacı, Güneş ve batarya, Fiyat ve tarife, Faturalar, İpuçları, Aktar, Görünüm ve veri. **Özet** her bölümün bugünkü durumunu gösterir; satıra dokununca o bölüm açılır.",
+    "Yönetim panelinde **Enerji** kategorisi: Özet, Cihazlar, Kategoriler, Ev sayacı, Güneş ve batarya, Fiyat ve tarife, Faturalar, İpuçları, Aktar, Görünüm ve veri. **Özet** her satırın bugünkü durumunu gösterir; dokununca o satır açılır.",
     "**Cihazlar:** odaya ya da kategoriye göre gruplu, her grubun toplamı yanında; üstte arama ve süzgeçler. Her satırda bir durum etiketi var: Ölçülüyor, Öğreniliyor, Öğrenildi, Hazır tablo, Tahmini ya da Kontrol et. Oda, Home Assistant'ta cihaza seçilen alandan gelir.",
     "**Işık ekle** takip edilmeyen ışıkları odalarına göre listeler, toplu eklenir; **Ölçen cihaz ekle** güç ölçen cihazları getirir; **Başka cihaz** elle eklenir. Cihaza dokununca düzenleme sağdan açılır: **Bu ne?**, **Gücünü nereden biliyoruz?** ve **Değerler**. Ölçmeyen her cihaz için Home Assistant'ta bir güç ve bir enerji sensörü oluşur; kartlarda \"~\" ile görünür. Gerçek değeri **Öğren** ile prizle ölçülür (sonraki adım).",
     "**Paylaşımlı priz:** bir prizde birden çok cihaz varsa prizin ayarında **Bu prize bağlı cihazlar**'ı işaretle. Onların gücü prizden çıkar, kalan pay ayrı satır olur; hiçbiri iki kez sayılmaz.",
@@ -1117,7 +1109,7 @@
    ],
    "en": [
     "Energy page",
-    "**Energy** in the top bar opens its own page: Summary, Devices, Categories, Home meter, Solar and battery, Price and tariff, Bills, Tips, Import, Look and data. **Summary** shows where each part stands today; tap a row to open that part.",
+    "The **Energy** category of the admin panel: Summary, Devices, Categories, Home meter, Solar and battery, Price and tariff, Bills, Tips, Import, Look and data. **Summary** shows where each part stands today; tap a row to open that part.",
     "**Devices:** grouped by room or category with each group's total; search and filters on top. Every row has a status label: Measured, Learning, Learned, Ready table, Estimated or Check. The room comes from the area set for the device in Home Assistant.",
     "**Add lights** lists untracked lights by room to add in one go; **Add measuring devices** brings in devices that measure power; **Other device** is added by hand. Tap a device and the editor opens on the right: **What is it?**, **Where does its power come from?** and **Values**. Every device that does not measure gets a power and an energy sensor in Home Assistant; cards show it with \"~\". Its real values are measured once with a plug using **Learn** (next step).",
     "**Shared plug:** if one plug feeds several devices, tick them under **Devices on this plug** in the plug's settings. Their power is taken off the plug's, the rest becomes its own row; nothing is counted twice.",
@@ -1253,8 +1245,8 @@
     },
     {
      "k": "enTDot",
-     "tr": "İpucu varken Enerji sekmesinin düğmesinde küçük nokta (varsayılan kapalı).",
-     "en": "A small dot on the Energy tab button while there are tips (off by default)."
+     "tr": "İpucu varken Enerji sayfasının düğmesinde küçük nokta (varsayılan kapalı).",
+     "en": "A small dot on the Energy page button while there are tips (off by default)."
     },
     {
      "l": {
@@ -1394,12 +1386,12 @@
    "group": "edit",
    "tr": [
     "Kartlar ve değerler",
-    "Bölüme sensör, zamanlayıcı, sayaç gibi değerler ve herhangi bir kart eklenebilir.",
+    "Bir kutuya sensör, zamanlayıcı, sayaç gibi değerler ve herhangi bir kart eklenebilir (**Ekle → Kart ekle → Hazır kart**).",
     "Değer karoları simge, değer ve ad gösterir; çalışan zamanlayıcı geri sayar. Kartlar Halo kartlarından, Home Assistant kartlarından ya da kurulu özel kartlardan seçilir."
    ],
    "en": [
     "Cards and values",
-    "Values such as sensors, timers and counters, and any card, can go into a section.",
+    "Values such as sensors, timers and counters, and any card can go into a box (**Add → Add a card → Ready-made card**).",
     "Value tiles show an icon, value and name; a running timer counts down. Cards come from Halo cards, Home Assistant cards or installed custom cards."
    ],
    "id": "cards",
@@ -1477,27 +1469,27 @@
    "id": "sections",
    "group": "edit",
    "tr": [
-    "Bölümler ve kolonlar",
-    "Bölümler serbesttir: her kutuya her şey eklenebilir, her öğe kendi türüne göre görünür.",
-    "Önizlemede bölümü tutamağından sürükleyip başka kolona taşı; öğeyi kendisinden sürükleyip sırala ya da başka bölüme taşı. Kolon genişlikleri çizgilerden sürüklenir.",
-    "Bölüm ayarında başlık, kolon, görünüm (karo, kaydırmalı), satırdaki karo sayısı, doldurma ve hizalama seçilir."
+    "Kutular ve sütunlar",
+    "Kutu, cihazların durduğu çerçevedir. Her kutuya her şey eklenebilir, her öğe kendi türüne göre görünür.",
+    "Panoda kutuyu tutamağından sürükleyip başka sütuna taşı; karoyu kendisinden sürükleyip sırala ya da başka kutuya götür. Sütunların genişliği aralarındaki çizgiden sürüklenir.",
+    "Kutuya dokununca ayarları açılır: başlık, içindekilerin sırası, karo ya da çubuk, yan yana kaç tane, panodaki yeri, boşluk ve dizilim."
    ],
    "en": [
-    "Sections and columns",
-    "Sections are free: anything can go into any box, and each item shows in its own way.",
-    "Drag a section by its handle in the preview to another column; drag an item itself to reorder it or move it to another section. Drag the lines to change column widths.",
-    "The section settings hold its title, column, look (tiles, sliders), tiles per row, fill and alignment."
+    "Boxes and columns",
+    "A box is the frame that holds devices. Anything can go into any box; every item looks right for its kind.",
+    "Drag a box by its handle to another column; drag a tile itself to sort it or move it to another box. Drag the line between columns to change their width.",
+    "Tap a box to open its settings: title, the order of its contents, tiles or bars, how many side by side, its place on the dashboard, spacing and arrangement."
    ],
    "opts": [
     {
      "k": "secTitle",
-     "tr": "Bölümün başlığı; boş bırakılabilir.",
-     "en": "The section's title; can be empty."
+     "tr": "Kutunun başlığı; boş bırakılabilir.",
+     "en": "The box's title; can be empty."
     },
     {
      "k": "column",
-     "tr": "Bölümün durduğu kolon.",
-     "en": "The column the section sits in."
+     "tr": "Kutunun durduğu sütun.",
+     "en": "The column the box sits in."
     },
     {
      "k": "fillL",
@@ -1533,8 +1525,8 @@
     },
     {
      "k": "delSec",
-     "tr": "Bölümü siler (önce sorar, geri alınabilir).",
-     "en": "Deletes the section (asks first, can be undone)."
+     "tr": "Kutuyu siler (önce sorar, geri alınabilir).",
+     "en": "Deletes the box (asks first, can be undone)."
     }
    ]
   },
@@ -1575,18 +1567,18 @@
    "id": "style",
    "group": "edit",
    "tr": [
-    "Stil seç",
-    "Üst çubuktaki **Stil seç**. Solda önizleme, sağda büyük seçenekler; her seçim önizlemede anında görünür, **Uygula** hepsini birden kaydeder.",
-    "**Karo çizimi:** karolar sade simge, canlı simge ya da cihazın ışığıyla aydınlanan küçük bir sahne olur. Senaryo düğmeleri, oda düğmeleri ve enerji kartları da ayrı ayrı canlı yapılabilir. Çizim cihazın simgesinden, adından ve modelinden kendiliğinden bulunur; yanlışsa öğenin ayarından değiştirilir.",
-    "**Tablet:** ışıklar karo ya da çubuk; iklim ve süpürge kartları Halo, Sade ya da Canlı; ışığa basılı tutunca açılan pencere (seçince önizlemede denenir). **Telefon:** gezinme, ışıklar, ışık penceresi.",
-    "**Arka plan:** 30 efekt renk, koyu, siyah, istediğin renk ya da kendi resmin."
+    "Görünüm",
+    "**Görünüm** kategorisi panonun nasıl duracağını toplar. Seçeneklerin üstünde panonun küçük hali durur; dokununca panon hemen değişir, beğenmezsen geri al.",
+    "**Çizim:** karolar sade simge, canlı simge ya da cihazın ışığıyla aydınlanan küçük bir sahne olur. Senaryo düğmeleri, oda düğmeleri ve enerji kartları da ayrı ayrı canlı yapılabilir. Çizim cihazın simgesinden, adından ve modelinden kendiliğinden bulunur; yanlışsa karoya dokunup değiştir.",
+    "**Panonun geneli:** arka plan (30 efekt renk, koyu, siyah, istediğin renk ya da kendi resmin), üst şerit, iklim kartları, tema. **Pencere ve telefon:** ışığa basılı tutunca açılan pencere ve telefonun görünümü.",
+    "Değiştirmeden önce hayali bir evde denemek istersen en alttaki **Örnek evde dene**."
    ],
    "en": [
-    "Choose a style",
-    "**Choose a style** in the top bar. Preview on the left, big options on the right; each choice shows in the preview at once and **Apply** saves them together.",
-    "**Tile drawing:** tiles show a plain icon, a live icon or a small scene lit by the device. Scenario buttons, room buttons and energy cards can each be made live too. The drawing is found from the icon, name and model of the device; if it is wrong, change it in the item settings.",
-    "**Tablet:** lights as tiles or sliders; climate and vacuum cards Halo, Simple or Live; the window a long press on a light opens (try it in the preview). **Phone:** navigation, lights, light window.",
-    "**Background:** 30 effect colours, dark, black, any colour or your own picture."
+    "Look",
+    "The **Look** category holds how the dashboard looks. A small version of the dashboard stands above the choices; tap one and your dashboard changes at once, undo it if you do not like it.",
+    "**Drawing:** tiles become a plain icon, a live icon or a small scene lit by the device. Scenario buttons, room buttons and energy cards can be made live on their own. The drawing is found from the icon, name and model of the device; if it is wrong, tap the tile and change it.",
+    "**Whole dashboard:** background (30 effect colours, dark, black, any colour or your own picture), top strip, climate cards, theme. **Popup and phone:** the window that opens when you hold a light, and how the phone looks.",
+    "To try things in a made-up home first, use **Try it in a sample home** at the bottom."
    ],
    "opts": [
     {
@@ -1606,8 +1598,8 @@
       "lvScenes",
       "lvAll"
      ],
-     "tr": "Karoların içi nasıl çizilsin; bölümde ve tek karoda ayrıca seçilebilir.",
-     "en": "How the inside of tiles is drawn; it can also be set for one section or one tile."
+     "tr": "Karoların içi nasıl çizilsin; kutuda ve tek karoda ayrıca seçilebilir.",
+     "en": "How the inside of tiles is drawn; it can also be set for one box or one tile."
     },
     {
      "k": "sfT",
@@ -1720,15 +1712,15 @@
    "group": "edit",
    "tr": [
     "Telefona özel düzen",
-    "Yönetim panelinde **Düzenlenen: Telefon**'a geç: önizleme telefona döner ve değişiklikler yalnız telefona yazılır, tablet aynı kalır.",
-    "Telefonda oda düğmelerinin, bölümlerin ve öğelerin sırası ve görünürlüğü; bölümlerin görünümü (ikili sıra dahil) ve katlanır gruplar ayrı ayarlanır. **Telefon görünümü** kartında gezinme, ışıklar, çerçeveli/çerçevesiz bölümler ve ışık penceresi; gelişmiş modda simge stili, iklim kartları ve zemin.",
-    "Değişen her yerde \"telefona özel\" yazar. Bölümün adı, kolonu ve içindeki cihazlar tabletle ortak; bunlar için Tablet'e geçilir. **Telefonu tabletle aynı yap** telefona özel her şeyi siler (önce sorar)."
+    "Panonun altındaki **Telefon**'a geç: pano telefon olur ve değişiklikler yalnız telefona yazılır, tablet aynı kalır.",
+    "Gezinme, ışıklar, kutuların çerçevesi, ışık penceresi, simge stili, iklim kartları ve zemin **Görünüm → Telefonda** satırında.",
+    "Telefonda bir kutuya dokununca o kutunun telefondaki hali açılır: görünsün mü, nasıl dursun, içindekilerden hangileri gelsin, katlanır gruplar. Kutunun adı, yeri ve cihazları tabletle ortaktır. **Telefonu tabletle aynı yap** telefona özel her şeyi siler."
    ],
    "en": [
-    "Phone-only layout",
-    "Switch to **Editing: Phone** in the admin panel: the preview becomes a phone and changes apply to phones only; the tablet stays the same.",
-    "On phones set the order and visibility of room buttons, sections and items, the look of sections (two per row too) and collapsible groups. The **Phone look** card has navigation, lights, framed/frameless sections and the light window; in advanced mode also icon style, climate cards and background.",
-    "Everything you change says \"phone only\". A section's name, column and devices are shared with the tablet; switch to Tablet for those. **Make the phone match the tablet** removes all phone-only settings (it asks first)."
+    "A layout for the phone",
+    "Switch to **Phone** below the dashboard: the dashboard becomes a phone and changes go to phones only; the tablet stays the same.",
+    "Navigation, lights, box frames, light popup, icon style, climate cards and background are under **Look → On the phone**.",
+    "Tap a box on the phone to open how that box looks there: whether it shows, how it stands, which items come, collapsible groups. The name, place and devices of a box are shared with the tablet. **Make the phone match the tablet** removes everything phone-only."
    ],
    "opts": [
     {
@@ -1737,8 +1729,8 @@
       "phShown",
       "phHidden"
      ],
-     "tr": "Bölümü telefonda göster ya da gizle.",
-     "en": "Show or hide a section on phones."
+     "tr": "Kutuyu telefonda göster ya da gizle.",
+     "en": "Show or hide a box on phones."
     },
     {
      "k": "phLook",
@@ -1748,8 +1740,8 @@
       "phLookRows",
       "phLookRows2"
      ],
-     "tr": "Karolu bölümün telefondaki görünümü. **Tek sıra:** her ışık bir satır. **İkili sıra:** iki kaydırma çubuğu yan yana (dokun aç/kapat, kaydır parlaklık).",
-     "en": "A tile section's look on phones. **One per row:** one light per row. **Two per row:** two sliders side by side (tap on/off, slide for brightness)."
+     "tr": "Karolu kutunun telefondaki görünümü. **Tek sıra:** her ışık bir satır. **İkili sıra:** iki kaydırma çubuğu yan yana (dokun aç/kapat, kaydır parlaklık).",
+     "en": "A tile box's look on phones. **One per row:** one light per row. **Two per row:** two sliders side by side (tap on/off, slide for brightness)."
     },
     {
      "k": "phCols",
@@ -1760,8 +1752,8 @@
       "=4",
       "=5"
      ],
-     "tr": "(Gelişmiş) Telefonda satırdaki karo.",
-     "en": "(Advanced) Tiles per row on phones."
+     "tr": "Telefonda satırdaki karo.",
+     "en": "Tiles per row on phones."
     },
     {
      "k": "phFlat",
@@ -1769,8 +1761,8 @@
       "phFlat0",
       "phFlat1"
      ],
-     "tr": "Telefon görünümü: Çerçevesiz seçilince telefonda bölüm kutuları çizilmez, başlıklar küçük etiket olur. Çerçeveli bölümler de telefonda ince çerçevelidir.",
-     "en": "Phone look: with Frameless no section boxes are drawn on phones and titles become small labels. Framed sections also have thin frames on phones."
+     "tr": "Çerçevesiz seçilince telefonda kutular çizilmez, başlıklar küçük etiket olur.",
+     "en": "With Frameless no boxes are drawn on phones and titles become small labels."
     },
     {
      "k": "phItems",
@@ -1782,8 +1774,8 @@
      "v": [
       "phFoldAdd"
      ],
-     "tr": "Bölümü seç → **Katlanır grup ekle**, adını ve simgesini ver, içine alınacak öğeleri işaretle. Gruptakiler bölümün sonunda ışık çubuğu boyunda tek satırda toplanır; satırda kaç öğe ve kaçının açık olduğu yazar (ör. 12 öğe · 3 açık), dokununca açılır. Açık ya da kapalı kalması tarayıcıda hatırlanır. Bir öğe tek grupta olur; bir bölümde birden çok grup olabilir.",
-     "en": "Select the section → **Add collapsible group**, give it a name and icon, tick the items to put in it. They gather in one row, as tall as a light bar, at the end of the section; the row says how many items and how many are on (e.g. 12 items · 3 on) and opens on tap. The browser remembers whether it is open. An item can be in one group; a section can have several groups."
+     "tr": "Kutuya dokun → **Katlanır gruplar** → **Katlanır grup ekle**, adını ve simgesini ver, içine alınacak öğeleri işaretle. Gruptakiler kutunun sonunda tek satırda toplanır; satırda kaç öğe ve kaçının açık olduğu yazar (ör. 12 öğe · 3 açık), dokununca açılır.",
+     "en": "Tap the box → **Add collapsible group**, give it a name and icon, tick the items to put in it. They gather in one row at the end of the box; the row says how many items and how many are on (e.g. 12 items · 3 on) and opens on tap."
     },
     {
      "k": "phTabName",
@@ -1792,8 +1784,8 @@
       "phTabIcon",
       "phTabShow"
      ],
-     "tr": "Oda düğmesini telefonda gizle (sekme yine açılabilir); telefona özel adı ve simgesi gelişmiş modda. Telefondaki sıra üstteki şeritte sürüklenerek değişir.",
-     "en": "Hide a room button on phones (the tab can still be opened); its phone-only name and icon in advanced mode. Drag the strip on top to change the order on phones."
+     "tr": "Telefonda oda düğmesine dokun: gizle, telefona özel ad ve simge ver. Telefondaki sıra **Ekle → Odaların sırası** satırından değişir.",
+     "en": "Tap a room button on the phone: hide it or give it a phone-only name and icon. The order on phones changes under **Add → Order of rooms**."
     },
     {
      "k": "phIcons",
@@ -1802,8 +1794,8 @@
       "phClim",
       "phBg"
      ],
-     "tr": "(Gelişmiş) Telefon görünümü kartında telefona ayrı stil.",
-     "en": "(Advanced) A separate style for phones in the Phone look card."
+     "tr": "Telefona ayrı stil (Görünüm → Telefonda).",
+     "en": "A separate style for phones (Look → On the phone)."
     },
     {
      "k": "phReset",
@@ -1821,22 +1813,20 @@
    "id": "settings",
    "group": "more",
    "tr": [
-    "Ayarlar",
-    "Sağ üstteki **Ayarlar** evdeki bütün tabletlere uygulanır. En üstteki düğmelerle bölümlere atlanır: Sürüm, Pano, Görünüm, Ekran, Efektler, Anahtarlar (gelişmiş), Enerji, Yardım, Yedek.",
-    "**Pano:** dil, mevsim, Önerilen ürünler. **Görünüm:** Stil seç'e giden kart, simge stili, karo çizimi, canlı senaryo ve oda düğmeleri, enerji kartları, bu ekrandaki çizimler, oda düğmelerinin yeri ve boyu (gelişmiş), saatte parlaklık, HA teması. **Ekran:** üst bar ve yan menü (bkz. Tablette tam ekran), kanvas (gelişmiş).",
-    "**Saat alanı:** saat, tarih ve hava durumu ayrı ayrı açılıp kapatılır. Hava durumu için bir Home Assistant kaynağı seç. Tarih, cihazın yerel saatine ve panonun diline göre gösterilir. Saat kapalı olsa da saatte parlaklık kaydırması çalışır.",
-    "**Işık penceresi (gelişmiş):** bir ışığa basılı tutunca açılan penceredeki hazır beyaz tonları ve hazır renkler buradan değiştirilir. Beyaz tonunda Kelvin değerini yaz (1500 - 9000, en çok 6 düğme). Hazır renkte bir renge dokun; seçiciden ya da kodunu (#RRGGBB) yazarak değiştir, artı ile yenisini ekle (en çok 12). Varsayılana dön eski listeyi geri getirir.",
-    "**Saatte parlaklık:** saatin olduğu alanı sağa sola kaydırınca o sekmenin odasında açık bütün ışıkların parlaklığı birlikte değişir; en sola çekince kapanırlar, hepsi kapalıyken kaydırınca en son kapatılanlar açılır. Telefonda ve dikey tablette sayfa adı ile saatin olduğu satır kaydırılır.",
-    "En üstte sürüm ve güncelleme: yeni sürüm buradan kurulur. **Yedek** her şeyi tek dosyada indirir; **Sorun bildir** GitHub'da kayıt açar."
+    "Ayarlar ve üst şerit",
+    "**Ayarlar** kategorisi: ekran ve dil, yaz ve kış, birden çok tablet, duvar anahtarları, güncelleme, yedek, önerilen ürünler, yardım. Evdeki bütün tabletlere uygulanır.",
+    "**Saat alanı (Görünüm → Üst şerit):** saat, tarih ve hava durumu ayrı ayrı açılıp kapatılır. Hava durumu için bir Home Assistant kaynağı seç. Saat kapalı olsa da saatte parlaklık çalışır.",
+    "**Işık penceresi (Görünüm → Işık penceresi):** penceredeki hazır beyaz tonları ve hazır renkler buradan değiştirilir. Beyaz tonunda Kelvin değerini yaz (1500 - 9000, en çok 6 düğme). Hazır renkte bir renge dokunup değiştir, artı ile yenisini ekle (en çok 12).",
+    "**Saatte parlaklık:** saatin olduğu alanı sağa sola kaydırınca o odada açık bütün ışıkların parlaklığı birlikte değişir; en sola çekince kapanırlar, hepsi kapalıyken kaydırınca en son açık olanlar yanar. Telefonda ve dikey tablette sayfa adı ile saatin olduğu satır kaydırılır.",
+    "**Güncelleme** satırından yeni sürüm kurulur. **Yedek** her şeyi tek dosyada indirir; **Yardım → Sorun bildir** GitHub'da kayıt açar."
    ],
    "en": [
-    "Settings",
-    "**Settings** at the top right apply to every tablet in the home. The buttons on top jump to a part: Version, Dashboard, Appearance, Screen, Effects, Switches (advanced), Energy, Help, Backup.",
-    "**Dashboard:** language, season, Recommended products. **Appearance:** a card that opens Choose a style, icon style, tile drawing, live scenario and room buttons, energy cards, drawings on this screen, place and size of the room buttons (advanced), brightness on the clock, HA theme. **Screen:** top bar and sidebar (see Full screen on a tablet), canvas (advanced).",
-    "**Clock area:** turn the clock, date and weather on or off separately. Choose a Home Assistant source for weather. The date follows the device’s local time and the dashboard language. Brightness swiping still works with the clock hidden.",
-    "**Light window (advanced):** change the preset white tones and preset colors in the window that opens when you hold a light. For a white tone type the Kelvin value (1500 - 9000, up to 6 buttons). For a preset color tap it, then use the picker or type its code (#RRGGBB); add one with the plus (up to 12). Back to default restores the original list.",
-    "**Brightness on the clock:** swipe the clock area left or right and every light that is on in that tab's room changes brightness together; all the way left turns them off, and swiping while all are off turns the last ones back on. On phones and upright tablets swipe the row with the page name and the clock.",
-    "Version and updates at the top: install a new version from here. **Backup** downloads everything in one file; **Report a problem** opens a GitHub issue."
+    "Settings and the top strip",
+    "The **Settings** category: screen and language, summer and winter, more than one tablet, wall switches, updates, backup, recommended products, help. It applies to all tablets in the home.",
+    "**Clock area (Look → Top strip):** the clock, date and weather are turned on and off on their own. Pick a Home Assistant source for the weather. Brightness on the clock works even with the clock turned off.",
+    "**Light popup (Look → Light popup):** change the ready white tones and ready colours of the window here. For a white tone type the Kelvin value (1500 - 9000, up to 6 buttons). For a ready colour, tap it to change it or use plus to add one (up to 12).",
+    "**Brightness on the clock:** swipe the clock area left or right and all lights that are on in the room change together; all the way left turns them off, and swiping while all are off turns the last ones back on. On phones and upright tablets the row with the page name and the clock is swiped.",
+    "New versions are installed from the **Update** row. **Backup** downloads everything in one file; **Help → Report a problem** opens a GitHub issue."
    ],
    "opts": [
     {
@@ -1861,7 +1851,7 @@
       "sSum",
       "sWin"
      ],
-     "tr": "İklim bölümünde yazın klimalar, kışın petekler. Otomatik: Mayıs-Eylül yaz.",
+     "tr": "İklim kutusunda yazın klimalar, kışın petekler. Otomatik: Mayıs-Eylül yaz.",
      "en": "Air conditioners in summer, radiators in winter. Automatic: May to September is summer."
     },
     {
@@ -1870,8 +1860,8 @@
       "pkShow",
       "pkHide"
      ],
-     "tr": "Üst şeritteki Önerilen ürünler düğmesini gösterir ya da gizler.",
-     "en": "Shows or hides the Recommended button in the top bar."
+     "tr": "Panonun altındaki Önerilen ürünler düğmesini gösterir ya da gizler.",
+     "en": "Shows or hides the Recommended button below the dashboard."
     },
     {
      "k": "icStyle",
@@ -1901,13 +1891,13 @@
     },
     {
      "k": "navAl",
-     "tr": "(Gelişmiş) Oda düğmeleri seçilen kolonun sağ kenarında biter, aradaki alanı eşit paylaşır.",
-     "en": "(Advanced) Room buttons end at the chosen column's right edge and share the space evenly."
+     "tr": "Oda düğmeleri seçilen sütunun sağ kenarında biter, aradaki alanı eşit paylaşır.",
+     "en": "Room buttons end at the chosen column's right edge and share the space evenly."
     },
     {
      "k": "navSz",
-     "tr": "(Gelişmiş) Oda düğmelerinin genişliği ve yüksekliği (varsayılan 235 × 155).",
-     "en": "(Advanced) Width and height of room buttons (default 235 × 155)."
+     "tr": "Oda düğmelerinin genişliği ve yüksekliği (varsayılan 235 × 155).",
+     "en": "Width and height of room buttons (default 235 × 155)."
     },
     {
      "k": "headerClock",
@@ -1940,8 +1930,8 @@
       "bbHidden",
       "bbBox"
      ],
-     "tr": "(Gelişmiş) Gizli: yalnız saat görünür, kaydırınca belirir. Kutu: oda düğmeleri gibi bir kutu.",
-     "en": "(Advanced) Hidden: only the clock shows, it appears while swiping. Box: a box like the room buttons."
+     "tr": "Gizli: yalnız saat görünür, kaydırınca belirir. Kutu: oda düğmeleri gibi bir kutu.",
+     "en": "Hidden: only the clock shows, it appears while swiping. Box: a box like the room buttons."
     },
     {
      "k": "bbPh",
@@ -1950,8 +1940,8 @@
     },
     {
      "k": "bbIcon",
-     "tr": "(Gelişmiş) Solda ampul simgesi.",
-     "en": "(Advanced) A bulb icon on the left."
+     "tr": "Solda ampul simgesi.",
+     "en": "A bulb icon on the left."
     },
     {
      "k": "bbVal",
@@ -1959,8 +1949,8 @@
       "bbDrag",
       "bbAlways"
      ],
-     "tr": "(Gelişmiş) Parlaklık göstergesi yalnız kaydırırken ya da açık ışık varken hep görünür.",
-     "en": "(Advanced) The brightness indicator shows only while swiping, or always while a light is on."
+     "tr": "Parlaklık göstergesi yalnız kaydırırken ya da açık ışık varken hep görünür.",
+     "en": "The brightness indicator shows only while swiping, or always while a light is on."
     },
     {
      "k": "theme",
@@ -1989,8 +1979,8 @@
     },
     {
      "k": "canvas",
-     "tr": "Tasarım genişliği ve referans yüksekliği; pano ekrana bu oranla ölçeklenir (gelişmiş).",
-     "en": "Design width and reference height; the dashboard scales to the screen with it (advanced)."
+     "tr": "Tasarım genişliği ve referans yüksekliği; pano ekrana bu oranla ölçeklenir.",
+     "en": "Design width and reference height; the dashboard scales to the screen with it."
     },
     {
      "k": "repT",
@@ -2003,8 +1993,8 @@
       "bkDown",
       "bkUp"
      ],
-     "tr": "Sekmeler, bölümler, ayarlar ve hayvanlar tek dosyada; geri yüklemeden önce sorar.",
-     "en": "Tabs, sections, settings and pets in one file; restoring asks first."
+     "tr": "Odalar, kutular, ayarlar ve hayvanlar tek dosyada; geri yüklemeden önce sorar.",
+     "en": "Rooms, boxes, settings and pets in one file; restoring asks first."
     }
    ]
   },
@@ -2013,14 +2003,14 @@
    "group": "more",
    "tr": [
     "Tablette tam ekran",
-    "Ayarlar → Ekran'daki **Üst barı gizle** ve **Yan menüyü gizle** Home Assistant'ın başlığını ve sol menüsünü yalnız bu panoda kapatır. Duvardaki tablet tam ekran pano olur.",
+    "**Ayarlar → Ekran ve dil** satırındaki **Üst barı gizle** ve **Yan menüyü gizle** Home Assistant'ın başlığını ve sol menüsünü yalnız bu panoda kapatır. Duvardaki tablet tam ekran pano olur.",
     "İkisi de üç seçenekli: **Gizleme**, **Telefon ve tablette** (bilgisayarda görünür kalır) ya da **Her yerde**.",
     "Gizli yan menü bilgisayarda fare ekranın sol kenarına gidince açılır. Telefonda ve tablette sol kenardan sağa kaydır: iPhone ve iPad'de bunu Home Assistant uygulaması, Android'de (HA uygulaması, Fully Kiosk, tarayıcı) pano yapar. Android'in geri hareketi en kenarı kullandığı için kaydırmaya biraz içeriden başla. Menünün dışına dokununca yine gizlenir.",
     "Üst bar gizliyken iPhone'da pano saat ve pil şeridinin altından başlar; iPad'de üstteki şerit panonun zemin rengini alır."
    ],
    "en": [
     "Full screen on a tablet",
-    "**Hide the top bar** and **Hide the sidebar** in Settings → Screen turn off Home Assistant's top bar and sidebar on this dashboard only. A wall tablet becomes a full-screen dashboard.",
+    "**Hide the top bar** and **Hide the sidebar** under **Settings → Screen and language** turn off the Home Assistant header and sidebar on this dashboard only. The tablet on the wall becomes a full-screen dashboard.",
     "Both have three options: **Don't hide**, **Phone and tablet** (still shown on a computer) or **Everywhere**.",
     "On a computer the hidden sidebar opens when the mouse reaches the left edge of the screen. On phones and tablets swipe right from the left edge: on iPhone and iPad the Home Assistant app does this, on Android (HA app, Fully Kiosk, browser) the dashboard does. Android's back gesture uses the very edge, so start the swipe a little further in. Tap outside the menu to hide it again.",
     "With the top bar hidden, on iPhone the dashboard starts below the clock and battery strip; on iPad the strip on top takes the dashboard's background colour."
@@ -2052,13 +2042,13 @@
    "id": "advanced",
    "group": "more",
    "tr": [
-    "Gelişmiş ayarlar",
+    "İnce ayarlar",
     "**Sadece şu durumda göster:** öğe, seçilen varlık belli bir durumdayken görünür. **Değere göre renk** ve **Duruma göre renk:** sayı ya da duruma göre renk.",
     "**İkinci satır** ve **şablon:** ad ve alt satıra Home Assistant şablonu yazılabilir. **Dokununca onay iste:** düğme önce sorar.",
     "**Yedek kontrol:** iki kez görünen lambanın ikinci kopyası; lamba cevap vermezse komut yedekten gider. **Duvar anahtarları:** yalnız sinyal veren röleyi bir lambaya bağlar."
    ],
    "en": [
-    "Advanced settings",
+    "Fine settings",
     "**Only show when:** the item shows while a chosen entity is in a given state. **Colour by value** and **Colour by state:** colour from a number or a state.",
     "**Second line** and **templates:** the name and second line accept Home Assistant templates. **Ask before running:** the button asks first.",
     "**Backup control:** the second copy of a lamp that shows up twice; if the lamp does not answer, the command goes through the backup. **Wall switches:** bind a signal-only relay to a lamp."
@@ -2123,8 +2113,8 @@
       "wallBr",
       "wallK"
      ],
-     "tr": "Yalnız sinyal veren röle bir lambaya bağlanır; açarken parlaklık ve kelvin verilebilir (Ayarlar, gelişmiş).",
-     "en": "A signal-only relay is bound to a lamp; brightness and kelvin can be set for turning on (Settings, advanced)."
+     "tr": "Yalnız sinyal veren röle bir lambaya bağlanır; açarken parlaklık ve kelvin verilebilir (Görünüm → Üst şerit).",
+     "en": "A signal-only relay is bound to a lamp; brightness and kelvin can be set for turning on (Look → Top strip)."
     }
    ]
   },
@@ -2133,17 +2123,17 @@
    "group": "more",
    "tr": [
     "Önerilen ürünler",
-    "Yönetim panelinin üst şeridindeki **Önerilen ürünler**: geliştiricinin kendi evinde kullandığı ve panelle denediği ürünler. Başlığın altında **Tanıtım** etiketi var.",
+    "Panonun altındaki çanta düğmesi ya da **Ayarlar → Önerilen ürünler**: geliştiricinin kendi evinde kullandığı ve panelle denediği ürünler. Başlığın altında **Tanıtım** etiketi var.",
     "Kategoriler, arama, bağlantı türü (Wi-Fi, Zigbee, Matter…) ve **Ölçümü hazır** süzgeci. Her kartta ne işe yaradığı, bağlantı türleri ve panelde gücünün hazır olup olmadığı yazar.",
     "Mağaza düğmeleri ortaklık bağlantısıdır; fiyat değişmez. Telefon ve tablette ürün mağaza uygulamasında açılır. Bilgisayarda Amazon doğrudan açılır; Hepsiburada linki Home Assistant uygulaması üzerinden telefonuna bildirim olarak gider. Uygulama yoksa telefonla okutulacak kod ve **Bu bilgisayarda aç** çıkar.",
-    "Liste GitHub'dan güncellenir; yeni ürün için panel güncellemesi gerekmez. İstemezsen Ayarlar → Pano → Önerilen ürünler: Gizle."
+    "Liste GitHub'dan güncellenir; yeni ürün için panel güncellemesi gerekmez. İstemezsen Ayarlar → Önerilen ürünler: Gizle."
    ],
    "en": [
     "Recommended products",
-    "**Recommended** in the admin panel's top bar: products the developer uses at home and has tried with the dashboard. A **Promoted** label sits under the title.",
+    "The bag button below the dashboard or **Settings → Recommended products**: products the developer uses at home and has tried with the dashboard. A **Promoted** label sits under the title.",
     "Categories, search, connection type (Wi-Fi, Zigbee, Matter…) and a **Measurement ready** filter. Every card says what the product does, its connection types and whether the dashboard already knows its power.",
     "Store buttons are affiliate links; the price does not change. On phones and tablets the product opens in the store's app. On a computer Amazon opens directly; a Hepsiburada link goes to your phone as a notification through the Home Assistant app. Without the app, a code to scan with the phone and **Open on this computer** show up.",
-    "The list updates from GitHub; new products need no dashboard update. If you do not want it: Settings → Dashboard → Recommended products: Hide."
+    "The list updates from GitHub; new products need no dashboard update. If you do not want it: Settings → Recommended products: Hide."
    ],
    "opts": [
     {
@@ -2195,8 +2185,8 @@
       "pkShow",
       "pkHide"
      ],
-     "tr": "Ayarlar → Pano: üst şeritteki düğmeyi gösterir ya da gizler.",
-     "en": "Settings → Dashboard: shows or hides the button in the top bar."
+     "tr": "Ayarlar → Önerilen ürünler: panonun altındaki düğmeyi gösterir ya da gizler.",
+     "en": "Settings → Recommended products: shows or hides the button below the dashboard."
     }
    ]
   },
@@ -2205,15 +2195,15 @@
    "group": "more",
    "tr": [
     "İpuçları",
-    "Bir şey ters giderse **Geri al** (Ctrl+Z). **⋯ → Otomatik düzene dön** her şeyi baştan kurar.",
+    "Bir şey ters giderse **Geri al** (Ctrl+Z). **Ayarlar → Yedek → Otomatik düzene dön** her şeyi baştan kurar.",
     "HA'nın kendi düzenleyicisinde bu pano için \"kontrolü al\" dersen pano bu panelden kopar; düzenlemeyi hep buradan yap.",
-    "Bu rehber her zaman **⋯ → Rehber**'de ve **Ayarlar → Yardım**'da."
+    "Bu rehber her zaman **Ayarlar → Yardım**'da."
    ],
    "en": [
     "Tips",
-    "If something goes wrong, **Undo** (Ctrl+Z). **⋯ → Back to automatic layout** rebuilds everything.",
+    "If something goes wrong, **Undo** (Ctrl+Z). **Settings → Backup → Back to automatic layout** rebuilds everything.",
     "If you choose \"take control\" for this dashboard in HA's own editor, it leaves this panel; always edit here.",
-    "This guide is always in **⋯ → Guide** and **Settings → Help**."
+    "This guide is always under **Settings → Help**."
    ],
    "opts": [
     {
@@ -2223,8 +2213,8 @@
     },
     {
      "k": "resetAll",
-     "tr": "Bütün sekme ve bölümleri siler, panoyu evin alanlarından yeniden kurar; ayarlar kalır.",
-     "en": "Deletes every tab and section and rebuilds from the home's areas; settings stay."
+     "tr": "Bütün odaları ve kutuları siler, panoyu evin alanlarından yeniden kurar; ayarlar kalır.",
+     "en": "Removes all rooms and boxes and rebuilds the dashboard from the areas of your home; settings stay."
     },
     {
      "k": "newsT",

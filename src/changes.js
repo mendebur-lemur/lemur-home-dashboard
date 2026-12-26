@@ -2,6 +2,19 @@
 // En yeni sürüm en üstte; ilk kaydın sürümü paketin sürümüyle aynı olmalı, yoksa pencere çıkmaz. Satırlar kısa olsun,
 // ayrıntılar GitHub'daki sürüm notlarında. tr dışındaki diller en'e düşer.
 const LHD_CHANGES = [
+  { v: '0.39.0b4',
+    tr: [
+      'Yönetim paneli baştan yapıldı. Solda panon, sağda dört kategori var: Ekle, Görünüm, Enerji, Ayarlar. Satıra dokununca içeriği yerinde açılır, pencere içinde pencere yok.',
+      'Panodaki bir şeyi değiştirmek için ona dokun: karo, kutu ya da oda düğmesi. Kaydet düğmesi yok; her değişiklik hemen kaydedilir ve geri alınabilir.',
+      'Seçeneklerin üstünde panonun küçük hali durur. Her ayarın köşesindeki "i" ne yaptığını örnekle gösterir. Aradığın ayarı üstteki kutuya yazarak da bulursun.',
+      'Basit / Gelişmiş ayrımı kalktı, bütün ayarlar yerinde. "Sekme" yerine oda, "bölüm" yerine kutu yazar. Panon ve ayarların değişmedi.'
+    ],
+    en: [
+      'The admin panel was rebuilt. Your dashboard is on the left, four categories on the right: Add, Look, Energy, Settings. Tap a row and its content opens in place; no windows inside windows.',
+      'To change something on the dashboard, tap it: a tile, a box or a room button. There is no Save button; every change is saved at once and can be undone.',
+      'A small version of the dashboard stands above the choices. The "i" in the corner of every setting shows what it does with a sample. You can also find a setting by typing it in the box on top.',
+      'Simple / Advanced is gone and every setting is still there. Tabs are now called rooms and sections are called boxes. Your dashboard and settings did not change.'
+    ] },
   { v: '0.39.0b3',
     tr: [
       'Yönetim paneli ayrı bir dosyaya alındı: güncellemeden sonra tablete inen dosya yarıdan küçük, pano zayıf tabletlerde daha çabuk açılır.',

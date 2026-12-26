@@ -126,40 +126,40 @@
 /* düzenleme modu (yönetim panelindeki önizleme): seç, sürükle, boyutlandır */
 .wrap.edit { position: relative; touch-action: none; }
 .edit .box { cursor: pointer; transition: box-shadow 0.15s; position: relative; }
-.bgrip { position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 9px; background: rgba(242, 169, 59, 0.16); color: #F2A93B;
+.bgrip { position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 9px; background: rgba(91, 141, 239, 0.16); color: #5B8DEF;
   display: flex; align-items: center; justify-content: center; cursor: grab; z-index: 3; --mdc-icon-size: 18px; }
-.bgrip:hover { background: rgba(242, 169, 59, 0.3); }
+.bgrip:hover { background: rgba(91, 141, 239, 0.3); }
 .bgrip ha-icon { pointer-events: none; }
-.edit .box:hover { box-shadow: 0 0 0 2px rgba(242, 169, 59, 0.35); }
-.edit .box.selbox { box-shadow: 0 0 0 3px #F2A93B; }
+.edit .box:hover { box-shadow: 0 0 0 2px rgba(91, 141, 239, 0.35); }
+.edit .box.selbox { box-shadow: 0 0 0 3px #5B8DEF; }
 .edit .tile, .edit .bar, .edit .scene, .edit .row, .edit .emb { cursor: grab; }
 .edit .tile > *, .edit .bar > *, .edit .scene > *, .edit .row > *, .edit .emb > *, .edit .title.season { pointer-events: none; }
 .edit .navb { cursor: pointer; }
 .edit .dragging { opacity: 0.35; }
 .lpghost { position: absolute !important; margin: 0 !important; pointer-events: none; z-index: 20; opacity: 0.95; transform: scale(1.05); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55); transition: none !important; }
-.lpgbox { width: 240px; padding: 14px 18px; border-radius: 18px; background: rgba(30, 32, 36, 0.96); border: 2px solid #F2A93B; color: #ECEDEF; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: none; }
-.edit .dropl { box-shadow: -6px 0 0 -2px #F2A93B !important; }
-.edit .dropr { box-shadow: 6px 0 0 -2px #F2A93B !important; }
-.edit .dropt { box-shadow: 0 -6px 0 -2px #F2A93B !important; }
-.edit .dropd { box-shadow: 0 6px 0 -2px #F2A93B !important; }
-.edit .dropin { box-shadow: 0 0 0 3px #F2A93B !important; }
+.lpgbox { width: 240px; padding: 14px 18px; border-radius: 18px; background: rgba(30, 32, 36, 0.96); border: 2px solid #5B8DEF; color: #ECEDEF; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: none; }
+.edit .dropl { box-shadow: -6px 0 0 -2px #5B8DEF !important; }
+.edit .dropr { box-shadow: 6px 0 0 -2px #5B8DEF !important; }
+.edit .dropt { box-shadow: 0 -6px 0 -2px #5B8DEF !important; }
+.edit .dropd { box-shadow: 0 6px 0 -2px #5B8DEF !important; }
+.edit .dropin { box-shadow: 0 0 0 3px #5B8DEF !important; }
 .colh { position: absolute; width: 14px; cursor: col-resize; z-index: 5; }
 .colh::after { content: ''; position: absolute; left: 5px; top: 10%; bottom: 10%; width: 4px; border-radius: 2px; background: transparent; transition: background 0.15s; }
-.wrap.edit:hover .colh::after { background: rgba(242, 169, 59, 0.3); }
-.colh:hover::after, .colh:active::after { background: #F2A93B !important; }
+.wrap.edit:hover .colh::after { background: rgba(91, 141, 239, 0.3); }
+.colh:hover::after, .colh:active::after { background: #5B8DEF !important; }
 .rowh { position: absolute; height: 14px; cursor: row-resize; z-index: 5; }
 .rowh::after { content: ''; position: absolute; top: 5px; left: 15%; right: 15%; height: 4px; border-radius: 2px; background: transparent; transition: background 0.15s; }
-.wrap.edit:hover .rowh::after { background: rgba(242, 169, 59, 0.3); }
-.rowh:hover::after, .rowh:active::after { background: #F2A93B !important; }
-.dropline { position: absolute; height: 4px; border-radius: 2px; background: #F2A93B; z-index: 6; pointer-events: none; box-shadow: 0 0 12px rgba(242, 169, 59, 0.6); }
+.wrap.edit:hover .rowh::after { background: rgba(91, 141, 239, 0.3); }
+.rowh:hover::after, .rowh:active::after { background: #5B8DEF !important; }
+.dropline { position: absolute; height: 4px; border-radius: 2px; background: #5B8DEF; z-index: 6; pointer-events: none; box-shadow: 0 0 12px rgba(91, 141, 239, 0.6); }
 .eph { flex: 1 1 auto; min-height: 90px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--lp-text2);
   border: 2px dashed rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 16px; font-size: 15px; }
 .box.colempty { align-items: center; justify-content: center; text-align: center; color: var(--lp-text2); background: transparent;
-  border: 2px dashed rgba(242, 169, 59, 0.35); font-size: 15px; padding: 20px; cursor: default; }
+  border: 2px dashed rgba(91, 141, 239, 0.35); font-size: 15px; padding: 20px; cursor: default; }
 .addsec.coldel { margin-top: 8px; border-color: rgba(229, 72, 77, 0.45); background: rgba(229, 72, 77, 0.1); color: #ff9592; }
-.addsec { margin-top: 14px; padding: 10px 18px; border-radius: 12px; border: 1px solid rgba(242, 169, 59, 0.5); background: rgba(242, 169, 59, 0.12);
-  color: #F2A93B; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; }
-.addsec:hover { background: rgba(242, 169, 59, 0.22); }
+.addsec { margin-top: 14px; padding: 10px 18px; border-radius: 12px; border: 1px solid rgba(91, 141, 239, 0.5); background: rgba(91, 141, 239, 0.12);
+  color: #5B8DEF; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; }
+.addsec:hover { background: rgba(91, 141, 239, 0.22); }
 .gsq { position: relative; flex: 0 0 auto; height: 0; }
 .gsq > .grid { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .tile.ph { cursor: default; }
