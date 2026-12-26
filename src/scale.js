@@ -48,8 +48,29 @@ const LemurScale = (() => {
   // Üst bar gizliyken iOS uygulaması durum çubuğunu (saat, pil) sayfanın theme-color rengine boyar; HA bunu kendi üst barının
   // rengine ayarlıyor, bar gizlenince tabletin üstünde panoya uymayan koyu bir şerit kalıyordu (#11). Pano açıkken zeminin
   // ana rengi yazılır, pano kapanınca HA'nınki geri konur.
-  let tcOrig = null;
+  // iPad'de (geniş ekran) şeridi uygulamanın kendisi çizer ve theme-color'a bakmaz: rengi --app-theme-color, eski HA'da
+  // --app-header-background-color değişkeninden okur ve yalnız tema değişince yeniler (#41). Bu yüzden değişkenler de yazılır, uygulamaya yeni renk bildirilir.
+  let tcOrig = null, tvOrig = null;
+  const TV = ['--app-theme-color', '--app-header-background-color'];
+  const iosBus = () => (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.updateThemeColors) || null;
+  function tellIos() {
+    try {
+      const h = iosBus(); if (!h || !document.body) return;
+      const el = document.createElement('div'), out = {}; el.style.display = 'none'; document.body.appendChild(el);
+      TV.concat(['--primary-background-color', '--text-primary-color', '--primary-color']).forEach((v) => { el.style.backgroundColor = 'var(' + v + ')'; out[v] = getComputedStyle(el).getPropertyValue('background-color'); });
+      document.body.removeChild(el); h.postMessage(out);
+    } catch (e) {}
+  }
+  function themeVars(c) {
+    const rs = document.documentElement && document.documentElement.style; if (!rs || !rs.setProperty || !iosBus()) return;   // yalnız iOS uygulaması; başka yerde temaya dokunulmaz
+    if (c) {
+      const cur = TV.map((v) => rs.getPropertyValue(v)); if (cur.every((x) => x === c)) return;
+      tvOrig = cur.map((x, k) => (x === c && tvOrig ? tvOrig[k] : x));   // HA temayı yeniden yazdıysa geri konacak değer odur
+      TV.forEach((v) => rs.setProperty(v, c)); tellIos();
+    } else if (tvOrig) { TV.forEach((v, k) => { if (tvOrig[k]) rs.setProperty(v, tvOrig[k]); else rs.removeProperty(v); }); tvOrig = null; tellIos(); }
+  }
   function themeColor(c) {
+    themeVars(c);
     const m = document.querySelector && document.querySelector('meta[name=theme-color]');
     if (!m) return;
     if (c) { if (tcOrig === null) tcOrig = m.getAttribute('content') || ''; if (m.getAttribute('content') !== c) m.setAttribute('content', c); }

@@ -2,6 +2,15 @@
 // En yeni sürüm en üstte; ilk kaydın sürümü paketin sürümüyle aynı olmalı, yoksa pencere çıkmaz. Satırlar kısa olsun,
 // ayrıntılar GitHub'daki sürüm notlarında. tr dışındaki diller en'e düşer.
 const LHD_CHANGES = [
+  { v: '0.39.0b2',
+    tr: [
+      'iPad: üst bar gizliyken en üstteki saat ve pil şeridi panonun zemin rengini alır. Şeridi tümden gizlemek için Home Assistant uygulamasında Ayarlar → Tamamlayıcı uygulama → Genel → Tam ekran\'ı aç.',
+      'Değeri öne alınmış canlı kartta yay, sayaç Home Assistant\'ın yeni eylem yazımıyla kayıtlıysa da kalan süreyi gösterir; önceden hep dolu kalıyordu.'
+    ],
+    en: [
+      'iPad: with the top bar hidden, the strip with the clock and battery at the very top takes the background colour of the dashboard. To hide the strip completely, turn on Settings → Companion app → General → Full Screen in the Home Assistant app.',
+      'On live cards with the value first, the arc now shows the time left also when the timer is saved in the newer Home Assistant action format; it used to stay full.'
+    ] },
   { v: '0.39.0b1',
     tr: [
       'Besleme kartı yenilendi: köşede hayvanın çizimi, sıradaki öğüne kalan süreyi gösteren yay ve yalnız iki satır yazı. Son besleme, sıradaki saat ve geçmiş karta basılı tutunca açılır.',

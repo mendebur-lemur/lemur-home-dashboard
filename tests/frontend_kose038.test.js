@@ -18,6 +18,8 @@ test('yay: yüzde değeri, kapalı ve uyarı durumu; sayaç kimliği her yazıl�
   assert.equal(C.f(st('Açık'), {}, {}, now), 1); assert.equal(C.f(st('Kapalı'), { _frame: '#f00' }, {}, now), 0);
   assert.equal(C.f(st('unavailable'), {}, {}, now), 0); assert.equal(C.f(null, {}, {}, now), 0);
   assert.equal(C.t({ tap: { service: 'timer.start', target: { entity_id: ['timer.a'] } } }), 'timer.a');
+  assert.equal(C.t({ tap: { action: 'perform-action', perform_action: 'timer.start', target: { entity_id: 'timer.b' }, data: { duration: '24:00:00' } } }), 'timer.b');
+  assert.equal(C.t({ tap: { service: 'timer.start', data: { entity_id: 'timer.c' } } }), 'timer.c');
   assert.equal(C.t({ tap: { service: 'switch.toggle', target: 'switch.a' } }), ''); assert.equal(C.t({ tap: 'more-info' }), '');
 });
 test('telefonda köşe yaylı kartlar alt alta, tam genişlikte', () => {

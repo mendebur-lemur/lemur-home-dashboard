@@ -76,7 +76,8 @@ const LP_CVA = ['M75.800 0A54.500 54.500 0 0 1 0 75.800', 151];
 const lpHms = (x) => { const m = /^(?:(\d+) days?, )?(\d+):(\d+):(\d+)/.exec(String(x || '')); return m ? (+m[1] || 0) * 86400 + +m[2] * 3600 + +m[3] * 60 + +m[4] : 0; };
 // karta dokununca başlayan sayaç (ör. yem saati): yay kalan süreyi gösterir
 function lpCvTimer(it) {
-  const tp = (it && it.tap) || {}; let g = tp.service === 'timer.start' ? tp.target : ''; if (g && typeof g === 'object' && !Array.isArray(g)) g = g.entity_id; if (Array.isArray(g)) g = g[0];
+  const tp = (it && it.tap) || {}; let g = (tp.service || tp.perform_action) === 'timer.start' ? tp.target || tp.data : '';   // iki yazılış: { service } ve { action: 'perform-action', perform_action }
+  if (g && typeof g === 'object' && !Array.isArray(g)) g = g.entity_id; if (Array.isArray(g)) g = g[0];
   return /^timer\./.test(String(g || '')) ? String(g) : '';
 }
 // yayın doluluğu 0-1: sayaçta kalan süre, yüzdede değer, ötekilerde dolu; uyarı durumunda ve kapalıyken boş
