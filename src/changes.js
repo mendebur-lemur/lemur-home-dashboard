@@ -2,6 +2,21 @@
 // En yeni sürüm en üstte; ilk kaydın sürümü paketin sürümüyle aynı olmalı, yoksa pencere çıkmaz. Satırlar kısa olsun,
 // ayrıntılar GitHub'daki sürüm notlarında. tr dışındaki diller en'e düşer.
 const LHD_CHANGES = [
+  { v: '0.39.0b1',
+    tr: [
+      'Besleme kartı yenilendi: köşede hayvanın çizimi, sıradaki öğüne kalan süreyi gösteren yay ve yalnız iki satır yazı. Son besleme, sıradaki saat ve geçmiş karta basılı tutunca açılır.',
+      'Yeni hayvanlar: hamster, gine domuzu, çinçilla, kirpi, kertenkele, yılan ve tavuk. Kart kısa ya da uzun olabilir; altında hayvanın adı, "Mama Saati / Yem Saati" ya da kendi yazın durur (öğe ayarı).',
+      'Hayvanlar arada bir kıpırdar: kedi başını eğer, kaplumbağa kafasını çeker, tavuk gagalar. Aynı anda yalnız biri oynar; besleyince sevinir. "Hareketi azalt" açıkken ve hafif çizimli ekranda durur.',
+      'Canlı değer kartlarında "Ad üstte, değer altta" açıksa kart yeni düzende: değer önde, köşede çizim ve yay. Yay; karta dokununca başlayan sayacın kalan süresini ya da yüzde değerini gösterir. Seçilen kart yüksekliği ve uyarıda yanıp sönen çerçeve canlı kartta da çalışır.',
+      'Yeni çizimler: Renk paleti (birçok renkli ışığı birlikte yöneten karo), Akvaryum lambası ve Otomatik program.'
+    ],
+    en: [
+      'The feeding card has a new look: a drawing of the pet in the corner, an arc for the time left until the next feeding and only two lines of text. The last feeding, the next one and the history open when you hold the card.',
+      'New pets: hamster, guinea pig, chinchilla, hedgehog, lizard, snake and chicken. The card can be short or tall; below it stands the name of the pet, "Feeding time" or your own text (item settings).',
+      'The pets move a little now and then: the cat tilts its head, the turtle pulls its head in, the chicken pecks. Only one moves at a time, and a pet is happy when you feed it. They stay still with "reduce motion" and on screens with the lighter drawing.',
+      'Live value cards with "Name on top, value below" turned on have a new layout: the value comes first, with a drawing and an arc in the corner. The arc shows the time left on a timer started by tapping the card, or a percentage. The chosen card height and the blinking alert frame now work on live cards too.',
+      'New drawings: Colour palette (for a tile that controls many colour lights together), Aquarium light and Automatic schedule.'
+    ] },
   { v: '0.38.0', go: 'live',
     tr: [
       'Yeni: canlı karolar. Işık, beyaz eşya, perde, robot ve öteki cihazlar karoda çizimleriyle durur; yanınca ya da çalışınca canlanır, ışığı kendi renginde düşer. Dört seçenek var: Sade, Canlı simge, Büyük karoda sahne, Her karoda sahne (Stil seç → Karo çizimi). Varsayılan Sade: seçmezsen panon bugünkü gibi kalır.',

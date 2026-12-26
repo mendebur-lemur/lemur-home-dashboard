@@ -72,6 +72,7 @@ const LP_CPOP_CSS = `
 .phr + .phr { border-top: 1px solid rgba(255, 255, 255, 0.06); }
 .phr b { flex: 0 0 auto; font-weight: 600; margin-right: 14px; font-variant-numeric: tabular-nums; }
 .phr span { flex: 1 1 auto; color: #9aa0a8; }
+.phr.pht b { margin-right: 0; }
 .phr i { font-style: normal; color: #9aa0a8; font-size: 13px; }
 .cfm { display: flex; margin-top: 4px; }
 .cfm > div { flex: 1 1 0; height: 64px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; cursor: pointer; background: #1E2024; }

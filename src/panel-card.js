@@ -916,6 +916,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     if (this._hass) this._render();
   }
   disconnectedCallback() {
+    clearTimeout(this._mvT); this._mvT = 0;
     const ci = LP_CARDS.indexOf(this); if (ci >= 0) LP_CARDS.splice(ci, 1);
     if (this._nw) { this._nw = 0; lhdNewerUse(false); }
     if (this._unsub) { this._unsub(); this._unsub = null; }
@@ -948,7 +949,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     return this._def;
   }
   _tick() {
-    this._headerPaint();
+    this._headerPaint(); lpMvStart(this);
     if (this._pets && this._pets.length) this._previewProfile(() => this._pets.forEach((el) => lpPetPaint(el, this._lang, Date.now())));   // "2 sa önce", durum rengi
     if (this._ticks % 4 === 0 && this._hasAgo) this._repaint();                       // "son değişim" ikinci satırları
     if (this._ticks % 4 === 3 && this._ens && this._ens.length) this._enPaint(true);  // enerji: dakikada bir (veri 5 dk'da bir tazelenir)
@@ -1236,7 +1237,7 @@ class LemurHomeDashboardCard extends HTMLElement {
         const camN = Math.max(0, Math.min(4, +s.cam_columns || 0)), camP = phone ? Math.min(camN || 1, 2) : camN;
         if (g.k === 'camera') return '<div class="cams" style="grid-template-columns:' + (camP ? 'repeat(' + camP + ',minmax(0,1fr))' : 'repeat(auto-fit,minmax(240px,1fr))') + '">' +
           g.items.map((x) => { cams.push(Object.assign({}, x, { _secRef: s.cam_refresh })); return '<div class="cam" data-cam="' + esc(x.entity) + '" data-cmi="' + (cams.length - 1) + '"' + hidA(x) + mark(x._i) + '><img alt="" draggable="false"><div class="cof">' + lpIcon('mdi:video-off') + '<span class="c0">' + esc(t(lang, 'cam_off')) + '</span><span class="c1">' + esc(t(lang, 'cam_nopic')) + '</span></div><div class="cnm"></div></div>'; }).join('') + '</div>';
-        if (g.k === 'pet') return '<div class="pets">' + g.items.map((x) => '<div class="petc" data-pet="' + esc(x.pet) + '"' + hidA(x) + mark(x._i) + '></div>').join('') + '</div>';
+        if (g.k === 'pet') return '<div class="pets">' + g.items.map((x) => '<div class="petc' + (+x.height >= 1.5 ? ' big' : '') + '" data-pet="' + esc(x.pet) + '"' + (x.label ? ' data-plb="' + esc(String(x.label).slice(0, 40)) + '"' : '') + hidA(x) + mark(x._i) + '></div>').join('') + '</div>';
         // satırlar: ince yatay satırlar, kutuya sığdığı kadar yan yana (en az 170 px)
         if (g.k === 'vrow') return '<div class="vrows' + (g.full ? ' vfull' : '') + '" style="grid-template-columns:repeat(' + (phone || g.full ? 1 : Math.max(1, Math.min(s.row_columns || 3, g.items.length))) + ',minmax(0,1fr))">' +
           g.items.map(lpTry((x) => (x._act ? actEl(s, x, 'row') : entEl(x, 'row')))).join('') + '</div>';
@@ -1438,7 +1439,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     });
     this._txEls = Array.prototype.slice.call(R.querySelectorAll('[data-tx]'));
     this._ssEls = []; R.querySelectorAll('[data-ss]').forEach((el) => { el._item = ssItems[+el.getAttribute('data-ss')]; this._ssEls.push(el); });
-    this._pets = []; R.querySelectorAll('[data-pet]').forEach((el) => this._pets.push(el));
+    this._pets = []; R.querySelectorAll('[data-pet]').forEach((el) => this._pets.push(el)); lpMvStart(this);
     // enerji kartları: veri src/energy.js'ten (HA enerji ayarları ve kayıtları); anlık değer değişince yeniden çizilir
     const enDn = () => { this._enDownT = Date.now(); };   // basış ile bırakış arasına yeniden çizim girmesin (v0.33)
     this._ens = []; R.querySelectorAll('[data-en]').forEach((el) => { el._item = ens[+el.getAttribute('data-en')]; this._ens.push(el); el.addEventListener('touchstart', enDn, { passive: true }); el.addEventListener('mousedown', enDn); });
@@ -1547,7 +1548,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       const id = b.getAttribute('data-pet'), now = Date.now();
       if (!STORE.data || !(STORE.data.pets || {})[id]) return;
       if (b._fedAt && now - b._fedAt < 10000) { b._fedAt = 0; b._pk = null; lpPetPaint(b, lang, now); STORE.feed(id, true); return; }
-      b._fedAt = now; b._pk = null; lpPetPaint(b, lang, now); STORE.feed(id, false);
+      b._fedAt = now; b._pk = null; lpPetPaint(b, lang, now); STORE.feed(id, false); if (!lpMvOff()) lpMvOnce(b, 'sev', 1600);
       setTimeout(() => this._previewProfile(() => { b._pk = null; lpPetPaint(b, this._lang, Date.now()); }), 10100);
     }), () => lpPetHistory(this._hass, this._lang, b.getAttribute('data-pet'))));
     // gömülü kart (kart öğesi ya da Halo görünümü): öğede tap/hold verildiyse kartın üstüne şeffaf katman, kartın kendi tıklaması yerine o çalışır
@@ -2253,32 +2254,41 @@ class LemurHomeDashboardCard extends HTMLElement {
     el.classList.toggle('lvr', !na && !!lpLiveRun(st, k || 'mdi:thermostat', null));
   }
   // canlı kartın sahnesi (değer ve medya); on: aydınlık: çizim yalnız türü değişince yeniden kurulur
-  _cvScn(el, ty, on, run) {
-    if (el._scnK !== ty || !el._scn) { if (el._scn && el._scn.parentNode) el.removeChild(el._scn); const b = document.createElement('div'); b.className = 'scnb sn-' + ty.replace(/^(hop|konsol).*/, '$1'); b.innerHTML = '<i class="snbg"></i>' + lpScnSvg(ty, 'k', ''); el.appendChild(b); el._scn = b; el._scnK = ty; }
+  _cvScn(el, ty, on, run, ln) {
+    if (el._scnK !== ty || !el._scn) { if (el._scn && el._scn.parentNode) el.removeChild(el._scn); const b = document.createElement('div'); b.className = 'scnb sn-' + ty.replace(/^(hop|konsol).*/, '$1'); b.innerHTML = '<i class="snbg"></i>' + (ln ? lpCvLn(ty) : lpScnSvg(ty, 'k', '')); el.appendChild(b); el._scn = b; el._scnK = ty; }
     el.classList.add('scn', 'scn-k', 'snq'); el.classList.toggle('snap', LP_SCN_LTS.indexOf(ty) < 0); el.classList.toggle('sno1', !!on); el.classList.toggle('lvr', !!run);
   }
   _paintCv(el) {
     if (el._pd && this._pdWait(el, () => this._paintCv(el))) return;
     const sp = el._sp, it = sp.it, h0 = this._hass, S = h0.states, lang = this._lang, st = S[it.entity]; if (sp.m) { this._paintCvm(el); return; }
-    const key = [st, this._tx(it.name)].concat((sp.hc.extra || []).map((x) => S[x]), S[sp.hc.switch_entity]).map((x) => (x && x.last_updated) || x).join('|') + (st && lpCyIs(st) ? lpCyLabel(h0, st, lang) : '');
+    const key = [st, this._tx(it.name)].concat((sp.hc.extra || []).map((x) => S[x]), S[sp.hc.switch_entity], S[lpCvTimer(it)], lpCvTimer(it) && Math.floor(Date.now() / 60000)).map((x) => (x && x.last_updated) || x).join('|') + (st && lpCyIs(st) ? lpCyLabel(h0, st, lang) : '');
     if (el._key === key) return; el._key = key;
     if (!el._clw) { el.innerHTML = '<div class="clw"></div>'; el._clw = el.firstChild; }
     const cy = lpCyIs(st), a = (st && st.attributes) || {}, K = customElements.get('lemur-hd-sensor-card'); let m = null;
     try { const o = Object.create(K.prototype), c = Object.assign({}, K.allDefaults()); Object.keys(sp.hc).forEach((k) => { if (sp.hc[k] !== undefined && sp.hc[k] !== null) c[k] = sp.hc[k]; }); o._config = c; o._hass = cy ? lpCyHass(h0, it.entity, lang) : h0; m = o.view(lang); } catch (e) { m = { name: it.entity, sec: [st ? lpValText(h0, st, lang) : ''], band: { rgb: '150,150,150' }, boxes: [] }; }
     const na = !st || st.state === 'unavailable' || st.state === 'unknown', cs = String(sp.hc.color || ''), rgb = na ? 'rgb(125,132,144)' : cs ? (/^\d/.test(cs) ? 'rgb(' + cs + ')' : cs) : 'rgb(' + m.band.rgb + ')';
     const nm = esc(this._tx(sp.hc.name || it.name) || m.name || it.entity), sec = m.sec.filter(Boolean), val = '<em>' + esc(sec[0] || '') + '</em>' + sec.slice(1).map((x) => ' · ' + esc(x)).join('');
-    const done = cy && st.state === 'done', run = cy && st.state === 'running', bx = (m.boxes || []).slice(0, 3);
+    const sw = !cy && !!(it.swap || sp.hc.swap), big = sw && +it.height >= 1.5, done = cy && st.state === 'done', run = cy && st.state === 'running', bx = (m.boxes || []).slice(0, 3);
     el.style.setProperty('--clc', rgb); el.style.setProperty('--clg', rgb); el.style.setProperty('--sc1', rgb); el.style.setProperty('--sc3', 'rgb(240,244,250)');
-    el.className = 'clr clv cvv' + (na ? ' na' : '') + (bx.length ? '' : ' cvs') + (cy ? '' : ' cvq') + (done || it._frame ? ' cvfr' : '') + ((done && a.emptied_button && S[a.emptied_button]) || (sp.hc.switch_entity && S[sp.hc.switch_entity]) ? ' hp' : '');
+    el.className = 'clr clv cvv' + (na ? ' na' : '') + (bx.length || big ? '' : ' cvs') + (cy ? '' : sw ? ' cvw' + (big ? ' cvw2' + (+it.height < 2 ? ' h15' : '') : it.natural ? ' cvn' : '') : ' cvq') + (done || it._frame ? ' cvfr' : '') + (it._frame && /^(?:blink|pulse)$/.test(it._frameFx) ? ' cvbl' : '') + ((done && a.emptied_button && S[a.emptied_button]) || (sp.hc.switch_entity && S[sp.hc.switch_entity]) ? ' hp' : '');
     const pr = run && a.avg_minutes > 0 && a.elapsed >= 0 ? Math.min(97, a.elapsed / a.avg_minutes * 100) : 0;
     // değer: solda ad ve ne anlama geldiği (Konforlu, Zayıf...), sağda sayının kendisi; kartın tamamı değerin bölgesinin tek renginde
     const lab = cy ? '' : na ? t(lang, 'unavailable') : m.sec.length > 1 ? m.sec[0] : '', vt = cy || na ? '' : String(m.sec[m.sec.length - 1] || ''), vm = /^([−\-\d.,]+)\s*(\S.*)$/.exec(vt);
     el._clw.innerHTML = (cy ? '<div class="cv1"><b>' + nm + '</b><span>' + lpCvSeg(val) + '</span></div>' :
+      sw ? '<div class="cv1 cvy"><b>' + esc(vt || lab) + '</b><span>' + nm + (lab && vt ? ' · <em>' + esc(lab) + '</em>' : '') + '</span></div>' :   // değer öne alınmışsa: değer üstte büyük, ad altında; çizim kendi renginde
       '<div class="cv1 cvx"><div class="cvt1"><div><b>' + nm + '</b>' + (lab ? '<span><em>' + esc(lab) + '</em></span>' : '') + '</div><strong>' + (vm && !/^\S+\s\d/.test(vm[2]) ? esc(vm[1]) + '<small>' + esc(vm[2]) + '</small>' : esc(vt)) + '</strong></div></div>') +
       (done && a.emptied_button && S[a.emptied_button] ? '<button class="cvp on" data-c="empt" title="' + esc(lpCyT(lang, 'winNow')) + '">' + lpCi('check') + '</button>' : sp.hc.switch_entity && S[sp.hc.switch_entity] ? '<button class="cvp' + (S[sp.hc.switch_entity].state === 'on' ? ' on' : '') + '" data-c="sw">' + lpCi('power') + '</button>' : '') +
       (bx.length ? '<div class="cvm">' + bx.map((x) => '<button class="cvb" data-c="x" data-x="' + esc(x.entity) + '" title="' + esc(x.title || '') + '"><span>' + esc(x.text) + '</span></button>').join('') + '</div>' : '') + (pr ? '<i class="cvpr" style="width:' + pr.toFixed(1) + '%"></i>' : '');
     const bl = st && a.unit_of_measurement === '%' ? parseFloat(st.state) : NaN; el.style.setProperty('--pd', isNaN(bl) ? 0.7 : Math.max(0.05, Math.min(1, bl / 100)).toFixed(2));
-    this._cvScn(el, lpScnVal(st, it, m.name), !na && cy && st.state !== 'idle', run);
+    const ty = lpScnVal(st, it, m.name), ln = sw && (LP_CVL[ty] || ty === 'balikyemi');
+    if (sw) { const hx = /^#([0-9a-f]{6})$/i.exec(rgb), n = hx ? parseInt(hx[1], 16) : 0, q = hx ? [0, n >> 16, n >> 8 & 255, n & 255] : /^rgb\((\d+), ?(\d+), ?(\d+)\)$/.exec(rgb), soft = q ? 'rgb(' + [q[1], q[2], q[3]].map((x) => Math.round(+x * 0.78 + 52)).join(',') + ')' : rgb; el.style.setProperty('--cva', soft); el.style.setProperty('--cvk', na || it._frame || ty === 'otomatik' || ty === 'akvlamba' ? soft : ty === 'balikyemi' ? '#9FDCEC' : LP_SCN_BC[ty] || soft); }   // çizgi: durumu anlatan çizim durumun yumuşatılmış renginde, ötekiler kendi renginde
+    if (sw) {   // köşedeki yay: kalan süre, yüzde ya da açık/kapalı; öğe bir kez kurulur ki değişince yumuşak kayar
+      const F = { s: [13, 11], m: [16, 13.5], l: [20, 16] }[it.text_size]; el.style.setProperty('--cvb', (F ? F[0] * (big ? 1.3 : 1) : big ? 22 : 16) + 'px'); el.style.setProperty('--cvn', (F ? F[1] : big ? 14 : 13) + 'px');
+      if (!el._arc) { const d = document.createElement('div'); d.className = 'cvar'; d.innerHTML = '<svg width="92" height="92" aria-hidden="true"><path d="' + LP_CVA[0] + '"/><path class="v" d="' + LP_CVA[0] + '"/></svg>'; el.appendChild(d); el._arc = d.querySelector('.v'); }
+      const v = lpCvPart(st, it, S, Date.now()); el._arc.style.strokeDasharray = LP_CVA[1]; el._arc.style.strokeDashoffset = (LP_CVA[1] * (1 - v)).toFixed(1); el._arc.style.opacity = v ? 1 : 0;
+    }
+    el.classList.toggle('cvoff', sw && (na || !!it._frame));
+    this._cvScn(el, ty, !na && (sw || cy && st.state !== 'idle'), run || sw && !na, ln);
     if (!cy) this._cvFitSoon();   // yeni değer daha uzun olabilir
   }
   _paintCvm(el) {

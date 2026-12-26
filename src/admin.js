@@ -61,7 +61,8 @@ const ADM = {
     scHaloT: 'Her durum için hâlenin hareketi, dikkat çerçevesi ve "Ad, simge" ile (⋯ düğmesi) başka ad ve simge seçilebilir. Boş bırakılan her zamanki gibi kalır.',
     natL: 'Kendi boyunda', natT: 'Kart bulunduğu kutuyu doldurmak için uzamaz, içeriği kadar yüksek kalır.',
     addPet: 'Evcil hayvan', addPetT: 'Besleme kartı: kedi, köpek, balık... için besleme hatırlatıcısı', t_pets: 'Besleme', petItem: 'Besleme kartı', petKind: 'Tür',
-    pk_cat: 'Kedi', pk_dog: 'Köpek', pk_fish: 'Balık', pk_bird: 'Kuş', pk_rabbit: 'Tavşan', pk_turtle: 'Kaplumbağa', pk_other: 'Diğer',
+    pk_cat: 'Kedi', pk_dog: 'Köpek', pk_fish: 'Balık', pk_bird: 'Kuş', pk_rabbit: 'Tavşan', pk_hamster: 'Hamster', pk_guineapig: 'Gine domuzu', pk_chinchilla: 'Çinçilla', pk_hedgehog: 'Kirpi', pk_turtle: 'Kaplumbağa', pk_lizard: 'Kertenkele', pk_snake: 'Yılan', pk_chicken: 'Tavuk',
+    petSize: 'Kart boyu', petS: 'Kısa', petL: 'Uzun', petLb: 'Altta yazan', petLbN: 'Hayvanın adı', petLbO: 'Kendin yaz', petLbPh: 'ör. Akşam maması', pk_other: 'Diğer',
     petSched: 'Ne zaman beslenir', pm_interval: 'Her N saatte bir', pm_times: 'Günün belli saatlerinde', petEvery: 'Kaç saatte bir', petTimes: 'Saatler (virgülle)',
     petSoon: 'Yaklaşıyor uyarısı (dk önce)', petGrace: 'Gecikme payı (dk)', petNotify: 'Gecikince bildirim', petNoNotify: 'Bildirim yok', petFeeder: 'Otomatik yemlik (isteğe bağlı)', petFeederT: 'Besledim deyince bu servis de çalışır (ör. button.press)',
     petEnt: 'Home Assistant\'ta "{n} besleme" durumu ve "{n} besledim" düğmesi oluşur; otomasyonlarda kullanılabilir.', petNeedName: 'Hayvanın adını yaz', petFeederBad: 'Yemlik servisi şu alanlardan biri olmalı: {d}',
@@ -218,7 +219,8 @@ const ADM = {
     scHaloT: 'For each state you can pick the halo motion, an attention frame and, under "Name, icon" (the ⋯ button), another name and icon. Anything left empty stays as usual.',
     natL: 'Natural height', natT: 'The card does not stretch to fill its box; it stays as tall as its content.',
     addPet: 'Pet', addPetT: 'Feeding card: a feeding reminder for a cat, dog, fish...', t_pets: 'Feeding', petItem: 'Feeding card', petKind: 'Kind',
-    pk_cat: 'Cat', pk_dog: 'Dog', pk_fish: 'Fish', pk_bird: 'Bird', pk_rabbit: 'Rabbit', pk_turtle: 'Turtle', pk_other: 'Other',
+    pk_cat: 'Cat', pk_dog: 'Dog', pk_fish: 'Fish', pk_bird: 'Bird', pk_rabbit: 'Rabbit', pk_hamster: 'Hamster', pk_guineapig: 'Guinea pig', pk_chinchilla: 'Chinchilla', pk_hedgehog: 'Hedgehog', pk_turtle: 'Turtle', pk_lizard: 'Lizard', pk_snake: 'Snake', pk_chicken: 'Chicken',
+    petSize: 'Card size', petS: 'Short', petL: 'Tall', petLb: 'Text below', petLbN: 'Name of the pet', petLbO: 'Your own', petLbPh: 'e.g. Dinner', pk_other: 'Other',
     petSched: 'When to feed', pm_interval: 'Every N hours', pm_times: 'At set times of day', petEvery: 'Every how many hours', petTimes: 'Times (comma separated)',
     petSoon: 'Soon warning (min before)', petGrace: 'Grace time (min)', petNotify: 'Notify when late', petNoNotify: 'No notification', petFeederT: 'Also runs this service on "fed" (e.g. button.press)', petFeeder: 'Automatic feeder (optional)',
     petEnt: 'Home Assistant gets a "{n} feeding" status and a "{n} fed" button, usable in automations.', petNeedName: 'Write the pet\'s name', petFeederBad: 'The feeder service must be in one of these domains: {d}',
@@ -1928,6 +1930,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     const shared = p[0] === 'energy' || p[0] === 'season';
     const s = lhdClone(shared ? (STORE.data.settings || {}) : this._settings());
     const was = JSON.stringify(s);
+    if (p.some((k) => k === '__proto__' || k === 'constructor' || k === 'prototype')) return;
     let o = s;
     for (let i = 0; i < p.length - 1; i++) { if (!o[p[i]] || typeof o[p[i]] !== 'object') o[p[i]] = {}; o = o[p[i]]; }
     const key = p[p.length - 1], empty = value === undefined || value === null || value === '';
@@ -2225,7 +2228,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       }
       if (k === 'pet') {
         const P = ((STORE.data && STORE.data.pets) || {})[it.pet] || {};
-        return '<div class="it" data-di>' + handle + '<div class="ico">' + lpIcon(P.icon || LP_PET_KINDS[P.kind] || 'mdi:paw') + '</div><div class="col"><b class="cty">' + esc(P.name || it.pet) + '</b>' +
+        return '<div class="it" data-di>' + handle + '<div class="ico">' + lpPetIc(P) + '</div><div class="col"><b class="cty">' + esc(P.name || it.pet) + '</b>' +
           '<span class="eid">' + t('petItem') + cond(it) + '</span></div>' + xBtn(i) + '</div>';
       }
       if (k === 'energy') {
@@ -4829,7 +4832,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
     if (Object.prototype.hasOwnProperty.call(it, 'pet')) {
       const P = ((STORE.data && STORE.data.pets) || {})[it.pet] || {}, fd = P.feeder || {};
       Object.assign(f, { pName: P.name || '', pKind: P.kind || 'cat', pIcon: P.icon || '', pMode: P.mode === 'times' ? 'times' : 'interval', pEvery: String(P.every_h || 12),
-        pTimes: (P.times || ['08:00', '20:00']).join(', '), pSoon: String(P.soon_min || 60), pGrace: String(P.grace_min || 30), pNotify: P.notify || '', pFeedSv: fd.service || '', pFeedTg: fd.target || '' });
+        pTimes: (P.times || ['08:00', '20:00']).join(', '), pSoon: String(P.soon_min || 60), pGrace: String(P.grace_min || 30), pNotify: P.notify || '', pFeedSv: fd.service || '', pFeedTg: fd.target || '',
+        pBig: +it.height >= 1.5 ? '2' : '', pLb: !it.label ? '' : it.label === '*' ? '*' : 'o', pLbT: it.label && it.label !== '*' ? String(it.label) : '' });
     }
     const v = it.visible && typeof it.visible === 'object' ? it.visible : null;
     f.visOn = !!(v && v.entity); f.visE = (v && v.entity) || '';
@@ -4865,7 +4869,9 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       const sgp = (key, opts) => '<div class="seg">' + opts.map((o) => '<button data-imseg="' + key + ':' + o[0] + '"' + (f[key] === o[0] ? ' class="on"' : '') + '>' + esc(o[1]) + '</button>').join('') + '</div>';
       const nts = Object.keys((this._hass.services && this._hass.services.notify) || {}).sort();
       body += fld(t('name'), inp('pName', 'Pamuk')) +
-        fld(t('petKind'), sgp('pKind', Object.keys(LP_PET_KINDS).map((x) => [x, this._t('pk_' + x)]))) +
+        fld(t('petKind'), '<div class="pkg">' + Object.keys(LP_PET_KINDS).map((x) => '<button data-imseg="pKind:' + x + '"' + (f.pKind === x ? ' class="on"' : '') + ' style="color:' + LP_PET_CLR[x] + '">' + lpPetSvg(x) + '<b>' + esc(this._t('pk_' + x)) + '</b></button>').join('') + '</div>') +
+        fld(t('petSize'), sgp('pBig', [['', this._t('petS')], ['2', this._t('petL')]])) +
+        fld(t('petLb'), sgp('pLb', [['', this._t('petLbN')], ['*', lpPetT(this._lang, 'n_' + lpPetFood({ kind: f.pKind }))], ['o', this._t('petLbO')]]) + (f.pLb === 'o' ? inp('pLbT', this._t('petLbPh')) : '')) +
         icf('pIcon', t('icon'), LP_PET_KINDS[f.pKind] || 'mdi:paw') +
         fld(t('petSched') + hb('pet'), sgp('pMode', [['interval', this._t('pm_interval')], ['times', this._t('pm_times')]])) +
         (f.pMode === 'times' ? fld(t('petTimes'), inp('pTimes', '08:00, 20:00')) : fld(t('petEvery'), '<input class="inp" type="number" min="0.5" step="0.5" data-imf="pEvery" value="' + esc(f.pEvery) + '">')) +
@@ -5077,6 +5083,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
         const fsv = String(f.pFeedSv || '').trim();
         if (fsv && !lhdSafeFeederSvc(fsv)) throw new Error(this._t('petFeederBad', { d: LHD_FEEDER_DOMAINS.join(', ') }));
         if (fsv) { P.feeder = { service: fsv }; if (String(f.pFeedTg || '').trim()) P.feeder.target = String(f.pFeedTg).trim(); }
+        if (f.pBig) it.height = 2; else delete it.height;
+        const plb = f.pLb === '*' ? '*' : f.pLb === 'o' ? Array.from(String(f.pLbT || '').trim()).slice(0, 24).join('').trim() : ''; if (plb) it.label = plb; else delete it.label;
         pets[id] = P;
         if (!dry) this._commit('pets', pets);
       }

@@ -16,7 +16,7 @@ FEEDER_DOMAINS = (
     "switch", "button", "input_button", "timer", "script", "fan",
     "number", "select", "esphome", "notify", "input_boolean", "light",
 )
-PET_KINDS = ("cat", "dog", "fish", "bird", "rabbit", "turtle", "other")
+PET_KINDS = ("cat", "dog", "fish", "bird", "rabbit", "hamster", "guineapig", "chinchilla", "hedgehog", "turtle", "lizard", "snake", "chicken", "other")
 MAX_PETS = 50
 FEED_MIN_SECONDS = 60
 PROFILE_SETTING_KEYS: tuple[str, ...] = (

@@ -102,10 +102,10 @@ const LHD_HELP = {
   pet: {
     tr: ['Besleme kartı', 'Evcil hayvan için besleme hatırlatıcısı. Zamanında yeşil, yaklaşınca sarı, zamanı gelince turuncu, gecikince kırmızı ve yanıp söner.',
       '**Her N saatte bir**: son beslemeden N saat sonra. **Günün belli saatlerinde**: ör. 08:00, 20:00; sıradaki saatten en çok "yaklaşıyor" süresi kadar önce verilen yem o saati karşılar.',
-      'Karta dokununca "Besledim" kaydedilir (10 sn içinde yeniden dokununca geri alınır), basılı tutunca son beslemeler açılır. Home Assistant\'ta her hayvan için bir besleme durumu ve "besledim" düğmesi oluşur; otomasyonda, sesli asistanda ya da NFC etiketinde kullanılabilir.'],
+      'Karta dokununca "Besledim" kaydedilir (10 sn içinde yeniden dokununca geri alınır), basılı tutunca son besleme, sıradaki saat ve geçmiş açılır. Kart kısa ya da uzun olabilir; altında hayvanın adı, "Mama Saati / Yem Saati" ya da kendi yazın durur. Yay sıradaki öğüne kalan süreyi gösterir. Home Assistant\'ta her hayvan için bir besleme durumu ve "besledim" düğmesi oluşur; otomasyonda, sesli asistanda ya da NFC etiketinde kullanılabilir.'],
     en: ['Feeding card', 'A feeding reminder for a pet. Green on time, yellow when due soon, orange when due, red and blinking when late.',
       '**Every N hours**: N hours after the last feeding. **At set times of day**: e.g. 08:00, 20:00; food given up to the "soon" time before the next slot covers that slot.',
-      'Tap the card to record "Fed" (tap again within 10 s to undo), hold for recent feedings. Home Assistant gets a feeding status and a "fed" button for every pet, usable in automations, voice assistants or NFC tags.'] },
+      'Tap the card to record "Fed" (tap again within 10 s to undo), hold for the last feeding, the next one and the history. The card can be short or tall; below it stands the name of the pet, "Feeding time" or your own text. The arc shows the time left until the next feeding. Home Assistant gets a feeding status and a "fed" button for every pet, usable in automations, voice assistants or NFC tags.'] },
   fill: {
     tr: ['Doldurma, hizalama, aralık', '**İçeriğe göre**: öğeler kendi boylarında, kutunun üstünden başlar. **Kutuyu doldur**: düğmeler, karolar ve kartlar kutunun yüksekliğine eşit dağılır.',
       '**Hizalama** (içeriğe göre olan kutuda): Üst, Orta ya da Eşit dağıt. Başlık hep üstte kalır.', '**Aralık**: öğeler arasındaki boşluk (0-24 px). Otomatik: bugünkü (doldururken 12 px).'],

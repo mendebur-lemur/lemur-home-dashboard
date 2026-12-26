@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const read = (name) => fs.readFileSync(path.join(__dirname, '../src/', name), 'utf8');
 let now = new Date(2026, 10, 16, 23, 59).getTime();
 class ClockDate extends Date { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return now; } }
-const ctx = { window: {}, HTMLElement: class {}, Date: ClockDate, settings: {}, lpIcon: (name) => '<svg data-icon="' + name + '"></svg>',
+const ctx = { window: {}, HTMLElement: class {}, Date: ClockDate, settings: {}, lpMvStart: () => {}, lpIcon: (name) => '<svg data-icon="' + name + '"></svg>',
   LP_PROF: { id: null }, LP_OVR: { s: null }, lpPhoneScreen: () => false,
   LemurLightPopup: { update() {} }, LemurCardPopup: { update() {} } };
 vm.createContext(ctx);

@@ -759,6 +759,14 @@ div.ensr:hover { background: var(--s1); }
 .encmv i.off { opacity: .25; pointer-events: none; }
 .encmv ha-icon { --mdc-icon-size: 16px; width: 16px; height: 16px; }
 /* v0.28.1 kart seçimi: tür kutucukları ve canlı önizlemeli görünümler */
+.pkg { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.pkg button { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 10px 4px 8px; border: 1px solid var(--ln2); background: #1c1c1d; border-radius: 12px; font: inherit; cursor: pointer; --pib: #1c1c1d; }
+.pkg button.on { border-color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); }
+.pkg b { max-width: 100%; font-size: 12px; font-weight: 600; color: #e9ecf1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pkg .pti { width: 46px; }
+.pti { display: block; height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.ico > .pti { width: 24px; }
+.q-f { fill: currentColor; fill-opacity: 0.14; } .q-d { fill: currentColor; stroke: none; }
 .enkp { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
 .enkp button { display: grid; grid-template-columns: 22px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left; border: 1px solid var(--ln2); background: var(--s2); color: var(--tx); border-radius: 12px; padding: 8px 10px; font: inherit; cursor: pointer; min-width: 0; }
 .enkp ha-icon { grid-row: 1 / span 2; --mdc-icon-size: 20px; width: 20px; height: 20px; color: var(--tx2); }
