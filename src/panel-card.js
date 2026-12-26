@@ -369,19 +369,23 @@ function lpFxByName(name) {
   }
   return null;
 }
-const LP_FX_CSS = LP_FX.map((p) => {
-  let a = '', b = '';
-  p.c.forEach((c, i) => {
-    const pc = Math.round(i * 100 / p.c.length);
-    a += pc + '%{border-color:' + c + ';box-shadow:0 0 18px -6px ' + c + '}';
-    b += pc + '%{color:' + c + '}';
-  });
-  a += '100%{border-color:' + p.c[0] + ';box-shadow:0 0 18px -6px ' + p.c[0] + '}';
-  b += '100%{color:' + p.c[0] + '}';
-  return '@keyframes lpfx-' + p.k + '{' + a + '}@keyframes lpfxi-' + p.k + '{' + b + '}' +
-    '.tile.fx-' + p.k + ',.bar.fx-' + p.k + '{border-color:' + p.c[0] + ';animation:lpfx-' + p.k + ' ' + p.d + 's linear infinite}' +
-    '.tile.fx-' + p.k + ' ha-state-icon,.bar.fx-' + p.k + ' ha-state-icon{animation:lpfxi-' + p.k + ' ' + p.d + 's linear infinite}';
-}).join('');
+// Çerçeve üst üste duran ince halkalarla çizilir (karonun içindeki .fxr), yalnız saydamlıkları değişir: sıradaki renk öncekinin üstünde belirir,
+// tam görününce alttaki söner. Renk geçişi eskisiyle aynı; ama kenarlık rengi her karede yeniden boyanmadığı için boştaki tableti yormaz.
+const LP_FX_CSS = LP_FX.map((p) => '.tile.fx-' + p.k + ',.bar.fx-' + p.k + '{--fx0:' + p.c[0] + '}').join('') +
+  LP_FX.map((p) => p.c.length).filter((n, i, L) => L.indexOf(n) === i).map((n) => {
+    let o = ''; const pc = (x) => (x * 100 / n).toFixed(2) + '%';
+    for (let i = 1; i < n; i++) o += '@keyframes lpfr' + n + '-' + i + '{0%,' + pc(i - 1) + '{opacity:0}' + pc(i) + '{opacity:1}' + (i < n - 1 ? pc(i + 1) + '{opacity:1}' + pc(i + 1.05) + ',100%{opacity:0}' : '100%{opacity:0}') + '}';
+    return o;
+  }).join('');
+function lpFxRing(el, fx) {
+  const old = el._fxr, k = fx ? fx.k : '';
+  if (old && old.k === k && old.b.parentNode === el) return;
+  if (old) { if (old.b.parentNode) old.b.parentNode.removeChild(old.b); el._fxr = null; }
+  if (!fx) return;
+  const b = document.createElement('b'), n = fx.c.length; b.className = 'fxr'; b.setAttribute('aria-hidden', 'true');
+  b.innerHTML = fx.c.map((c, i) => '<i style="border-color:' + c + (i ? ';animation:lpfr' + n + '-' + i + ' ' + fx.d + 's linear infinite' : ';opacity:1') + '"></i>').join('');
+  el.appendChild(b); el._fxr = { k: k, b: b };
+}
 
 // Telefon görünümü: dar ekranda (700 px altı) pano ölçeklenmez; üst şerit kayar, bölümler alt alta, karolar 3'lü.
 // Yönetim panelinin önizlemesi "Telefon" ekranında config.phone ile zorlar.
@@ -1926,6 +1930,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     const on = v > 0 || LP_ON.indexOf(st.state) >= 0, na = st.state === 'unavailable' || st.state === 'unknown';
     const rgb = a.rgb_color && a.rgb_color[0] + a.rgb_color[1] + a.rgb_color[2] >= 12 ? 'rgb(' + a.rgb_color.join(',') + ')' : '';
     el.className = 'bar' + (on && !na ? ' on' : '') + (na ? ' na' : '') + (fx ? ' fx fx-' + fx.k : '') + (el._drag ? ' drag' : '') + (el._fb ? ' fbk' : '');
+    lpFxRing(el, fx);
     el.style.setProperty('--bar-c', fx ? fx.c[0] : (d === 'light' && rgb ? rgb : LP_BAR_COLOR));
     el.style.setProperty('--p', (na ? 0 : v) + '%');
     if (on && !na && !fx && d === 'light' && rgb) el.style.setProperty('--tile-rgb', rgb); else el.style.removeProperty('--tile-rgb');
@@ -2875,6 +2880,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       const fx = lpFx(st) || (st.state === 'on' ? lpFxByName(LEC.playing[LEC.roomOf(id)]) : null);
       if (el._bar) { if (!el._drag) this._paintBar(el, st, null, fx); return; }
       el.className = 'tile' + (el._wide ? ' wide' : '') + (on ? ' on' : '') + (st.state === 'unavailable' || st.state === 'unknown' ? ' na' : '') + (fx ? ' fx fx-' + fx.k : '') + (el._fb ? ' fbk' : '');
+      lpFxRing(el, fx);
       const rgb = on && !fx && a.rgb_color ? 'rgb(' + a.rgb_color.join(',') + ')' : '';
       if (rgb) el.style.setProperty('--tile-rgb', rgb); else el.style.removeProperty('--tile-rgb');
       const mono = this._colorize(el, it, st, on);

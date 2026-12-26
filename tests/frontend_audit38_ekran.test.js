@@ -34,7 +34,7 @@ function paint(id, state, lang, h) {
   const m = src.match(/\n  _paintBar\(el, st, v, fx\) \{[\s\S]*?\n  \}\n/), v = src.match(/\nfunction lpValText\(h, st, lang\) \{[\s\S]*?\n\}\n/);
   assert.ok(m && v);
   const D = { off: 'Kapalı', open: 'Açık', unavailable: 'Ulaşılamıyor' }, n = { nm: {}, pc: {} };
-  const ctx = { TXT: { tr: D, en: { off: 'Off', open: 'Open', unavailable: 'Unavailable' } }, t: (l, k) => ctx.TXT[l][k], LP_ON: ['on', 'open'], LP_BAR_COLOR: '#fff', lpBarVal: () => 0, lpBarCan: () => false, lpFx: () => null, lpDur: String, lpTxt: (el, x) => { el.textContent = x; } };
+  const ctx = { TXT: { tr: D, en: { off: 'Off', open: 'Open', unavailable: 'Unavailable' } }, t: (l, k) => ctx.TXT[l][k], LP_ON: ['on', 'open'], LP_BAR_COLOR: '#fff', lpBarVal: () => 0, lpBarCan: () => false, lpFxRing: () => {}, lpFx: () => null, lpDur: String, lpTxt: (el, x) => { el.textContent = x; } };
   vm.createContext(ctx);
   vm.runInContext(v[0] + 'class X {' + m[0] + '}; this.X = X;', ctx);
   const x = new ctx.X(); x._lang = lang; x._hass = h; x._icSwap = () => null; x._live = () => {}; x._tx = (s) => s || '';

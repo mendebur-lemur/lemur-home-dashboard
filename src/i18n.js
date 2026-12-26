@@ -7,7 +7,8 @@ const TXT = {
     fb: 'Yedek yoldan kontrol edildi: {t}', fold_more: 'Diğer', col_del: 'Bu kolonu kaldır', fold_n: '{n} öğe', fold_on: '{n} öğe · {on} açık', heat: 'Isıtıyor', cool: 'Soğutuyor', idle: 'Beklemede', off: 'Kapalı', on: 'Açık', playing: 'Çalıyor', paused: 'Duraklatıldı', unavailable: 'Ulaşılamıyor', open: 'Açık', closed: 'Kapalı', opening: 'Açılıyor', closing: 'Kapanıyor',
     admin_title: 'Lemur Home Dashboard', admin_intro: 'Panonun sekmeleri, bölümleri ve boyutları burada düzenlenecek. (Yapım aşamasında)',
     reset: 'Varsayılana dön', save: 'Kaydet', saved: 'Kaydedildi', not_loaded: 'Lemur Home Dashboard entegrasyonu yüklü değil.',
-    newer: 'Yeni sürüm yüklendi (v{v}). Görmek için sayfayı yenile.', newer_btn: 'Yenile', newer_close: 'Kapat' },
+    newer: 'Yeni sürüm yüklendi (v{v}). Görmek için sayfayı yenile.', newer_btn: 'Yenile', newer_close: 'Kapat',
+    adm_load: 'Yönetim paneli yükleniyor…', adm_fail: 'Yönetim paneli yüklenemedi. Bağlantını kontrol edip yeniden dene.', adm_retry: 'Yeniden dene' },
   en: { present: 'Present', absent: 'Absent', "weather_source": "Choose a source", "weather_clear-night": "Clear night", "weather_cloudy": "Cloudy", "weather_exceptional": "Exceptional", "weather_fog": "Foggy", "weather_hail": "Hail", "weather_lightning": "Lightning", "weather_lightning-rainy": "Thunderstorms", "weather_partlycloudy": "Partly cloudy", "weather_pouring": "Pouring", "weather_rainy": "Rainy", "weather_snowy": "Snowy", "weather_snowy-rainy": "Sleet", "weather_sunny": "Sunny", "weather_windy": "Windy", "weather_windy-variant": "Windy and cloudy", home: 'Home', other: 'Other', lights: 'LIGHTS', room_lights: '{area} LIGHTS', scenes: 'SCENES', shortcuts: 'SHORTCUTS',
     control: 'CONTROLS', other_control: 'OTHER DEVICES', media: 'MEDIA',
     empty: 'Nothing to show on this tab yet. Add devices from the admin panel.',
@@ -15,7 +16,8 @@ const TXT = {
     fb: 'Controlled through the backup: {t}', fold_more: 'More', col_del: 'Remove this column', fold_n: '{n} items', fold_on: '{n} items · {on} on', heat: 'Heating', cool: 'Cooling', idle: 'Idle', off: 'Off', on: 'On', playing: 'Playing', paused: 'Paused', unavailable: 'Unavailable', open: 'Open', closed: 'Closed', opening: 'Opening', closing: 'Closing',
     admin_title: 'Lemur Home Dashboard', admin_intro: 'Tabs, sections and sizes of the dashboard will be edited here. (Work in progress)',
     reset: 'Reset to defaults', save: 'Save', saved: 'Saved', not_loaded: 'The Lemur Home Dashboard integration is not loaded.',
-    newer: 'A new version is installed (v{v}). Reload the page to use it.', newer_btn: 'Reload', newer_close: 'Close' }
+    newer: 'A new version is installed (v{v}). Reload the page to use it.', newer_btn: 'Reload', newer_close: 'Close',
+    adm_load: 'Loading the admin panel…', adm_fail: 'The admin panel could not be loaded. Check your connection and try again.', adm_retry: 'Try again' }
 };
 // Dil: ayarda tr/en seçildiyse o, yoksa (auto) kullanıcının HA arayüz dili.
 function pickLang(hass) {

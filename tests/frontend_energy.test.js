@@ -285,7 +285,7 @@ test('solar flow: net grid, two meters, battery sign, home balance, cards', () =
   const M = E.lpEnModel(h, prefs);
   assert.strictEqual(E.lpEnTotal(h.states, M), 2000);   // ayarlı toplam yoksa sayaçtan: şebeke + üretim
   const fl = E.lpEnCard(h, M, { energy: 'flow' }, 'tr', false);
-  assert.ok(/enflow nobat/.test(fl) && /2,4 kW/.test(fl) && /Şebekeye/.test(fl) && /efl on/.test(fl));
+  assert.ok(/enflow nobat/.test(fl) && /2,4 kW/.test(fl) && /Şebekeye/.test(fl) && /efl on/.test(fl) && (fl.match(/class="efd"/g) || []).length % 3 === 0 && /class="efd"/.test(fl));
   assert.ok(/noBat|Batarya sensörü seçilmedi/.test(E.lpEnCard(h, M, { energy: 'battery' }, 'tr', false)));
   SET.s.energy.solar = { on: true, prod: 'sensor.pv', grid: 'sensor.grid', bat_power: 'sensor.bat', soc: 'sensor.soc', cap: 10 };   // -600: boşalıyor
   const bt = E.lpEnCard(h, M, { energy: 'battery' }, 'tr', false);

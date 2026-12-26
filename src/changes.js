@@ -2,6 +2,17 @@
 // En yeni sürüm en üstte; ilk kaydın sürümü paketin sürümüyle aynı olmalı, yoksa pencere çıkmaz. Satırlar kısa olsun,
 // ayrıntılar GitHub'daki sürüm notlarında. tr dışındaki diller en'e düşer.
 const LHD_CHANGES = [
+  { v: '0.39.0b3',
+    tr: [
+      'Yönetim paneli ayrı bir dosyaya alındı: güncellemeden sonra tablete inen dosya yarıdan küçük, pano zayıf tabletlerde daha çabuk açılır.',
+      'Efekt çalan ışığın renkli çerçevesi tableti artık yormuyor. Renkler eskisi gibi döner, dıştaki hafif parıltı tek renkte kalır.',
+      'Enerji akışında kesik çizginin yerine çizgi boyunca ilerleyen noktalar var; güç arttıkça hızlanırlar.'
+    ],
+    en: [
+      'The admin panel is now a separate file: tablets download less than half as much after an update, and the dashboard opens faster on weak tablets.',
+      'The coloured frame of a light playing an effect no longer loads the tablet. The colours change as before; the soft glow around it stays in one colour.',
+      'The energy flow shows dots moving along the lines instead of a dashed line; they speed up as the power rises.'
+    ] },
   { v: '0.39.0b2',
     tr: [
       'iPad: üst bar gizliyken en üstteki saat ve pil şeridi panonun zemin rengini alır. Şeridi tümden gizlemek için Home Assistant uygulamasında Ayarlar → Tamamlayıcı uygulama → Genel → Tam ekran\'ı aç.',

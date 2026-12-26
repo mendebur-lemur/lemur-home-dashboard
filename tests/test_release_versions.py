@@ -14,11 +14,14 @@ def test_versions_agree():
     man = json.loads((CC / "manifest.json").read_text(encoding="utf-8"))["version"]
     const = re.search(r'^VERSION = "([^"]+)"', (CC / "const.py").read_text(encoding="utf-8"), re.M).group(1)
     bundle = (CC / "frontend" / "lemur-home-dashboard.js").read_text(encoding="utf-8")
-    panel = re.search(r"const PANEL_VERSION = '([^']+)'", bundle).group(1)
+    panel = re.search(r"const PANEL_VERSION\s*=\s*'([^']+)'", bundle).group(1)
     loader = (CC / "frontend" / "lemur-home-dashboard-loader.js").read_text(encoding="utf-8")
     lv = set(re.findall(r"v=([0-9][0-9a-z.]*)'", loader)) | set(re.findall(r"__LEMUR_HD_LOADER = '([^']+)'", loader))
     assert const == man, f"const.VERSION {const} != manifest {man}"
     assert panel == man, f"bundle PANEL_VERSION {panel} != manifest {man} (run build.py)"
+    admin = (CC / "frontend" / "lemur-home-dashboard-admin.js").read_text(encoding="utf-8")
+    av = re.search(r"__LEMUR_HD_ADMIN\s*=\s*\{\s*v:\s*'([^']+)'", admin).group(1)
+    assert av == man, f"admin bundle {av} != manifest {man} (run build.py): the panel would ask for a reload for good"
     assert lv == {man}, f"loader versions {lv} != manifest {man} (run build.py)"
     newest = re.search(r"v:\s*'([^']+)'", (ROOT / "src" / "changes.js").read_text(encoding="utf-8")).group(1)
     assert newest == man, f"newest changes.js entry {newest} != manifest {man}: the 'what is new' window is skipped"

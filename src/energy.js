@@ -979,7 +979,16 @@ function lpEnFlowCard(h, M, it, lang) {
   const noGrid = lpEnGridMode(lpEnSolar()) === 'none' && !lpEnMeter() && !M.demo;
   const bat = F.hasBat || F.bat !== null, sun = M.demo ? F.prod !== null : !!F.sun;
   const N = { s: [150, 30], g: [40, 104], o: [260, 104], b: [150, 172] };
-  const ln = (a, b2, v, col) => { const A = N[a], Bp = N[b2], on = v >= 5; return '<line x1="' + A[0] + '" y1="' + A[1] + '" x2="' + Bp[0] + '" y2="' + Bp[1] + '" class="efl' + (on ? ' on' : '') + '" style="stroke:' + col + (on ? ';animation-duration:' + Math.max(0.6, 3 - Math.log(v) / 3).toFixed(2) + 's' : '') + '"/>'; };
+  // akan noktalar çizgiden ayrı, kendi katmanında yürür (.efd): çizginin deseni her karede yeniden boyanmasın. Hız güce göre; kart yeniden çizilince kaldığı yerden sürer
+  let dots = '';
+  const ln = (a, b2, v, col) => {
+    const A = N[a], Bp = N[b2], on = v >= 5;
+    if (on) {
+      const d = Math.max(2.5, Math.round((9 - Math.log(v) * 0.75) * 2) / 2), at = (Date.now() / 1000) % d, p = (P0) => (P0[0] / 3).toFixed(2) + '%,' + (P0[1] / 2.16).toFixed(2) + '%';
+      for (let i = 0; i < 3; i++) dots += '<i class="efd" style="--a:' + p(A) + ';--b:' + p(Bp) + ';color:' + col + ';animation-duration:' + d + 's;animation-delay:-' + (at + d * i / 3).toFixed(2) + 's"></i>';
+    }
+    return '<line x1="' + A[0] + '" y1="' + A[1] + '" x2="' + Bp[0] + '" y2="' + Bp[1] + '" class="efl' + (on ? ' on' : '') + '" style="stroke:' + col + '"/>';
+  };
   let svg = '';
   if (sun) { svg += ln('s', 'o', sh, '#FFC94A') + (noGrid ? '' : ln('s', 'g', sg, '#FFC94A')); if (bat) svg += ln('s', 'b', sb, '#FFC94A'); }
   if (!noGrid) svg += F.outage ? '<line x1="' + N.g[0] + '" y1="' + N.g[1] + '" x2="' + N.o[0] + '" y2="' + N.o[1] + '" class="efl" style="stroke:#FF5A5A;opacity:.4;stroke-dasharray:3 5"/>' : ln('g', 'o', gh, '#7C9CFF');   // kesintide kopuk çizgi
@@ -996,7 +1005,7 @@ function lpEnFlowCard(h, M, it, lang) {
   const chip = (b, t2) => '<div class="ench"><b>' + esc(b) + '</b><span>' + esc(t2) + '</span></div>';
   const chips = it.chips === false || !sun ? '' : '<div class="enchs">' + chip(today === null ? '–' : lpEnNum(today, today < 10 ? 1 : 0, lang), lpEnT(lang, 'prodT')) +
     (gk || M.demo ? chip(P > 0 ? lpEnPct((sh + sb) / P * 100, lang) : '–', lpEnT(lang, 'selfU')) + chip(lpEnWs(G < 0 ? exp : Math.max(0, G), lang), lpEnT(lang, G < 0 ? 'expN' : 'impN')) : '') + '</div>';
-  return '<div class="enflow' + (bat ? '' : ' nobat') + '"><svg viewBox="0 0 300 216" preserveAspectRatio="none">' + svg + '</svg>' + nodes + '</div>' + chips;
+  return '<div class="enflow' + (bat ? '' : ' nobat') + '"><svg viewBox="0 0 300 216" preserveAspectRatio="none">' + svg + '</svg>' + (dots ? '<div class="efw">' + dots + '</div>' : '') + nodes + '</div>' + chips;
 }
 function lpEnBatCard(h, M, it, lang) {
   const S = (h && h.states) || {}, F = M.demo ? M.flow : lpEnFlowNow(S);

@@ -12,7 +12,7 @@ import hashlib, sys
 STAMP = src / "build.stamp"
 def _stamp():
     h = hashlib.sha256()
-    files = sorted(p for p in src.iterdir() if p.is_file() and p.name != STAMP.name) + [root / "library/picks.json", root / "custom_components/lemur_home_dashboard/manifest.json"]
+    files = sorted(p for p in src.iterdir() if p.is_file() and p.name != STAMP.name) + [root / "jstok.py", root / "library/picks.json", root / "custom_components/lemur_home_dashboard/manifest.json"]
     for p in files:
         h.update(p.name.encode("utf-8")); h.update(b"\0"); h.update(p.read_bytes().replace(b"\r\n", b"\n")); h.update(b"\0")
     return h.hexdigest()
@@ -122,21 +122,46 @@ for _it in picks["items"]:
     for _u in (_it.get("buy") or {}).values():
         if not str(_u).startswith("https://"):
             raise SystemExit("library/picks.json: '" + _it["id"] + "' linki https değil")
-parts = ["const LHD_GUIDE = " + json.dumps(guide, ensure_ascii=False) + ";", "const LHD_PICKS = " + json.dumps(picks, ensure_ascii=False) + ";"] + [(src / f).read_text(encoding="utf-8") for f in ("i18n.js", "safe.js", "changes.js", "store.js", "autodash.js", "mdic.js", "live.js", "scenes.js", "scenes2.js", "scenes3.js", "scenes4.js", "scenes5.js", "scenes6.js", "lec.js", "defaults.js", "demohome.js", "scale.js", "strategy.js", "tpl.js", "panel-card.js", "lightpop.js", "coverpop.js", "cardpop.js", "pet.js", "energy.js", "enlooks.js", "enplus.js", "enrep.js", "cycle.js", "yaml.js", "help.js", "thumbs.js", "picks.js", "admin.js")]
+# ---- iki dosya (v0.39): pano ve yönetim paneli ayrı iner ----
+# MAIN her sayfada ve her tablette yüklenir; ADMIN yalnız yönetim paneli açılınca (src/admin-host.js).
+# Aynı ada iki dosyadan bakılmaz: ADMIN'in panodan kullandığı adlar aşağıda kendiliğinden bulunur ve boot(core) ile verilir.
+# MAIN, ADMIN'deki bir adı kullanamaz; kullanırsa derleme durur (o parça MAIN'e taşınır).
+import jstok
+MAIN = ("i18n.js", "safe.js", "store.js", "autodash.js", "mdic.js", "live.js", "scenes.js", "scenes2.js", "scenes3.js", "scenes4.js", "scenes5.js", "scenes6.js", "lec.js", "defaults.js", "scale.js", "strategy.js", "tpl.js", "panel-card.js", "lightpop.js", "coverpop.js", "cardpop.js", "pet.js", "energy.js", "enlooks.js", "enplus.js", "enrep.js", "cycle.js", "admin-host.js")
+ADMIN = ("changes.js", "demohome.js", "yaml.js", "help.js", "thumbs.js", "picks.js", "admin.js")
+_rd = lambda f: (src / f).read_text(encoding="utf-8")
+head = f"""const PANEL_VERSION = '{version}';
+const LP_ICON_HASH = '{ICON_HASH["mdi-color.json"]}', LP_LECI_HASH = '{ICON_HASH["lec-icons.json"]}';
+const CSS = {json.dumps(css, ensure_ascii=False)};
+"""
+parts = [_rd(f) for f in MAIN]
+adm_parts = ["const LHD_GUIDE = " + json.dumps(guide, ensure_ascii=False) + ";", "const LHD_PICKS = " + json.dumps(picks, ensure_ascii=False) + ";",
+             "const ADMIN_CSS = " + json.dumps(admin_css, ensure_ascii=False) + ";"] + [_rd(f) for f in ADMIN]
+_mt, _at = jstok.tokens(head + "\n".join(parts)), jstok.tokens("\n".join(adm_parts))
+_mn, _an = jstok.top_names(_mt), jstok.top_names(_at)
+_bad = sorted(set(_an) & (jstok.used(_mt) - set(_mn)))
+if _bad:
+    raise SystemExit("Pano, yönetim dosyasındaki adları kullanıyor (tablette tanımsız kalır): " + ", ".join(_bad))
+_two = sorted(set(_an) & set(_mn))
+if _two:
+    raise SystemExit("Aynı ad hem panoda hem yönetimde tanımlı: " + ", ".join(_two))
+CORE = sorted(jstok.used(_at) & set(_mn))
+_sig = [t for t in _mt + _at if t[0] not in ("ws", "com")]
+_set = {t[1] for i, t in enumerate(_sig[:-1]) if t[0] == "id" and _sig[i + 1][1] in ("=", "+=", "-=", "++", "--", "||=") and (i == 0 or _sig[i - 1][1] not in (".", "let", ","))}
+_let = [n for n in CORE if _mn[n] in ("let", "var") and n in _set]
+if _let:
+    raise SystemExit("Yönetim, sonradan değişen bir üst düzey değişkeni kullanıyor (kopyası eskir, nesneye çevir): " + ", ".join(_let))
 errlog = (src / "errlog.js").read_text(encoding="utf-8")
 out = f"""/*! Lemur Home Dashboard v{version} | GPL-3.0 */
 (() => {{
 {errlog}
 if (customElements.get('lemur-home-dashboard-card')) return;
-const PANEL_VERSION = '{version}';
-const LP_ICON_HASH = '{ICON_HASH["mdi-color.json"]}', LP_LECI_HASH = '{ICON_HASH["lec-icons.json"]}';
-const CSS = {json.dumps(css, ensure_ascii=False)};
-const ADMIN_CSS = {json.dumps(admin_css, ensure_ascii=False)};
-{chr(10).join(parts)}
+{head}{chr(10).join(parts)}
+const lpCore = () => ({{ {", ".join(CORE)} }});   // yönetim dosyasına verilenler (build.py CORE)
 // Bazı eklentiler sayfa açılırken window.customElements'i kendi kopyasıyla değiştiriyor (scoped registry polyfill).
 // Biz ondan önce yüklenirsek tanımımız yeni kopyada görünmez; HA pano stratejisini bulamaz ("Timeout waiting for strategy element").
 // Bu yüzden ilk 30 sn boyunca kayıt defterine bakıp eksikse yeniden kaydediyoruz (aynı sınıf; tarayıcının asıl kaydı zaten bizde).
-const LP_DEFS = [['ll-strategy-dashboard-lemur-home-dashboard', LemurHomeDashboardStrategy], ['lemur-home-dashboard-card', LemurHomeDashboardCard], ['lemur-home-dashboard-admin', LemurHomeDashboardAdmin]];
+const LP_DEFS = [['ll-strategy-dashboard-lemur-home-dashboard', LemurHomeDashboardStrategy], ['lemur-home-dashboard-card', LemurHomeDashboardCard], ['lemur-home-dashboard-admin', LemurHomeDashboardAdminHost]];
 const lpDefineAll = () => LP_DEFS.forEach((d) => {{ try {{ if (!window.customElements.get(d[0])) window.customElements.define(d[0], d[1]); }} catch (e) {{}} }});
 window.__LEMUR_HD_VER = PANEL_VERSION;
 window.__LEMUR_HD_STRATEGY = LemurHomeDashboardStrategy;  // yükleyici (loader.js) generate() çağrısını buraya devreder
@@ -163,16 +188,28 @@ for old, new in HALO_PATCH:
         raise SystemExit("Halo dosyasında beklenen satır yok (Halo değişmiş olabilir): " + old)
     halo = halo.replace(old, new)
 halo = halo.replace("/*! Lemur Halo Cards", "/*! Lemur Halo Cards (gömülü kopya)", 1)
-out = halo.rstrip() + "\n" + out
+out = jstok.strip(jstok.tokens(halo.rstrip() + "\n" + out))   # yorumlar ve girintiler pakete girmez: inen dosya küçülür
 dst = root / "custom_components/lemur_home_dashboard/frontend/lemur-home-dashboard.js"
-dst.write_text(out, encoding="utf-8")
-# sıkıştırılmış kopya: Home Assistant'ın web sunucusu (aiohttp) tarayıcı gzip kabul ediyorsa .gz dosyasını gönderir (~580 KB yerine ~170 KB)
+# sıkıştırılmış kopya: Home Assistant'ın web sunucusu (aiohttp) tarayıcı gzip kabul ediyorsa .gz dosyasını gönderir.
 # .gz yalnız içerik değişince yeniden yazılır: zlib sürümleri aynı veriyi farklı baytlarla sıkıştırabilir,
 # her derlemede yazılırsa GitHub'daki denetim (git diff) içerik aynıyken de "değişti" der.
-gz = dst.with_name(dst.name + ".gz")
-if not gz.exists() or gzip.decompress(gz.read_bytes()).decode("utf-8") != out:
-    gz.write_bytes(gzip.compress(out.encode("utf-8"), 9, mtime=0))
-print(dst, len(out.encode()))
+def write_gz(p, text):
+    p.write_text(text, encoding="utf-8")
+    gz = p.with_name(p.name + ".gz")
+    if not gz.exists() or gzip.decompress(gz.read_bytes()).decode("utf-8") != text:
+        gz.write_bytes(gzip.compress(text.encode("utf-8"), 9, mtime=0))
+    print(p.name, len(text.encode()) // 1000, "kB,", len(gz.read_bytes()) // 1000, "kB gz")
+write_gz(dst, out)
+adm = f"""/*! Lemur Home Dashboard yönetim paneli v{version} | GPL-3.0 */
+(() => {{
+window.__LEMUR_HD_ADMIN = {{ v: '{version}', boot: (core) => {{
+const {{ {", ".join(CORE)} }} = core;
+{chr(10).join(adm_parts)}
+return LemurHomeDashboardAdmin;
+}} }};
+}})();
+"""
+write_gz(FE / "lemur-home-dashboard-admin.js", jstok.strip(jstok.tokens(adm)))
 
 # Yükleyici (2026-11-04, GitHub #3): her sayfaya bu küçük dosya yüklenir; strateji elemanını hemen tanımlar,
 # ana dosyayı arkadan yükler. Ana dosya büyük olduğu için yavaş cihazlarda HA'nın strateji bekleme süresi doluyordu.
