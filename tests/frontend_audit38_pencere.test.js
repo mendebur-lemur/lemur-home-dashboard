@@ -108,7 +108,7 @@ function popEnv() {
     document: { createElement: el, querySelector: () => null, body: { appendChild() {} } }, requestAnimationFrame: (f) => f(), setTimeout: (f, ms) => { if (ms >= 400) late.push(f); return 0; },
     esc: String, lpCardT: (l, k) => k, pickLang: () => 'tr', lpMountCard: () => {}, LP_CPOP_CSS: '' };
   vm.createContext(ctx);
-  vm.runInContext(pick(cardp, /const LP_CPOP = \{ cur: null \};\nclass LemurCardPopup \{[\s\S]*?\n\}\n/) + 'this.K = LemurCardPopup;', ctx);
+  vm.runInContext(pick(cardp, /const LP_CPOP = \{ cur: null, mnt: null \};[^\n]*\nclass LemurCardPopup \{[\s\S]*?\n\}\n/) + 'this.K = LemurCardPopup;', ctx);
   return { K: ctx.K, stack, run: () => { while (q.length) q.shift()(); late.splice(0).forEach((f) => f()); } };
 }
 

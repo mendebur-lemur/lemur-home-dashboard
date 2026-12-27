@@ -1,0 +1,25 @@
+// Dene (src/dene.js) ve panoda yer seçme (src/yer.js): yalnız ekranda denerken eve komut gitmez, aynı cihaz iki kez konmaz
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm');
+const rd = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), D = rd('src/dene.js'), R = rd('src/yer.js'), H = rd('src/cihaz.js'), P = rd('src/panel-card.js'), Y = rd('src/yonet.js');
+const metot = (S, ad) => { const i = S.indexOf('\n  ' + ad + '('); assert.ok(i > 0, ad); return S.slice(i, S.indexOf('\n  }', i) + 4); };
+
+test('yalnız ekranda denerken okuma istekleri geçer, yazma istekleri geçmez', () => {
+  const c = {}; vm.createContext(c); const a = D.indexOf('const LHD_DNW'), b = D.indexOf('\n', D.indexOf('const lhdDnOku')); vm.runInContext(D.slice(a, b) + ';this.f = lhdDnOku;', c);
+  ['history/history_during_period', 'recorder/statistics_during_period', 'weather/subscribe_forecast', 'camera/stream', 'config/entity_registry/list'].forEach((t) => assert.ok(c.f({ type: t }), t));
+  ['call_service', 'execute_script', 'fire_event', 'lovelace/config/save', 'config/entity_registry/update', 'config/area_registry/create', 'config/device_registry/remove', 'recorder/import_statistics', 'energy/save_prefs', ''].forEach((t) => assert.ok(!c.f({ type: t }), t));
+  assert.ok(!c.f(null));
+});
+test('yalnız ekranda denerken ayrıntı penceresi, kilit, alarm ve mama kaydı gerçeğe dokunmaz', () => {
+  assert.ok(/sim = !!cf\.demo && cf\.dene !== 'ev'/.test(P)); const i = P.indexOf('STORE.feed('); assert.ok(i > 0 && /dnYok\(\)/.test(P.slice(i - 400, i)));
+});
+test('panoda aynı kutuya aynı cihaz ikinci kez konmaz; senaryo ve ışık efekti de sayılır', () => {
+  const c = { lpLecKind: (x) => { const s = x.action.service || ''; return s.indexOf('lec.') === 0 ? s.slice(4) : null; }, Date: Date }; vm.createContext(c);
+  const o = new (vm.runInContext('(class {' + metot(R, '_yerKoy') + metot(H, '_cVar') + '})', c))();
+  const S = { id: 's1', entities: ['light.a', { entity: 'switch.b' }, { action: { service: 'scene.turn_on', target: 'scene.c' } }, { action: { service: 'lec.play', data: { room: 'r', effect: 'e' } } }] };
+  let soz = []; Object.assign(o, { _yer: { }, _yerSecs: () => [S], _yerCiz() {}, _yerBar() {}, _toast: (t) => soz.push(t), _y: (k) => k, _work: () => [], _curTab: () => null });
+  ['light.a', 'switch.b', 'scene.c', 'lec:r:e'].forEach((pk) => { o._yer = {}; o._yerKoy({ pk: pk, ad: 'X' }, { sec: 's1' }); assert.strictEqual(o._yer, null, pk); });
+  assert.strictEqual(soz.join(), 'yerVar,yerVar,yerVar,yerVar'); assert.strictEqual(S.entities.length, 4);
+});
+test('yönetim metinleri iki dilde aynı anahtarları taşır', () => {
+  ['yerVar', 'yerYuk', 'cBos', 'dnLec', 'dnYok'].forEach((k) => assert.strictEqual(Y.split(k + ': ').length, 3, k));
+});

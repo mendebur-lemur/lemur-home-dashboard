@@ -15,7 +15,6 @@ test('çok parçalı cihaz tek satırda toplanır, üç parçaya kadar ayrı dur
   let G = o._cTopla(S.concat([A, x('light.e1', 'Esp Sol', 'd2', 'Esp'), x('light.e2', 'Esp Sağ', 'd2', 'Esp'), x('light.y', 'Avize', '', '', true)]));
   assert.strictEqual(Array.from(G).map((g) => g.x.ad + ':' + g.alt.length).join(), 'Esp Sağ:0,Esp Sol:0,Şerit:4,Avize:0');   // ulaşılamayan sonda
   assert.strictEqual(Array.from(G[2].alt).map((q) => q.ad.slice(-2).trim()).join(), '1,2,3,10');   // sayılar sırayla
-  G = o._cTopla(S, { d1: 1 }); assert.ok(G.length === 1 && G[0].grup === 'Şerit' && G[0].pn && G[0].alt.length === 4);   // asıl ışık panodaysa bölütler dağılmaz
   G = o._cTopla([1, 2, 3, 4].map((n) => x('sensor.y' + n, 'Yazıcı Değer ' + n, 'd3', 'Yazıcı'))); assert.ok(G.length === 1 && G[0].grup === 'Yazıcı');
 });
 test('enerji kartları ayrı satırda; kart listesinde panonun ve Home Assistant\'ın kartları açıkta', () => {

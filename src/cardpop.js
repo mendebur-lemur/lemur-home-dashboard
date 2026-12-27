@@ -58,6 +58,7 @@ const LP_CPOP_CSS = `
 .pan { position: absolute; left: 50%; top: 50%; width: 640px; max-width: calc(100vw - 16px); max-height: calc(100vh - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch;
   box-sizing: border-box; padding: 18px; border-radius: 30px; background: #131416; color: #ECEDEF; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
   transform: translate(-50%, -46%) scale(0.98); opacity: 0; transition: transform 0.12s ease-out, opacity 0.12s; }
+:host(.inbox) { position: absolute; z-index: 50; } :host(.inbox) .pan { max-width: calc(100% - 16px); max-height: calc(100% - 24px); }
 .x, .cfm > div { transition: transform 0.06s ease-out; }
 .x:active, .cfm > div:active { -webkit-transform: scale(0.94); transform: scale(0.94); }
 /* geniş pencere (kameranın canlı görüntüsü): ekrana sığan en büyük boy; yükseklik başlık ve kenar boşluklarıyla birlikte ekrana sığar (3:2'ye göre) */
@@ -86,7 +87,7 @@ const LP_CPOP_CSS = `
 .cfm > div + div { margin-left: 12px; }
 .cfm .ok { background: #F0A93B; color: #111; }
 `;
-const LP_CPOP = { cur: null };
+const LP_CPOP = { cur: null, mnt: null };   // mnt: yönetim panelinde Dene açıkken pencere önizlemenin içinde açılır
 class LemurCardPopup {
   // p: { title, card }
   // p: { title, card }. Hazır HTML içerik yalnız panonun kendi pencerelerinden (_openHtml): ayardan gelen html kabul edilmez
@@ -125,7 +126,7 @@ class LemurCardPopup {
   constructor(hass, p, lang, adopt) {
     this._h = hass; this._els = [];
     this._host = document.createElement('div');
-    this._host.className = 'lemur-card-popup';
+    this._host.className = 'lemur-card-popup'; this._mount = LP_CPOP.mnt || null; if (this._mount) this._host.classList.add('inbox');
     const R = this._host.attachShadow({ mode: 'open' });
     const title = p.title ? String(p.title) : '';
     R.innerHTML = '<style>' + LP_CPOP_CSS + '</style><div class="bg"></div><div class="pan' + (p.wide ? ' wide' : '') + '" role="dialog" aria-modal="true">' +
@@ -138,15 +139,15 @@ class LemurCardPopup {
     window.addEventListener('keydown', this._key, true);
     // geri tuşu pencereyi kapatsın (Android tablet, tarayıcı)
     this._pop = () => this.close(true);
-    if (adopt) { this._pushed = true; window.addEventListener('popstate', this._pop); }   // kapanan pencerenin adımı
+    if (this._mount) this._pushed = false; else if (adopt) { this._pushed = true; window.addEventListener('popstate', this._pop); }   // kapanan pencerenin adımı
     else try { history.pushState(Object.assign({}, history.state, { lhdPop: 1 }), ''); this._pushed = true; window.addEventListener('popstate', this._pop); } catch (e) { this._pushed = false; }
     // Home Assistant'ın içine takılır, body'ye değil: HA'nın yeni kartları hass'ı sayfadaki <home-assistant>'tan "bağlam" (context)
     // olarak alıyor. Dışarıda kalan kart (ör. kameranın canlı görüntüsü, ha-camera-stream) hass'ı bulamayıp boş kalıyordu (2026-11-05).
     const haEl = document.querySelector('home-assistant');
-    (haEl && haEl.shadowRoot ? haEl.shadowRoot : document.body).appendChild(this._host);
+    (this._mount || (haEl && haEl.shadowRoot ? haEl.shadowRoot : document.body)).appendChild(this._host);
     if (typeof p.html === 'string') R.querySelector('.cb').innerHTML = p.html;   // hazır içerik (ör. son beslemeler)
     else lpMountCard(R.querySelector('.cb'), p.card, () => this._h, lang, (el) => { this._els.push(el); });
-    if (typeof lpPauseUnder === 'function') lpPauseUnder(true);   // arkadaki panonun hareketi durur (ışık penceresi gibi)
+    if (!this._mount && typeof lpPauseUnder === 'function') lpPauseUnder(true);   // arkadaki panonun hareketi durur (ışık penceresi gibi)
     requestAnimationFrame(() => requestAnimationFrame(() => this._host.classList.add('in')));
   }
   set hass(h) { this._h = h; if (!this._closed) this._els.forEach((e) => { try { e.hass = h; } catch (x) {} }); }   // bozuk kart panonun güncellemesini durdurmasın
@@ -154,7 +155,7 @@ class LemurCardPopup {
     if (this._closed) return;
     this._closed = true;
     if (LP_CPOP.cur === this) LP_CPOP.cur = null;
-    if (typeof lpPauseUnder === 'function') lpPauseUnder(false);
+    if (!this._mount && typeof lpPauseUnder === 'function') lpPauseUnder(false);
     window.removeEventListener('keydown', this._key, true);
     window.removeEventListener('popstate', this._pop);
     if (this._pushed && !fromNav) { try { if (history.state && history.state.lhdPop) history.back(); } catch (e) {} }   // açıkken başka sayfaya geçildiyse geri gidilmez

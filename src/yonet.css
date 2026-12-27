@@ -218,7 +218,7 @@ lhd-en-mini.enm { width: 100%; text-align: left; border-radius: 12px; background
 .yip { text-align: center; font-size: 13.5px; line-height: 1.4; color: var(--mu); padding: 2px 8px 6px; }
 .yhay { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; display: flex; align-items: center; gap: 10px; max-width: 260px; padding: 10px 16px 10px 12px; border-radius: 14px; background: #20252E; box-shadow: inset 0 0 0 2px var(--ac), 0 14px 34px rgba(0,0,0,.6); color: var(--tx); } .yhay b { font-weight: 500; } .yhay.yok { opacity: .55; box-shadow: inset 0 0 0 1px var(--ln2); } .yhay span { width: 26px; height: 26px; display: grid; place-items: center; overflow: hidden; flex: none; --mdc-icon-size: 24px; } .yhay span > * { width: 24px !important; height: 24px !important; margin: 0 !important; }
 .pvbox.yersec { cursor: copy; } .yalt.yer { min-height: 40px; } .yalt.yer .n { color: var(--ac); } .yalt .btn.sm { min-height: 36px; }
-.app:has(.yalt.yer) .toast { bottom: 76px; }
+.yeni .toast { bottom: 58px; } .app:has(.yalt.yer) .toast { bottom: 76px; }
 .yl > .ytut + ha-icon, .ymn > button > .ytut + ha-icon { width: 26px; height: 26px; margin: 0 6px 0 4px; }
 .yekb { position: sticky; bottom: -14px; z-index: 6; margin: 0 -14px -14px; padding: 12px 14px 14px; background: linear-gradient(transparent, var(--box) 22%); } .yekb .btn.lg { width: 100%; min-height: 48px; font-size: 16px; font-weight: 600; } .narrowv .yekb { background: linear-gradient(transparent, var(--bg) 22%); bottom: -12px; margin: 0; padding: 12px 0; }
 .yic .enkp button b { white-space: normal; overflow: visible; }
@@ -230,7 +230,7 @@ lhd-en-mini.enm { width: 100%; text-align: left; border-radius: 12px; background
 /* kart listesi */
 .ykq { width: 100%; margin-bottom: 4px; } .ykl { display: flex; flex-direction: column; gap: 8px; } .ykl .ycap { margin: 12px 0 2px; }
 .ymn.ykm { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; } .ymn.ykm > button, .ymn .enmg > [data-cpk] { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 0; padding: 6px 6px 10px; text-align: center; border-radius: 14px; border: 1px solid var(--ln2); background: var(--tile); }
-.ymn.ykm > button > .ytut, .ymn .enmg > [data-cpk] > .ytut { position: absolute; left: 12px; top: auto; bottom: 10px; height: 30px; align-self: auto; z-index: 2; } .ymn .mk lhd-mini { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ymn.ykm > button > .ytut, .ymn .enmg > [data-cpk] > .ytut { position: absolute; left: 10px; top: 6px; height: 30px; align-self: auto; z-index: 2; border-radius: 8px; background: rgba(11,13,18,.72); margin: 0; } .ymn .mk lhd-mini { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ctk[hidden] { display: none; } .ymn.ykm .mk { padding-top: 50%; } .ymn.ykm b { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 15px; } .ymn.ykm b .lic, .ymn.ykm b ha-icon { width: 18px; height: 18px; --mdc-icon-size: 18px; flex: none; margin: 0; } .ymn.ykm > button > span:last-child { font-size: 13px; color: var(--mu); line-height: 1.3; }
 .ylist.iki { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .ylist.iki .yl { min-width: 0; gap: 8px; padding: 4px 10px; } .ylist.iki .yl > .lic, .ylist.iki .yl > ha-icon { width: 22px; height: 22px; --mdc-icon-size: 22px; margin: 0; flex: none; } .ylist.iki .yl > b { font-size: 14.5px; }
 .ykl [data-cpk], .ykl [data-cpyaml], .ykl [data-a^="add"], .enmenu [data-cpk] { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -253,3 +253,5 @@ lhd-en-mini.enm { width: 100%; text-align: left; border-radius: 12px; background
 .ydev .btn.ydnt { gap: 10px; padding: 0 14px 0 10px; } .ydnt .tg { flex: none; }
 .narrowv.dene { overflow: hidden; display: flex; flex-direction: column; } .narrowv.dene .ym { flex: 1; min-height: 0; } .narrowv.dene .ylft { height: 100%; } .narrowv.dene .pvbox { flex: 1; height: auto; max-height: none; min-height: 0; }
 .cgb > .lic, .cgb > ha-icon:first-child { width: 26px; height: 26px; --mdc-icon-size: 26px; flex: none; } .cgb:not(.on) > .lic { filter: grayscale(1) brightness(1.15); opacity: .8; }
+.ypick .pi.var .st { color: var(--ac); } .ypick .pi.var { opacity: .72; }
+.ymn .enmg [data-adden] > .ytut { border-radius: 8px; background: rgba(11,13,18,.72); margin: 0; } .ymn .enmg > button > b { justify-content: center; } .ymn .enmg > [data-cpk] > b .lic, .ymn .enmg > [data-cpk] > b ha-icon { width: 16px; height: 16px; --mdc-icon-size: 16px; flex: none; margin: 0; } .ymn .enmg > [data-cpk] > .mk { padding-top: 76.5%; }

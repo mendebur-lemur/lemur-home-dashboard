@@ -47,7 +47,7 @@ test('yazılarda sekme / bölüm yerine oda / kutu; iki dil aynı anahtarlarda',
 test('öğe ayarı hemen kaydedilir, yarım kalan kaydedilmez, geri al açık', () => {
   assert.ok(/try \{ it = this\._imBuild\(M, true\); \} catch \(e\) \{ M\.err = e\.message; return; \}/.test(Y));
   assert.ok(/it = lhdImKeep\(M\.raw, it0, it\);/.test(Y) && /this\._imPut\(M, it, true\);/.test(Y));
-  assert.ok(/_keyLock\(\) \{ return this\._winOpen\(\) \|\| \(this\._im && this\._im\.isNew\); \}/.test(Y));
+  assert.ok(/_keyLock\(\) \{ return !!this\._dn \|\| this\._winOpen\(\) \|\| \(this\._im && this\._im\.isNew\); \}/.test(Y));
 });
 
 test('yeni kodda ?. ve ?? yok (ES2017)', () => { [Y, rd('src/resim.js'), rd('src/bilgi.js'), rd('src/mini.js')].forEach((s) => assert.ok(!/\?\?|\?\.[a-zA-Z_[(]/.test(s.replace(/'(?:[^'\\]|\\.)*'/g, "''")))); });

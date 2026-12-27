@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const src = fs.readFileSync(path.join(__dirname, '../src/cardpop.js'), 'utf8');
-const cls = /const LP_CPOP = \{ cur: null \};\nclass LemurCardPopup \{[\s\S]*?\n\}\n/.exec(src);
+const cls = /const LP_CPOP = \{ cur: null, mnt: null \};[^\n]*\nclass LemurCardPopup \{[\s\S]*?\n\}\n/.exec(src);
 assert.ok(cls, 'LemurCardPopup bulunamadı');
 
 // en küçük sahte tarayıcı: olay dinleyicileri, eşzamansız history.back ve popstate

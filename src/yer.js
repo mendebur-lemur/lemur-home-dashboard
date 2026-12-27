@@ -8,7 +8,7 @@ const YER = {
   _yerNe(el) {
     const at = (k) => el.getAttribute(k), ic = (x) => { const i = Array.prototype.filter.call(x.querySelectorAll('.lic, ha-icon, ha-state-icon, svg'), (q) => !q.closest('.ytut, .pl'))[0]; return i ? i.outerHTML : ''; };
     const ad = ((el.querySelector('b') || el).textContent || '').trim(), o = { ad: ad, ikon: ic(el) }; let v;
-    if ((v = at('data-pk')) !== null) { o.want = this._wantOf(v); o.ekle = (S) => this._pickTo(S, [v]); return o; }
+    if ((v = at('data-pk')) !== null) { o.pk = v; o.want = this._wantOf(v); o.ekle = (S) => this._pickTo(S, [v]); return o; }
     if ((v = at('data-adden')) !== null) { o.want = ['energy', 'energy']; o.ekle = (S) => { S.entities.push({ energy: v }); }; return o; }
     if ((v = at('data-addvirt')) !== null) { o.want = ['energy', 'value']; o.ekle = (S) => { const lk = this._enFit(S), it = { entity: v }; if (lk) it.look = lk; S.entities.push(it); }; return o; }
     if ((v = at('data-newsec')) !== null) { o.kutu = v; return o; }
@@ -61,7 +61,7 @@ const YER = {
     const key = p && !p.nav ? JSON.stringify(p) + (o ? 1 : 0) : ''; if (eski && eski.dataset.k === key) return;
     lpSlotSil(C);
     if (!p || p.nav || p.son) return;
-    const oz = { ad: o ? o.ad : this._y('yerSira'), ikon: o && o.ikon ? o.ikon : '' }; let s = null;
+    const oz = { ad: o ? (this._yerW && o === this._yerW ? this._y('yerYuk') : o.ad) : this._y('yerSira'), ikon: o && o.ikon ? o.ikon : '' }; let s = null;
     if (p.col !== undefined) {
       const c = C.querySelector('.sub[data-col="' + p.col + '"][data-sub="' + p.sub + '"]'); if (!c) return; s = lpSlotEl(oz, key); s.style.minHeight = '92px';
       const b = p.before && this._yerBox(p.before), B = Array.prototype.filter.call(c.children, (x) => x.hasAttribute('data-secs')); c.insertBefore(s, b || (B.length ? B[B.length - 1].nextSibling : c.firstChild));
@@ -109,6 +109,7 @@ const YER = {
   },
   // ---- dokunup yer göstermek ----
   _yerSec(o) {
+    if (Date.now() - (this._yerEk || 0) < 400) return;   // hızlı çift dokunuş ikinci kez eklemesin
     if (this._yerS && !o.kutu && !o.form && this._yerSecs().some((s) => s.id === this._yerS.sec)) { this._yerKoy(o, this._yerS, true); return; }
     if (this._sec && !o.kutu) { this._yerKoy(o, this._yerOner(o) || { son: true }, true); return; }   // kutu seçiliyse yeri belli: sonuna
     const bos = !this._yerSecs().length; if (bos) { this._yerKoy(o, { son: true }); return; }
@@ -119,11 +120,12 @@ const YER = {
   _yerBirak() { const v = !!(this._yer || this._yerS); if (this._yer) clearTimeout(this._yer.nt); this._yer = null; this._yerS = null; if (v) { this._yerCiz(); this._yerBar(); } return v; },
   // ---- panoya koy ----
   _yerKoy(o, p, sira) {
+    if (o.pk && p.sec && this._yerSecs().some((s) => s.id === p.sec && this._cVar({ entities: s.entities || [] })[o.pk])) { if (this._yer) { this._yer = null; this._yerCiz(); this._yerBar(); } return this._toast(this._y('yerVar', { n: o.ad }), false); }   // aynı kutuya ikinci kez konmaz
     if (p.sec && !this._phEd()) {   // dar kutuya büyük kart: konmaz, nedeni söylenir
       const S = this._yerSecs().filter((z) => z.id === p.sec)[0], w = lpKutuW(this._yerBox(p.sec)), y = S && w > 0 && this._yerOrnek(o, S, w);
       if (y && lhdEnAz(typeof y === 'string' ? { entity: y } : y) > w) { if (this._yer && this._yer.sur) this._yer = null; this._yerCiz(); this._yerBar(); return this._toast(this._y('yerRed'), false); }
     }
-    this._yer = null; const T0 = this._yerTab(); if (!T0) return;
+    this._yer = null; const T0 = this._yerTab(); if (!T0) return; this._yerEk = Date.now();
     if (o.kutu) {
       const s = this._newSec(T0, o.kutu), w = lpWeights(T0); if (p.col !== undefined) { s.col = p.col; if (p.sub) s.sub = p.sub; } if (o.kutu === 'energy') s.entities = [{ energy: 'halo' }];
       if (s.tile_columns) { const sum = w.reduce((a, b) => a + b, 0), sp = lpSplits(T0, w.length)[s.col] || 1; s.tile_columns = Math.max(2, Math.min(5, Math.round(w[s.col] / sum / sp * 9))); }
@@ -133,6 +135,7 @@ const YER = {
       return;
     }
     if (o.form) {
+      this._yerG = !this._sec;   // listeden gelindiyse bitince listeye dönülür
       let sid = p.sec, idx = p.idx; if (!sid) { this._sec = null; this._addTo(o.want, () => {}); sid = (this._yerSecs().slice(-1)[0] || {}).id; idx = 0; }
       this._yerS = null; this._sec = sid; this._yerH = { sec: sid, idx: idx, ad: o.ad, ikon: o.ikon, form: o.form, kart: o.kart };
       if (o.form === 'addpet') this._imOpen(-1, { pet: '' }, true); else if (o.kart) { this._modal = null; this._im = null; this._menu = null; const H = this._yerW = this._yerH; this._render(); this._cpPick(o.kart, H); } else if (o.form === 'kart') { this._modal = null; this._imOpen(-1, { card: { type: 'markdown', content: '' } }, true); } else { this._cpq = ''; this._modal = 'cardpick'; this._menu = null; this._render(); }
@@ -184,12 +187,13 @@ const YER = {
       if (b === yeni) return; yeni = b; const sp = lpSpan({ size: b }, c); el.style.gridColumn = b === 'row' ? '1/-1' : 'span ' + sp[0]; el.style.gridRow = 'span ' + sp[1]; nm.textContent = this._y(ad[b]); ciz();
     };
     const up = (v) => {
-      if (v.pointerId !== e.pointerId) return; window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); ring.classList.remove('suruyor'); this._yerTik = Date.now();
+      if (v.pointerId !== e.pointerId) return; window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('keydown', vaz, true); ring.classList.remove('suruyor'); this._yerTik = Date.now();
       if (v.type !== 'pointerup' || yeni === ((raw && raw.size) || '')) { el.style.gridColumn = st0[0]; el.style.gridRow = st0[1]; g.style.gridAutoRows = st0[2]; g.style.gridAutoFlow = st0[3]; this._yMark(); return; }
       const it = typeof raw === 'string' ? { entity: raw } : lhdClone(raw); if (yeni) it.size = yeni; else delete it.size; const son = Object.keys(it).length === 1 && it.entity ? it.entity : it;
       this._edit((T) => T.forEach((x) => (x.sections || []).forEach((S) => { if (S.id === M.sec && S.entities) S.entities[M.idx] = son; })));
     };
-    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    const vaz = (v) => { if (v.key === 'Escape') { v.preventDefault(); v.stopPropagation(); up({ type: 'pointercancel', pointerId: e.pointerId }); } };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); window.addEventListener('keydown', vaz, true);
   },
   _yerBind(app) {
     const bk = this.shadowRoot.querySelector('[data-ybk]'); if (bk) bk.addEventListener('pointerdown', (e) => this._bkDown(e));

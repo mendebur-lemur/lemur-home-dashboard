@@ -4717,7 +4717,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       const f = el.getAttribute && (el.getAttribute('data-f') || el.getAttribute('data-if') || '');
       if (/icon$/.test(f)) { const pv = el.closest('.iconin, .it'); const ic = pv && pv.querySelector('.pv .lic, .ico .lic'); if (ic && /^[a-z]+:[a-z0-9-]+$/.test(el.value.trim())) ic.outerHTML = lpIcon(el.value.trim()); }
     });
-    const q = R.querySelector('[data-q]'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+    const q = R.querySelector('[data-q]'); if (q) { q.focus({ preventScroll: true }); q.setSelectionRange(q.value.length, q.value.length); }
 
     // sürükle bırak: sekmeler (yatay), bölümler, öğeler
     R.querySelectorAll('[data-dl]').forEach((list) => {
