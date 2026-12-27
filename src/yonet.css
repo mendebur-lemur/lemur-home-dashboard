@@ -246,7 +246,10 @@ lhd-en-mini.enm { width: 100%; text-align: left; border-radius: 12px; background
 .ypick .pi .t b { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; } .ypick .pi .st { flex: none; max-width: 38%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ypick .pi .st.on { color: var(--grn, #4CC38A); } .ypick .pi.yok { opacity: .6; } .ypick .plist > .ycap { margin-top: 8px; }
 /* dene: pano gerçekteki gibi, menü kapalı */
 .ydev .btn.ydn { height: 46px; padding: 0 14px; gap: 8px; border: 0; border-radius: 14px; background: var(--box); box-shadow: inset 0 0 0 1px var(--ln2); color: var(--tx); font-weight: 500; font-size: 14px; white-space: nowrap; flex: none; } .ydev .btn.ydn:hover { background: var(--tileh); } .ydev .btn.ydn ha-icon { color: var(--ac); } .ydev .btn .l { line-height: 1; }
-.dene .ysag { display: none; } .dene .ym { grid-template-columns: 1fr; } .dene .ylft { flex: 1 1 100%; max-width: none; } .dene .yring, .dene .yhl { display: none; }
-.ydnb { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 22px; padding: 4px 0; font-size: 14.5px; } .yalt .ydnb .n { color: var(--tx2); } .ydnt { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 16px 4px 10px; border: 0; border-radius: 14px; background: var(--box); box-shadow: inset 0 0 0 1px var(--ln2); color: var(--tx); font-size: 14.5px; } .ydnt .tg { flex: none; }
+.ydvk { container-type: inline-size; flex: none; min-width: 0; }
+/* üst sıra denerken de menü açıkkenki genişliğe göre dizilir: düğmeler yerinden oynamaz */
+.dene:not(.narrowv) .ydvk { width: calc(100% - clamp(400px, 26vw, 560px) - 16px); } .dene:not(.narrowv) .ydev { width: max-content; }
+.dene .ysag { display: none; } .dene .yalt .scrc { display: none; } .dene .ym { grid-template-columns: 1fr; } .dene .ylft { flex: 1 1 100%; max-width: none; } .dene .yring, .dene .yhl { display: none; }
+.ydev .btn.ydnt { gap: 10px; padding: 0 14px 0 10px; } .ydnt .tg { flex: none; }
 .narrowv.dene { overflow: hidden; display: flex; flex-direction: column; } .narrowv.dene .ym { flex: 1; min-height: 0; } .narrowv.dene .ylft { height: 100%; } .narrowv.dene .pvbox { flex: 1; height: auto; max-height: none; min-height: 0; }
 .cgb > .lic, .cgb > ha-icon:first-child { width: 26px; height: 26px; --mdc-icon-size: 26px; flex: none; } .cgb:not(.on) > .lic { filter: grayscale(1) brightness(1.15); opacity: .8; }

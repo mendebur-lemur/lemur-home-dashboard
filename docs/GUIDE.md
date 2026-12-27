@@ -210,7 +210,7 @@ All of these are in the admin panel under **Look → On the phone**. The tablet 
 
 To change something on the dashboard, **tap it**: a tile, a box or a room button on top. Its settings open on the right. To move it, **drag it**.
 
-**Try it** on top runs the dashboard like the real one: move between rooms, tap a light, hold it to open its popup. Devices at home do not change unless **Run the devices at home too** is on. **Back to editing** takes you back.
+**Try it** on top runs the dashboard like the real one: move between rooms, tap a light, hold it to open its popup. What you tap also runs at home; to try it on the screen only, turn off **Really run the devices** on top. **Back to editing** takes you back.
 
 There is no Save button: every change is saved at once and open tablets refresh by themselves. **Undo** and **redo** are at the top right; Ctrl+Z works too.
 

@@ -614,7 +614,7 @@
     "Yönetim paneli",
     "Sol menüdeki **Lemur Home Dashboard** (yalnız yöneticiler görür). Solda panon durur, sağda dört kategori: **Ekle**, **Görünüm**, **Enerji**, **Ayarlar**. Satıra dokununca içeriği yerinde açılır.",
     "Panodaki bir şeyi değiştirmek için **ona dokun**: karo, kutu ya da üstteki oda düğmesi. Ayarları sağda açılır. Yerini değiştirmek için **tutup sürükle**.",
-    "Üstteki **Dene** panoyu gerçek pano gibi çalıştırır: odalar arasında gez, ışığa dokun, basılı tutup penceresini aç. Evdeki cihazlar değişmez; **Evdeki cihazlar da çalışsın** açıkken onlara da gider. **Düzenlemeye dön** ile kaldığın yere dönersin.",
+    "Üstteki **Dene** panoyu gerçek pano gibi çalıştırır: odalar arasında gez, ışığa dokun, basılı tutup penceresini aç. Dokunduğun cihaz evde de çalışır; yalnız ekranda denemek için üstteki **Cihazlar gerçekten çalışsın** anahtarını kapat. **Düzenlemeye dön** ile kaldığın yere dönersin.",
     "Kaydet düğmesi yok: her değişiklik hemen kaydedilir, açık tabletler kendiliğinden yenilenir. **Geri al** ve **ileri al** sağ üstte; Ctrl+Z de çalışır.",
     "Aradığını bulamazsan üstteki kutuya yaz: \"saat\", \"renk\", \"yedek\"... Her ayarın köşesindeki **i** ne yaptığını panonun küçük bir örneğiyle gösterir."
    ],
@@ -622,7 +622,7 @@
     "Admin panel",
     "**Lemur Home Dashboard** in the sidebar (only admins see it). Your dashboard is on the left, four categories on the right: **Add**, **Look**, **Energy**, **Settings**. Tap a row and its content opens in place.",
     "To change something on the dashboard, **tap it**: a tile, a box or a room button on top. Its settings open on the right. To move it, **drag it**.",
-    "**Try it** on top runs the dashboard like the real one: move between rooms, tap a light, hold it to open its popup. Devices at home do not change unless **Run the devices at home too** is on. **Back to editing** takes you back.",
+    "**Try it** on top runs the dashboard like the real one: move between rooms, tap a light, hold it to open its popup. What you tap also runs at home; to try it on the screen only, turn off **Really run the devices** on top. **Back to editing** takes you back.",
     "There is no Save button: every change is saved at once and open tablets refresh by themselves. **Undo** and **redo** are at the top right; Ctrl+Z works too.",
     "If you cannot find something, type it in the box on top: \"clock\", \"colour\", \"backup\"... The **i** in the corner of every setting shows what it does with a small sample of the dashboard."
    ],

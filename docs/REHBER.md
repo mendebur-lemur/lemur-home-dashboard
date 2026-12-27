@@ -210,7 +210,7 @@ Sol menüdeki **Lemur Home Dashboard** (yalnız yöneticiler görür). Solda pan
 
 Panodaki bir şeyi değiştirmek için **ona dokun**: karo, kutu ya da üstteki oda düğmesi. Ayarları sağda açılır. Yerini değiştirmek için **tutup sürükle**.
 
-Üstteki **Dene** panoyu gerçek pano gibi çalıştırır: odalar arasında gez, ışığa dokun, basılı tutup penceresini aç. Evdeki cihazlar değişmez; **Evdeki cihazlar da çalışsın** açıkken onlara da gider. **Düzenlemeye dön** ile kaldığın yere dönersin.
+Üstteki **Dene** panoyu gerçek pano gibi çalıştırır: odalar arasında gez, ışığa dokun, basılı tutup penceresini aç. Dokunduğun cihaz evde de çalışır; yalnız ekranda denemek için üstteki **Cihazlar gerçekten çalışsın** anahtarını kapat. **Düzenlemeye dön** ile kaldığın yere dönersin.
 
 Kaydet düğmesi yok: her değişiklik hemen kaydedilir, açık tabletler kendiliğinden yenilenir. **Geri al** ve **ileri al** sağ üstte; Ctrl+Z de çalışır.
 

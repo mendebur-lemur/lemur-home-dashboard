@@ -1,13 +1,13 @@
 // ============================================================================
 //  Lemur Home Dashboard - Dene
-//  Yönetim panelindeki pano gerçek pano gibi çalışır: oda değişir, ışığa dokunulur, pencereler açılır. Cihazlar evin şu anki durumuyla
-//  gelir; komutlar yalnız ekranda işlenir. İstenirse gerçek cihazlara da gider. Pano düzeni değişmez, kaydedilen bir şey yoktur.
+//  Yönetim panelindeki pano gerçek pano gibi çalışır: oda değişir, ışığa dokunulur, pencereler açılır. Dokunulan cihaz evde
+//  gerçekten çalışır. Üstteki anahtar kapatılırsa komutlar yalnız ekranda işlenir. Pano düzeni değişmez, kaydedilen bir şey yoktur.
 // ============================================================================
 const LHD_DNR = /(^|\/)(get|get_|list|info|history|statistics|recorder|energy|config\/|camera|image|media_player\/thumb|weather\/subscribe|calendar)|get_prefs|_during_period|statistic|validate|\/list|forecast/;   // okuma istekleri
 const DENE = {
   _dnAc() {
     if (this._im) this._imAuto(); this._yerBirak(); this._im = null; this._modal = null; this._menu = null; this._sec = null; this._ts = false; this._bi = '';
-    this._dn = { g: false, tab: this._tab, h: null }; this._render();
+    this._dn = { g: true, tab: this._tab, h: null }; this._render();
   },
   _dnKapat() {
     const D = this._dn; if (!D) return; const V = this._dnv, tb = V && V._config && V._config.tab; this._dn = null; if (LP_POP.cur) try { LP_POP.cur.close(); } catch (e) {}
@@ -53,9 +53,7 @@ const DENE = {
     if (this._ro) { this._ro.disconnect(); this._ro.observe(box.parentNode); }
     this._fit();
   },
-  _dnBar() {
-    const y = (k) => esc(this._y(k)), D = this._dn;
-    return '<div class="ydnb"><span class="n"><b>' + y('dnAd') + '</b> ' + y(D.g ? 'dnGercek' : 'dnEkran') + '</span><button class="ydnt" data-ydn="g" role="switch" aria-checked="' + D.g + '"><i class="tg' + (D.g ? ' on' : '') + '"></i>' + y('dnT') + '</button></div>';
-  }
+  // üst sıradaki anahtar: dokunulan cihaz evde de çalışsın mı
+  _dnBar() { const y = (k) => esc(this._y(k)), g = this._dn.g; return '<button class="btn ydn ydnt" data-ydn="g" role="switch" aria-checked="' + g + '" title="' + y(g ? 'dnGercek' : 'dnEkran') + '"><i class="tg' + (g ? ' on' : '') + '"></i>' + y('dnT') + '</button>'; }
 };
 Object.keys(DENE).forEach((k) => { LemurHomeDashboardYonet.prototype[k] = DENE[k]; });
