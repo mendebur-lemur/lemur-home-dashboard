@@ -50,7 +50,12 @@ const CIHAZ = {
     });
     const ad = (o) => o.grup || o.x.ad, y = (o) => (o.x ? o.x.yok : o.alt.every((q) => q.yok)); const pn = (o) => (o.x && Vs[o.x.id] ? 1 : 0); return out.sort((a, b) => y(a) - y(b) || pn(a) - pn(b) || kar(ad(a), ad(b)));
   },
-  _cDurum(id) { const S = this._hass.states[id]; if (!S || /^(scene|script|button|input_button|event)\./.test(id)) return ''; let r = ''; try { r = this._hass.formatEntityState ? this._hass.formatEntityState(S) || '' : ''; } catch (e) {} if (!r || r === S.state) r = S.state === 'on' || S.state === 'off' ? this._y(S.state === 'on' ? 'cAcik' : 'cKap') : S.state + (S.attributes.unit_of_measurement ? ' ' + S.attributes.unit_of_measurement : ''); return String(r).slice(0, 22); },
+  _cDurum(id) { const S = this._hass.states[id]; if (!S || /^(scene|script|button|input_button|event)\./.test(id)) return ''; let r = '';
+    // pano ile Home Assistant ayrı dildeyse açık / kapalı panonun diliyle yazılır
+    const hl = String((this._hass.locale && this._hass.locale.language) || this._hass.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en', k = { on: 'cAcik', open: 'cAcik', off: 'cKap', closed: 'cKap' }[S.state];
+    if (k && hl !== this._lang && (id.indexOf('binary_sensor.') !== 0 || /^(door|window|garage_door|opening)$/.test((S.attributes || {}).device_class))) return this._lang === 'en' && !/^o(n|ff)$/.test(S.state) ? S.state.charAt(0).toUpperCase() + S.state.slice(1) : this._y(k);
+    try { r = this._hass.formatEntityState ? this._hass.formatEntityState(S) || '' : ''; } catch (e) {} if (!r || r === S.state) r = S.state === 'on' || S.state === 'off' ? this._y(S.state === 'on' ? 'cAcik' : 'cKap') : S.state + (S.attributes.unit_of_measurement ? ' ' + S.attributes.unit_of_measurement : ''); return String(r).slice(0, 22);
+  },
   _cSat(x, o) {
     o = o || {}; let ad = x.ad; if (o.alt && x.dad && lhdFold(ad).indexOf(lhdFold(x.dad) + ' ') === 0) ad = ad.slice(x.dad.length + 1);
     const alt = [o.oda ? (x.oda ? this._area(x.oda) : '') : '', x.dad && !o.alt && lhdFold(x.ad).indexOf(lhdFold(x.dad)) < 0 ? x.dad : ''].filter((q) => q), st = o.var ? this._y(this._cS ? 'cVarK' : 'cVar') : x.yok ? this._y('cYok') : this._cDurum(x.id), ac = /^(on|open|playing|cleaning|heat|cool|unlocked)$/.test((this._hass.states[x.id] || {}).state);
@@ -113,7 +118,7 @@ const CIHAZ = {
       this._cT = 0; const l0 = this._cLg; this._cLg = this._hass && this._hass.language; if (l0 && l0 !== this._cLg && !this._modal && !this._yerD) { this._render(); this._yerBar(); }   // dil değişti
       const R = this.shadowRoot, s = R && R.querySelector('.ypick .cson'); if (!s || this._yerD || !this.isConnected) return;
       const h = this._cSon(this._cSec()); if (this._cSh !== h) { this._cSh = h; R.querySelectorAll('.ypick .cson').forEach((x) => { x.innerHTML = h; }); this._yIcons(); }
-      R.querySelectorAll('.plist [data-pst]').forEach((e) => { if (e.closest('.dis')) return; const id = e.getAttribute('data-pst'), st = this._hass.states[id], y = !st || st.state === 'unavailable' ? this._y('cYok') : this._cDurum(id); if (e.textContent !== y) { e.textContent = y; e.classList.toggle('on', !!st && /^(on|open|playing|cleaning|heat|cool|unlocked)$/.test(st.state)); } });
+      R.querySelectorAll('.plist [data-pst]').forEach((e) => { if (e.closest('.dis, .var')) return; const id = e.getAttribute('data-pst'), st = this._hass.states[id], y = !st || st.state === 'unavailable' ? this._y('cYok') : this._cDurum(id); if (e.textContent !== y) { e.textContent = y; e.classList.toggle('on', !!st && /^(on|open|playing|cleaning|heat|cool|unlocked)$/.test(st.state)); } });
     }, 700);
   }
 };

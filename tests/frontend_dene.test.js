@@ -29,3 +29,13 @@ test('örnek resimlerde sabit tarih yok: son çalışan senaryo her zaman canlı
   const M = rd('src/mini.js'), i = M.indexOf('function lhdMnHass('), f = vm.runInContext(M.slice(i, M.indexOf('\n}', i) + 2) + ';lhdMnHass', c);
   const n = Date.now() - Date.parse(f({}, 'tr', { st: { 'scene.a': ['@az'] } }).states['scene.a'].state); assert.ok(n > 0 && n < 36e5);
 });
+test('cihaz listesinde "Panoda" yazısı canlı durumla ezilmez; pano Home Assistant\'tan ayrı dildeyse durum panonun dilinde', () => {
+  assert.ok(/closest\('\.dis, \.var'\)/.test(H));
+  const o = new (vm.runInContext('(class {' + metot(H, '_cDurum') + '})', vm.createContext({ String: String })))();
+  const Y2 = { tr: { cAcik: 'Açık', cKap: 'Kapalı' }, en: { cAcik: 'On', cKap: 'Off' } }; o._y = (k) => Y2[o._lang][k];
+  o._hass = { locale: { language: 'en' }, formatEntityState: (S) => ({ on: 'On', off: 'Off', closed: 'Closed' })[S.state] + '*', states: { 'light.a': { state: 'off', attributes: {} }, 'cover.a': { state: 'closed', attributes: {} }, 'binary_sensor.h': { state: 'on', attributes: { device_class: 'motion' } }, 'binary_sensor.k': { state: 'on', attributes: { device_class: 'door' } } } };
+  o._lang = 'tr'; assert.strictEqual(['light.a', 'cover.a', 'binary_sensor.k', 'binary_sensor.h'].map((i) => o._cDurum(i)).join(), 'Kapalı,Kapalı,Açık,On*');
+  o._lang = 'en'; assert.strictEqual(o._cDurum('light.a'), 'Off*');   // aynı dil: Home Assistant'ın yazısı
+  o._hass.locale.language = 'tr'; assert.strictEqual(o._cDurum('cover.a'), 'Closed');
+  const B = rd('custom_components/lemur_home_dashboard/frontend/lemur-home-dashboard.js'); assert.ok(/own==='tr'\|\|own==='en'/.test(B.replace(/\s/g, '')));
+});

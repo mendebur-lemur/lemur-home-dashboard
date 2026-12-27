@@ -191,6 +191,8 @@ console.info('%c LEMUR HOME DASHBOARD %c v' + PANEL_VERSION + ' ', 'background:#
 # Güncellemek için: lemur-halo-cards deposundaki dist/lemur-halo-cards.js dosyasını vendor/ içine kopyala (dosyanın kendisi değiştirilmez).
 halo = (root / "vendor/lemur-halo-cards.js").read_text(encoding="utf-8")
 HALO_PATCH = [
+    # kartta dil seçilmemişse panonun dil ayarı geçerli (Home Assistant İngilizce, pano Türkçe olabilir)
+    ("  if (forced === 'tr' || forced === 'en') return forced;\n", "  if (forced === 'tr' || forced === 'en') return forced;\n  const hd = window.__LEMUR_HOME_DASHBOARD_STORE, own = hd && hd.data && hd.data.settings && hd.data.settings.language;\n  if (own === 'tr' || own === 'en') return own;\n"),
     ("window.__lemurCardsLoaded", "window.__lemurHdCardsLoaded"),
     ("  const type = cls.TYPE;", "  const type = cls.TYPE.replace(/^lemur-/, 'lemur-hd-');"),
     ("  window.customCards = window.customCards || [];", "  return;  // gömülü kopya Kart ekle listesine girmez\n  window.customCards = window.customCards || [];"),
