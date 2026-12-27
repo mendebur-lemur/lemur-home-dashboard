@@ -303,7 +303,7 @@ The preview on the left is a made-up home; when you finish, the dashboard is bui
 
 What you add or move takes the shape of the box it enters: a tile among lights, a button among scenes, a card among climate devices. Items on the dashboard can be dragged between boxes too. Tap a tile and pull the round handle at its corner to resize it; sizes snap to the grid.
 
-To add several to one box, tap that box on the dashboard first, then **Add a device**: what you tap lines up at the end of that box.
+To add several to one box, tap that box on the dashboard first, then **Add a device**: what you tap lines up at the end of that box. Devices already on the dashboard are marked **On board**; you can still add them to another box.
 
 If you do not remember the name, turn the device on or off at home: it shows up on top under **Changed just now**. The search takes a name, room, kind or brand (e.g. "lounge light"). A device with many parts is one row; its parts open below it.
 

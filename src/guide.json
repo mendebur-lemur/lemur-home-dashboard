@@ -949,7 +949,7 @@
     "Cihaz eklemek",
     "**Ekle → Cihaz ekle**: önce türü seç (ışık, priz, iklim, sıcaklık...), sonra odayı aç. Cihazı tutup panoda istediğin yere sürükle; gideceği yer çizgili bir karo olarak görünür. Sürüklemek istemezsen cihaza dokun, sonra panoda yerine dokun. Başka bir odaya koymak için sürüklerken o odanın düğmesinde biraz bekle.",
     "Eklenen ya da taşınan öğe girdiği kutunun şeklini alır: ışık kutusunda karo, senaryo kutusunda düğme, iklim kutusunda kart olur. Panodaki öğeleri de kutular arasında sürükleyebilirsin. Karoya dokununca köşesinde çıkan yuvarlaktan boyunu değiştir; boy ızgaranın gözlerine oturur.",
-    "Bir kutuya art arda eklemek için panoda o kutuya dokun, sonra **Cihaz ekle**: dokunduğun cihazlar o kutunun sonuna dizilir.",
+    "Bir kutuya art arda eklemek için panoda o kutuya dokun, sonra **Cihaz ekle**: dokunduğun cihazlar o kutunun sonuna dizilir. Panoda zaten duran cihazın yanında **Panoda** yazar; başka bir kutuya yine ekleyebilirsin.",
     "Adını hatırlamıyorsan cihazı evde aç ya da kapat: listenin üstünde **Az önce değişenler**'de belirir. Aramaya ad, oda, tür ya da marka yazılır (ör. \"salon ışık\"). Çok parçalı cihazlar tek satırdır, parçaları altında açılır.",
     "**Kart ekle**'de panonun kartları (mama saati de burada), ara başlık ve Home Assistant kartları var; enerji kartları **Enerji kartı ekle** satırında. **Kutu ekle** yeni bir çerçeve açar."
    ],
@@ -957,7 +957,7 @@
     "Adding devices",
     "**Add → Add a device**: pick the kind first (lights, plugs, climate, temperature...), then open the room. Drag a device to where you want it on the dashboard; a dashed tile shows its place. If you do not want to drag, tap the device and then tap its place. To put it in another room, wait a moment over that room's button while dragging.",
     "What you add or move takes the shape of the box it enters: a tile among lights, a button among scenes, a card among climate devices. Items on the dashboard can be dragged between boxes too. Tap a tile and pull the round handle at its corner to resize it; sizes snap to the grid.",
-    "To add several to one box, tap that box on the dashboard first, then **Add a device**: what you tap lines up at the end of that box.",
+    "To add several to one box, tap that box on the dashboard first, then **Add a device**: what you tap lines up at the end of that box. Devices already on the dashboard are marked **On board**; you can still add them to another box.",
     "If you do not remember the name, turn the device on or off at home: it shows up on top under **Changed just now**. The search takes a name, room, kind or brand (e.g. \"lounge light\"). A device with many parts is one row; its parts open below it.",
     "**Add a card** has the dashboard's own cards (the feeding card too), a small heading and Home Assistant cards; energy cards are under **Add an energy card**. **Add a box** opens a new frame."
    ],

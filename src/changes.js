@@ -2,6 +2,19 @@
 // En yeni sürüm en üstte; ilk kaydın sürümü paketin sürümüyle aynı olmalı, yoksa pencere çıkmaz. Satırlar kısa olsun,
 // ayrıntılar GitHub'daki sürüm notlarında. tr dışındaki diller en'e düşer.
 const LHD_CHANGES = [
+  { v: '0.39.0b7',
+    tr: [
+      'Dene artık evi gerçekten çalıştırır: dokunduğun ışık evde de yanar. Yalnız ekranda denemek için üstteki "Cihazlar gerçekten çalışsın" anahtarını kapat.',
+      'Panoda olan cihaz listeden kaybolmaz, "Panoda" yazısıyla kalır. Kart ekleyince ya da vazgeçince kart listesine dönersin.',
+      'Escape sürüklemeyi iptal eder ve Dene\'den çıkarır. Hızlı çift dokunma artık iki cihaz eklemez.',
+      'Dene, cihaz listesi ve ayar aramasında birçok hata düzeltildi.'
+    ],
+    en: [
+      'Try it now really runs your home: a light you tap turns on at home too. To try on the screen only, turn off "Really run the devices" on top.',
+      'Devices already on the dashboard stay in the list, marked "On board". After adding or cancelling a card you are back in the card list.',
+      'Escape cancels a drag and leaves Try it. A quick double tap no longer adds two devices.',
+      'Many fixes in Try it, the device list and the settings search.'
+    ] },
   { v: '0.39.0b6',
     tr: [
       'Dene: üstteki düğme panoyu gerçek pano gibi çalıştırır. Odalar arasında gez, ışıklara dokun, pencereleri aç; evdeki cihazlar değişmez.',

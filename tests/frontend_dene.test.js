@@ -23,3 +23,9 @@ test('panoda aynı kutuya aynı cihaz ikinci kez konmaz; senaryo ve ışık efek
 test('yönetim metinleri iki dilde aynı anahtarları taşır', () => {
   ['yerVar', 'yerYuk', 'cBos', 'dnLec', 'dnYok'].forEach((k) => assert.strictEqual(Y.split(k + ': ').length, 3, k));
 });
+test('örnek resimlerde sabit tarih yok: son çalışan senaryo her zaman canlı görünür', () => {
+  assert.ok(!/'20\d\d-\d\d-\d\dT/.test(rd('src/bilgi.js')));
+  const c = { LHD_MN: { home: {} }, lhdDemoHome: () => ({}), lhdDemoHass: () => ({ states: { 'scene.a': { entity_id: 'scene.a', state: 'off', attributes: {} } } }), Date: Date }; vm.createContext(c);
+  const M = rd('src/mini.js'), i = M.indexOf('function lhdMnHass('), f = vm.runInContext(M.slice(i, M.indexOf('\n}', i) + 2) + ';lhdMnHass', c);
+  const n = Date.now() - Date.parse(f({}, 'tr', { st: { 'scene.a': ['@az'] } }).states['scene.a'].state); assert.ok(n > 0 && n < 36e5);
+});

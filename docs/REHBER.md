@@ -303,7 +303,7 @@ Soldaki önizleme hayali bir evden; bitince pano senin odalarınla ve cihazları
 
 Eklenen ya da taşınan öğe girdiği kutunun şeklini alır: ışık kutusunda karo, senaryo kutusunda düğme, iklim kutusunda kart olur. Panodaki öğeleri de kutular arasında sürükleyebilirsin. Karoya dokununca köşesinde çıkan yuvarlaktan boyunu değiştir; boy ızgaranın gözlerine oturur.
 
-Bir kutuya art arda eklemek için panoda o kutuya dokun, sonra **Cihaz ekle**: dokunduğun cihazlar o kutunun sonuna dizilir.
+Bir kutuya art arda eklemek için panoda o kutuya dokun, sonra **Cihaz ekle**: dokunduğun cihazlar o kutunun sonuna dizilir. Panoda zaten duran cihazın yanında **Panoda** yazar; başka bir kutuya yine ekleyebilirsin.
 
 Adını hatırlamıyorsan cihazı evde aç ya da kapat: listenin üstünde **Az önce değişenler**'de belirir. Aramaya ad, oda, tür ya da marka yazılır (ör. "salon ışık"). Çok parçalı cihazlar tek satırdır, parçaları altında açılır.
 

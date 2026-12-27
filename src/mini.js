@@ -6,7 +6,7 @@ function lhdMini(o, c) { const k = JSON.stringify(o); let id = LHD_MN.spec['=' +
 function lhdMnHass(base, lang, o) {
   let H = LHD_MN.home[lang]; if (!H) { H = LHD_MN.home[lang] = lhdDemoHass(base, lhdDemoHome(lang), () => {}); }
   const S = Object.assign({}, H.states);
-  Object.keys(o.st || {}).forEach((id) => { const x = o.st[id], b = S[id] || { entity_id: id, attributes: {}, last_changed: '2026-01-01T00:00:00Z', last_updated: '2026-01-01T00:00:00Z' }; S[id] = Object.assign({}, b, { state: x[0], attributes: Object.assign({}, b.attributes, x[1] || {}) }); });
+  Object.keys(o.st || {}).forEach((id) => { const x = o.st[id], b = S[id] || { entity_id: id, attributes: {}, last_changed: '2026-01-01T00:00:00Z', last_updated: '2026-01-01T00:00:00Z' }; S[id] = Object.assign({}, b, { state: x[0] === '@az' ? new Date(Date.now() - 6e5).toISOString() : x[0], attributes: Object.assign({}, b.attributes, x[1] || {}) }); });   // '@az': az önce çalıştı (sabit tarih yazılırsa bir süre sonra sönük görünür)
   return Object.assign({}, H, { lhdDemo: true, states: S, callService: () => Promise.resolve(), config: Object.assign({}, H.config, { components: o.lec ? ['lemur_light_effects'] : [] }) });
 }
 if (typeof customElements !== 'undefined' && !customElements.get('lhd-mini')) {
