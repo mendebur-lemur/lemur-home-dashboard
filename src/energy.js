@@ -884,7 +884,7 @@ function lpEnCard(h, M, it, lang, phone) {
     L = L.filter((x) => x.c.id !== '__loose').concat(it.loose === false ? [] : L.filter((x) => x.c.id === '__loose'));   // kategorisiz hep sonda; istenirse gizli
     // sütun: seçilmediyse kategori sayısına göre (2 → yan yana, 4 → 2×2, 6 → 3×2, fazlası 5'li); boş hücre kalmaz
     const hm0 = lpEnCfg().untracked === false ? null : lpEnHomeMeter(S, M), nT = L.length + (lpEnCfg().untracked === false ? 0 : hm0 !== null ? (hm0 - sum >= 5 ? 1 : 0) : lpEnUntracked() ? 1 : 0);
-    const cols = phone ? Math.min(2, Math.max(1, nT)) : +it.cols >= 2 ? Math.min(5, +it.cols) : nT <= 3 ? Math.max(1, nT) : nT === 4 ? 2 : nT <= 6 ? 3 : nT <= 8 ? 4 : 5;
+    const cols0 = phone ? Math.min(2, Math.max(1, nT)) : +it.cols >= 2 ? Math.min(5, +it.cols) : nT <= 3 ? Math.max(1, nT) : nT === 4 ? 2 : nT <= 6 ? 3 : nT <= 8 ? 4 : 5, cols = !phone && !(+it.cols >= 2) && it._w > 40 ? Math.max(1, Math.min(cols0, Math.floor((it._w + 8) / 112))) : cols0;   // dar yerde adlar okunsun
     const ch = it.chart === '7d' || it.chart === 'none' ? it.chart : '24h', rows = Math.ceil(nT / cols);
     // grafikler ortak ölçekte: hepsinin en yükseği
     let top = 0; L.forEach((x) => { const a = ch === '7d' ? (M.days ? (M.days.cats[x.c.id] || []).slice(-7) : []) : (M.hist ? M.hist.cats[x.c.id] || [] : []); a.forEach((y) => { if (y > top) top = y; }); });
@@ -897,7 +897,7 @@ function lpEnCard(h, M, it, lang, phone) {
     const tiles = L.map((x) => {
       const c = x.c, pct = x.w === null ? null : Math.round(x.w / all * 100), wp = lpEnWp(x.w, lang);
       const gr = ch === 'none' ? '' : ch === '7d' ? lpEnMini(M.days ? M.days.cats[c.id] : null, c.color, 26, top) : lpEnSpark(M.hist ? M.hist.cats[c.id] : null, c.color, 26, top);
-      return '<div class="encat' + (gr ? ' bgc' : '') + (nT > 6 ? ' sm' : '') + (pct !== null && pct >= 40 ? ' hot' : '') + '" data-encat="' + esc(c.id) + '" style="--c:' + c.color + '"><div class="ect"><span class="eci"><ha-icon icon="' + esc(c.icon) + '"></ha-icon></span><span class="ecn">' + esc(c.name) + '</span></div>' +
+      return '<div class="encat' + (gr ? ' bgc' : '') + (nT > 6 || (it._h && it._h / rows < 96) ? ' sm' : '') + (pct !== null && pct >= 40 ? ' hot' : '') + '" data-encat="' + esc(c.id) + '" style="--c:' + c.color + '"><div class="ect"><span class="eci"><ha-icon icon="' + esc(c.icon) + '"></ha-icon></span><span class="ecn">' + esc(c.name) + '</span></div>' +
         '<div class="ecv">' + esc(wp[0]) + '<small>' + wp[1] + (pct !== null ? '<span class="ecp"> · ' + (lang === 'tr' ? '%' + pct : pct + '%') + '</span>' : '') + '</small></div>' + gr + '</div>';
     });
     if (unT) tiles.push(unT);

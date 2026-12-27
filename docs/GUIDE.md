@@ -297,9 +297,11 @@ The preview on the left is a made-up home; when you finish, the dashboard is bui
 
 ![Adding devices](guide/en/add.webp)
 
-**Add → Add a device** lists the devices in your home by room. The device you tap goes to the box that fits its kind; if there is none, one is made.
+**Add → Add a device** lists the devices in your home by room. Drag a device to where you want it on the dashboard; a dashed tile shows its place. If you do not want to drag, tap the device and then tap its place. To put it in another room, wait a moment over that room's button while dragging.
 
-To add to a certain box, tap that box on the dashboard first, then **Add a device**. The filter on top narrows the list: lights, scenarios, values, climate...
+What you add or move takes the shape of the box it enters: a tile among lights, a button among scenes, a card among climate devices. Items on the dashboard can be dragged between boxes too. Tap a tile and pull the round handle at its corner to resize it; sizes snap to the grid.
+
+To add several to one box, tap that box on the dashboard first, then **Add a device**: what you tap lines up at the end of that box. The filter on top narrows the list: lights, scenarios, values, climate...
 
 **Add a card** has the feeding card, energy cards, ready-made cards and a small heading. **Add a box** opens a new frame.
 

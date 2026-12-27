@@ -12,7 +12,7 @@ const method = (head) => { const a = adm.indexOf('\n  ' + head + '('); assert.ok
 
 // ---- öğe penceresi ----
 function item() {
-  const ctx = { LHD_VALUE_DOMAINS: ['sensor'], lhdClone: clone, lhdIsObj: isObj, lpNoLit: () => false, lhdScVal: () => '', lpLecKind: () => '' };
+  const ctx = { LHD_VALUE_DOMAINS: ['sensor'], LHD_GOZ: ['2x1', '2x2', '3x2', 'row'], lhdClone: clone, lhdIsObj: isObj, lpNoLit: () => false, lhdScVal: () => '', lpLecKind: () => '' };
   vm.createContext(ctx);
   vm.runInContext(fnSrc(defs, 'function lhdKind(') + '\n' + line(adm, 'const LHD_IM_TILE') + '\n' + line(adm, 'function lhdImKind(') + '\n' + fnSrc(adm, 'function lhdImKeep(') +
     '\nthis.save = ' + method('_imSave') + '; this.build = ' + method('_imBuild') + ';', ctx);

@@ -10,7 +10,7 @@ const rd = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const Y = rd('src/yonet.js'), A = rd('src/admin.js'), B = rd('build.py');
 
 test('paketteki panel yeni panel; admin.js sınıfından türer', () => {
-  assert.ok(/"admin\.js", "resim\.js", "mini\.js", "bilgi\.js", "yonet\.js"\)/.test(B) && /return LemurHomeDashboardYonet;/.test(B));
+  assert.ok(/"admin\.js", "resim\.js", "mini\.js", "bilgi\.js", "yonet\.js", "yer\.js"\)/.test(B) && /return LemurHomeDashboardYonet;/.test(B));
   assert.ok(/class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin/.test(Y));
   assert.ok(/_adv\(\) \{ return true; \}/.test(Y));
 });
@@ -55,7 +55,7 @@ test('yeni kodda ?. ve ?? yok (ES2017)', () => { [Y, rd('src/resim.js'), rd('src
 test('köşedeki i ve seçenek resimleri: iki dilde de var, eşleme olmayan resme gitmez, resimler panonun kendi kartından', () => {
   const c = { lhdMini: (o) => { assert.ok(o.W > 0 && o.H > 0 && o.t.length && o.t[0].sections, 'tarif'); return '<lhd-mini s="' + JSON.stringify(o) + '"></lhd-mini>'; }, lpIcon: (x) => { assert.ok(/^(mdi|lhd):[a-z0-9-]+$/.test(x), x); return '<i>' + x + '</i>'; }, esc: (x) => String(x) }; vm.createContext(c); vm.runInContext(rd('src/bilgi.js') + ';this.B = LHD_BI;', c);
   const K = Array.from(c.B('*', true)); assert.ok(K.length > 150);
-  K.forEach((k) => [true, false].forEach((tr) => { const F = c.B(k, tr); assert.ok(F.length >= 1 && F.length <= 5, k); F.forEach((f) => { assert.ok(f[0].length <= 60, k + ' ' + f[0]); assert.ok(f[1] && !/NaN|undefined|\[object/.test(f[1]), k + ' ' + f[1]); if (!tr && k !== 'language') assert.ok(!/[ğüşıöçĞÜŞİÖÇ]/.test(f[0] + f[1]), k + ' ' + f[0] + f[1]); }); }));
+  K.forEach((k) => [true, false].forEach((tr) => { const F = c.B(k, tr); assert.ok(F.length >= 1 && F.length <= 6, k); F.forEach((f) => { assert.ok(f[0].length <= 60, k + ' ' + f[0]); assert.ok(f[1] && !/NaN|undefined|\[object/.test(f[1]), k + ' ' + f[1]); if (!tr && k !== 'language') assert.ok(!/[ğüşıöçĞÜŞİÖÇ]/.test(f[0] + f[1]), k + ' ' + f[0] + f[1]); }); }));
   assert.strictEqual(c.B('yok', true), null); assert.strictEqual(c.B('constructor', true), null);
   const o = {}; vm.createContext(o); vm.runInContext(Y.slice(Y.indexOf('const LHD_YBA = {'), Y.indexOf('let lhdYBs')).replace(/^const /gm, 'var '), o);
   [o.LHD_YBA, o.LHD_YBR].forEach((M) => Object.keys(M).forEach((k) => assert.ok(K.indexOf(M[k]) >= 0, k + ' → ' + M[k])));

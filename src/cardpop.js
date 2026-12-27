@@ -8,8 +8,15 @@ const LP_CARD_TXT = {
 };
 const lpCardT = (lang, k, v) => { let s = (LP_CARD_TXT[lang] || LP_CARD_TXT.en)[k] || k; if (v) Object.keys(v).forEach((x) => { s = s.split('{' + x + '}').join(v[x]); }); return s; };
 const LP_CH = { p: null };
+// Kart yardımcısını HA'nın pano sayfası tanımlar. Yönetim paneli ondan önce açıldıysa o sayfanın kodu yükletilir (hiçbir şey açılmaz);
+// yoksa markdown, gösterge gibi sonradan yüklenen kartlar önizlemede "yüklenemedi" kalıyordu.
+function lpHaLovelace() {
+  const el = window.customElements && customElements.get('partial-panel-resolver') ? document.createElement('partial-panel-resolver') : null; if (!el || typeof el._updateRoutes !== 'function') return Promise.resolve();
+  const go = Promise.resolve().then(() => { el.hass = { panels: [{ url_path: 'tmp', component_name: 'lovelace' }] }; el._updateRoutes(); return el.routerOptions.routes.tmp.load(); }).catch(() => null);
+  return Promise.race([go, new Promise((y) => setTimeout(y, 6000))]);
+}
 function lpCardHelpers() {
-  if (!LP_CH.p) LP_CH.p = window.loadCardHelpers ? Promise.resolve().then(() => window.loadCardHelpers()).catch(() => null) : Promise.resolve(null);
+  if (!LP_CH.p) LP_CH.p = (window.loadCardHelpers ? Promise.resolve() : lpHaLovelace()).then(() => (window.loadCardHelpers ? window.loadCardHelpers() : null)).catch(() => null).then((H) => { if (!H) LP_CH.p = null; return H; });   // yüklenemediyse sonraki kart yeniden dener
   return LP_CH.p;
 }
 // ph: kartın konacağı kutu; getHass: güncel hass; onEl(el): kart takılınca (hass güncellemesi için listeye eklenir)

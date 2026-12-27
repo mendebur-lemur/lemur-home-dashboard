@@ -2,6 +2,19 @@
 // En yeni sürüm en üstte; ilk kaydın sürümü paketin sürümüyle aynı olmalı, yoksa pencere çıkmaz. Satırlar kısa olsun,
 // ayrıntılar GitHub'daki sürüm notlarında. tr dışındaki diller en'e düşer.
 const LHD_CHANGES = [
+  { v: '0.39.0b5',
+    tr: [
+      'Sürükleyerek ekle: cihazı, kartı ya da kutuyu listeden tutup panoya bırak. Gideceği yer önceden çizgili görünür. Dokunup yerini göstererek de eklersin.',
+      'Her şey her kutuda: öğe girdiği kutunun şeklini alır. Işıkların arasında karo, senaryolarda düğme, iklimde kart olur. Panodaki öğeler de kutular arasında taşınır.',
+      'Karoyu köşesinden tutup büyüt ya da küçült; boy ızgaraya oturur. Kırmızı yer sığmaz, turuncu yer dolu demektir.',
+      'Önizlemenin üstünde bütün ekranlar açıkta. Besleme kartında hayvan adı isteğe bağlı.'
+    ],
+    en: [
+      'Add by dragging: take a device, card or box from the list and drop it on the dashboard. A dashed shape shows its place first. You can also tap it and then tap its place.',
+      'Anything in any box: an item takes the shape of the box it enters. It becomes a tile among lights, a button among scenes, a card among climate devices. Items can move between boxes too.',
+      'Pull a tile by its corner to resize it; sizes snap to the grid. A red place is too narrow, an orange one is full.',
+      'All preview screens are in plain sight above the dashboard. The pet name in the feeding card is optional.'
+    ] },
   { v: '0.39.0b4',
     tr: [
       'Yönetim paneli baştan yapıldı. Solda panon, sağda dört kategori var: Ekle, Görünüm, Enerji, Ayarlar. Satıra dokununca içeriği yerinde açılır, pencere içinde pencere yok.',

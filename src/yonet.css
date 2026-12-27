@@ -85,7 +85,7 @@ button.yl:hover, .ymn > button:hover, .yb:hover { background: var(--s4); } .yl >
 .kurk { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px; border-radius: var(--sr); background: var(--acs); box-shadow: inset 0 0 0 1.5px var(--ac); } .kurk b { font-size: 17px; } .kurk span { color: var(--tx2); } .kurk .btn { margin-top: 10px; min-height: 42px; padding: 0 22px; font-weight: 700; font-size: 15px; }
 .yph { display: flex; align-items: center; gap: 12px; padding: 2px 2px 6px; } .ypi { width: 44px; height: 44px; display: grid; place-items: center; flex: none; color: var(--ac); } .ypi .lic, .ypi svg, .ypi ha-icon { width: 40px; height: 40px; } .ypt { flex: 1; min-width: 0; } .ypt h2 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; } .ypt p { margin: 0; font-size: 14px; color: var(--tx2); } .yph .btn.ic { width: 42px; height: 42px; border-color: transparent; } .lnk { border: 0; background: none; padding: 0; font: inherit; color: var(--ac); }
 .ydel { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px; border: 0; border-radius: 12px; background: none; color: var(--red); font-weight: 600; } .ydel:hover, .ydel.ask { background: var(--reds); }
-.ly > .btn.lg { min-height: 48px; font-size: 16px; font-weight: 700; } .ly > .srow { background: var(--s2); border: 0; } .ly > .lecinfo { margin: 0; flex-wrap: wrap; }
+.ly > .btn.lg { width: 100%; min-height: 48px; font-size: 16px; font-weight: 700; } .ly > .srow { background: var(--s2); border: 0; } .ly > .lecinfo { margin: 0; flex-wrap: wrap; }
 
 .yring { position: absolute; border: 3px solid var(--ac); border-radius: 16px; box-shadow: 0 0 0 4px rgba(91,141,239,.25); pointer-events: none; opacity: 0; z-index: 5; } .yhl i { position: absolute; border-radius: 14px; background: rgba(91,141,239,.12); box-shadow: inset 0 0 0 3px var(--ac); pointer-events: none; z-index: 6; }
 .tg { width: 46px; height: 27px; border-radius: 14px; flex: none; } .yeni .tg::after { top: 3px; width: 21px; height: 21px; } .yeni .tg.on::after { left: 22px; }
@@ -191,3 +191,39 @@ lhd-en-mini.enm { width: 100%; text-align: left; border-radius: 12px; background
 .byz { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; color: var(--tx2); }
 .mt.ks { position: relative; } .mt.ks i { position: absolute; top: 6px; right: 7px; font-size: 10.5px; } .mbr { width: 210px; } .mbr b { display: block; font-size: 12px; font-weight: 400; color: #fff; margin: 4px 0; } .mbr u { display: block; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #4CC38A var(--p), rgba(255,255,255,.1) var(--p)); }
 .yic .srow > .t:has(> .ybi.on) { flex: 1 1 100% !important; }
+
+/* önizlenen cihaz: üstte açık seçenekler, çevresinde cihazın çerçevesi, altında adı ve ölçüsü */
+.ylft { container-type: inline-size; }
+.ydev { min-height: 46px; flex-wrap: nowrap; gap: 8px; }
+.ydv { min-width: 0; height: 46px; box-sizing: border-box; border-radius: 14px; }
+.ydv button, .ydev .btn.stb, .ydev .btn.shb { font-size: 14px; } .ydv button { white-space: nowrap; padding: 0 12px; gap: 8px; border-radius: 11px; } .ydv button.on { background: none; color: var(--tx); font-weight: 600; box-shadow: inset 0 0 0 2px var(--ac); }
+.ysk { flex: none; box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 3px; width: 19px; height: 13px; } .ydv .on .ysk { color: var(--ac); }
+.ysk.tab43 { width: 17px; height: 13px; } .ysk.wide { width: 22px; height: 12px; } .ysk.tabp { width: 12px; height: 18px; } .ysk.phone { width: 9px; height: 17px; } .ysk.custom { border-style: dashed; } .ysk.here { border-bottom-width: 4px; }
+.ydev .btn.stb, .ydev .btn.shb { height: 46px; width: auto; padding: 0 14px; gap: 8px; border: 0; border-radius: 14px; background: var(--box); box-shadow: inset 0 0 0 1px var(--ln2); font-weight: 500; white-space: nowrap; flex: none; text-decoration: none; } .ydev .stb ha-icon { color: #F5C542; } .ydev .shb ha-icon { color: #6FDCEA; }
+.ydev .stb .l, .ydev .shb .l { display: inline; }
+.ydev > .yscr { display: none; height: 46px; border-radius: 14px; }
+.yfr { position: absolute; border-radius: 10px; box-shadow: 0 0 0 7px #1C2027, 0 0 0 8px #3A414D; pointer-events: none; } .yeni .pvc { border-radius: 6px; }
+.yeni .pvbox { background: none; box-shadow: none; border-radius: 0; }
+.yalt { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; min-height: 30px; flex: none; font-size: 14px; color: var(--tx2); } .yalt b { color: var(--tx); font-weight: 600; } .yalt.ph .n { color: var(--ac); } .yalt .inp { height: 30px; }
+@container (max-width: 1040px) { .ydv button { padding: 0 8px; gap: 6px; } } @container (max-width: 1000px) { .ysk { display: none; } .ydv button { padding: 0 10px; } }
+@container (max-width: 880px) { .ydv button { padding: 0 8px; } .ydev .btn.stb, .ydev .btn.shb { padding: 0 11px; } }
+@container (max-width: 830px) { .ydv { display: none; } .ydev > .yscr { display: block; } }
+@container (max-width: 1250px) { .ydev:has(.profbar) { flex-wrap: wrap; } .ydev .profbar { order: 9; flex: 1 1 100%; } }
+@container (max-width: 520px) { .ydev { flex-wrap: wrap; } .ydev .grow { display: none; } .ydev > .yscr { flex: 1 1 100%; width: 100%; } .ydev .btn.stb, .ydev .btn.shb { flex: 1 1 0; justify-content: center; } }
+
+/* listeden panoya sürükleme */
+.ytut { display: grid; place-items: center; width: 24px; align-self: stretch; margin: 0 -6px 0 -8px; color: var(--mu); cursor: grab; touch-action: none; flex: none; } .ytut ha-icon { width: 20px !important; height: 20px !important; margin: 0 !important; color: inherit !important; }
+.ypick .pi, .ylist > .yl[data-a^="add"], .ymn > [data-newsec], .ymn [data-addvirt], .ymn [data-adden] { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ymn [data-adden] { position: relative; } .ymn [data-adden] > .ytut { position: absolute; left: 10px; top: 6px; height: 30px; align-self: auto; z-index: 2; }
+.yip { text-align: center; font-size: 13.5px; line-height: 1.4; color: var(--mu); padding: 2px 8px 6px; }
+.yhay { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; display: flex; align-items: center; gap: 10px; max-width: 260px; padding: 10px 16px 10px 12px; border-radius: 14px; background: #20252E; box-shadow: inset 0 0 0 2px var(--ac), 0 14px 34px rgba(0,0,0,.6); color: var(--tx); } .yhay b { font-weight: 500; } .yhay.yok { opacity: .55; box-shadow: inset 0 0 0 1px var(--ln2); } .yhay span { width: 26px; height: 26px; display: grid; place-items: center; overflow: hidden; flex: none; --mdc-icon-size: 24px; } .yhay span > * { width: 24px !important; height: 24px !important; margin: 0 !important; }
+.pvbox.yersec { cursor: copy; } .yalt.yer { min-height: 40px; } .yalt.yer .n { color: var(--ac); } .yalt .btn.sm { min-height: 36px; }
+.app:has(.yalt.yer) .toast { bottom: 76px; }
+.yl > .ytut + ha-icon, .ymn > button > .ytut + ha-icon { width: 26px; height: 26px; margin: 0 6px 0 4px; }
+.yekb { position: sticky; bottom: -14px; z-index: 6; margin: 0 -14px -14px; padding: 12px 14px 14px; background: linear-gradient(transparent, var(--box) 22%); } .yekb .btn.lg { width: 100%; min-height: 48px; font-size: 16px; font-weight: 600; } .narrowv .yekb { background: linear-gradient(transparent, var(--bg) 22%); bottom: -12px; margin: 0; padding: 12px 0; }
+.yic .enkp button b { white-space: normal; overflow: visible; }
+/* köşeden boyutlandırma */
+.ybk { display: none; position: absolute; right: -11px; bottom: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 0 3px #0B0C0E, 0 2px 8px rgba(0,0,0,.6); cursor: nwse-resize; touch-action: none; pointer-events: auto; } .ybk::before { content: ''; position: absolute; inset: -12px; } .yring.bk .ybk { display: block; }
+.ybn { display: none; position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 5px 12px; border-radius: 10px; background: var(--ac); color: #fff; font-weight: 600; font-size: 14px; white-space: nowrap; } .yring.suruyor .ybn { display: block; } .yring.suruyor { transition: none; }
+.yuy { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--tile); box-shadow: inset 0 0 0 1px var(--ln2); } .yuy span { flex: 1; line-height: 1.4; color: var(--tx2); } .yuy .btn { flex: none; min-height: 40px; }
+.yhay.red { box-shadow: inset 0 0 0 2px var(--red), 0 14px 34px rgba(0,0,0,.6); }

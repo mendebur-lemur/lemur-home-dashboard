@@ -456,7 +456,7 @@ label.btn { cursor: pointer; }
 .akgrid.rooms .ako .akoi { margin: 0; }
 .akft { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--ln); }
 .aksum { flex: 1; min-width: 0; } .aksum b { display: block; font-size: 14px; } .aksum span { display: block; font-size: 12.5px; color: var(--mu); }
-.btn.lg { height: 48px; padding: 0 22px; font-size: 15px; border-radius: 14px; }
+.btn.lg { width: auto; height: 48px; padding: 0 22px; font-size: 15px; border-radius: 14px; }
 .narrowv .akbody { flex-direction: column; overflow-y: auto; } .narrowv .akl { flex: 0 0 auto; height: 52vh; border-right: 0; border-bottom: 1px solid var(--ln); } .narrowv .akr2 { flex: none; overflow: visible; }
 .akft .btn { flex: 0 0 auto; min-width: 120px; height: 48px; padding: 0 22px; justify-content: center; font-size: 15px; border-radius: 14px; }
 .aksub { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mu); margin: 14px 0 8px; }

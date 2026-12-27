@@ -83,7 +83,7 @@ test('iki hedefli termostat: aralık yazılır; önceki tek hedef güncelmiş gi
 test('oynat / duraklat desteklemeyen oynatıcı: karoya dokununca bu komut gitmez', () => {
   const { X } = env(), f = (x) => X.mp({ attributes: { supported_features: x } });
   assert.deepEqual([f(1), f(16384), f(152461), f(384), f(0), f(undefined)], [true, true, true, false, false, true]);
-  assert.ok(/lpMpPause\(this\._hass\.states\[id\]\)\) return this\._hass\.callService\('media_player', 'media_play_pause'/.test(panel));
+  assert.ok(/\|\| !lpMpPause\(st\)\) return false;\n    this\._hass\.callService\('media_player', 'media_play_pause'/.test(panel)); assert.equal(panel.split('this._mpTap(id)) return').length, 3, 'karo ve düğme aynı');
 });
 test('bir öğenin hatası ötekileri durdurmaz, günlüğe bir kez yazılır', () => {
   const { X, T } = env(), out = [1, 2, 3].map(X.tr((x) => { if (x === 2) throw new Error('bozuk'); return x; })); assert.deepEqual(out, [1, '', 3]);

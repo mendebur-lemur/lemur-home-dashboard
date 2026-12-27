@@ -297,9 +297,11 @@ Soldaki önizleme hayali bir evden; bitince pano senin odalarınla ve cihazları
 
 ![Cihaz eklemek](guide/tr/add.webp)
 
-**Ekle → Cihaz ekle** evdeki cihazları odalarına göre listeler. Dokunduğun cihaz türüne uyan kutuya gider; uygun kutu yoksa kendiliğinden açılır.
+**Ekle → Cihaz ekle** evdeki cihazları odalarına göre listeler. Cihazı tutup panoda istediğin yere sürükle; gideceği yer çizgili bir karo olarak görünür. Sürüklemek istemezsen cihaza dokun, sonra panoda yerine dokun. Başka bir odaya koymak için sürüklerken o odanın düğmesinde biraz bekle.
 
-Belli bir kutuya eklemek için panoda o kutuya dokun, sonra **Cihaz ekle**. Üstteki süzgeç listeyi daraltır: ışıklar, senaryolar, değerler, iklim...
+Eklenen ya da taşınan öğe girdiği kutunun şeklini alır: ışık kutusunda karo, senaryo kutusunda düğme, iklim kutusunda kart olur. Panodaki öğeleri de kutular arasında sürükleyebilirsin. Karoya dokununca köşesinde çıkan yuvarlaktan boyunu değiştir; boy ızgaranın gözlerine oturur.
+
+Bir kutuya art arda eklemek için panoda o kutuya dokun, sonra **Cihaz ekle**: dokunduğun cihazlar o kutunun sonuna dizilir. Üstteki süzgeç listeyi daraltır: ışıklar, senaryolar, değerler, iklim...
 
 **Kart ekle** satırında mama saati, enerji kartları, hazır kartlar ve ara başlık var. **Kutu ekle** yeni bir çerçeve açar.
 

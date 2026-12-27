@@ -130,6 +130,7 @@
   display: flex; align-items: center; justify-content: center; cursor: grab; z-index: 3; --mdc-icon-size: 18px; }
 .bgrip:hover { background: rgba(91, 141, 239, 0.3); }
 .bgrip ha-icon { pointer-events: none; }
+.edit .box:has(.eph) { flex-shrink: 0 !important; min-height: 170px !important; }   /* yeni boş kutu dolu sütunda ezilip kaybolmasın */
 .edit .box:hover { box-shadow: 0 0 0 2px rgba(91, 141, 239, 0.35); }
 .edit .box.selbox { box-shadow: 0 0 0 3px #5B8DEF; }
 .edit .tile, .edit .bar, .edit .scene, .edit .row, .edit .emb { cursor: grab; }
@@ -1899,3 +1900,21 @@
 .enlv .enar { opacity: 0.13; }
 .enlv .ench2 rect { opacity: 0.72; }
 .enlv .ench2 rect.td { opacity: 1; }
+
+/* karoların arasında duran büyük kart (src/kutu.js): ızgaradaki yerini tam doldurur */
+.gcel { min-width: 0; min-height: 0 !important; margin: 0 !important; height: auto; overflow: hidden; box-sizing: border-box; }
+.emb.gcel { display: flex; flex-direction: column; justify-content: center; border-radius: 20px; background: var(--lp-embed-bg); } .emb.gcel > * { flex: 0 1 auto; max-height: 100%; min-height: 0; }
+.cam.gcel { padding-top: 0; } .petc.gcel { height: auto; } .clr.gcel { display: flex; flex-direction: column; justify-content: center; } .row.gcel { padding: 8px 14px; }
+.enc.gcel { display: flex; flex-direction: column; border-radius: 20px; background: var(--lp-card); padding: 10px; }
+.bars > .gcel { min-height: 96px !important; }
+.yslot { box-sizing: border-box; border: 3px dashed #5B8DEF; border-radius: 18px; background: rgba(91, 141, 239, .14); color: #DCE6FB; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 15px; line-height: 1.25; padding: 6px; min-width: 0; min-height: 56px; flex: 0 0 auto; overflow: hidden; }
+.grid > .yslot { min-height: 0; } .yslot.yat { flex-direction: row; } .yslot .ysi { width: 34px; height: 34px; margin: 0 0 6px; display: grid; place-items: center; --mdc-icon-size: 32px; overflow: hidden; } .yslot.yat .ysi { margin: 0 10px 0 0; } .yslot .ysi > * { width: 32px !important; height: 32px !important; }
+.edit .gcel { cursor: grab; } .edit .gcel > * { pointer-events: none; }
+.grid.kisa { flex: 0 0 auto; align-content: start; }
+.gcel .encat { min-height: 0; } .emb.hc.gcel { overflow-y: auto; justify-content: flex-start; }
+.pets { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+.bar.act .lic { color: var(--sc); }
+.yslot small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; } .yslot.yat small { margin: 0 0 0 10px; }
+.yslot.yok { border-color: #FF5A5A; background: rgba(255, 90, 90, .16); color: #FFD9D9; } .yslot.dolu { border-color: #F2A93B; background: rgba(242, 169, 59, .12); color: #FFE7C2; }
+.petc { container-type: inline-size; } @container (max-width: 225px) { .petc .pt { left: 92px; right: 8px; } .petc .pt b { font-size: 14.5px; line-height: 18px; white-space: normal; } }
+.yslot.yat.yok .ysa, .yslot.yat.dolu .ysa { display: none; } .lpghost.yok { box-shadow: 0 0 0 3px #FF5A5A, 0 16px 36px rgba(0, 0, 0, .55); }

@@ -140,8 +140,8 @@ for _it in picks["items"]:
 # Aynı ada iki dosyadan bakılmaz: ADMIN'in panodan kullandığı adlar aşağıda kendiliğinden bulunur ve boot(core) ile verilir.
 # MAIN, ADMIN'deki bir adı kullanamaz; kullanırsa derleme durur (o parça MAIN'e taşınır).
 import jstok
-MAIN = ("i18n.js", "safe.js", "store.js", "autodash.js", "mdic.js", "live.js", "scenes.js", "scenes2.js", "scenes3.js", "scenes4.js", "scenes5.js", "scenes6.js", "lec.js", "defaults.js", "scale.js", "strategy.js", "tpl.js", "panel-card.js", "lightpop.js", "coverpop.js", "cardpop.js", "pet.js", "energy.js", "enlooks.js", "enplus.js", "enrep.js", "cycle.js", "admin-host.js")
-ADMIN = ("changes.js", "demohome.js", "yaml.js", "help.js", "thumbs.js", "picks.js", "admin.js", "resim.js", "mini.js", "bilgi.js", "yonet.js")
+MAIN = ("i18n.js", "safe.js", "store.js", "autodash.js", "mdic.js", "live.js", "scenes.js", "scenes2.js", "scenes3.js", "scenes4.js", "scenes5.js", "scenes6.js", "lec.js", "defaults.js", "scale.js", "strategy.js", "tpl.js", "kutu.js", "panel-card.js", "lightpop.js", "coverpop.js", "cardpop.js", "pet.js", "energy.js", "enlooks.js", "enplus.js", "enrep.js", "cycle.js", "admin-host.js")
+ADMIN = ("changes.js", "demohome.js", "yaml.js", "help.js", "thumbs.js", "picks.js", "admin.js", "resim.js", "mini.js", "bilgi.js", "yonet.js", "yer.js")
 _rd = lambda f: (src / f).read_text(encoding="utf-8")
 head = f"""const PANEL_VERSION = '{version}';
 const LP_ICON_HASH = '{ICON_HASH["mdi-color.json"]}', LP_LECI_HASH = '{ICON_HASH["lec-icons.json"]}';
