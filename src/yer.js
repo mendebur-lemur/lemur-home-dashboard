@@ -12,6 +12,7 @@ const YER = {
     if ((v = at('data-adden')) !== null) { o.want = ['energy', 'energy']; o.ekle = (S) => { S.entities.push({ energy: v }); }; return o; }
     if ((v = at('data-addvirt')) !== null) { o.want = ['energy', 'value']; o.ekle = (S) => { const lk = this._enFit(S), it = { entity: v }; if (lk) it.look = lk; S.entities.push(it); }; return o; }
     if ((v = at('data-newsec')) !== null) { o.kutu = v; return o; }
+    if ((v = at('data-cpk')) !== null || el.hasAttribute('data-cpyaml')) { o.want = v === 'custom:lemur-hd-energy-card' ? ['energy', 'card'] : ['free', 'card']; o.form = 'kart'; o.kart = v || ''; return o; }
     v = at('data-a');
     const one = { addsub: () => ({ subtitle: this._t('subItem').toLocaleUpperCase(this._lang === 'tr' ? 'tr' : 'en') }), addph: () => ({ name: this._t('addPh'), icon: 'mdi:lightbulb-outline' }),
       addscph: (S) => ({ name: this._t('addScPh'), icon: 'mdi:gesture-tap', color: LHD_COLORS[S.entities.filter((x) => lhdKind(x) === 'scene').length % LHD_COLORS.length], action: null }),
@@ -20,7 +21,7 @@ const YER = {
     if (v === 'addpet' || v === 'addcard') { o.want = ['free', v === 'addpet' ? 'pet' : 'card']; o.form = v; return o; }
     return null;
   },
-  _yerSat(e) { const el = e.target.closest ? e.target.closest('[data-pk]:not(.dis),[data-adden],[data-addvirt],[data-newsec],.ylist [data-a^="add"]') : null; return el && !el.closest('.menu') ? el : null; },
+  _yerSat(e) { const el = e.target.closest ? e.target.closest('[data-pk]:not(.dis),[data-adden],[data-addvirt],[data-newsec],.ykl [data-cpk],.ykl [data-cpyaml],.ykl [data-a^="add"],.enmenu [data-cpk]') : null; return el && !el.closest('.menu') ? el : null; },
   _yerTab() { return this._curTab(this._work()); },
   _yerC() { return this._pv && this._pv.shadowRoot; },
   _yerSecs() { const t = this._yerTab(); return (t && t.sections) || []; },
@@ -72,7 +73,7 @@ const YER = {
   },
   // eklenecek öğe bu kutuda hangi şekli alacak
   _yerOrnek(o, S, w) {
-    if (!o) return null; if (o.form) return lhdUydur(o.form === 'addpet' ? { pet: 'x' } : { card: { type: 'x' } }, S, undefined, w); if (!o.ekle) return null;
+    if (!o) return null; if (o.form) return lhdUydur(o.form === 'addpet' ? { pet: 'x' } : { card: { type: o.kart || 'x' } }, S, undefined, w); if (!o.ekle) return null;
     const k = { id: S.id, type: S.type, entities: (S.entities || []).slice() }, n = k.entities.length; try { o.ekle(k); } catch (e) { return null; } return k.entities.length === n + 1 ? lhdUydur(k.entities[n], S, undefined, w) : null;
   },
   // ---- sürükleme ----
@@ -133,8 +134,8 @@ const YER = {
     }
     if (o.form) {
       let sid = p.sec, idx = p.idx; if (!sid) { this._sec = null; this._addTo(o.want, () => {}); sid = (this._yerSecs().slice(-1)[0] || {}).id; idx = 0; }
-      this._yerS = null; this._sec = sid; this._yerH = { sec: sid, idx: idx, ad: o.ad, ikon: o.ikon, form: o.form };
-      if (o.form === 'addpet') this._imOpen(-1, { pet: '' }, true); else { this._cpq = ''; this._modal = 'cardpick'; this._menu = null; this._render(); }
+      this._yerS = null; this._sec = sid; this._yerH = { sec: sid, idx: idx, ad: o.ad, ikon: o.ikon, form: o.form, kart: o.kart };
+      if (o.form === 'addpet') this._imOpen(-1, { pet: '' }, true); else if (o.kart) { this._modal = null; this._im = null; this._menu = null; const H = this._yerW = this._yerH; this._render(); this._cpPick(o.kart, H); } else if (o.form === 'kart') { this._modal = null; this._imOpen(-1, { card: { type: 'markdown', content: '' } }, true); } else { this._cpq = ''; this._modal = 'cardpick'; this._menu = null; this._render(); }
       return;
     }
     const f = (S) => { S.entities = S.entities || []; const n = S.entities.length; o.ekle(S); if (S.entities.length === n + 1) { const it = S.entities.pop(); S.entities.push(lhdUydur(it, S, undefined, lpKutuW(this._yerBox(S.id)))); } };

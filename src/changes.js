@@ -2,6 +2,19 @@
 // En yeni sürüm en üstte; ilk kaydın sürümü paketin sürümüyle aynı olmalı, yoksa pencere çıkmaz. Satırlar kısa olsun,
 // ayrıntılar GitHub'daki sürüm notlarında. tr dışındaki diller en'e düşer.
 const LHD_CHANGES = [
+  { v: '0.39.0b6',
+    tr: [
+      'Dene: üstteki düğme panoyu gerçek pano gibi çalıştırır. Odalar arasında gez, ışıklara dokun, pencereleri aç; evdeki cihazlar değişmez.',
+      'Cihaz ekle türlere ve odalara ayrıldı, çok parçalı cihazlar tek satırda. Adını hatırlamadığın cihazı evde aç ya da kapat, listenin üstünde belirir.',
+      'Kart ekle\'de bütün kartlar açıkta ve arama var. Enerji kartları kendi satırında: Enerji kartı ekle.',
+      'Oda düğmelerini panonun üstünde tutup sürükleyerek sırala. Ayarlardaki örnek resimler canlı çizimle.'
+    ],
+    en: [
+      'Try it: the button on top runs the dashboard like the real one. Move between rooms, tap lights, open popups; devices at home do not change.',
+      'Add a device is split by kind and room, and a device with many parts is one row. Forgot a name? Turn the device on or off at home and it shows up on top.',
+      'Add a card shows every card and has a search. Energy cards have their own row: Add an energy card.',
+      'Drag the room buttons on the dashboard to order them. The sample pictures in the settings use the live drawings.'
+    ] },
   { v: '0.39.0b5',
     tr: [
       'Sürükleyerek ekle: cihazı, kartı ya da kutuyu listeden tutup panoya bırak. Gideceği yer önceden çizgili görünür. Dokunup yerini göstererek de eklersin.',

@@ -133,9 +133,9 @@ Evin anlık gücü, kategoriler, şu an en çok çeken cihazlar, günlük tüket
 
 Halo halkası tüketime göre yeşilden kırmızıya döner. Kategori karosuna dokununca o kategorinin cihazları, cihaz satırına dokununca cihaz penceresi açılır. Bekleme kartı hiçbir şey kullanılmıyorken evin çektiği gücü ve yıllık karşılığını gösterir.
 
-**Ekle → Oda ekle → Enerji sayfası** hazır bir sayfa kurar. Kartlar bir kutuya **Enerji kartı** ile tek tek de eklenir. Her kartın beş görünümü var; seçerken her biri senin verinle küçük önizleme olarak çizilir. Kutu küçülünce kart sadeleşir.
+**Ekle → Oda ekle → Enerji sayfası** hazır bir sayfa kurar. Kartlar bir kutuya **Ekle → Enerji kartı ekle** ile tek tek de eklenir. Her kartın beş görünümü var; seçerken her biri senin verinle küçük önizleme olarak çizilir. Kutu küçülünce kart sadeleşir.
 
-Enerji değerleri her kutuya eklenebilir: evin şu anki gücü, bugünkü tüketim, bugünün ve bu ayın tutarı, dönem sonu tahmini, yılın toplamı, ölçülmeyen pay, her odanın gücü ve bugünkü tüketimi. Ekle → Kart ekle ya da Cihaz ekle → Enerji'de. Kutuya uyan görünümle gelir: ışıkların yanında karo, senaryoların yanında düğme, iklim kartlarının yanında Halo.
+Enerji değerleri her kutuya eklenebilir: evin şu anki gücü, bugünkü tüketim, bugünün ve bu ayın tutarı, dönem sonu tahmini, yılın toplamı, ölçülmeyen pay, her odanın gücü ve bugünkü tüketimi. Ekle → Enerji kartı ekle ya da Cihaz ekle → Enerji'de. Kutuya uyan görünümle gelir: ışıkların yanında karo, senaryoların yanında düğme, iklim kartlarının yanında Halo.
 
 Evin ve odaların toplamı Home Assistant'ta gerçek sensördür (sensor.lhd_ev_power, sensor.lhd_oda_<oda>_power ve _energy); otomasyonlarda kullanılır. Işık ve priz karolarının köşesinde anlık watt da gösterilebilir (Enerji → Görünüm ve veri → Işık karosunda watt); ışık grubunda bu, gruptaki ışıkların toplamıdır.
 
@@ -157,7 +157,7 @@ Evin ve odaların toplamı Home Assistant'ta gerçek sensördür (sensor.lhd_ev_
 - **Gün** (7 · 30): Günlük tüketim grafiğinde kaç gün.
 - **Birim** (kWh · Para): Günlük tüketim kWh ya da para olarak.
 - **Çizgiler** (Kategoriler · Toplam): Son 24 saatte kategori çizgileri ya da tek toplam.
-- **Küçük enerji değerleri**: Kart ekle satırında: seçilen değer kutuya uyan görünümle, öteki öğelerle aynı boyda eklenir.
+- **Küçük enerji değerleri**: Enerji kartı ekle satırında: seçilen değer kutuya uyan görünümle, öteki öğelerle aynı boyda eklenir.
 - **Enerji sayfası**: Ekle → Oda ekle: hazır Enerji sayfası.
 
 ### 9. Işık efektleri (isteğe bağlı)
@@ -208,7 +208,9 @@ Hepsi yönetim panelinde **Görünüm → Telefonda** satırında. Tablet hiçbi
 
 Sol menüdeki **Lemur Home Dashboard** (yalnız yöneticiler görür). Solda panon durur, sağda dört kategori: **Ekle**, **Görünüm**, **Enerji**, **Ayarlar**. Satıra dokununca içeriği yerinde açılır.
 
-Panodaki bir şeyi değiştirmek için **ona dokun**: karo, kutu ya da üstteki oda düğmesi. Ayarları sağda açılır.
+Panodaki bir şeyi değiştirmek için **ona dokun**: karo, kutu ya da üstteki oda düğmesi. Ayarları sağda açılır. Yerini değiştirmek için **tutup sürükle**.
+
+Üstteki **Dene** panoyu gerçek pano gibi çalıştırır: odalar arasında gez, ışığa dokun, basılı tutup penceresini aç. Evdeki cihazlar değişmez; **Evdeki cihazlar da çalışsın** açıkken onlara da gider. **Düzenlemeye dön** ile kaldığın yere dönersin.
 
 Kaydet düğmesi yok: her değişiklik hemen kaydedilir, açık tabletler kendiliğinden yenilenir. **Geri al** ve **ileri al** sağ üstte; Ctrl+Z de çalışır.
 
@@ -243,7 +245,7 @@ Düzen, panonun strateji yapılandırmasındaki `profile:` alanından seçilir. 
 
 ![Odalar](guide/tr/tabs.webp)
 
-Üst şeritteki her düğme bir odadır. **Ekle → Oda ekle** evindeki odaları listeler; dokununca cihazlarıyla birlikte gelir. **Ekle → Odaların sırası** düğmeleri sürükleyerek sıralar.
+Üst şeritteki her düğme bir odadır. **Ekle → Oda ekle** evindeki odaları listeler; dokununca cihazlarıyla birlikte gelir. Sırasını değiştirmek için panoda oda düğmesini tutup sürükle; aynı iş **Ekle → Odaların sırası** satırında da yapılır.
 
 Bir oda düğmesine panelde dokununca o odanın ayarları açılır: adı, simgesi, düğmesinde ne yazacağı, arka planı, sütunları.
 
@@ -297,19 +299,21 @@ Soldaki önizleme hayali bir evden; bitince pano senin odalarınla ve cihazları
 
 ![Cihaz eklemek](guide/tr/add.webp)
 
-**Ekle → Cihaz ekle** evdeki cihazları odalarına göre listeler. Cihazı tutup panoda istediğin yere sürükle; gideceği yer çizgili bir karo olarak görünür. Sürüklemek istemezsen cihaza dokun, sonra panoda yerine dokun. Başka bir odaya koymak için sürüklerken o odanın düğmesinde biraz bekle.
+**Ekle → Cihaz ekle**: önce türü seç (ışık, priz, iklim, sıcaklık...), sonra odayı aç. Cihazı tutup panoda istediğin yere sürükle; gideceği yer çizgili bir karo olarak görünür. Sürüklemek istemezsen cihaza dokun, sonra panoda yerine dokun. Başka bir odaya koymak için sürüklerken o odanın düğmesinde biraz bekle.
 
 Eklenen ya da taşınan öğe girdiği kutunun şeklini alır: ışık kutusunda karo, senaryo kutusunda düğme, iklim kutusunda kart olur. Panodaki öğeleri de kutular arasında sürükleyebilirsin. Karoya dokununca köşesinde çıkan yuvarlaktan boyunu değiştir; boy ızgaranın gözlerine oturur.
 
-Bir kutuya art arda eklemek için panoda o kutuya dokun, sonra **Cihaz ekle**: dokunduğun cihazlar o kutunun sonuna dizilir. Üstteki süzgeç listeyi daraltır: ışıklar, senaryolar, değerler, iklim...
+Bir kutuya art arda eklemek için panoda o kutuya dokun, sonra **Cihaz ekle**: dokunduğun cihazlar o kutunun sonuna dizilir.
 
-**Kart ekle** satırında mama saati, enerji kartları, hazır kartlar ve ara başlık var. **Kutu ekle** yeni bir çerçeve açar.
+Adını hatırlamıyorsan cihazı evde aç ya da kapat: listenin üstünde **Az önce değişenler**'de belirir. Aramaya ad, oda, tür ya da marka yazılır (ör. "salon ışık"). Çok parçalı cihazlar tek satırdır, parçaları altında açılır.
+
+**Kart ekle**'de panonun kartları (mama saati de burada), ara başlık ve Home Assistant kartları var; enerji kartları **Enerji kartı ekle** satırında. **Kutu ekle** yeni bir çerçeve açar.
 
 **Seçenekler**
 
-- **Tümü** (Tümü · Işık ve anahtar · Senaryolar · Değerler · Enerji · İklim · Süpürge · Medya · Kameralar): Seçicideki süzgeç. Enerji: evin ve odaların gücü, bugünkü tüketim, tutarlar, yılın toplamı, ölçülmeyen pay.
-- **Ekle**: Evdeki cihazlardan seç; dokunduğun hemen eklenir.
-- **Hazır kart**: Halo kartı, Home Assistant kartı ya da kurulu özel kart.
+- **Cihaz türleri** (Işıklar · Priz, anahtar · Perde, panjur · İklim · Sıcaklık, nem · Kapı, hareket · Senaryolar · TV, müzik · Süpürge · Kamera · Enerji · Diğer): Üstteki karolar; köşelerinde o türde kaç cihaz olduğu yazar. Enerji: evin ve odaların gücü, bugünkü tüketim, tutarlar.
+- **Ekle**: Evdeki cihazlardan seç; sürükle ya da dokunup yerini göster.
+- **Hazır kart**: Kart ekle listesindeki kartlar: panonun kartları, Home Assistant kartları ve kurulu özel kartlar.
 - **Evcil hayvan**: Besleme kartı.
 - **Enerji kartı**: Enerji kartı ya da kutuya uyan bir enerji değeri; menü önizlemeli.
 - **Alt başlık**: Kutunun içinde küçük bir ara başlık.
@@ -416,9 +420,9 @@ TV, klima gibi durumu olan cihazlarda her durumun ortalaması sen cihazı kullan
 
 ![Kartlar ve değerler](guide/tr/cards.webp)
 
-Bir kutuya sensör, zamanlayıcı, sayaç gibi değerler ve herhangi bir kart eklenebilir (**Ekle → Kart ekle → Hazır kart**).
+Bir kutuya sensör, zamanlayıcı, sayaç gibi değerler ve herhangi bir kart eklenebilir (**Ekle → Kart ekle**).
 
-Değer karoları simge, değer ve ad gösterir; çalışan zamanlayıcı geri sayar. Kartlar Halo kartlarından, Home Assistant kartlarından ya da kurulu özel kartlardan seçilir.
+Değer karoları simge, değer ve ad gösterir; çalışan zamanlayıcı geri sayar. Kartlar panonun kendi kartlarından, Home Assistant kartlarından ya da kurulu özel kartlardan seçilir; üstteki arama hepsine bakar.
 
 **Seçenekler**
 

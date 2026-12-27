@@ -133,9 +133,9 @@ Home power now, categories, the devices drawing the most right now, daily usage 
 
 The Halo ring turns from green to red with usage. Tap a category tile for that category's devices, tap a device row for its more-info window. The standby card shows what the home draws when nothing is in use, and what that adds up to in a year.
 
-**Add → Add a room → Energy page** sets up a ready page. Cards can also be added one by one to a box with **Energy card**. Every card has five looks; while choosing, each is drawn as a small preview with your data. When the box gets small the card shows less.
+**Add → Add a room → Energy page** sets up a ready page. Cards can also be added one by one with **Add → Add an energy card**. Every card has five looks; while choosing, each is drawn as a small preview with your data. When the box gets small the card shows less.
 
-Energy values can go into any box: home power now, today's usage, today's and this month's cost, the period-end estimate, the year's total, the share not measured, and each room's power and usage today. Find them under Add → Add a card or Add a device → Energy. They come in the look that fits the box: a tile next to lights, a button next to scenes, a Halo next to climate cards.
+Energy values can go into any box: home power now, today's usage, today's and this month's cost, the period-end estimate, the year's total, the share not measured, and each room's power and usage today. Find them under Add → Add an energy card or Add a device → Energy. They come in the look that fits the box: a tile next to lights, a button next to scenes, a Halo next to climate cards.
 
 The home and room totals are real sensors in Home Assistant (sensor.lhd_ev_power, sensor.lhd_oda_<room>_power and _energy) that automations can use. Light and plug tiles can also show live watts in their corner (Energy → Look and data → Watts on light tiles); for a light group it is the sum of its lights.
 
@@ -157,7 +157,7 @@ The home and room totals are real sensors in Home Assistant (sensor.lhd_ev_power
 - **Days** (7 · 30): How many days the daily usage chart shows.
 - **Unit** (kWh · Money): Daily usage in kWh or money.
 - **Lines** (Categories · Total): Last 24 hours as category lines or one total.
-- **Small energy values**: Under Add a card: the chosen value is added in the look that fits the box, the same size as the other items.
+- **Small energy values**: Under Add an energy card: the chosen value is added in the look that fits the box, the same size as the other items.
 - **Energy page**: Add → Add a room: a ready Energy page.
 
 ### 9. Light effects (optional)
@@ -208,7 +208,9 @@ All of these are in the admin panel under **Look → On the phone**. The tablet 
 
 **Lemur Home Dashboard** in the sidebar (only admins see it). Your dashboard is on the left, four categories on the right: **Add**, **Look**, **Energy**, **Settings**. Tap a row and its content opens in place.
 
-To change something on the dashboard, **tap it**: a tile, a box or a room button on top. Its settings open on the right.
+To change something on the dashboard, **tap it**: a tile, a box or a room button on top. Its settings open on the right. To move it, **drag it**.
+
+**Try it** on top runs the dashboard like the real one: move between rooms, tap a light, hold it to open its popup. Devices at home do not change unless **Run the devices at home too** is on. **Back to editing** takes you back.
 
 There is no Save button: every change is saved at once and open tablets refresh by themselves. **Undo** and **redo** are at the top right; Ctrl+Z works too.
 
@@ -243,7 +245,7 @@ The layout is chosen by the `profile:` field in the strategy configuration of th
 
 ![Rooms](guide/en/tabs.webp)
 
-Every button in the top strip is a room. **Add → Add a room** lists the rooms in your home; tap one and it comes with its devices. **Add → Order of rooms** sorts the buttons by dragging.
+Every button in the top strip is a room. **Add → Add a room** lists the rooms in your home; tap one and it comes with its devices. To change the order, drag a room button on the dashboard; **Add → Order of rooms** does the same.
 
 Tap a room button in the panel to open the settings of that room: its name, icon, what its button shows, its background and its columns.
 
@@ -297,19 +299,21 @@ The preview on the left is a made-up home; when you finish, the dashboard is bui
 
 ![Adding devices](guide/en/add.webp)
 
-**Add → Add a device** lists the devices in your home by room. Drag a device to where you want it on the dashboard; a dashed tile shows its place. If you do not want to drag, tap the device and then tap its place. To put it in another room, wait a moment over that room's button while dragging.
+**Add → Add a device**: pick the kind first (lights, plugs, climate, temperature...), then open the room. Drag a device to where you want it on the dashboard; a dashed tile shows its place. If you do not want to drag, tap the device and then tap its place. To put it in another room, wait a moment over that room's button while dragging.
 
 What you add or move takes the shape of the box it enters: a tile among lights, a button among scenes, a card among climate devices. Items on the dashboard can be dragged between boxes too. Tap a tile and pull the round handle at its corner to resize it; sizes snap to the grid.
 
-To add several to one box, tap that box on the dashboard first, then **Add a device**: what you tap lines up at the end of that box. The filter on top narrows the list: lights, scenarios, values, climate...
+To add several to one box, tap that box on the dashboard first, then **Add a device**: what you tap lines up at the end of that box.
 
-**Add a card** has the feeding card, energy cards, ready-made cards and a small heading. **Add a box** opens a new frame.
+If you do not remember the name, turn the device on or off at home: it shows up on top under **Changed just now**. The search takes a name, room, kind or brand (e.g. "lounge light"). A device with many parts is one row; its parts open below it.
+
+**Add a card** has the dashboard's own cards (the feeding card too), a small heading and Home Assistant cards; energy cards are under **Add an energy card**. **Add a box** opens a new frame.
 
 **Options**
 
-- **All** (All · Lights and switches · Scenes · Values · Energy · Climate · Vacuum · Media · Cameras): The picker's filter. Energy: home and room power, today's usage, costs, the year's total, the share not measured.
-- **Add**: Pick from the devices in your home; the one you tap is added at once.
-- **Ready-made card**: A Halo card, a Home Assistant card or an installed custom card.
+- **Kinds of devices** (Lights · Plugs, switches · Covers · Climate · Temperature · Doors, motion · Scenarios · TV, music · Vacuum · Cameras · Energy · Other): The tiles on top; the number in the corner is how many devices there are. Energy: home and room power, today's usage, costs.
+- **Add**: Pick from the devices in your home; drag it, or tap it and show its place.
+- **Ready-made card**: The cards in the Add a card list: the dashboard's own, Home Assistant cards and installed custom cards.
 - **Pet**: A feeding card.
 - **Energy card**: An energy card or an energy value that fits the box; the menu has previews.
 - **Subtitle**: A small heading inside the box.
@@ -416,9 +420,9 @@ Devices with states, like a TV or AC, collect an average per state while you use
 
 ![Cards and values](guide/en/cards.webp)
 
-Values such as sensors, timers and counters, and any card can go into a box (**Add → Add a card → Ready-made card**).
+Values such as sensors, timers and counters, and any card can go into a box (**Add → Add a card**).
 
-Value tiles show an icon, value and name; a running timer counts down. Cards come from Halo cards, Home Assistant cards or installed custom cards.
+Value tiles show an icon, value and name; a running timer counts down. Choose from the dashboard's own cards, Home Assistant cards or installed custom cards; the search on top looks through them all.
 
 **Options**
 

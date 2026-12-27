@@ -417,10 +417,11 @@ if (typeof customElements !== 'undefined' && !customElements.get('lhd-en-mini'))
       const M = real || lpEnDemo(lang), hh = real ? h : Object.assign({}, h, { states: {}, lhdEnDemo: true });
       let it = { energy: k }; try { const x = JSON.parse(this.getAttribute('it') || 'null'); if (x && x.energy === k) it = x; } catch (e) {}   // kartın şimdiki ayarlarıyla
       if (lk) it.look = lk; else delete it.look;
-      let body = ''; try { body = lpEnCard(hh, M, it, lang, false); } catch (e) { body = ''; }
+      let body = ''; const ov = LP_OVR.s; try { if (this.hasAttribute('yeni')) LP_OVR.s = Object.assign({}, lpSettings(), { en_live: 'on' }); body = lpEnCard(hh, M, it, lang, false); } catch (e) { body = ''; } finally { LP_OVR.s = ov; }
       const sr = this.shadowRoot || this.attachShadow({ mode: 'open' });
       sr.innerHTML = '<style>' + CSS + ':host{display:block;position:relative;overflow:hidden;pointer-events:none}.mini{position:absolute;left:0;top:0;width:' + W + 'px;height:' + H + 'px;transform-origin:0 0;display:flex}.mini>.box{flex:1 1 auto}</style>' +
         '<div class="mini"><div class="box"><div class="title hd"><span>' + esc(lpEnT(lang, 'k_' + k)) + '</span></div><div class="enc en-' + esc(k) + (lpEnIsLook(it) ? ' enlook' : '') + '">' + body + '</div></div></div>';
+      if ((this.hasAttribute('yeni') || lpEnCv()) && body) try { lpEnDress(sr.querySelector('.enc'), M, hh.states); } catch (e) {}
       const fit = () => { const m = sr.querySelector('.mini'); if (m && this.clientWidth) m.style.transform = 'scale(' + (this.clientWidth / W).toFixed(4) + ')'; };
       fit(); if (typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(fit);
     }

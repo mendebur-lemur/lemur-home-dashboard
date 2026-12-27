@@ -680,6 +680,8 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       return;
     }
     if (this._pv) this._pv.hass = h;
+    if (this._cCanli) this._cCanli();
+    if (this._dnCanli) this._dnCanli();
   }
   // ayar değişince yeniden çiz; kendi kaydımızın ve sunucu yankısının aynısı gelirse çizme (odak ve tıklama kaybolmasın)
   _sub() {
@@ -4487,7 +4489,7 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       const cev = g('[data-cev]');
       if (cev && this._ce) { this._ceSetView(cev.getAttribute('data-cev')); return; }
       if (g('[data-cesave]') && this._ce) return this._ceSave();
-      if (g('[data-ceback]') && this._ce) { const back = this._ce.im; this._ce = null; if (back) { this._im = back; this._modal = 'item'; } else this._modal = 'cardpick'; return this._render(); }
+      if (g('[data-ceback]') && this._ce) { const back = this._ce.im, yer = this._ce.yer; this._ce = null; if (yer) this._modal = null; else if (back) { this._im = back; this._modal = 'item'; } else this._modal = 'cardpick'; return this._render(); }
       const isg = g('[data-imseg]');
       if (isg && this._im) { const p = isg.getAttribute('data-imseg').split(':'); this._im.f[p[0]] = p[1];
         // karoların arasında karodan karta dönen klima, süpürge ve oynatıcı satırı bölmesin: iki göz genişliğinde durur
@@ -5262,16 +5264,18 @@ class LemurHomeDashboardAdmin extends HTMLElement {
       return Promise.race([customElements.whenDefined(tag).then(() => customElements.get(tag)), new Promise((r) => setTimeout(() => r(null), 4000))]);
     });
   }
-  _cpPick(type) {
+  // yer: panoda yeri zaten seçilmişse (yeni panel) kart penceresi açılmadan ayarına geçilir
+  _cpPick(type, yer) {
     const ents = Object.keys(this._hass.states);
     this._cardClass(type).then((C) => {
       let p = Promise.resolve({});
       try { if (C && C.getStubConfig) p = Promise.resolve(C.getStubConfig(this._hass, ents, ents)); } catch (e) {}
       return p.catch(() => ({}));
     }).then((stub) => {
-      if (this._modal !== 'cardpick') return;   // beklerken pencere kapatıldı ya da başka kart seçildi
+      if (yer && this._yerW === yer) this._yerW = null;
+      if (yer ? this._yerH !== yer || this._modal || this._im : this._modal !== 'cardpick') return;   // beklerken pencere kapatıldı ya da başka kart seçildi
       const cfg = Object.assign({ type: type }, stub || {}, { type: type });
-      this._ceOpen(cfg, null);
+      this._ceOpen(cfg, null); if (this._ce) this._ce.yer = !!yer;
     });
   }
   _ceOpen(cfg, im) {

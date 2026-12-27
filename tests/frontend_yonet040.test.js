@@ -10,7 +10,7 @@ const rd = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const Y = rd('src/yonet.js'), A = rd('src/admin.js'), B = rd('build.py');
 
 test('paketteki panel yeni panel; admin.js sınıfından türer', () => {
-  assert.ok(/"admin\.js", "resim\.js", "mini\.js", "bilgi\.js", "yonet\.js", "yer\.js"\)/.test(B) && /return LemurHomeDashboardYonet;/.test(B));
+  assert.ok(/"admin\.js", "resim\.js", "mini\.js", "bilgi\.js", "yonet\.js", "yer\.js", "cihaz\.js", "dene\.js"\)/.test(B) && /return LemurHomeDashboardYonet;/.test(B));
   assert.ok(/class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin/.test(Y));
   assert.ok(/_adv\(\) \{ return true; \}/.test(Y));
 });

@@ -1233,6 +1233,8 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (x._k === 'energy') { ens.push(x); return '<div class="enc en-' + esc(x.energy) + (lpEnIsLook(x) ? ' enlook' : '') + '" data-en="' + (ens.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
       // kart olarak eklenmiş Halo sensör kartı: canlı görünümde öbür değerlerle aynı
       if (x._k === 'card' && lpClimLive() && lpHas('lemur-hd-sensor-card') && /^custom:lemur-(?:hd-)?sensor-card$/.test(x.card.type || '') && S[x.card.entity]) return cvEl(Object.assign({}, x, { entity: x.card.entity, name: x.name || x.card.name, icon: x.icon || x.card.icon }), Object.assign({}, x.card));
+      // iklim ve süpürge kartı da canlı görünümde panonun öbür iklim kartları gibi
+      if (x._k === 'card' && lpClimLive() && /^custom:lemur-(?:hd-)?(?:climate|vacuum)-card$/.test(x.card.type || '') && S[x.card.entity]) { const q = Object.assign({}, x.card, x); delete q.type; delete q.card; q.entity = x.card.entity; clrs.push(q); return '<div class="clr' + (/vacuum-card$/.test(x.card.type) ? ' vac' : '') + '" data-clr="' + (clrs.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
       if (x._k === 'card') { cards.push(x); return '<div class="emb hc' + (LP_EMB_H[x.height] ? ' hfix" style="min-height:' + LP_EMB_H[x.height] + 'px' : '') + '" data-hc="' + (cards.length - 1) + '"' + hidA(x) + mark(x._i) + '></div>'; }
       if (x._k === 'sub') return '<div class="subt' + (x._catSub ? ' csub' : '') + '"' + hidA(x) + mark(x._i) + '>' + esc(x.subtitle) + '</div>';
       const c = Object.assign({}, x); delete c._i; delete c._k; delete c._cel; if (x._cel) delete c.size; delete c._val; delete c._hid; delete c._act; delete c._oth;
@@ -1523,7 +1525,7 @@ class LemurHomeDashboardCard extends HTMLElement {
         lpFire(window, 'location-changed', { replace: false });
       });
     }));
-    const more = (id) => { if (this._config.demo || this._own(id, true)) return; lpFire(this, 'hass-more-info', { entityId: id }); };
+    const dnEv = this._config.dene === 'ev', dnYok = () => { if (this._config.dene) lpFire(this, 'lhd-dene-yok'); }, more = (id) => { if ((this._config.demo && !this._config.dene) || this._own(id, true)) return; if (this._config.demo && !dnEv) { dnYok(); return; } lpFire(this, 'hass-more-info', { entityId: id }); };
     this._tiles.forEach((b) => {
       const id = b.getAttribute('data-light');
       // basılı tut: varsayılan bizim ışık penceremiz; ayarda seçildiyse HA'nın penceresi ya da LEC'in efekt ekranı (lambanın odasıyla)
@@ -1531,7 +1533,7 @@ class LemurHomeDashboardCard extends HTMLElement {
         const mode = this._previewProfile(lpHoldMode), h = this._hass, d = id.split('.')[0];
         if (mode !== 'ha' && d === 'cover') { this._covOpen(h, id, b._item); return; }   // perde: bizim perde penceremiz
         if (mode !== 'ha' && this._ownCard(id, b._item)) return;
-        if (mode === 'lec' && !this._config.demo && LEC.installed(h) && LEC.open(h, LEC.roomOf(id) || tab.area)) return;
+        if (mode === 'lec' && (!this._config.demo || dnEv) && LEC.installed(h) && LEC.open(h, LEC.roomOf(id) || tab.area)) return;
         if (mode !== 'ha' && (d === 'light' || d === 'switch' || d === 'input_boolean')) { this._popOpen(h, id, b._item, LEC.roomOf(id) || tab.area); return; }
         more(id);
       };
@@ -1598,15 +1600,15 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (!it || !it.action) return;
       if (!it.action.service) { this._act(it.action, it.entity); return; }   // pencerede kart aç, HA biçimli eylem...
       const lk = lpLecKind(it);
-      if (lk && this._config.demo) return;   // önizlemede efekt ekranı açılmaz, efekt çalmaz
+      if (lk && this._config.demo && !dnEv) { dnYok(); return; }   // önizlemede efekt ekranı açılmaz, efekt çalmaz
       if (lk === 'open') { LEC.open(this._hass, it.action.room || tab.area); return; }
       if (lk) { LEC.run(this._hass, it.action); return; }
       // servis: hedef varlık kimliği, liste ya da { area_id, entity_id... } olabilir; data ile birleşir (_act)
       this._act(it.action, it.entity);
     }), (() => { const it0 = sceneItem(b); return it0 && it0.hold ? () => this._act(it0.hold, it0.entity) : null; })()));
-    R.querySelectorAll('[data-season]').forEach((b) => lpPress(b, () => { this._ssnT = Date.now(); STORE.season(this._previewProfile(lpSeason) === 'winter' ? 'summer' : 'winter'); }));
+    R.querySelectorAll('[data-season]').forEach((b) => lpPress(b, () => { this._ssnT = Date.now(); if (this._config.demo) { if (this._config.sezon) this._config.sezon(this._previewProfile(lpSeason) === 'winter' ? 'summer' : 'winter'); return; } STORE.season(this._previewProfile(lpSeason) === 'winter' ? 'summer' : 'winter'); }));
     R.querySelectorAll('[data-fold]').forEach((b) => lpPress(b, () => { const o = !b.classList.contains('open'); b.classList.toggle('open', o); const bd = b.nextElementSibling; if (bd) bd.hidden = !o; lpFoldSet(b.getAttribute('data-fold'), o); if (o) this._cvFitSoon(); }));
-    R.querySelectorAll('[data-navfx]').forEach((b) => lpPress(b, () => { if (this._config.demo) return; LEC.open(this._hass, tab.area); }));
+    R.querySelectorAll('[data-navfx]').forEach((b) => lpPress(b, () => { if (this._config.demo && !dnEv) { dnYok(); return; } LEC.open(this._hass, tab.area); }));
     // telefon kategorileri: alttaki kategori, üstteki oda; ışıklarda sağa sola kaydırınca sonraki / önceki oda
     const goCat = (c, room) => { LP_PH.cat = c; LP_PH.room = room; this._sig = null; this._render(); try { window.scrollTo(0, 0); } catch (e) {} };
     R.querySelectorAll('[data-cat]').forEach((b) => lpPress(b, () => { lpSelNow(R, b); lpNextFrame(() => goCat(b.getAttribute('data-cat'), LP_PH.room)); }));
@@ -1643,7 +1645,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     const typeOf = (id) => (secById(tab, id) ? 'any' : '');
     const r2 = (x) => Math.round(x * 100) / 100;
     const arr = (x) => Array.prototype.slice.call(x);
-    R.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => lpFire(this, 'lhd-tab', { tab: b.getAttribute('data-nav') })));
+    R.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => { if (!this._dragged) lpFire(this, 'lhd-tab', { tab: b.getAttribute('data-nav') }); }));
     const pvGo = (c, room) => { this._pvc = { cat: c, room: room }; this._sig = null; this._render(); };
     R.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => pvGo(b.getAttribute('data-cat'), (this._pvc || {}).room || null)));
     R.querySelectorAll('[data-room]').forEach((b) => b.addEventListener('click', () => pvGo((this._cat && this._cat.cat) || 'lights', b.getAttribute('data-room'))));
@@ -1706,6 +1708,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (e.button !== 0) return;
       const tg = e.target;
       const ch = tg.closest('.colh'), rh = tg.closest('.rowh');
+      const nav = tg.closest('[data-nav]'); if (nav) { D = { kind: 'nav', el: nav, sx: e.clientX, sy: e.clientY, on: false, z: zoom() }; e.preventDefault(); return; }   // oda düğmesi: sırası değişir
       const item = !ch && !rh ? tg.closest('[data-idx]') : null;
       const box = !ch && !rh && !item ? tg.closest('.box[data-secs]') : null;
       const gcell = tab.layout === 'grid' && !tab._ph ? tg.closest('.gcell') : null;
@@ -1737,6 +1740,12 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (!D.on) {
         if (Math.abs(e.clientX - D.sx) + Math.abs(e.clientY - D.sy) < 6) return;
         D.on = true;
+        if (D.kind === 'nav') {
+          const er = D.el.getBoundingClientRect(), g = D.el.cloneNode(true), cs = getComputedStyle(D.el);
+          D.home = { p: D.el.parentNode, n: D.el.nextSibling }; D.ids0 = arr(D.el.parentNode.querySelectorAll('[data-nav]')).map((x) => x.getAttribute('data-nav')).join();
+          D.gx = (D.sx - er.left) / D.z; D.gy = (D.sy - er.top) / D.z; g.removeAttribute('data-nav'); g.classList.add('lpghost', 'lpgnav'); g.style.width = D.el.offsetWidth + 'px'; g.style.height = D.el.offsetHeight + 'px'; g.style.color = cs.color;
+          D.el.classList.add('dragging'); wrap.appendChild(g); D.gh = g;
+        }
         if (D.kind === 'box' || D.kind === 'item' || D.kind === 'gmove' || D.kind === 'gsize') D.el.classList.add('dragging');
         // kutu: küçük bir başlık kartı imleci izler; kutunun kendisi canlı olarak yeni yerine geçer, ötekiler kayar
         if (D.kind === 'box') {
@@ -1760,6 +1769,13 @@ class LemurHomeDashboardCard extends HTMLElement {
           wrap.appendChild(g); D.gh = g;
         }
         if (D.kind !== 'item') arr(R.querySelectorAll('.colh,.rowh')).forEach((x) => { if (x !== D.el) x.style.display = 'none'; });   // kutu kayarken tutamaklar yerinde kalmasın
+      }
+      if (D.kind === 'nav') {   // düğme canlı olarak yeni sırasına geçer, ötekiler kayar
+        const wr = wrap.getBoundingClientRect(), p = D.home.p, pr = p.getBoundingClientRect(); D.gh.style.left = ((e.clientX - wr.left) / D.z - D.gx) + 'px'; D.gh.style.top = ((e.clientY - wr.top) / D.z - D.gy) + 'px';
+        if (p.scrollWidth > p.clientWidth + 2) { if (e.clientX > pr.right - 40 * D.z) p.scrollLeft += 14; else if (e.clientX < pr.left + 40 * D.z) p.scrollLeft -= 14; }
+        const L = arr(p.querySelectorAll('[data-nav]')).filter((x) => x !== D.el), b = L.filter((x) => { const r = x.getBoundingClientRect(); return e.clientX < r.left + r.width / 2; })[0], ref = b || (L.length ? L[L.length - 1].nextSibling : null);
+        if (ref !== D.el && D.el.nextSibling !== ref) p.insertBefore(D.el, ref);
+        return;
       }
       if (D.kind === 'gmove' || D.kind === 'gsize') {
         const o = D.pos[D.id], L = Object.keys(D.pos).map((k) => D.pos[k]);
@@ -1846,6 +1862,7 @@ class LemurHomeDashboardCard extends HTMLElement {
         const nx = sib(true), pv = sib(false);
         liveT = nx ? { sec: nx.getAttribute('data-sec'), idx: +nx.getAttribute('data-idx') } : pv ? { sec: pv.getAttribute('data-sec'), idx: +pv.getAttribute('data-idx') + 1 } : null;
       }
+      const navIds = d.kind === 'nav' ? arr(d.home.p.querySelectorAll('[data-nav]')).map((x) => x.getAttribute('data-nav')) : null;
       // telefonda bölüm sırası: kutuların son dizilişi (gizli bölümler zaten kopyada yok, yönetim paneli onları yerinde tutar)
       const phOrd = d.kind === 'box' && tab._ph ? arr(R.querySelectorAll('.pcol > .box[data-secs]')).map((b) => b.getAttribute('data-secs').split(',')[0]) : null;
       // telefonda öğe sırası: bölümdeki öğelerin son dizilişi, öğe anahtarlarıyla
@@ -1863,6 +1880,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       if (liveT) d.target = liveT;
       arr(R.querySelectorAll('.colh,.rowh')).forEach((x) => { x.style.display = ''; });
       this._dragged = true; setTimeout(() => { this._dragged = false; }, 0);
+      if (navIds) { if (navIds.join() !== d.ids0) lpFire(this, 'lhd-navorder', { ids: navIds }); return; }
       if (d.kind === 'col') { const nt = clone(); nt.columns = d.W; return emit(nt); }
       if (d.kind === 'gmove' || d.kind === 'gsize') {
         const nt = clone(), key = d.C === 6 ? 'gm' : 'g';
@@ -2647,7 +2665,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       down = false; el.classList.remove('bbdrag');
       if (mode !== 'drag') return;
       const v = this._bbDrag, L = this._previewProfile(() => this._bbTargets()); this._bbDrag = null;
-      if (send && typeof v === 'number' && L.length && !(this._config && this._config.demo)) {
+      if (send && typeof v === 'number' && L.length && !(this._config && this._config.demo && !this._config.dene)) {
         this._bbHold = { v: v, until: Date.now() + 3000 };
         if (v === 0) this._hass.callService('light', 'turn_off', { entity_id: L });
         else { L.forEach((id) => lpBriSent(this._hass, id, v)); this._hass.callService('light', 'turn_on', { entity_id: L, brightness_pct: v }); }
