@@ -8,7 +8,7 @@
 
 <b><a href="README.md">Türkçe</a></b> · English
 
-<b><a href="#installation">Installation</a> · <a href="#live-tiles">Live tiles</a> · <a href="#control-cards">Control cards</a> · <a href="#energy">Energy</a> · <a href="#dashboard-profiles">Profiles</a> · <a href="#phone">Phone</a> · <a href="docs/GUIDE.md">Illustrated guide</a></b>
+<b><a href="#installation">Installation</a> · <a href="#live-tiles">Live tiles</a> · <a href="#control-cards">Control cards</a> · <a href="#energy">Energy</a> · <a href="#admin-panel">Admin panel</a> · <a href="#phone">Phone</a> · <a href="docs/GUIDE.md">Illustrated guide</a></b>
 
 </div>
 
@@ -22,7 +22,7 @@ Add the integration and the dashboard builds itself from the devices in your hom
 <tr>
 <td width="25%" valign="top"><b>Builds itself</b><br>No code. Rooms come from your Home Assistant areas.</td>
 <td width="25%" valign="top"><b>Needs no add-ons</b><br>Cards, icons and drawings are bundled. No other card or theme needed.</td>
-<td width="25%" valign="top"><b>Edited in a panel</b><br>With a live preview. Changes reach every screen at once.</td>
+<td width="25%" valign="top"><b>Edited by dragging</b><br>On the dashboard itself. Changes reach every screen at once.</td>
 <td width="25%" valign="top"><b>Works on old tablets</b><br>iOS 12 and later. Drawings get lighter by themselves on weak screens.</td>
 </tr>
 </table>
@@ -45,7 +45,7 @@ A device that is off sits on its tile as a plain drawing. When it turns on it co
 
 <img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/live-tiles.webp" alt="Live tiles: appliances, kitchen, climate, media, garden and security" width="100%">
 
-You choose the look (**Choose a style → Tile drawing**). The default is **Plain**:
+You choose the look (**Look → Drawing**). The default is **Plain**:
 
 <img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/styles.webp" alt="Plain, Coming alive and Full tile" width="100%">
 
@@ -53,7 +53,7 @@ You choose the look (**Choose a style → Tile drawing**). The default is **Plai
 - **Live icon:** the icon moves while the device runs.
 - **Scene on large tiles / Scene on every tile:** the tile becomes a small scene lit by the device. **Coming alive** shows only the device while it is off, **Full tile** shows the whole room.
 
-The right drawing is found from the icon, the name or the model (such as Philips Hue or Govee); you can change it in the item settings. It can also be set for one section or one tile.
+The right drawing is found from the icon, the name or the model (such as Philips Hue or Govee); tap the tile to change it. It can also be set for one box or one tile.
 
 ## Control cards
 
@@ -61,7 +61,7 @@ The right drawing is found from the icon, the name or the model (such as Philips
 
 Air conditioners, radiators, boilers, vacuums, media, appliance tracking and values share one size, with a drawing of the device on the left. The colour of a value card tells what it means: **Comfortable** is green, **Ventilate** yellow, **Low** red. When the washer or dishwasher is done the card turns green; press ✓ once you have emptied it.
 
-The cards come in a **Live**, **Halo** and **Plain** look (**Choose a style → Climate, vacuum and value cards**).
+The cards come in a **Live**, **Halo** and **Plain** look (**Look → Climate cards**).
 
 ## Scenario and room buttons
 
@@ -80,17 +80,17 @@ Roller, zebra, venetian, pleated, roman, vertical and panel blinds, shutters, aw
 
 <img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/energy.webp" alt="Live energy cards" width="100%">
 
-Home power now, categories, top consumers, daily usage and the last 24 hours come in a ready tab. With solar and a battery the energy flow is drawn too. No other add-on needed.
+Home power now, categories, top consumers, daily usage and the last 24 hours come on a ready page. With solar and a battery the energy flow is drawn too. No other add-on needed.
 
 - Devices that measure power are added with one tap; the others can be estimated or taught.
 - Tiered and time-of-use prices, a yearly limit and your bills are counted.
-- A **Standard** and a **Live** look (**Settings → Appearance**). With Live, the drawing of a device lights up while it draws power.
+- A **Standard** and a **Live** look (**Look → Drawing**). With Live, the drawing of a device lights up while it draws power.
 
 ## Dashboard profiles
 
 <img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/profiles.webp" alt="Living room wall, phone and bedside tablet" width="100%">
 
-Separate dashboards for different screens. Each profile has its own tabs and look; energy, pets and season stay shared. Create one with **⋯ → New profile…** in the admin panel, press **Create a dashboard for this profile**, then open the new dashboard on that screen.
+Separate dashboards for different screens. Each one has its own rooms and look; energy, pets and season stay shared. Create one with **Settings → More than one tablet → New tablet layout…**, press **Create a dashboard for this tablet**, then open the new dashboard on that screen.
 
 ## Phone
 
@@ -104,11 +104,18 @@ No separate dashboard needed; the same one switches to its own layout on a phone
 
 Hold a tile. For a light: brightness, white tones, a colour wheel, effects and segments. For a cover: its real position and the slat angle. You can switch to Home Assistant’s own dialog.
 
-## Choose a style
+## Admin panel
 
-<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/settings.png" alt="The Choose a style window" width="100%">
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/en/add.webp" alt="Admin panel: the dashboard on the left, the device list on the right" width="100%">
 
-All look settings in one window: tile drawing, buttons, cards, background and phone. Your own dashboard changes live on the left and your tabs are left alone. Press **Apply** if you like it, undo if you don’t.
+Your own dashboard on the left, four categories on the right: **Add**, **Look**, **Energy**, **Settings**. Every change is saved at once; undo it if you don’t like it.
+
+- **Drag and drop:** take a device from the list and drop it where you want it. It takes the shape of the box it enters; resize it from its corner.
+- **Tap to edit:** tap a tile, a box or a room button on the dashboard and its settings open on the right.
+- **Try it:** the dashboard works like the real one, on the screen only if you prefer.
+- **i:** shows what every setting does with a small sample of the dashboard. You can also type what you are looking for in the box on top.
+
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/en/style.webp" alt="Look: tile drawing and buttons with small samples" width="100%">
 
 ## And also
 
@@ -116,7 +123,7 @@ All look settings in one window: tile drawing, buttons, cards, background and ph
 <tr>
 <td width="50%" valign="top">
 
-- **Auto setup:** pick rooms and devices, get a dashboard
+- **Setup in three steps:** pick rooms and devices, get a dashboard
 - **Light bars:** swipe to change brightness
 - **Instant response:** tiles don’t wait for the device
 - **Cameras:** a picture on the tile, live view on tap
@@ -182,7 +189,7 @@ strategy:
   type: custom:lemur-home-dashboard
 ```
 
-4. Close the editor. The dashboard builds itself from your areas: a **Home** tab (lights, scenes and controls for the whole house) and one tab per room.
+4. Close the editor. The dashboard builds itself from your areas: a **Home** page (lights, scenes and controls for the whole house) and one page per room.
 
 If you choose **"Take control"** in Home Assistant's own editor on this dashboard, it becomes a fixed dashboard and disconnects from Lemur Home Dashboard. Always edit from Lemur Home Dashboard in the sidebar.
 
@@ -190,37 +197,37 @@ For kiosk use on a tablet, **Hide top bar** and **Hide sidebar** in the [Setting
 
 ### 4. Edit in the admin panel
 
-You can use it without touching anything. To change things, open **Lemur Home Dashboard** in the sidebar. The automatic layout is saved on your first change, and from then on everything is edited here:
+You can use it without touching anything. To change things, open **Lemur Home Dashboard** in the sidebar. The automatic layout is saved on your first change, and from then on everything is edited here. **Start** at the top of the **Add** category sets the dashboard up in three steps with what you choose:
 
-<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/admin-panel.webp" alt="Admin panel" width="100%">
+<img src="https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/en/autosetup.webp" alt="Set up the dashboard in three steps" width="100%">
 
 ## Details
 
-Tap a title to open it. For a walkthrough with pictures see the [guide](docs/GUIDE.md); the same guide is in the admin panel under **⋯ → Guide**.
+Tap a title to open it. For a walkthrough with pictures see the [guide](docs/GUIDE.md); the same guide is in the admin panel under **Settings → Help**.
 
 <details>
 <summary><b>All features</b></summary>
 
 - **A dashboard that sets itself up.** Adding the integration also creates the dashboard; you write no configuration. Rooms come from your Home Assistant areas; lights, scenes, air conditioners, radiators, vacuums and media players are found in those areas.
 - **No other add-ons needed.** One install from Marketplace (or HACS); no mushroom, card-mod, bubble-card or any other card or theme. The Lemur Halo cards (climate, vacuum, sensor, weather, energy, security, room, light) are bundled.
-- **Everything from the admin panel.** In the **Lemur Home Dashboard** page in the sidebar you edit tabs, sections, column widths and where each device goes; a live preview shows the result, and changes reach every tablet in the house at once. Every step can be undone. **Simple** mode shows only the basics, **Advanced** mode adds sizes, colours, conditions and cards; complex settings have a **?** help next to them.
+- **Everything from the admin panel.** In the **Lemur Home Dashboard** page in the sidebar the dashboard itself is in front of you: drag devices onto it, tap anything to open its settings on the right. Changes reach every tablet in the house at once and every step can be undone. **Try it** runs the dashboard like the real one without leaving the panel; the **i** in the corner of every setting shows what it does with a small sample.
 - **Live tiles.** A device that is off sits on its tile as a plain drawing; when it turns on the drawing comes alive, its light falls in its own colour and the surroundings appear. There are over 230 drawings for lights, appliances, kitchen, climate, media, garden and security. Details [below](#live-tiles).
-- **Icon picker.** Choose tab, light and button icons from a list: suggestions that fit first, all Home Assistant icons when you search.
+- **Icon picker.** Choose room, light and button icons from a list: suggestions that fit first, all Home Assistant icons when you search.
 - **Its own icon set.** Every icon on the dashboard is drawn from 1751 built-in colourful icons; an `mdi:` name that isn't in the set is drawn with Home Assistant's flat icon. In the default **Automatic** style, devices that are off are grey and devices that are on are colourful; you can also make them all colourful or all grey.
-- **Slider light bars.** A lights section can show horizontal bars instead of square tiles: tap to toggle, swipe sideways to change brightness, and the bar fills to the brightness in the light's colour. Bars on phones only, tiles on tablets, is an option too.
+- **Slider light bars.** A lights box can show horizontal bars instead of square tiles: tap to toggle, swipe sideways to change brightness, and the bar fills to the brightness in the light's colour. Bars on phones only, tiles on tablets, is an option too.
 - **Light window.** Hold a light tile to open a light window with a big brightness slider, white tones, a colour wheel, preset colours, effects and (if the light has them) segments. You can switch to Home Assistant's own dialog in the settings.
 - **Instant response.** Tap a light, switch or fan and the tile changes without waiting for the device; turning a light on shows its last colour. If the device reports something else, the real state is shown.
 - **Feeding card.** A feeding reminder for a cat, dog, fish...: green on time, red when late; tap "Fed", get a phone notification when late, optionally run an automatic feeder.
 - **Cover window.** Hold a cover tile for a window drawing that shows the cover at its real position, with Open, Stop and Close below. Six designs (center opening and one-side curtains, shutter, roller shade, venetian and vertical blinds); drag the drawing to fine-tune the position, and the slat angle on blinds.
-- **Energy tracking, no other add-on.** A ready Energy tab: home power now, categories, top consumers now, daily usage, the last 24 hours; with solar, the energy flow and the battery. Devices that measure power are added with one tap; the others get a virtual measurement (a light by brightness, a TV by state, a fridge from the label's yearly kWh). Tiered prices, a yearly limit and bills for the real unit price. No notifications: tips like "AC on for 3 hours" quietly rotate under the Halo. Definitions from another add-on are imported in one go; smart devices that don't measure are taught once with a plug, and light measurements are shared in a common pool.
+- **Energy tracking, no other add-on.** A ready Energy page: home power now, categories, top consumers now, daily usage, the last 24 hours; with solar, the energy flow and the battery. Devices that measure power are added with one tap; the others get a virtual measurement (a light by brightness, a TV by state, a fridge from the label's yearly kWh). Tiered prices, a yearly limit and bills for the real unit price. No notifications: tips like "AC on for 3 hours" quietly rotate under the Halo. Definitions from another add-on are imported in one go; smart devices that don't measure are taught once with a plug, and light measurements are shared in a common pool.
 - **Cameras.** Cameras show as snapshot tiles that refresh every few seconds; tap one for the live view. A tile says so when the camera is off or gives no picture.
 - **Card picker.** Pick Halo cards, Home Assistant cards and installed custom cards from a list; they are added with the card's own visual editor and a live preview.
-- **Backup control and wall switches (Advanced).** A lamp that shows up in two integrations (e.g. Govee LAN and Matter) gets a backup: the command goes the fast way, and if the lamp does not answer it is sent again through the backup. A wall relay that only gives a signal is bound to a lamp; the switch keeps working even when the internet or Wi-Fi comes and goes.
+- **Backup control and wall switches.** A lamp that shows up in two integrations (e.g. Govee LAN and Matter) gets a backup: the command goes the fast way, and if the lamp does not answer it is sent again through the backup. A wall relay that only gives a signal is bound to a lamp; the switch keeps working even when the internet or Wi-Fi comes and goes.
 - **Second line and templates.** State, last changed or an attribute under a tile; Home Assistant templates in the name and second line. A button can ask before running.
 - **Fits any screen.** The dashboard scales with the screen; it keeps the same proportions on 16:10, 4:3 and wide screens and runs smoothly on old tablets (iOS 12). Phones, phones held sideways and tablets held upright get their own layout.
-- **Auto setup.** Opens from the … menu in the admin panel. On the left a live preview of a well-equipped made-up home: even with just a few devices at home you see where the dashboard can go. On the right large options: which rooms become tabs, which devices go in, a separate look for tablets and phones, background and light effects. The preview changes with every choice; Apply builds the dashboard from your own home, and undo takes it back.
-- **Choose a style.** In the top bar, next to Settings (the card in Settings takes you there too). All look settings live here: tile drawing, scenario and room buttons, energy cards, background (Dark, Black, Colour, Image, effect colours), light and climate look, phone layout, the Effects button. The same window as auto setup, without touching your tabs. You can open the light window in the preview too. The preview shows your own dashboard or the example home; Apply if you like it.
-- **Its own phone layout.** Room buttons scroll sideways, sections stack, buttons are thumb-sized. Optionally the rooms or categories (Lights, Climate, Scenes) move to the bottom of the screen, lights go one per row and the light window slides up from the bottom.
+- **Setup in three steps.** **Start** asks which rooms and devices to bring, how the dashboard should look and how it works on the phone. The preview on the left is a made-up home: even with just a few devices you see where the dashboard can go. Undo takes it back.
+- **Look.** Tile drawing, buttons, energy cards, background, top strip, climate cards, light popup and phone in one category, with a small version of the dashboard above the choices.
+- **Its own phone layout.** Room buttons scroll sideways, boxes stack, buttons are thumb-sized. Optionally the rooms or categories (Lights, Climate, Scenes) move to the bottom of the screen, lights go one per row and the light window slides up from the bottom.
 - **Seasonal climate.** Air conditioners in summer, radiators in winter; automatic or by hand.
 - **Light effects (optional).** If [Lemur Light Effect Card](https://github.com/mendebur-lemur/lemur-light-effect-card) is installed, an Effects button appears in the top bar and the playing effect shows on the tiles.
 - Turkish and English interface.
@@ -228,11 +235,11 @@ Tap a title to open it. For a walkthrough with pictures see the [guide](docs/GUI
 </details>
 
 <details>
-<summary><b>The dashboard: sections and taps</b></summary>
+<summary><b>The dashboard: boxes and taps</b></summary>
 
-Room buttons and a clock at the top, columns below. Each column holds one or more sections:
+Room buttons and a clock at the top, columns below. Each column holds one or more boxes. Anything can go into any box; the kinds are just a start:
 
-| Section | What it shows | On tap |
+| Box | What it shows | On tap |
 |---|---|---|
 | **Lights** | Light, plug, cover and fan tiles, or slider bars | Toggle (instantly); swipe a bar sideways: brightness (cover position, fan speed); hold: [light window](#light-window) |
 | **Scenes** | Script, scene and automation buttons, each with its own colour and icon | Runs it |
@@ -249,65 +256,49 @@ Lights that are on get a frame in their own colour; unavailable devices are dimm
 </details>
 
 <details>
-<summary><b>Admin panel, Settings and Choose a style</b></summary>
+<summary><b>Admin panel and settings</b></summary>
 
-**Simple / Advanced:** The switch in the top bar. Simple mode (the default) shows only the basics: tabs, sections, adding devices, name, icon, look and what a tap does. Advanced mode also opens sizes, colours, conditional visibility, custom actions, cards and section layout. Switching never deletes settings; those hidden in simple mode keep working. The **?** next to complex settings explains what they do and how to set them up, with an example.
+**Lemur Home Dashboard** in the sidebar (administrators only). The [guide](docs/GUIDE.md#editing) walks through it with pictures; this is the short list.
 
-**Lemur Home Dashboard** in the sidebar (administrators only). Tabs at the top, a live preview on the left, the selected tab's sections on the right.
+- **Add a device:** pick the kind first (lights, plugs, covers, climate, temperature, doors...), then open the room. Drag the device onto the dashboard, or tap it and show its place. A device with many parts is one row. Forgot a name? Turn the device on or off at home and it shows up on top under **Changed just now**.
+- **Box:** the frame that holds devices. Anything goes into any box: lights, plugs, covers, scenario buttons, climate, cameras, values, cards. Move it by its handle; tap it for its title, tiles or bars, items per row, spacing and alignment.
+- **Colour of the place:** while dragging, a red place is too narrow and an orange one is full (the box scrolls).
+- **Tile settings:** name, icon (on and off can differ), size, shape (tile, button, row, Halo), drawing, colour (also by value or state), a second line under the name, what a tap and a hold do, and when it shows. The name and second line accept Home Assistant templates; a button can ask before running.
+- **Icon picker:** the 1751 icons of the dashboard, fitting ones first. You can type an `mdi:...` name too. With Light Effect Card installed its 356 effect icons are there as well.
+- **Rooms:** **Add → Add a room** brings the rooms of your home with their devices; ready **Cameras** and **Energy** pages are there too. Drag the room buttons on the dashboard to order them. A room has 1 to 6 columns or a free grid.
+- **Add a card:** the dashboard’s cards, Home Assistant cards and installed custom cards, with their own visual editors or YAML. A button can also open a card in the dashboard’s window.
+- **Energy values:** power of the home and of each room, usage today, costs and the period-end estimate go into any box.
+- **Camera:** choose how often the picture refreshes (5 s to 1 min) and how many cameras stand in a row. Pictures do not refresh while the room is not on screen.
+- **Feeding card:** kind (cat, dog, fish, bird, rabbit, hamster, guinea pig, chinchilla, hedgehog, turtle, lizard, snake, chicken, other), every N hours or at set times, a notification when late, an optional automatic feeder. Home Assistant gets a feeding sensor (ok, soon, due, late, never) and a "fed" button for every pet, plus the `lemur_home_dashboard.feed` service.
+- **Backup control:** pick the second copy of a lamp that shows up in two integrations. If the lamp does not answer within a few seconds the same command goes through the backup, and an orange dot stays in the corner of the tile for 30 minutes. Automations can use the same with the `lemur_home_dashboard.control` service.
+- **Wall switches (Settings):** a relay that only gives a signal and does not cut the power (Sonoff, ESPHome...) is bound to a lamp. Pressing it by hand toggles the lamp; changes made by Home Assistant are ignored. You get a warning if an enabled automation uses the same switch.
+- **Preview screens:** Tablet 16:10, Tablet 4:3, Wide 16:9, Large portrait, Phone, Custom and This screen. With **Phone** selected your changes go to phones only.
+- **Undo:** every change can be undone (button or Ctrl+Z). **Settings → Backup** downloads everything in one file, sets the dashboard up from scratch or goes back to the automatic layout.
 
-- **Tabs:** Choose a name, icon and area (room). **Refill from area** places that room's devices again on a tab with an area. **+ Tab** opens an empty tab or a tab for a room, already filled.
-- **Columns:** 1 to 6 columns. Drag the lines in the preview to set widths; **Tablet layout** and **Equal** are presets. Each column can be split into 1-3 sub-columns.
-- **Energy values in any section:** Add device → the Energy filter lists home power now, today's use, today's and this month's cost, this month's kWh, the period end estimate, the year total and the unmeasured share, plus power now and today's use for every room. Add them as a light tile, scene button, row or Halo; no separate energy tab needed. The values at the top of a section's **Energy card** menu are added in the look that fits (Halo next to climate cards, a button next to scenes).
-- **Free grid:** Layout → Free grid in the tab settings. Move a box by its ⠿ handle, resize it from its lower right corner; the others make room. Fit the screen (no gaps, no scrolling) or Scrollable. 6 columns on a large portrait screen, one under another on a phone.
-- **Free sections:** Each section is a box and anything can go into it: lights, plugs, covers, scene buttons, climate and vacuum cards, media players and cameras can share one box; each item shows in its own way. The types in **Add section** (Empty section, Lights, Scenes, Climate, Vacuum, Media, Cameras) are only a starting title. Drag sections by their handle in the preview to move them between columns; drag items themselves to reorder them or move them to another section.
-- **Lights section look:** **Tiles** (square tiles), **Sliders** (horizontal bars: tap to toggle, swipe sideways for brightness) or **Auto on phone** (tiles on a tablet, bars on a phone). Tiles and bars per row are set separately.
-- **Add:** The picker lists every kind of device; the filter at the top (All, Lights and switches, Scenes, Values, Climate, Vacuum, Media, Cameras) narrows it, and several devices can be added at once. Scripts, scenes and automations become coloured buttons. A light tile's name and icon can be changed; scene buttons get a colour and icon. For a climate card you choose temperature and humidity sensors, an outdoor temperature sensor, a second device controlled together and the type (air conditioner/radiator).
-- **Icon picker:** The button next to icon fields. The **Icons** tab has the dashboard's 1751 icons; icons that fit (for a room, a light or a scene) are suggested first, and the search box understands Turkish words too. Icons marked ★ are dashboard-only drawings. With Light Effect Card installed, its 356 colourful effect icons can be chosen too, in the **Light Effect Card** tab. You can also type an `mdi:...` name directly; if it is not in the set, Home Assistant's flat icon is drawn.
-- **Item settings (⚙):** The cog next to each item. Name, icon, icons for on and off (e.g. a connectivity sensor), what happens **On tap** and **On hold** (more info, toggle, call a service, open a card in a window, nothing or YAML), what a scene button does, and **Only show when**: the item shows only while the chosen entity is in a given state; otherwise it is not drawn at all and leaves no gap (it shows faded in the preview).
-- **Size and layout:** In item ⚙, a tile's size (1×1, 2×1, 1×2, 2×2, full row) and icon and text size (small / medium / large). In the section editor, **Fill** (fit content, or fill the box: buttons and tiles share the box height evenly) and **Alignment** (top, middle, spread evenly). If content doesn't fit, the box grows; a column taller than the screen scrolls by itself, so nothing is cut off.
-- **Look and colour:** Item ⚙ → **Look**: a scene/action button can be a Button, a Tile (in the same grid as the lights) or a Row; a value item a Tile, Button, Row or Halo (numeric values as a Halo sensor card); a light or switch a Tile, Button or Row. **Colours**: icon colour, colour when on, background tint; numeric values can be **coloured by value** (4 limits, 5 colours). Card items and the Halo look can get tap / hold actions too, which then run instead of the card's own tap.
-- **Camera:** Pick a camera in Add device; in the item's ⚙ choose how often the picture refreshes (5 s, 10 s, 30 s, 1 min). The picture does not refresh while the tab is not on screen. Tap the tile for the live view in the dashboard's own window. A camera section's settings have **Picture refresh** for all its cameras and **Cameras per row** (Auto: as many as fit the box; 1, 2, 3, 4; at most 2 on phones).
-- **Cameras tab:** **Cameras tab** in the **+ Tab** menu puts all cameras in one tab, in a single-column section. Check **Cameras** in Auto setup and the cameras get their own tab at the end (unchecked, cameras stay out of the automatic layout).
-- **Feeding card:** Add a **Pet** to a section: name, kind (cat, dog, fish, bird, rabbit, hamster, guinea pig, chinchilla, hedgehog, turtle, lizard, snake, chicken, other), short or tall card, every N hours or at set times of day, a soon warning and grace time, a notification when late, and an optional automatic feeder. The card is green on time, yellow when due soon, orange when due, red and blinking when late; tap to record "Fed" (tap again within 10 s to undo), hold for recent feedings. Home Assistant gets a feeding sensor (ok, soon, due, late, never) and a "fed" button for every pet, plus the `lemur_home_dashboard.feed` service.
-- **Spacing, height, colour:** In the section editor, **Spacing** (0-24 px between items; 12 by default when filling the box). For the Halo look and card items, **Height** (1, 1.5, 2 rows), and icon and text size for Halo. Colours offer the Halo colours in one tap; **Colour by state** maps an entity's state to a colour (works for text values too). A **Subtitle** item puts a small heading inside a section.
-- **Second line, templates, confirmation:** Item ⚙ → **Second line** (state, last changed, attribute, text or template); the name and second line accept Home Assistant templates ({{ }} / {% %}). **Ask before running** asks first when the button is pressed.
-- **Card picker:** The **Card** button lists Halo cards, Home Assistant cards and installed custom cards; the chosen card opens with its visual editor and a live preview, or as YAML.
-- **Card (YAML):** Adds a Home Assistant card to the section; if it can't load, a short warning shows in its place. Give a button **Open a card in a window** and the card opens in the dashboard's own window, like the light window (tap outside, X or the back button closes it).
-- **Backup control (Advanced):** Item ⚙ → **Backup control**: if the lamp shows up twice in Home Assistant (e.g. govee2mqtt and Matter), pick its second copy; candidates are found automatically (same name, same area). A tap sends the command through the item first. Whether the lamp is on is read from whichever copy changed last. If the lamp does not answer within a few seconds (neither the lamp itself nor its backup reports the wanted state), the same command goes through the backup and an orange dot stays in the tile's corner for 30 minutes. The same logic is available to automations as the `lemur_home_dashboard.control` service.
-- **Wall switches (Settings → Advanced):** A relay (Sonoff, ESPHome...) that does not cut the lamp's power but only gives a signal is bound to a lamp. Pressing it by hand toggles the lamp (using backup control if set); brightness and kelvin can be given for turning on. Relay changes made by Home Assistant or an automation are ignored. If an enabled automation uses the same switch you get a warning; turn it off, otherwise each press runs twice.
-- **Preview screens:** Tablet 16:10, Tablet 4:3, Wide 16:9, Phone and This screen. A warning shows in the preview when a section doesn't fit.
-- **Undo:** Every change can be undone (button or Ctrl+Z). **Back to automatic layout** in the **⋯** menu resets everything.
-
-![Icon picker](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/images/icon-picker.png)
+![Icon picker](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/en/icons.webp)
 
 ### Settings
 
-**Settings** at the top right apply to every tablet in the house. The look settings (background, light and climate look, phone layout, the Effects button) are in **Choose a style**; the card in Settings takes you there.
+They apply to every tablet in the house.
 
-- *Version and updates:* at the top; installed version, what's new and **Check for updates**. A new version is installed from here through HACS or Marketplace, then Home Assistant restarts.
-- *Language:* automatic (Home Assistant's language), Turkish or English.
-- *Season:* air conditioners in summer, radiators in winter in the climate section. Automatic: May-September is summer.
-- *Icon style:* Automatic (default; devices that are off and rooms that are not selected are grey, the rest colourful), Colourful (all colourful), Flat (all grey) or Single colour (the drawings turn into one tone: devices that are off are grey, devices that are on are in the colour you pick; optionally a light that is on shows the lamp's own colour, and a scene button its own colour). The icon set is a separate file, downloaded once and kept by the browser.
-- *Top bar:* Room button size (default 235 × 155) and **Align to a column**: the buttons end at the right edge of the chosen column and share the space evenly; they stay aligned on every screen size. With Light Effect Card installed, the Effects button can join the aligned area or stay next to the clock.
-- *Brightness on the clock (optional, off by default):* swipe left or right across the clock area in the top bar to change the brightness of every light that is on in that tab's room together (on a tab without a room, the lights on the tab). Swipe all the way left to turn them off; when all are off, swiping turns the last ones you turned off here back on. Look: *Hidden* (only the clock shows; the bar appears while you swipe) or *Box* (like the room buttons); an optional bulb icon on the left; the brightness indicator shows only while swiping or always. Not shown on phones.
-- *HA theme:* the Home Assistant theme used by dialogs (can be left empty).
-- *Hide top bar / Hide sidebar:* Home Assistant's header and sidebar are hidden on this dashboard only. Each one has Don't hide, Phone and tablet (stays visible on a computer) or Everywhere. On a computer the hidden sidebar opens when the mouse reaches the left edge of the screen; on a phone or tablet, swipe right.
-- *Canvas (Advanced):* design width and reference height; the dashboard scales to the screen with this ratio.
-- *Holding a light:* Light window (default), HA dialog or (with Light Effect Card) the effect screen.
-- *Lemur Light Effect Card:* whether it is installed (the Effects button is in Choose a style).
-- *Report a problem:* opens a GitHub issue with the version and device details (no room, device or person names).
-- *Backup:* tabs, sections, settings and pets in one file; restoring asks first.
+The **Look** category:
 
-#### Choose a style
+- *Drawing:* tiles, scenario buttons, room buttons and energy cards, plain or live (see [Live tiles](#live-tiles)).
+- *How lights look:* **Tiles** or **Slider bars**.
+- *Icon color:* Automatic (off is grey, on is colourful), Colourful, Flat or Single colour.
+- *Background:* 30 effect colours (Meditation by default), Dark, Black, any colour or your own picture (an address like `/local/background.jpg`).
+- *Top strip:* size and alignment of the room buttons, clock, date, weather. **Brightness on the clock** (optional): swipe the clock area to change the lights that are on in that room together.
+- *Climate cards:* **Live**, **Halo** or **Plain**.
+- *Light popup:* what a hold opens: the dashboard’s window, Home Assistant’s or the effect screen; the ready white tones and colours.
+- *On the phone:* navigation, lights, box frames, icons and background just for phones.
+- *Effects button:* with Light Effect Card installed.
 
-In the top bar, next to Settings. A preview on the left (your own dashboard or the example home, tablet or phone), large options on the right; every choice shows in the preview right away, and **Apply** saves them all at once. Your tabs are not touched, and undo takes it back.
+The **Settings** category:
 
-- *Tile drawing:* plain, live icon or scene; scenario buttons, room buttons and energy cards (see [Live tiles](#live-tiles)).
-- *Tablet:* lights as **Tiles** or **Slider bars**; climate and vacuum cards **Halo** (the large cards with a ring), **Live** (same size, the device itself comes alive) or **Simple** (each device one row; tap the card to expand it: target − +, power, mode, fan, swing or stop, locate, suction).
-- *Phone:* navigation (categories at the bottom, rooms at the bottom, rooms on top), lights (same as tablet, tiles, one per row) and whether the light window opens from the bottom or in the middle.
-- *Background:* effect colours (Meditation by default; Aurora, Fire, Sunset, Ocean and 25 more), Dark, Black, any colour or your own image (an address like `/local/background.jpg`).
-- *Light effects:* with Light Effect Card installed, the Effects button is turned on or off; without it, this explains what the card does and how to install it.
-- The **Light window** button opens a light's window in the preview.
+- *Screen and language:* Turkish, English or automatic; the scale of the dashboard; **Hide top bar** and **Hide sidebar** (on this dashboard only; on phones and tablets or everywhere).
+- *Summer and winter:* air conditioners in summer, radiators in winter. Automatic: May-September is summer.
+- *More than one tablet:* [dashboard profiles](#dashboard-profiles).
+- *Update, Backup, Help:* installs new versions, saves the dashboard to a file, reports a problem on GitHub (no room, device or person names are added).
 
 </details>
 
@@ -316,7 +307,7 @@ In the top bar, next to Settings. A preview on the left (your own dashboard or t
 
 ### Light window
 
-Hold a light tile. At the top a big brightness slider (drag it) and a power button, below it tabs:
+Hold a light tile. At the top a big brightness slider (drag it) and a power button, below it panes:
 
 - **Colour:** white tone buttons from 2200 K to 6500 K, a colour wheel and preset colours. If the light only supports white, only the white tones are shown.
 - **Effect:** the light's own effects. With Light Effect Card installed, the effect screen opens for the lamp's room.
@@ -333,16 +324,16 @@ The window closes with the back button, Esc or ✕. You can switch to Home Assis
 
 Long press a cover tile. At the top you see the name and state (opening, closing, how far open), in the middle a window drawing that shows the cover at its real position, and below **Open**, **Stop**, **Close**. While the cover moves, pressing the same button again stops it. If the device supports a position, drag the drawing to fine-tune it.
 
-There are six designs: center opening curtain, one-side curtain, shutter, roller shade, venetian blind and vertical blind. Pick one in the cover's ⚙ settings under **Cover window**; on Auto it follows the device type. One-side curtains and vertical blinds also let you choose which side they gather to (left, right, or both sides for vertical blinds). The settings show each design as a small window drawing. Venetian and vertical blinds get a second Open, Stop, Close row for the slat angle when the device supports it. If a separate motor turns the slats (a second cover entity in Home Assistant), pick it as the **Slat angle motor** in the ⚙ settings; the slat row then drives that motor, with 0-100% presets if it reports a position.
+There are six designs: center opening curtain, one-side curtain, shutter, roller shade, venetian blind and vertical blind. Tap the cover in the panel and pick one under **Cover drawing**; on Auto it follows the device type. One-side curtains and vertical blinds also let you choose which side they gather to (left, right, or both sides for vertical blinds). Venetian and vertical blinds get a second Open, Stop, Close row for the slat angle when the device supports it. If a separate motor turns the slats (a second cover entity in Home Assistant), pick it as the **Slat angle motor** in the same place; the slat row then drives that motor, with 0-100% presets if it reports a position.
 
-In the automatic layout, covers show in their room's tab after the lights.
+In the automatic layout, covers show on the page of their room after the lights.
 
 </details>
 
 <details>
 <summary><b>Energy: devices, prices, bills, teaching</b></summary>
 
-Home power now, categories, the devices drawing the most right now, daily usage, the last 24 hours and standby usage; with solar, the energy flow and the battery. **+ Tab → Energy tab** sets them all up in a ready tab; single cards can also be added to a section as an **Energy card**. If **Energy** is picked in Auto setup, an Energy tab is added at the end. No other add-on is needed.
+Home power now, categories, the devices drawing the most right now, daily usage, the last 24 hours and standby usage; with solar, the energy flow and the battery. **Add → Add a room → Energy page** sets them all up on a ready page; single cards come from **Add → Add an energy card**. If **Energy** is picked while setting up the dashboard, an Energy page is added at the end. No other add-on is needed.
 
 Devices and categories come from the **Energy** page in the admin panel. If it has no devices yet, the cards use **Individual devices** in Home Assistant's **Energy** settings (entries not inside another one become categories, the ones inside become devices). Charts are read from Home Assistant's own history; the dashboard keeps no records of its own.
 
@@ -360,7 +351,7 @@ Devices and categories come from the **Energy** page in the admin panel. If it h
 - **Categories:** name, color and the devices in it. Each category gets `sensor.lhd_kat_<name>_power` and `_energy` (the sum of its devices).
 - **Card looks:** Look in each energy card's settings, five each (ring, gauge, treemap, clock dial, wave, receipt and more). Cards simplify when the box is small. Also This month and tariff, Home meter and Tips cards. Category order with the arrows in the Categories list; the Uncategorized tile can be hidden.
 - **Home meter:** a device measuring the whole home (like a Shelly Pro EM) is found by itself; **Use as home meter** fills in power, imported and exported kWh and voltage from the same device. The home shows the measured value, the untracked share needs no bills (meter − dashboard devices) and the year's total comes from the meter. The dashboard adds the meter to Home Assistant's Energy settings as the grid source itself and takes it out when removed.
-- **Solar and battery:** two switches, **I have solar** and **I have a battery**; only what you turn on shows its settings. Solar: production power (and its kWh sensor if there is one). Battery: power, charge and capacity; charged, discharged and lost this period, and on a time-of-use tariff what the battery saved. The grid comes from the home meter, or is picked here without one. A battery without solar gets a flow card without the sun; when the grid is down and the home runs on the battery it says **No grid**. The flow card is added to the Energy tab with one tap.
+- **Solar and battery:** two switches, **I have solar** and **I have a battery**; only what you turn on shows its settings. Solar: production power (and its kWh sensor if there is one). Battery: power, charge and capacity; charged, discharged and lost this period, and on a time-of-use tariff what the battery saved. The grid comes from the home meter, or is picked here without one. A battery without solar gets a flow card without the sun; when the grid is down and the home runs on the battery it says **No grid**. The flow card is added to the Energy page with one tap.
 - **Devices:** a list grouped by room or category, search, filters and a status on every device (Measured, Learned, Ready table, Estimated, Check). Editing opens on the right. **Add lights** adds the untracked lights in HA by room, together.
 - **Home and room totals:** `sensor.lhd_ev_power`, `sensor.lhd_ev_energy` and `sensor.lhd_oda_<room>_power` / `_energy` for every room. Real Home Assistant sensors with history, usable in automations. They are never added to the Energy settings as devices.
 - **Shared plug:** if one measuring plug feeds several devices (e.g. the computer, monitors and an LED strip on a desk), tick the other tracked devices under **Devices on this plug** in the plug's settings. Their power is taken off the plug and what is left gets a row of its own with its own name (`sensor.lhd_<name>_net_power` and `_net_energy`). The cards and Home Assistant's Energy page show the rest and the ticked devices instead of the plug's total, so nothing is counted twice.
@@ -368,7 +359,7 @@ Devices and categories come from the **Energy** page in the admin panel. If it h
 - **Shared pool:** light models measured by the project's author come as ready tables and can be used without measuring. To keep the measurements consistent, sending to the pool is closed for now; anyone can still measure their own light with **Learn**. LED strips are kept per meter and scaled to your length and adapter power. For lights not in the pool, an open measurement library is checked too.
 - **Price and tariff:** price from the last bill (amount ÷ kWh, taxes included), one price, tiered (lower and upper price and a daily limit; the period's limit is the daily limit × days) or time of use (day 06-17, peak 17-22, night 22-06; how your use falls across the hours comes from Home Assistant's records). Three steps: the tariff, the price of 1 kWh, how the year is going; it works without bills (the year's total comes from Home Assistant's records, from the grid meter if there is one). Official tier and time-of-use prices fill in with one tap. The **yearly limit** is explained in plain words: this year's total (since 1 January), the year end at the current rate and, if the limit will be crossed, the date the last-resort price starts (the 1st of the third month after the month crossed). The limit is 3,000 kWh; 2026 usage counts against it too (EPDK, 30 October 2026). On the last-resort tariff, the figures use that price.
 - **Bills:** period, kWh and amount. The dashboard adds up what it measured in that period; the difference becomes a grey **Not measured** category tile. This year's bills (or the total from 1 January to the last bill) start the yearly limit tracking.
-- **Tips:** no notifications. A device left on for long (default above 300 W for 3 hours), night standby, a daily goal (optional), nearing the yearly limit and solar surplus rotate in one line under the Halo. Tap to open the device; hold to hide that tip on that screen. A small dot on the Energy tab button is optional (off by default).
+- **Tips:** no notifications. A device left on for long (default above 300 W for 3 hours), night standby, a daily goal (optional), nearing the yearly limit and solar surplus rotate in one line under the Halo. Tap to open the device; hold to hide that tip on that screen. A small dot on the button of the Energy page is optional (off by default).
 - **Import:** virtual power devices and groups set up with another add-on are scanned; what will happen (categories, devices, their kinds, old and new total) is shown first, and on confirming they come in and the dashboard's sensors replace the old entries in the Energy settings. Nothing in that add-on changes; once the figures match it can be removed.
 - **Data source and Look:** sync with the Energy settings (the dashboard manages its own device, category and solar entries and leaves the others alone), the home's total and standby power sensors, Halo color limits, live watts on light/plug tiles, marking estimated values and the not measured tile.
 
@@ -377,14 +368,14 @@ Devices and categories come from the **Energy** page in the admin panel. If it h
 <details>
 <summary><b>Phone layout</b></summary>
 
-When the screen is narrower than 700 pixels, a phone is held sideways (less than 500 pixels high) or a tablet is held upright, the dashboard switches to its phone layout: room buttons become a strip that scrolls sideways, sections stack, scenes sit in two columns and the page scrolls. The number of tiles per row grows with the width (3 on a phone, 6 on an upright tablet). Set a lights section to **Auto on phone** and its lights become two columns of slider bars on a phone. No separate dashboard needed; the same dashboard opens in tablet layout on a tablet and phone layout on a phone.
+When the screen is narrower than 700 pixels, a phone is held sideways (less than 500 pixels high) or a tablet is held upright, the dashboard switches to its phone layout: room buttons become a strip that scrolls sideways, boxes stack, scenes sit in two columns and the page scrolls. The number of tiles per row grows with the width (3 on a phone, 6 on an upright tablet). No separate dashboard needed; the same dashboard opens in tablet layout on a tablet and phone layout on a phone.
 
-The **Choose a style → Phone** options are independent of each other, so any combination can be chosen. Tablets are not affected:
+The **Look → On the phone** options are independent of each other, so any combination can be chosen. Tablets are not affected:
 
-- *Navigation:* **Categories at the bottom** (default), **Rooms at the bottom** (room buttons at the bottom of the screen, like an app; the tab name and clock on top) or **Rooms on top** (the old layout above). **Categories at the bottom** (Lights, Climate, Scenes, Cameras when there are cameras and, with Light Effect Card installed, Effects). A category page shows the sections of that kind from every tab on one page, under the tab names. Lights have a room strip on top; swipe left and right to move between rooms, and **All** shows every light in the home (a lamp on two tabs appears once).
-- *Lights:* **As in the section**, always **Tiles** or **One per row** (each light a row: tap to toggle, swipe for brightness).
+- *Navigation:* **Categories at the bottom** (default), **Rooms at the bottom** (room buttons at the bottom of the screen, like an app; the room name and clock on top) or **Rooms on top** (the old layout above). **Categories at the bottom** (Lights, Climate, Scenes, Cameras when there are cameras and, with Light Effect Card installed, Effects). A category page shows the boxes of that kind from every room on one page, under the room names. Lights have a room strip on top; swipe left and right to move between rooms, and **All** shows every light in the home (a lamp in two rooms appears once).
+- *Lights:* **As in the box**, always **Tiles** or **One per row** (each light a row: tap to toggle, swipe for brightness).
 - *Light window from the bottom* (on by default): The window opened by holding a light slides up from the bottom; pull it down to close.
-- *Phone-only layout:* In the admin panel, switch to **Editing: Phone** (the preview turns into a phone) and your changes apply to phones only; the tablet stays the same. On phones you can set the order, name, icon and visibility of room buttons; the order, visibility, look (tiles or one per row) and tiles per row of sections; and the order and visibility of lights and other items. **Make the phone match the tablet** (asks "Sure?" first) removes everything phone-only. The **Phone look** card sets navigation, light look, light window, icon style, climate cards and background for phones. Everything you change says "phone only" and **Back to tablet** undoes it. The tabs themselves, devices, their names and icons are shared with the tablet.
+- *Phone-only layout:* Select **Phone** in the preview and your changes apply to phones only; the tablet stays the same. The order, name, icon and visibility of room buttons, the order, visibility, look and tiles per row of boxes, and the order and visibility of items can be set separately. **Make the phone match the tablet** removes everything phone-only. The rooms themselves, devices, their names and icons are shared with the tablet.
 
 These options also show in the **Phone** preview of the admin panel.
 
@@ -397,11 +388,11 @@ These options also show in the **Phone** preview of the admin panel.
 
 If [Lemur Light Effect Card](https://github.com/mendebur-lemur/lemur-light-effect-card) is installed too, the dashboard recognizes it on its own, and the admin panel tells you on first open:
 
-- **Effects in the top bar:** Appears next to the room buttons on its own; tap it and the effect screen opens full screen for that tab's room. Can be turned off in Choose a style.
-- **Effect screen button:** Can also be added to a scene section.
-- **Effect buttons:** When adding a button to a scene section, the room's effects are listed in the **Light effects** group of the picker; the chosen effect starts with one tap. A **Stop effect** button can be added too.
+- **Effects in the top bar:** Appears next to the room buttons on its own; tap it and the effect screen opens full screen for that room. Can be turned off under **Look → Effects button**.
+- **Effect screen button:** Can also be added to a scenario box (**Add a card**).
+- **Effect buttons:** The room's effects are listed under **Add a device → Scenarios** too; the chosen effect starts with one tap. A **Stop effect** button can be added too.
 - **The playing effect shows:** While an effect plays in a room, that room's light tiles glow in the effect's colours and the effect's button lights up.
-- **From the light window to the effect screen:** The Effect tab in the light window opens the effect screen for the lamp's room. In the settings you can make holding a light open the effect screen directly.
+- **From the light window to the effect screen:** The Effect pane in the light window opens the effect screen for the lamp's room. Under **Look → Light popup** you can make holding a light open the effect screen directly.
 
 If it isn't installed, these buttons don't show on the dashboard and nothing else changes.
 
@@ -416,7 +407,7 @@ Or from Home Assistant:
 1. **Update** from the update notice in **Settings**. Or in Marketplace (HACS on older versions): **Lemur Home Dashboard → ⋮ → Update information**, then **Download**.
 2. Restart Home Assistant.
 
-After an update, if the dashboard or the admin panel is open, a "A new version is installed, reload the page to use it" notice shows at the top; press **Reload** to open the new version. The page never reloads by itself. Your tabs, sections and settings are kept across updates.
+After an update, if the dashboard or the admin panel is open, a "A new version is installed, reload the page to use it" notice shows at the top; press **Reload** to open the new version. The page never reloads by itself. Your rooms, boxes and settings are kept across updates.
 
 ## Troubleshooting
 
@@ -424,9 +415,9 @@ After an update, if the dashboard or the admin panel is open, a "A new version i
 - **The dashboard was not created.** **Create the dashboard** must be on when you add the integration; the dashboard is created on the first page an administrator opens after setup. Reload the page. If it is still missing, create it by hand with [step 3](#3-create-the-dashboard).
 - **A camera tile says "No picture".** The camera shows as on in Home Assistant but gives no picture: check the camera itself or its integration's settings (printer cameras, for example, need LAN live view turned on). The tile recovers by itself when the picture comes back.
 - **No Lemur Home Dashboard in the sidebar.** The page is visible to administrators only. The dashboard works for everyone.
-- **A device is missing.** The automatic layout finds devices through Home Assistant areas; devices without an area are collected in the **Other** tab. In the admin panel you can add any device to any section with **Add**.
+- **A device is missing.** The automatic layout finds devices through Home Assistant areas; devices without an area are collected on the **Other** page. In the admin panel **Add a device** puts any device where you want it.
 - **The dashboard opens in HA's editor and changes don't show up in the panel.** "Take control" was probably used. Turn the contents back into the [two-line code](#3-create-the-dashboard) in the raw configuration editor.
-- **A section doesn't fit.** The admin panel's preview marks it; use fewer items, move the section to another column or widen the column.
+- **A box doesn't fit.** If the content is too long the box scrolls. Use fewer items, move the box to another column or widen the column.
 - **Still stuck?** [Open an issue](https://github.com/mendebur-lemur/lemur-home-dashboard/issues); include your Home Assistant version, browser and device and we'll take a quick look.
 
 ## The Lemur family
@@ -447,9 +438,9 @@ pip install -r tests/requirements.txt && pytest   # integration tests
 node --test tests/*.test.js                       # browser-side safety checks (src/safe.js)
 ```
 
-**Security:** A pet's feeder service must be in an allowed domain (switch, button, input_button, timer, script, fan, number, select, esphome, notify, input_boolean, light) and the notification target must be `notify.*`. A second "fed" within a minute is not counted. Non-admin users do not see the feeder service or the notification target. Restoring a backup checks the tabs and pets and shows the services that will run in the confirmation.
+**Security:** A pet's feeder service must be in an allowed domain (switch, button, input_button, timer, script, fan, number, select, esphome, notify, input_boolean, light) and the notification target must be `notify.*`. A second "fed" within a minute is not counted. Non-admin users do not see the feeder service or the notification target. Restoring a backup checks the rooms and pets and shows the services that will run in the confirmation.
 
-Settings are kept in `.storage/lemur_home_dashboard`. The dashboard is generated by the `custom:lemur-home-dashboard` strategy; each tab is a view holding a single `custom:lemur-home-dashboard-card`.
+Settings are kept in `.storage/lemur_home_dashboard`. The dashboard is generated by the `custom:lemur-home-dashboard` strategy; each room is a view holding a single `custom:lemur-home-dashboard-card`.
 
 ## License
 

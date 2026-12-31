@@ -43,3 +43,8 @@ test('sürekli çalan hiçbir hareket her karede yeniden boyama istemez', () => 
   assert.deepStrictEqual(bad, []);
   assert.ok(!/keyframes lpfr[^}]*(color|shadow)/.test(X.LP_FX_CSS));
 });
+test('adında rainbow geçen efekt gökkuşağı paletinde döner (içindeki "rain" yağmur sayılmaz)', () => {
+  const i = P.indexOf('const LP_FX = ['), j = P.indexOf('function lpFxByName('), k = P.indexOf('\n}', j) + 2, c = {}; vm.createContext(c);
+  vm.runInContext(P.slice(i, P.indexOf('\n];', i) + 3) + P.slice(P.indexOf('const LP_FX_NONE'), k) + '\nthis.f = lpFxByName;', c);
+  assert.strictEqual(['Rainbow', 'Rainbow Wave', 'Gökkuşağı', 'Rain', 'Fire', 'None'].map((x) => (c.f(x) || {}).k || '-').join(), 'rainbow,rainbow,rainbow,water,fire,-');
+});

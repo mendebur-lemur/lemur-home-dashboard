@@ -552,16 +552,16 @@
    "tr": [
     "Telefonda",
     "Aynı pano telefonda kendiliğinden telefon düzenine geçer; ayrı bir pano gerekmez. Dikey tablette de aynı düzen kullanılır.",
-    "Gezinme altta kategorilerle (Işıklar, İklim, Senaryolar, Kameralar, Enerji), altta odalarla ya da üstte odalarla olabilir. Işıklar karo ya da tek sıra; kutu kutu ikili sıra da seçilir. Işık penceresi alttan açılır.",
-    "Telefonda kutu kutularının çerçevesi ince, ışıklara ve düğmelere daha çok yer kalır. İstersen kutular çerçevesiz olur: kutular çizilmez, başlıklar küçük etiket olur.",
+    "Gezinme altta kategorilerle (Işıklar, İklim, Senaryolar, Kameralar, Enerji), altta odalarla ya da üstte odalarla olabilir. Işıklar karo ya da tek sıra; tek tek kutular için ikili sıra da seçilir. Işık penceresi alttan açılır.",
+    "Telefonda kutuların çerçevesi ince, ışıklara ve düğmelere daha çok yer kalır. İstersen kutular çerçevesiz olur: kutular çizilmez, başlıklar küçük etiket olur.",
     "Işıklar kategorisinde üstteki oda şeridinde sağa sola kaydırarak odalar arasında geçilir; **Tümü** bütün evin ışıklarıdır. Saatte parlaklık açıksa üstteki sayfa adı ile saatin olduğu satır sağa sola kaydırılır; bu satırda kaydırınca oda değişmez.",
     "Hepsi yönetim panelinde **Görünüm → Telefonda** satırında. Tablet hiçbirinden etkilenmez."
    ],
    "en": [
     "On phones",
     "The same dashboard switches to a phone layout by itself; no second dashboard needed. Upright tablets use the same layout.",
-    "Navigation can be categories at the bottom (Lights, Climate, Scenes, Cameras, Energy), rooms at the bottom or rooms at the top. Lights as tiles or one per row; box by box also two per row. The light window slides up from the bottom.",
-    "On phones the box boxes have thin frames, which leaves more room for lights and buttons. Boxes can also be frameless: no boxes are drawn and titles become small labels.",
+    "Navigation can be categories at the bottom (Lights, Climate, Scenes, Cameras, Energy), rooms at the bottom or rooms at the top. Lights as tiles or one per row; for single boxes also two per row. The light window slides up from the bottom.",
+    "On phones the boxes have thin frames, which leaves more room for lights and buttons. Boxes can also be frameless: no boxes are drawn and titles become small labels.",
     "In the Lights category swipe the room strip on top to move between rooms; **All** shows every light in the home. With brightness on the clock on, swipe the row with the page name and the clock; swiping there does not change the room.",
     "All of these are in the admin panel under **Look → On the phone**. The tablet is not affected."
    ],
@@ -597,8 +597,8 @@
       "phFlat0",
       "phFlat1"
      ],
-     "tr": "Çerçevesiz: telefonda kutu kutuları çizilmez, başlıklar küçük etiket olur; ışıklara daha çok yer kalır (Görünüm → Telefonda).",
-     "en": "Frameless: on phones box boxes are not drawn and titles become small labels; more room for lights (Look → On the phone)."
+     "tr": "Çerçevesiz: telefonda kutuların çerçevesi çizilmez, başlıklar küçük etiket olur; ışıklara daha çok yer kalır (Görünüm → Telefonda).",
+     "en": "Frameless: on phones the boxes are not drawn and titles become small labels; more room for lights (Look → On the phone)."
     },
     {
      "k": "bbPh",
@@ -647,8 +647,8 @@
       "edTab",
       "edPh"
      ],
-     "tr": "Panonun altındaki Tablet / Telefon düğmesi: Telefon seçiliyken değişiklikler yalnız telefona gider.",
-     "en": "The Tablet / Phone switch below the dashboard: with Phone selected, changes go to phones only."
+     "tr": "Önizlemede Telefon seçiliyken değişiklikler yalnız telefona gider.",
+     "en": "With Phone selected in the preview, changes go to phones only."
     },
     {
      "k": "undo",
@@ -662,8 +662,8 @@
     },
     {
      "k": "picksB",
-     "tr": "Önerilen ürünler penceresini açar (Daha fazlası → Önerilen ürünler).",
-     "en": "Opens the recommended products window (More → Recommended products)."
+     "tr": "Önerilen ürünler penceresini açar.",
+     "en": "Opens the recommended products window."
     }
    ]
   },
@@ -672,14 +672,14 @@
    "group": "edit",
    "tr": [
     "Birden çok tablet",
-    "Mutfaktaki tablet salondakinden farklı görünebilir. **Ayarlar → Birden çok tablet → Yeni tablet düzeni…** ile başla; sonra panonun altındaki seçiciden hangi düzeni değiştireceğini seç.",
+    "Mutfaktaki tablet salondakinden farklı görünebilir. **Ayarlar → Birden çok tablet → Yeni tablet düzeni…** ile başla; sonra panonun üstündeki seçiciden hangi düzeni değiştireceğini seç.",
     "**Ana düzeni kopyala** bağımsız odalar ve telefon düzeni oluşturur. **Ana düzeni kullan** seçilirse odalar ve kutular ana panoyla birlikte değişir; ayırmak istersen **Düzeni ayır**'a dokun.",
     "**Bu tablet için pano oluştur** düzeni Home Assistant'ın kenar çubuğuna ayrı bir pano olarak ekler; tablette onu aç. Aynı satırdan bir farkı silip ana değere dönebilirsin.",
     "Düzen, panonun strateji yapılandırmasındaki `profile:` alanından seçilir. Silinen bir düzenle aynı adla yeni bir düzen açarsan onun kimliğini yeniden kullanır; eski kimliğe bağlı panolar yeni düzeni gösterir."
    ],
    "en": [
     "More than one tablet",
-    "The tablet in the kitchen can look different from the one in the living room. Start with **Settings → More than one tablet → New tablet layout…**; then pick the layout to change from the selector below the dashboard.",
+    "The tablet in the kitchen can look different from the one in the living room. Start with **Settings → More than one tablet → New tablet layout…**; then pick the layout to change from the selector above the dashboard.",
     "**Copy main layout** makes independent rooms and a phone layout. With **Use main layout**, rooms and boxes change together with the main dashboard; tap **Make layout separate** to separate them.",
     "**Create a dashboard for this tablet** adds the layout to the Home Assistant sidebar as its own dashboard; open that one on the tablet. In the same row you can remove a difference and go back to the main value.",
     "The layout is chosen by the `profile:` field in the strategy configuration of the dashboard. A new layout can reuse the ID of a deleted one if it has the same name; dashboards linked to the old ID then show the new layout."
@@ -1724,13 +1724,13 @@
    "group": "edit",
    "tr": [
     "Telefona özel düzen",
-    "Panonun altındaki **Telefon**'a geç: pano telefon olur ve değişiklikler yalnız telefona yazılır, tablet aynı kalır.",
+    "Panonun üstündeki **Telefon**'a geç: pano telefon olur ve değişiklikler yalnız telefona yazılır, tablet aynı kalır.",
     "Gezinme, ışıklar, kutuların çerçevesi, ışık penceresi, simge stili, iklim kartları ve zemin **Görünüm → Telefonda** satırında.",
     "Telefonda bir kutuya dokununca o kutunun telefondaki hali açılır: görünsün mü, nasıl dursun, içindekilerden hangileri gelsin, katlanır gruplar. Kutunun adı, yeri ve cihazları tabletle ortaktır. **Telefonu tabletle aynı yap** telefona özel her şeyi siler."
    ],
    "en": [
     "A layout for the phone",
-    "Switch to **Phone** below the dashboard: the dashboard becomes a phone and changes go to phones only; the tablet stays the same.",
+    "Switch to **Phone** above the dashboard: the dashboard becomes a phone and changes go to phones only; the tablet stays the same.",
     "Navigation, lights, box frames, light popup, icon style, climate cards and background are under **Look → On the phone**.",
     "Tap a box on the phone to open how that box looks there: whether it shows, how it stands, which items come, collapsible groups. The name, place and devices of a box are shared with the tablet. **Make the phone match the tablet** removes everything phone-only."
    ],
@@ -1872,8 +1872,8 @@
       "pkShow",
       "pkHide"
      ],
-     "tr": "Panonun altındaki Önerilen ürünler düğmesini gösterir ya da gizler.",
-     "en": "Shows or hides the Recommended button below the dashboard."
+     "tr": "Panonun üstündeki Önerilen ürünler düğmesini gösterir ya da gizler.",
+     "en": "Shows or hides the Recommended button above the dashboard."
     },
     {
      "k": "icStyle",
@@ -2135,14 +2135,14 @@
    "group": "more",
    "tr": [
     "Önerilen ürünler",
-    "Panonun altındaki çanta düğmesi ya da **Ayarlar → Önerilen ürünler**: geliştiricinin kendi evinde kullandığı ve panelle denediği ürünler. Başlığın altında **Tanıtım** etiketi var.",
+    "Panonun üstündeki **Önerilen ürünler** düğmesi ya da **Ayarlar → Önerilen ürünler**: geliştiricinin kendi evinde kullandığı ve panelle denediği ürünler. Başlığın altında **Tanıtım** etiketi var.",
     "Kategoriler, arama, bağlantı türü (Wi-Fi, Zigbee, Matter…) ve **Ölçümü hazır** süzgeci. Her kartta ne işe yaradığı, bağlantı türleri ve panelde gücünün hazır olup olmadığı yazar.",
     "Mağaza düğmeleri ortaklık bağlantısıdır; fiyat değişmez. Telefon ve tablette ürün mağaza uygulamasında açılır. Bilgisayarda Amazon doğrudan açılır; Hepsiburada linki Home Assistant uygulaması üzerinden telefonuna bildirim olarak gider. Uygulama yoksa telefonla okutulacak kod ve **Bu bilgisayarda aç** çıkar.",
     "Liste GitHub'dan güncellenir; yeni ürün için panel güncellemesi gerekmez. İstemezsen Ayarlar → Önerilen ürünler: Gizle."
    ],
    "en": [
     "Recommended products",
-    "The bag button below the dashboard or **Settings → Recommended products**: products the developer uses at home and has tried with the dashboard. A **Promoted** label sits under the title.",
+    "The **Recommended products** button above the dashboard or **Settings → Recommended products**: products the developer uses at home and has tried with the dashboard. A **Promoted** label sits under the title.",
     "Categories, search, connection type (Wi-Fi, Zigbee, Matter…) and a **Measurement ready** filter. Every card says what the product does, its connection types and whether the dashboard already knows its power.",
     "Store buttons are affiliate links; the price does not change. On phones and tablets the product opens in the store's app. On a computer Amazon opens directly; a Hepsiburada link goes to your phone as a notification through the Home Assistant app. Without the app, a code to scan with the phone and **Open on this computer** show up.",
     "The list updates from GitHub; new products need no dashboard update. If you do not want it: Settings → Recommended products: Hide."
@@ -2197,8 +2197,8 @@
       "pkShow",
       "pkHide"
      ],
-     "tr": "Ayarlar → Önerilen ürünler: panonun altındaki düğmeyi gösterir ya da gizler.",
-     "en": "Settings → Recommended products: shows or hides the button below the dashboard."
+     "tr": "Ayarlar → Önerilen ürünler: panonun üstündeki düğmeyi gösterir ya da gizler.",
+     "en": "Settings → Recommended products: shows or hides the button above the dashboard."
     }
    ]
   },

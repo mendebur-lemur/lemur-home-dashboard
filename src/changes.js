@@ -2,92 +2,28 @@
 // En yeni sürüm en üstte; ilk kaydın sürümü paketin sürümüyle aynı olmalı, yoksa pencere çıkmaz. Satırlar kısa olsun,
 // ayrıntılar GitHub'daki sürüm notlarında. tr dışındaki diller en'e düşer.
 const LHD_CHANGES = [
-  { v: '0.39.0b7',
+  { v: '0.39.0',
     tr: [
-      'Dene artık evi gerçekten çalıştırır: dokunduğun ışık evde de yanar. Yalnız ekranda denemek için üstteki "Cihazlar gerçekten çalışsın" anahtarını kapat.',
-      'Panoda olan cihaz listeden kaybolmaz, "Panoda" yazısıyla kalır. Kart ekleyince ya da vazgeçince kart listesine dönersin.',
-      'Escape sürüklemeyi iptal eder ve Dene\'den çıkarır. Hızlı çift dokunma artık iki cihaz eklemez.',
-      'Dene, cihaz listesi ve ayar aramasında birçok hata düzeltildi.'
+      'Yönetim paneli baştan yapıldı. Solda panon, sağda dört kategori: Ekle, Görünüm, Enerji, Ayarlar. Bir şeyi değiştirmek için panoda ona dokun. Kaydet düğmesi yok, her değişiklik geri alınabilir.',
+      'Sürükle, bırak: cihazı ya da kartı listeden tutup panoya bırak, gideceği yer önceden görünür. Her şey her kutuya girer ve onun şeklini alır. Boyunu köşesinden, odaların sırasını düğmelerinden sürükleyerek değiştir.',
+      'Cihaz ekle türlere ve odalara ayrıldı. Adını hatırlamadığın cihazı evde aç ya da kapat, listenin üstünde belirir.',
+      'Dene: pano, panelden çıkmadan gerçek pano gibi çalışır. Yalnız ekranda denemek için "Cihazlar gerçekten çalışsın" anahtarını kapat.',
+      'Her ayarın köşesindeki "i" ne yaptığını panonun küçük bir örneğiyle gösterir. Aradığın ayarı üstteki kutuya yazarak da bulursun.',
+      'Besleme kartı yenilendi: sıradaki öğüne kalan süre yay ve yazıyla, on üç hayvan çizimiyle. Kısa ya da uzun kart seçilir.',
+      'Pano zayıf tabletlerde daha çabuk açılır: yönetim paneli ayrı bir dosyada, tablete inen dosya yarıdan küçük.',
+      'iPad\'de üst bar gizliyken saat şeridi panonun rengini alır. Adında "rainbow" geçen efektler artık gökkuşağı renginde döner.',
+      '"Sekme" yerine oda, "bölüm" yerine kutu yazar. Panon ve ayarların olduğu gibi kaldı.'
     ],
     en: [
-      'Try it now really runs your home: a light you tap turns on at home too. To try on the screen only, turn off "Really run the devices" on top.',
-      'Devices already on the dashboard stay in the list, marked "On board". After adding or cancelling a card you are back in the card list.',
-      'Escape cancels a drag and leaves Try it. A quick double tap no longer adds two devices.',
-      'Many fixes in Try it, the device list and the settings search.'
-    ] },
-  { v: '0.39.0b6',
-    tr: [
-      'Dene: üstteki düğme panoyu gerçek pano gibi çalıştırır. Odalar arasında gez, ışıklara dokun, pencereleri aç; evdeki cihazlar değişmez.',
-      'Cihaz ekle türlere ve odalara ayrıldı, çok parçalı cihazlar tek satırda. Adını hatırlamadığın cihazı evde aç ya da kapat, listenin üstünde belirir.',
-      'Kart ekle\'de bütün kartlar açıkta ve arama var. Enerji kartları kendi satırında: Enerji kartı ekle.',
-      'Oda düğmelerini panonun üstünde tutup sürükleyerek sırala. Ayarlardaki örnek resimler canlı çizimle.'
-    ],
-    en: [
-      'Try it: the button on top runs the dashboard like the real one. Move between rooms, tap lights, open popups; devices at home do not change.',
-      'Add a device is split by kind and room, and a device with many parts is one row. Forgot a name? Turn the device on or off at home and it shows up on top.',
-      'Add a card shows every card and has a search. Energy cards have their own row: Add an energy card.',
-      'Drag the room buttons on the dashboard to order them. The sample pictures in the settings use the live drawings.'
-    ] },
-  { v: '0.39.0b5',
-    tr: [
-      'Sürükleyerek ekle: cihazı, kartı ya da kutuyu listeden tutup panoya bırak. Gideceği yer önceden çizgili görünür. Dokunup yerini göstererek de eklersin.',
-      'Her şey her kutuda: öğe girdiği kutunun şeklini alır. Işıkların arasında karo, senaryolarda düğme, iklimde kart olur. Panodaki öğeler de kutular arasında taşınır.',
-      'Karoyu köşesinden tutup büyüt ya da küçült; boy ızgaraya oturur. Kırmızı yer sığmaz, turuncu yer dolu demektir.',
-      'Önizlemenin üstünde bütün ekranlar açıkta. Besleme kartında hayvan adı isteğe bağlı.'
-    ],
-    en: [
-      'Add by dragging: take a device, card or box from the list and drop it on the dashboard. A dashed shape shows its place first. You can also tap it and then tap its place.',
-      'Anything in any box: an item takes the shape of the box it enters. It becomes a tile among lights, a button among scenes, a card among climate devices. Items can move between boxes too.',
-      'Pull a tile by its corner to resize it; sizes snap to the grid. A red place is too narrow, an orange one is full.',
-      'All preview screens are in plain sight above the dashboard. The pet name in the feeding card is optional.'
-    ] },
-  { v: '0.39.0b4',
-    tr: [
-      'Yönetim paneli baştan yapıldı. Solda panon, sağda dört kategori var: Ekle, Görünüm, Enerji, Ayarlar. Satıra dokununca içeriği yerinde açılır, pencere içinde pencere yok.',
-      'Panodaki bir şeyi değiştirmek için ona dokun: karo, kutu ya da oda düğmesi. Kaydet düğmesi yok; her değişiklik hemen kaydedilir ve geri alınabilir.',
-      'Seçeneklerin üstünde panonun küçük hali durur. Her ayarın köşesindeki "i" ne yaptığını örnekle gösterir. Aradığın ayarı üstteki kutuya yazarak da bulursun.',
-      'Basit / Gelişmiş ayrımı kalktı, bütün ayarlar yerinde. "Sekme" yerine oda, "bölüm" yerine kutu yazar. Panon ve ayarların değişmedi.'
-    ],
-    en: [
-      'The admin panel was rebuilt. Your dashboard is on the left, four categories on the right: Add, Look, Energy, Settings. Tap a row and its content opens in place; no windows inside windows.',
-      'To change something on the dashboard, tap it: a tile, a box or a room button. There is no Save button; every change is saved at once and can be undone.',
-      'A small version of the dashboard stands above the choices. The "i" in the corner of every setting shows what it does with a sample. You can also find a setting by typing it in the box on top.',
-      'Simple / Advanced is gone and every setting is still there. Tabs are now called rooms and sections are called boxes. Your dashboard and settings did not change.'
-    ] },
-  { v: '0.39.0b3',
-    tr: [
-      'Yönetim paneli ayrı bir dosyaya alındı: güncellemeden sonra tablete inen dosya yarıdan küçük, pano zayıf tabletlerde daha çabuk açılır.',
-      'Efekt çalan ışığın renkli çerçevesi tableti artık yormuyor. Renkler eskisi gibi döner, dıştaki hafif parıltı tek renkte kalır.',
-      'Enerji akışında kesik çizginin yerine çizgi boyunca ilerleyen noktalar var; güç arttıkça hızlanırlar.'
-    ],
-    en: [
-      'The admin panel is now a separate file: tablets download less than half as much after an update, and the dashboard opens faster on weak tablets.',
-      'The coloured frame of a light playing an effect no longer loads the tablet. The colours change as before; the soft glow around it stays in one colour.',
-      'The energy flow shows dots moving along the lines instead of a dashed line; they speed up as the power rises.'
-    ] },
-  { v: '0.39.0b2',
-    tr: [
-      'iPad: üst bar gizliyken en üstteki saat ve pil şeridi panonun zemin rengini alır. Şeridi tümden gizlemek için Home Assistant uygulamasında Ayarlar → Tamamlayıcı uygulama → Genel → Tam ekran\'ı aç.',
-      'Değeri öne alınmış canlı kartta yay, sayaç Home Assistant\'ın yeni eylem yazımıyla kayıtlıysa da kalan süreyi gösterir; önceden hep dolu kalıyordu.'
-    ],
-    en: [
-      'iPad: with the top bar hidden, the strip with the clock and battery at the very top takes the background colour of the dashboard. To hide the strip completely, turn on Settings → Companion app → General → Full Screen in the Home Assistant app.',
-      'On live cards with the value first, the arc now shows the time left also when the timer is saved in the newer Home Assistant action format; it used to stay full.'
-    ] },
-  { v: '0.39.0b1',
-    tr: [
-      'Besleme kartı yenilendi: köşede hayvanın çizimi, sıradaki öğüne kalan süreyi gösteren yay ve yalnız iki satır yazı. Son besleme, sıradaki saat ve geçmiş karta basılı tutunca açılır.',
-      'Yeni hayvanlar: hamster, gine domuzu, çinçilla, kirpi, kertenkele, yılan ve tavuk. Kart kısa ya da uzun olabilir; altında hayvanın adı, "Mama Saati / Yem Saati" ya da kendi yazın durur (öğe ayarı).',
-      'Hayvanlar arada bir kıpırdar: kedi başını eğer, kaplumbağa kafasını çeker, tavuk gagalar. Aynı anda yalnız biri oynar; besleyince sevinir. "Hareketi azalt" açıkken ve hafif çizimli ekranda durur.',
-      'Canlı değer kartlarında "Ad üstte, değer altta" açıksa kart yeni düzende: değer önde, köşede çizim ve yay. Yay; karta dokununca başlayan sayacın kalan süresini ya da yüzde değerini gösterir. Seçilen kart yüksekliği ve uyarıda yanıp sönen çerçeve canlı kartta da çalışır.',
-      'Yeni çizimler: Renk paleti (birçok renkli ışığı birlikte yöneten karo), Akvaryum lambası ve Otomatik program.'
-    ],
-    en: [
-      'The feeding card has a new look: a drawing of the pet in the corner, an arc for the time left until the next feeding and only two lines of text. The last feeding, the next one and the history open when you hold the card.',
-      'New pets: hamster, guinea pig, chinchilla, hedgehog, lizard, snake and chicken. The card can be short or tall; below it stands the name of the pet, "Feeding time" or your own text (item settings).',
-      'The pets move a little now and then: the cat tilts its head, the turtle pulls its head in, the chicken pecks. Only one moves at a time, and a pet is happy when you feed it. They stay still with "reduce motion" and on screens with the lighter drawing.',
-      'Live value cards with "Name on top, value below" turned on have a new layout: the value comes first, with a drawing and an arc in the corner. The arc shows the time left on a timer started by tapping the card, or a percentage. The chosen card height and the blinking alert frame now work on live cards too.',
-      'New drawings: Colour palette (for a tile that controls many colour lights together), Aquarium light and Automatic schedule.'
+      'The admin panel was rebuilt. Your dashboard is on the left, four categories on the right: Add, Look, Energy, Settings. To change something, tap it on the dashboard. There is no Save button and every change can be undone.',
+      'Drag and drop: take a device or card from the list and drop it on the dashboard; its place shows first. Anything goes into any box and takes its shape. Resize it from its corner, and drag the room buttons to order the rooms.',
+      'Add a device is split by kind and room. Forgot a name? Turn the device on or off at home and it shows up on top of the list.',
+      'Try it: the dashboard works like the real one without leaving the panel. To try on the screen only, turn off "Really run the devices".',
+      'The "i" in the corner of every setting shows what it does with a small sample of the dashboard. You can also find a setting by typing it in the box on top.',
+      'A new feeding card: the time left to the next meal as an arc and in words, with thirteen animal drawings. Choose a short or tall card.',
+      'The dashboard opens faster on weak tablets: the admin panel is a separate file and tablets download less than half as much.',
+      'On an iPad with the top bar hidden, the clock strip takes the colour of the dashboard. Effects with "rainbow" in their name now turn in rainbow colours.',
+      'Tabs are now called rooms and sections are called boxes. Your dashboard and settings stayed as they were.'
     ] },
   { v: '0.38.0', go: 'live',
     tr: [

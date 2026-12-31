@@ -184,9 +184,9 @@ Kurulu değilse bu düğmeler görünmez, başka hiçbir şey değişmez.
 
 Aynı pano telefonda kendiliğinden telefon düzenine geçer; ayrı bir pano gerekmez. Dikey tablette de aynı düzen kullanılır.
 
-Gezinme altta kategorilerle (Işıklar, İklim, Senaryolar, Kameralar, Enerji), altta odalarla ya da üstte odalarla olabilir. Işıklar karo ya da tek sıra; kutu kutu ikili sıra da seçilir. Işık penceresi alttan açılır.
+Gezinme altta kategorilerle (Işıklar, İklim, Senaryolar, Kameralar, Enerji), altta odalarla ya da üstte odalarla olabilir. Işıklar karo ya da tek sıra; tek tek kutular için ikili sıra da seçilir. Işık penceresi alttan açılır.
 
-Telefonda kutu kutularının çerçevesi ince, ışıklara ve düğmelere daha çok yer kalır. İstersen kutular çerçevesiz olur: kutular çizilmez, başlıklar küçük etiket olur.
+Telefonda kutuların çerçevesi ince, ışıklara ve düğmelere daha çok yer kalır. İstersen kutular çerçevesiz olur: kutular çizilmez, başlıklar küçük etiket olur.
 
 Işıklar kategorisinde üstteki oda şeridinde sağa sola kaydırarak odalar arasında geçilir; **Tümü** bütün evin ışıklarıdır. Saatte parlaklık açıksa üstteki sayfa adı ile saatin olduğu satır sağa sola kaydırılır; bu satırda kaydırınca oda değişmez.
 
@@ -197,7 +197,7 @@ Hepsi yönetim panelinde **Görünüm → Telefonda** satırında. Tablet hiçbi
 - **Gezinme** (Altta kategoriler · Altta odalar · Üstte odalar): Telefonda gezinme.
 - **Işıklar** (Kutudaki gibi · Karo · Tek sıra): Telefonda ışıklar.
 - **Işık penceresi alttan**: Işık ve perde penceresi alttan açılır, aşağı çekince kapanır.
-- **Kutuların çerçevesi** (Çerçeveli · Çerçevesiz): Çerçevesiz: telefonda kutu kutuları çizilmez, başlıklar küçük etiket olur; ışıklara daha çok yer kalır (Görünüm → Telefonda).
+- **Kutuların çerçevesi** (Çerçeveli · Çerçevesiz): Çerçevesiz: telefonda kutuların çerçevesi çizilmez, başlıklar küçük etiket olur; ışıklara daha çok yer kalır (Görünüm → Telefonda).
 - **Telefonda ve dikey tablette de**: Saatte parlaklık telefonda ve dikey tablette de çalışsın (Görünüm → Üst şerit).
 
 ## Düzenlemek
@@ -219,16 +219,16 @@ Aradığını bulamazsan üstteki kutuya yaz: "saat", "renk", "yedek"... Her aya
 **Seçenekler**
 
 - **Önizleme** (Tablet 16:10 · Tablet 4:3 · Geniş 16:9 · Büyük dikey · Telefon · Özel · Bu ekran): Önizleme ekranı. Büyük dikey, gerçek dikey tablet gibi telefon düzeninde çizilir. **Özel**: cihazının çözünürlüğünü yaz, önizleme o oranla çizilir; tablette çözünürlük olduğu gibi (ör. 2560 × 1600), telefonda tarayıcının gördüğü genişlik (ör. 412 × 915). Değer bu tarayıcıda hatırlanır.
-- **Düzenlenen** (Tablet · Telefon): Panonun altındaki Tablet / Telefon düğmesi: Telefon seçiliyken değişiklikler yalnız telefona gider.
+- **Düzenlenen** (Tablet · Telefon): Önizlemede Telefon seçiliyken değişiklikler yalnız telefona gider.
 - **Geri al**: Her değişiklik geri alınabilir: sağ üstteki ok, değişiklikten sonra çıkan bildirim ya da Ctrl+Z.
 - **Yıldız ver**: Panoyu beğendiysen projenin GitHub sayfasını açar; hatırlatma ya da sayım yok.
-- **Önerilen ürünler**: Önerilen ürünler penceresini açar (Daha fazlası → Önerilen ürünler).
+- **Önerilen ürünler**: Önerilen ürünler penceresini açar.
 
 ### 12. Birden çok tablet
 
 ![Birden çok tablet](guide/tr/profiles.webp)
 
-Mutfaktaki tablet salondakinden farklı görünebilir. **Ayarlar → Birden çok tablet → Yeni tablet düzeni…** ile başla; sonra panonun altındaki seçiciden hangi düzeni değiştireceğini seç.
+Mutfaktaki tablet salondakinden farklı görünebilir. **Ayarlar → Birden çok tablet → Yeni tablet düzeni…** ile başla; sonra panonun üstündeki seçiciden hangi düzeni değiştireceğini seç.
 
 **Ana düzeni kopyala** bağımsız odalar ve telefon düzeni oluşturur. **Ana düzeni kullan** seçilirse odalar ve kutular ana panoyla birlikte değişir; ayırmak istersen **Düzeni ayır**'a dokun.
 
@@ -504,7 +504,7 @@ Değiştirmeden önce hayali bir evde denemek istersen en alttaki **Örnek evde 
 
 ![Telefona özel düzen](guide/tr/phone-layout.webp)
 
-Panonun altındaki **Telefon**'a geç: pano telefon olur ve değişiklikler yalnız telefona yazılır, tablet aynı kalır.
+Panonun üstündeki **Telefon**'a geç: pano telefon olur ve değişiklikler yalnız telefona yazılır, tablet aynı kalır.
 
 Gezinme, ışıklar, kutuların çerçevesi, ışık penceresi, simge stili, iklim kartları ve zemin **Görünüm → Telefonda** satırında.
 
@@ -544,7 +544,7 @@ Telefonda bir kutuya dokununca o kutunun telefondaki hali açılır: görünsün
 - **Sürüm ve güncelleme**: Yüklü sürüm, Yenilikler ve güncelleme; yeni sürüm buradan indirilir ve HA yeniden başlatılır.
 - **Dil** (Otomatik · Türkçe · English): Panonun dili.
 - **Mevsim** (Otomatik · Yaz · Kış): İklim kutusunda yazın klimalar, kışın petekler. Otomatik: Mayıs-Eylül yaz.
-- **Önerilen ürünler** (Göster · Gizle): Panonun altındaki Önerilen ürünler düğmesini gösterir ya da gizler.
+- **Önerilen ürünler** (Göster · Gizle): Panonun üstündeki Önerilen ürünler düğmesini gösterir ya da gizler.
 - **Simge stili** (Otomatik · Renkli · Düz · Tek renk): Simgelerin renklendirilmesi.
 - **Bu ekranda** (Ortak ayar · En çok canlı simge · Sade): Yalnız bu cihazda geçerli: zayıf tablette daha hafif çizim. Yavaş ekranda pano kendiliğinden hafif çizime geçer.
 - **Işıkta ışığın rengi**: Tek renkte açık ışığın simgesi lambanın kendi renginde.
@@ -607,7 +607,7 @@ Gizli yan menü bilgisayarda fare ekranın sol kenarına gidince açılır. Tele
 
 ![Önerilen ürünler](guide/tr/picks.webp)
 
-Panonun altındaki çanta düğmesi ya da **Ayarlar → Önerilen ürünler**: geliştiricinin kendi evinde kullandığı ve panelle denediği ürünler. Başlığın altında **Tanıtım** etiketi var.
+Panonun üstündeki **Önerilen ürünler** düğmesi ya da **Ayarlar → Önerilen ürünler**: geliştiricinin kendi evinde kullandığı ve panelle denediği ürünler. Başlığın altında **Tanıtım** etiketi var.
 
 Kategoriler, arama, bağlantı türü (Wi-Fi, Zigbee, Matter…) ve **Ölçümü hazır** süzgeci. Her kartta ne işe yaradığı, bağlantı türleri ve panelde gücünün hazır olup olmadığı yazar.
 
@@ -621,7 +621,7 @@ Liste GitHub'dan güncellenir; yeni ürün için panel güncellemesi gerekmez. �
 - **Ölçümü hazır**: Yalnız panelde gücü hazır olanlar: ölçüm tablosu olan ya da gücünü kendisi ölçen ürünler.
 - **Panelde güç** (Ölçüm tablosu hazır · Kendisi ölçüyor · Ölçülüyor · Ölçüm gerekmez): Kartta ürünün gücünün panelde nasıl bilindiği.
 - **Telefonuma gönder**: Bilgisayarda Hepsiburada linkini telefona bildirim olarak gönderir; birden çok telefonun varsa ilk seferde sorar.
-- **Önerilen ürünler** (Göster · Gizle): Ayarlar → Önerilen ürünler: panonun altındaki düğmeyi gösterir ya da gizler.
+- **Önerilen ürünler** (Göster · Gizle): Ayarlar → Önerilen ürünler: panonun üstündeki düğmeyi gösterir ya da gizler.
 
 ### 28. İpuçları
 

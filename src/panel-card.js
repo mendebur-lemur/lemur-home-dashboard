@@ -363,6 +363,7 @@ function lpFx(st) {
 function lpFxByName(name) {
   const ef = String(name || '').toLowerCase().replace(/^\s+|\s+$/g, '');
   if (LP_FX_NONE.indexOf(ef) >= 0) return null;
+  if (/rainbow|gökkuşağı/.test(ef)) return LP_FX.filter((p) => p.k === 'rainbow')[0];   // 'rain' (yağmur) içinde geçtiği için su paletine düşüyordu
   for (let i = 0; i < LP_FX.length; i++) {
     const p = LP_FX[i];
     if (p.t ? p.t(ef) : (!p.w || p.w.some((w) => ef.indexOf(w) >= 0))) return p;

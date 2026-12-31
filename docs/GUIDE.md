@@ -184,9 +184,9 @@ If it is not installed these buttons do not show and nothing else changes.
 
 The same dashboard switches to a phone layout by itself; no second dashboard needed. Upright tablets use the same layout.
 
-Navigation can be categories at the bottom (Lights, Climate, Scenes, Cameras, Energy), rooms at the bottom or rooms at the top. Lights as tiles or one per row; box by box also two per row. The light window slides up from the bottom.
+Navigation can be categories at the bottom (Lights, Climate, Scenes, Cameras, Energy), rooms at the bottom or rooms at the top. Lights as tiles or one per row; for single boxes also two per row. The light window slides up from the bottom.
 
-On phones the box boxes have thin frames, which leaves more room for lights and buttons. Boxes can also be frameless: no boxes are drawn and titles become small labels.
+On phones the boxes have thin frames, which leaves more room for lights and buttons. Boxes can also be frameless: no boxes are drawn and titles become small labels.
 
 In the Lights category swipe the room strip on top to move between rooms; **All** shows every light in the home. With brightness on the clock on, swipe the row with the page name and the clock; swiping there does not change the room.
 
@@ -197,7 +197,7 @@ All of these are in the admin panel under **Look → On the phone**. The tablet 
 - **Navigation** (Categories at the bottom · Rooms at the bottom · Rooms on top): Navigation on phones.
 - **Lights** (As in the box · Tiles · One per row): Lights on phones.
 - **Light window from the bottom**: The light and cover windows slide up from the bottom and close when pulled down.
-- **Box frames** (Framed · Frameless): Frameless: on phones box boxes are not drawn and titles become small labels; more room for lights (Look → On the phone).
+- **Box frames** (Framed · Frameless): Frameless: on phones the boxes are not drawn and titles become small labels; more room for lights (Look → On the phone).
 - **On phones and upright tablets too**: Brightness on the clock works on phones and upright tablets too (Look → Top strip).
 
 ## Editing
@@ -219,16 +219,16 @@ If you cannot find something, type it in the box on top: "clock", "colour", "bac
 **Options**
 
 - **Preview** (Tablet 16:10 · Tablet 4:3 · Wide 16:9 · Large portrait · Phone · Custom · This screen): The preview screen. Large portrait is drawn in the phone layout, like a real upright tablet. **Custom**: type your device resolution and the preview uses that ratio; on tablets the resolution as is (e.g. 2560 × 1600), on phones the width the browser sees (e.g. 412 × 915). This browser remembers it.
-- **Editing** (Tablet · Phone): The Tablet / Phone switch below the dashboard: with Phone selected, changes go to phones only.
+- **Editing** (Tablet · Phone): With Phone selected in the preview, changes go to phones only.
 - **Undo**: Every change can be undone: the arrow at the top right, the notice after a change, or Ctrl+Z.
 - **Star**: If you like the dashboard, opens the project's GitHub page; no reminders or counting.
-- **Recommended**: Opens the recommended products window (More → Recommended products).
+- **Recommended**: Opens the recommended products window.
 
 ### 12. More than one tablet
 
 ![More than one tablet](guide/en/profiles.webp)
 
-The tablet in the kitchen can look different from the one in the living room. Start with **Settings → More than one tablet → New tablet layout…**; then pick the layout to change from the selector below the dashboard.
+The tablet in the kitchen can look different from the one in the living room. Start with **Settings → More than one tablet → New tablet layout…**; then pick the layout to change from the selector above the dashboard.
 
 **Copy main layout** makes independent rooms and a phone layout. With **Use main layout**, rooms and boxes change together with the main dashboard; tap **Make layout separate** to separate them.
 
@@ -504,7 +504,7 @@ To try things in a made-up home first, use **Try it in a sample home** at the bo
 
 ![A layout for the phone](guide/en/phone-layout.webp)
 
-Switch to **Phone** below the dashboard: the dashboard becomes a phone and changes go to phones only; the tablet stays the same.
+Switch to **Phone** above the dashboard: the dashboard becomes a phone and changes go to phones only; the tablet stays the same.
 
 Navigation, lights, box frames, light popup, icon style, climate cards and background are under **Look → On the phone**.
 
@@ -544,7 +544,7 @@ New versions are installed from the **Update** row. **Backup** downloads everyth
 - **Version and updates**: Installed version, What's new and updates; download a new version and restart HA from here.
 - **Language** (Automatic · Türkçe · English): The dashboard's language.
 - **Season** (Automatic · Summer · Winter): Air conditioners in summer, radiators in winter. Automatic: May to September is summer.
-- **Recommended products** (Show · Hide): Shows or hides the Recommended button below the dashboard.
+- **Recommended products** (Show · Hide): Shows or hides the Recommended button above the dashboard.
 - **Icon style** (Automatic · Colourful · Flat · Single colour): How icons are coloured.
 - **On this screen** (Shared setting · Live icons at most · Plain): Only for this device: lighter drawing on a weak tablet. On a slow screen the dashboard switches to the lighter drawing by itself.
 - **Light colour on lights**: In Single colour, a light that is on keeps its own colour.
@@ -607,7 +607,7 @@ With the top bar hidden, on iPhone the dashboard starts below the clock and batt
 
 ![Recommended products](guide/en/picks.webp)
 
-The bag button below the dashboard or **Settings → Recommended products**: products the developer uses at home and has tried with the dashboard. A **Promoted** label sits under the title.
+The **Recommended products** button above the dashboard or **Settings → Recommended products**: products the developer uses at home and has tried with the dashboard. A **Promoted** label sits under the title.
 
 Categories, search, connection type (Wi-Fi, Zigbee, Matter…) and a **Measurement ready** filter. Every card says what the product does, its connection types and whether the dashboard already knows its power.
 
@@ -621,7 +621,7 @@ The list updates from GitHub; new products need no dashboard update. If you do n
 - **Measurement ready**: Only products whose power the dashboard already knows: a measured table or a device that measures itself.
 - **Power on the dashboard** (Measured table ready · Measures itself · Being measured · No measuring needed): On the card: how the dashboard knows the product's power.
 - **Send to my phone**: On a computer, sends the Hepsiburada link to your phone as a notification; with several phones it asks the first time.
-- **Recommended products** (Show · Hide): Settings → Recommended products: shows or hides the button below the dashboard.
+- **Recommended products** (Show · Hide): Settings → Recommended products: shows or hides the button above the dashboard.
 
 ### 28. Tips
 
