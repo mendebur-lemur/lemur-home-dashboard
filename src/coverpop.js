@@ -10,6 +10,30 @@ const LP_COV_STYLES = ['center', 'side', 'shutter', 'shade', 'blind', 'vert'];
 const LP_COV_N = 14;   // çizimdeki çıta / dikey kanat sayısı
 // cihaz özellikleri (CoverEntityFeature)
 const LP_COV_F = { open: 1, close: 2, pos: 4, stop: 8, topen: 16, tclose: 32, tstop: 64, tpos: 128 };
+// Perde şu an hareket ediyor mu: 'opening' | 'closing' | ''. Bazı motorlar (ör. Sonoff) açılıyor / kapanıyor durumunu yalnız bir an bildirip
+// yolda birkaç saniyede bir konum gönderir; Home Assistant'ın aç/kapat'ı o yüzden durdurmaz. Hareket, konumun değişmesinden ve panodan giden
+// son komuttan anlaşılır. LP_COVM[id]: p son konum, t son değişme, dir yön; cmd / cdir son komut; stop son durdurma
+const LP_COVM = {};
+function lpCovPos(st) { const p = st && st.attributes ? st.attributes.current_position : null; return typeof p === 'number' ? p : null; }
+function lpCovSee(id, st, now) {
+  const p = lpCovPos(st), M = LP_COVM[id] || (LP_COVM[id] = {}); if (p === null) return; now = now || Date.now();
+  if (typeof M.p === 'number' && p !== M.p && !(M.stop && now - M.stop < 3000)) { M.t = now; M.dir = p > M.p ? 'opening' : 'closing'; }   // durdurmadan hemen sonra gelen son konum hareket sayılmaz
+  M.p = p;
+}
+function lpCovMv(id, st, now) {
+  if (!st || st.state === 'unavailable') return ''; if (st.state === 'opening' || st.state === 'closing') return st.state;
+  const p = lpCovPos(st), M = LP_COVM[id]; if (p === null || !M) return ''; now = now || Date.now();
+  const bitti = (d) => (d === 'opening' ? p >= 100 : p <= 0), c = M.cmd || 0, t = M.t || 0;
+  if (M.stop && t <= M.stop && c <= M.stop) return '';
+  if (t > c) return now - t < 8000 && !bitti(M.dir) ? M.dir : '';
+  return c && now - c < 60000 && !bitti(M.cdir) ? M.cdir : '';   // komut gitti, ilk konum henüz gelmedi
+}
+// panodan giden komut: k open | close | stop | toggle
+function lpCovCmd(id, st, k, now) {
+  const M = LP_COVM[id] || (LP_COVM[id] = {}), p = lpCovPos(st); now = now || Date.now(); if (p !== null) M.p = p;
+  if (k === 'stop') { M.stop = now; return; }
+  M.cmd = now; M.cdir = k === 'open' ? 'opening' : k === 'close' ? 'closing' : p === 0 ? 'opening' : p === 100 ? 'closing' : M.dir === 'closing' ? 'opening' : 'closing';
+}
 const LP_COV_TXT = {
   tr: { open: 'Aç', stop: 'Durdur', close: 'Kapat', tilt: 'Kanat açısı', opening: 'açılıyor…', closing: 'kapanıyor…', isOpen: 'Açık', isClosed: 'Kapalı', pct: '%{n} açık', unav: 'Ulaşılamıyor' },
   en: { open: 'Open', stop: 'Stop', close: 'Close', tilt: 'Slat angle', opening: 'opening…', closing: 'closing…', isOpen: 'Open', isClosed: 'Closed', pct: '{n}% open', unav: 'Unavailable' }
@@ -234,7 +258,7 @@ class LemurCoverPopup extends LemurLightPopup {
     else this._h.callService('cover', 'set_cover_position', { entity_id: eid, position: v });
   }
   _cmd(k) {
-    const st = this._st(), F = this._ft(), id = { entity_id: this._id }, mv = st ? st.state : '';
+    const st = this._st(), F = this._ft(), id = { entity_id: this._id }, mv = lpCovMv(this._id, st);
     this._hold = null;
     // hareket ederken aynı yöne yeniden basınca durur
     if ((k === 'open' && mv === 'opening') || (k === 'close' && mv === 'closing')) k = 'stop';
@@ -248,6 +272,7 @@ class LemurCoverPopup extends LemurLightPopup {
       return;
     }
     const tid = { entity_id: T || this._id }, TF = this._tFt();
+    if (k === 'open' || k === 'close' || k === 'stop') lpCovCmd(this._id, st, k);
     if (k === 'open') { if (F & LP_COV_F.open) this._h.callService('cover', 'open_cover', id); else this._h.callService('cover', 'set_cover_position', Object.assign({ position: 100 }, id)); }
     else if (k === 'close') { if (F & LP_COV_F.close) this._h.callService('cover', 'close_cover', id); else this._h.callService('cover', 'set_cover_position', Object.assign({ position: 0 }, id)); }
     else if (k === 'stop') this._stop(this._id, false);

@@ -74,3 +74,17 @@ test('mini drawing for every design', () => {
   });
   assert.strictEqual((C.lpCovMini('vert', 'c').match(/scaleX/g) || []).length, C.LP_COV_N);
 });
+test('hareket eden perdeye dokununca durur: durumu yalnız bir an bildiren, yolda konum gönderen motor (Sonoff)', () => {
+  const c = { LemurLightPopup: class {} }; vm.createContext(c); vm.runInContext(src + '\nthis.X = { lpCovSee, lpCovMv, lpCovCmd };', c); const X = c.X;
+  const s = (state, p) => ({ state: state, attributes: p === undefined ? {} : { current_position: p } }), id = 'cover.a'; let t = 1e6;
+  X.lpCovSee(id, s('open', 100), t); assert.strictEqual(X.lpCovMv(id, s('open', 100), t), '');          // duruyor
+  X.lpCovCmd(id, s('open', 100), 'toggle', t); assert.strictEqual(X.lpCovMv(id, s('open', 100), t + 3000), 'closing');   // ilk konum gelmeden
+  X.lpCovSee(id, s('open', 89), t + 4000); assert.strictEqual(X.lpCovMv(id, s('open', 89), t + 7000), 'closing');
+  X.lpCovCmd(id, s('open', 89), 'stop', t + 7000); X.lpCovSee(id, s('open', 84), t + 7800);               // durduktan sonra gelen son konum
+  assert.strictEqual(X.lpCovMv(id, s('open', 84), t + 8000), '');                                          // yeniden dokununca hareket eder
+  X.lpCovCmd(id, s('open', 84), 'toggle', t + 9000); assert.strictEqual(X.lpCovMv(id, s('open', 84), t + 9500), 'opening');
+  X.lpCovSee(id, s('open', 100), t + 14000); assert.strictEqual(X.lpCovMv(id, s('open', 100), t + 14100), '');   // sona vardı
+  t += 1e6; X.lpCovSee(id, s('open', 60), t); assert.strictEqual(X.lpCovMv(id, s('open', 60), t + 2000), 'closing');   // duvar düğmesinden başlayan hareket
+  assert.strictEqual(X.lpCovMv(id, s('open', 60), t + 9000), '');                                          // yolda durmuş
+  assert.strictEqual(X.lpCovMv('cover.b', s('opening'), t), 'opening'); assert.strictEqual(X.lpCovMv('cover.b', s('open'), t), ''); assert.strictEqual(X.lpCovMv(id, s('unavailable', 5), t), '');
+});

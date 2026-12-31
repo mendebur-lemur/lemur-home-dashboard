@@ -2158,6 +2158,10 @@ class LemurHomeDashboardCard extends HTMLElement {
         if (LP_NOTOG.indexOf(id.split('.')[0]) >= 0) { if (sim) { yok(); return; } lpFire(this, 'hass-more-info', { entityId: id }); return; }
         // v0.32: ulaşılamayan cihaza komut gitmez (kapalı ışık gibi görünüp dokununca boşa komut gidiyordu); yedeği olan lamba hariç
         if (h.states[id] && h.states[id].state === 'unavailable' && !lpTwinOf(id)) return;
+        if (id.indexOf('cover.') === 0) {   // hareket eden perdeye dokunmak durdurur (hareketini bildirmeyen motorda da)
+          const cs = h.states[id], stop = cs && (cs.attributes || {}).supported_features & LP_COV_F.stop && lpCovMv(id, cs);
+          lpCovCmd(id, cs, stop ? 'stop' : 'toggle'); if (stop) { h.callService('cover', 'stop_cover', { entity_id: id }); return; }
+        }
         this._optTap(id);
         // yedek kontrolü olan lamba: entegrasyon önce hızlı yoldan dener, cevap gelmezse yedekten gönderir (twins.py)
         const pr = lpTwinOf(id) ? h.callService('lemur_home_dashboard', 'control', { entity_id: id, action: 'toggle' }) : h.callService('homeassistant', 'toggle', { entity_id: id });
@@ -2914,6 +2918,7 @@ class LemurHomeDashboardCard extends HTMLElement {
   _update() { this._previewProfile(() => this._update0()); }
   _update0() {
     const h = this._hass, S = h.states, lang = this._lang;
+    (this._watched || []).forEach((id) => { if (this._last[id] !== S[id] && id.indexOf('cover.') === 0) lpCovSee(id, S[id]); });
     this._navSensorsPaint();
     this._headerPaint();
     const RF = this.shadowRoot;   // katlanır grubun başlığında kaç öğe, kaçı açık
