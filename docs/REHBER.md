@@ -51,7 +51,7 @@ Pencere dışarı dokununca, geri tuşuyla, Esc ya da ✕ ile kapanır. Telefond
 
 ![Perde penceresi](guide/tr/cover-window.webp)
 
-Perde karosuna basılı tut. Ortadaki çizim perdenin gerçek konumunu gösterir, altında **Aç**, **Durdur**, **Kapat**. Perde hareket ederken aynı düğmeye yeniden basınca durur; çizimi sürükleyerek konumu ince ayarlarsın.
+Perde karosuna dokununca perde açılır ya da kapanır, hareket ederken yeniden dokununca durur. Basılı tutunca penceresi açılır: ortadaki çizim perdenin gerçek konumunu gösterir, altında **Aç**, **Durdur**, **Kapat**. Perde hareket ederken aynı düğmeye yeniden basınca durur; çizimi sürükleyerek konumu ince ayarlarsın.
 
 Altı tasarım var: ortadan açılan perde, tek yönden açılan perde, panjur, stor, jaluzi ve dikey stor. Perdeye panelde dokun, **Perdenin çizimi** satırından seç.
 

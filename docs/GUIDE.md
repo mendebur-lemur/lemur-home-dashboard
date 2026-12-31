@@ -51,7 +51,7 @@ Close it by tapping outside, with the back button, Esc or ✕. On phones it slid
 
 ![Cover window](guide/en/cover-window.webp)
 
-Long press a cover tile. The drawing shows the cover at its real position, with **Open**, **Stop**, **Close** below. While it moves, pressing the same button again stops it; drag the drawing to fine-tune the position.
+Tap a cover tile to open or close it; tap it again while it moves to stop it. Long press to open its window: the drawing shows the cover at its real position, with **Open**, **Stop**, **Close** below. While it moves, pressing the same button again stops it; drag the drawing to fine-tune the position.
 
 There are six designs: center opening curtain, one-side curtain, shutter, roller shade, venetian blind and vertical blind. Tap the cover in the panel and pick one from the drawings.
 

@@ -110,13 +110,13 @@
    "group": "use",
    "tr": [
     "Perde penceresi",
-    "Perde karosuna basılı tut. Ortadaki çizim perdenin gerçek konumunu gösterir, altında **Aç**, **Durdur**, **Kapat**. Perde hareket ederken aynı düğmeye yeniden basınca durur; çizimi sürükleyerek konumu ince ayarlarsın.",
+    "Perde karosuna dokununca perde açılır ya da kapanır, hareket ederken yeniden dokununca durur. Basılı tutunca penceresi açılır: ortadaki çizim perdenin gerçek konumunu gösterir, altında **Aç**, **Durdur**, **Kapat**. Perde hareket ederken aynı düğmeye yeniden basınca durur; çizimi sürükleyerek konumu ince ayarlarsın.",
     "Altı tasarım var: ortadan açılan perde, tek yönden açılan perde, panjur, stor, jaluzi ve dikey stor. Perdeye panelde dokun, **Perdenin çizimi** satırından seç.",
     "Jaluzi ve dikey storda kanat açısı için ikinci bir sıra çıkar. Kanatları ayrı bir motor döndürüyorsa aynı yerde **Kanat açısı motoru** olarak seçilir."
    ],
    "en": [
     "Cover window",
-    "Long press a cover tile. The drawing shows the cover at its real position, with **Open**, **Stop**, **Close** below. While it moves, pressing the same button again stops it; drag the drawing to fine-tune the position.",
+    "Tap a cover tile to open or close it; tap it again while it moves to stop it. Long press to open its window: the drawing shows the cover at its real position, with **Open**, **Stop**, **Close** below. While it moves, pressing the same button again stops it; drag the drawing to fine-tune the position.",
     "There are six designs: center opening curtain, one-side curtain, shutter, roller shade, venetian blind and vertical blind. Tap the cover in the panel and pick one from the drawings.",
     "Venetian and vertical blinds get a second row for the slat angle. If a separate motor turns the slats, pick it as the **Slat angle motor** there."
    ],

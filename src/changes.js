@@ -2,6 +2,9 @@
 // En yeni sürüm en üstte; ilk kaydın sürümü paketin sürümüyle aynı olmalı, yoksa pencere çıkmaz. Satırlar kısa olsun,
 // ayrıntılar GitHub'daki sürüm notlarında. tr dışındaki diller en'e düşer.
 const LHD_CHANGES = [
+  { v: '0.39.1b1',
+    tr: ['Perde karosu: hareket eden perdeye yeniden dokununca perde durur. Hareket ettiğini bildirmeyen motorlarda (ör. bazı Sonoff röleleri) da çalışır.'],
+    en: ['Cover tiles: tap a moving cover again and it stops. It also works with motors that do not report that they are moving (such as some Sonoff relays).'] },
   { v: '0.39.0',
     tr: [
       'Yönetim paneli baştan yapıldı. Solda panon, sağda dört kategori: Ekle, Görünüm, Enerji, Ayarlar. Bir şeyi değiştirmek için panoda ona dokun. Kaydet düğmesi yok, her değişiklik geri alınabilir.',
