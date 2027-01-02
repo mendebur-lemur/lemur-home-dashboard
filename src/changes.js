@@ -2,6 +2,13 @@
 // En yeni sürüm en üstte; ilk kaydın sürümü paketin sürümüyle aynı olmalı, yoksa pencere çıkmaz. Satırlar kısa olsun,
 // ayrıntılar GitHub'daki sürüm notlarında. tr dışındaki diller en'e düşer.
 const LHD_CHANGES = [
+  { v: '0.40.0b1',
+    tr: ['Duvar ekranı: Shelly Wall Display gibi küçük duvar panelleri için ayrı düzen. Üstteki ekranlardan Duvar\'ı seç, cihazları ekle; sayfada 1, 2, 4 ya da 6 büyük düğme olur ve kendi panosu kenar çubuğuna gelir.',
+      'Duvar ekranında basılı tutunca yalnız o cihazın yapabildiğini gösteren büyük pencere açılır; dokunulmayınca saat görünür. Tabletin ve telefonun değişmez.',
+      '"Son senaryo canlı kalır" seçiliyken telefondaki pano her değişiklikte baştan çizilmiyor.'],
+    en: ['Wall display: a layout of its own for small panels such as the Shelly Wall Display. Pick Wall among the screens at the top and add devices; it shows 1, 2, 4 or 6 big buttons per page and gets its own dashboard in the sidebar.',
+      'On the wall display a long press opens a big window showing only what that device can do; a clock appears when nobody touches it. Your tablet and phone do not change.',
+      'With "Last scenario stays alive" selected, the phone dashboard is no longer rebuilt on every change.'] },
   { v: '0.39.1b1',
     tr: ['Perde karosu: hareket eden perdeye yeniden dokununca perde durur. Hareket ettiğini bildirmeyen motorlarda (ör. bazı Sonoff röleleri) da çalışır.'],
     en: ['Cover tiles: tap a moving cover again and it stops. It also works with motors that do not report that they are moving (such as some Sonoff relays).'] },
