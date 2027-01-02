@@ -272,7 +272,7 @@ Sol menüdeki **Lemur Home Dashboard** (yalnızca yöneticiler görür). Resimli
 - **Besleme kartı:** tür (kedi, köpek, balık, kuş, tavşan, hamster, gine domuzu, çinçilla, kirpi, kaplumbağa, kertenkele, yılan, tavuk, diğer), her N saatte bir ya da günün belli saatlerinde, gecikince bildirim, isteğe bağlı otomatik yemlik. Her hayvan için `sensor.<ad>_besleme` (ok, soon, due, late, never) ve `button.<ad>_besledim` oluşur; `lemur_home_dashboard.feed` servisi de var.
 - **Yedek kontrol:** iki entegrasyonda görünen lambanın ikinci kopyası seçilir. Lamba birkaç saniye içinde cevap vermezse aynı komut yedekten gider, karonun köşesinde turuncu nokta 30 dakika kalır. Aynısı otomasyonlarda `lemur_home_dashboard.control` servisiyle kullanılır.
 - **Duvar anahtarları (Ayarlar):** elektriği kesmeyen, yalnız sinyal veren röle (Sonoff, ESPHome...) bir lambaya bağlanır. Elle basınca lamba açılıp kapanır; Home Assistant’tan gelen değişim sayılmaz. Aynı anahtarı kullanan açık bir otomasyon varsa uyarı çıkar.
-- **Önizleme ekranları:** Tablet 16:10, Tablet 4:3, Geniş 16:9, Büyük dikey, Telefon, Özel ve Bu ekran. **Telefon** seçiliyken yaptığın değişiklikler yalnız telefona yazılır.
+- **Önizleme ekranları:** Tablet 16:10, Tablet 4:3, Geniş 16:9, Dikey, Telefon, Duvar, Özel ve Bu ekran. **Telefon** seçiliyken yaptığın değişiklikler yalnız telefona yazılır.
 - **Geri al:** her değişiklik geri alınır (düğme ya da Ctrl+Z). **Ayarlar → Yedek** her şeyi tek dosyada indirir, panoyu baştan kurar ya da otomatik düzene döndürür.
 
 ![Simge seçici](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/tr/icons.webp)

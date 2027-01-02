@@ -155,6 +155,16 @@ def clean_profile_settings(s: Any) -> dict:
     return out
 
 
+def clean_wall(w: dict) -> dict:
+    """A wall display's own settings (src/duvar.js lpDvCfg): buttons per page, drawing, resting clock, previewed shape."""
+    return {
+        "per": w.get("per") if type(w.get("per")) is int and w["per"] in (1, 2, 4, 6) else 4,
+        "live": "off" if w.get("live") == "off" else "all",
+        "sleep": w.get("sleep") is not False,
+        "shape": w.get("shape") if w.get("shape") in ("sq", "wide", "tall") else "sq",
+    }
+
+
 def public_data(data: dict) -> dict:
     """What a non-admin user gets: pets without the feeder service and the notification target, energy devices without
     their cycle notification targets."""

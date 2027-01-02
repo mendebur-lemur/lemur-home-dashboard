@@ -195,6 +195,15 @@ function lpProfile(data, id) {
   return lhdIsObj(p) && typeof p.name === 'string' ? p : null;
 }
 function lpProfIds(data) { return Object.keys((data && data.profiles) || {}).filter((id) => lpProfile(data, id)); }
+const lpDvId = (x) => (typeof x === 'string' ? x : x && typeof x.entity === 'string' ? x.entity : '');
+// profilden duvar ekranının ayarı; duvar ekranı değilse null
+function lpDvCfg(p) {
+  const w = p && lhdIsObj(p.wall) ? p.wall : null; if (!w) return null;
+  const T = Array.isArray(p.tabs) ? p.tabs[0] : null, S = T && Array.isArray(T.sections) ? T.sections[0] : null;
+  return { name: p.name, per: [1, 2, 4, 6].indexOf(w.per) >= 0 ? w.per : 4, live: w.live === 'off' ? 'off' : 'all', sleep: w.sleep !== false, shape: ['sq', 'wide', 'tall'].indexOf(w.shape) >= 0 ? w.shape : 'sq',
+    items: ((S && S.entities) || []).filter((x) => lpDvId(x)) };
+}
+const lpDvIs = (data, id) => !!lpDvCfg(lpProfile(data, id));
 const lpProfSubkeys = (k, v) => Object.keys(v).filter((x) => x !== '__proto__' && !(k === 'header' && x === 'weather_entity'));
 function lpProfMerge(base, over) {
   if (!lhdIsObj(over)) return base;

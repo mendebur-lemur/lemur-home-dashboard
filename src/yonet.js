@@ -145,7 +145,7 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
   // ---- neresi açık ----
   _dockItem() { return !!this._im && this._modal === 'item'; }
   _winOpen() { return !!this._modal && this._modal !== 'item'; }
-  _selK() { return this._im ? 'item' : this._sec ? 'box' : this._ts ? 'tab' : ''; }
+  _selK() { if (this._dv()) return this._dvId() && this._dvS !== null && (this._dvW() || { items: [] }).items[this._dvS] !== undefined ? 'duvar' : ''; return this._im ? 'item' : this._sec ? 'box' : this._ts ? 'tab' : ''; }
   _vis(k) {
     if (k === 'item') return this._modal === 'item';
     if (this._winOpen() || this._selK()) return false;
@@ -167,9 +167,9 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
     this._yerBirak();
     const a = this.shadowRoot && this.shadowRoot.activeElement; if (a && a.blur) a.blur();   // yazılmakta olan alan kaydedilsin
     if (this._im) this._imAuto();
-    this._im = null; this._ce = null; if (this._modal === 'item') this._modal = null; this._sec = null; this._ts = false; this._ask = null; this._q = ''; this._render();
+    this._im = null; this._dvS = null; this._ce = null; if (this._modal === 'item') this._modal = null; this._sec = null; this._ts = false; this._ask = null; this._q = ''; this._render();
   }
-  _mountPreview(tab, sec) { if (this._dn && tab) return this._dnTak(tab); const n = !this._pv; super._mountPreview(tab, sec); if (n && this._pv) { this._pv.addEventListener('lhd-red', () => this._toast(this._y('yerRed'), false)); this._pv.addEventListener('lhd-navorder', (e) => this._profContext(() => this._yNavSira(e.detail.ids))); } }
+  _mountPreview(tab, sec) { if (this._dv()) return this._dvTak(); if (this._dn && tab) return this._dnTak(tab); const n = !this._pv; super._mountPreview(tab, sec); if (n && this._pv) { this._pv.addEventListener('lhd-red', () => this._toast(this._y('yerRed'), false)); this._pv.addEventListener('lhd-navorder', (e) => this._profContext(() => this._yNavSira(e.detail.ids))); } }
   // panonun üstünde sürüklenen oda düğmeleri: görünmeyen odalar (telefonda gizli) yerinde kalır
   _yNavSira(ids) {
     const W = this._work(), ph = this._phEd(), say = {}; ids.forEach((x) => { say[x] = 1; });
@@ -425,7 +425,7 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
         tema: this._row('gorunum', 'tema', s.theme_name || '', j('tema')),
         ornek: this._go1('data-a="stilsec"', this._pic('ornek'), this._y('ornek'), '') });
     }
-    const items = LHDPicks.get().items.length, P = lpProfIds(STORE.data), D = (STORE.data && STORE.data.profiles) || {};
+    const items = LHDPicks.get().items.length, P = lpProfIds(STORE.data).filter((id) => !lpDvIs(STORE.data, id)), D = (STORE.data && STORE.data.profiles) || {};
     const prof = '<div class="hint">' + y('tabletT') + '</div>' + (P.length || this._prof ? '<div class="ylist">' + [''].concat(P).map((id) => '<button class="yl' + ((this._prof || '') === id ? ' on' : '') + '" data-yprof="' + esc(id) + '"><ha-icon class="s18" icon="mdi:tablet"></ha-icon><b>' + esc(id ? D[id].name : this._y('main')) + '</b>' + ((this._prof || '') === id ? '<ha-icon class="s18 ck" icon="mdi:check"></ha-icon>' : '') + '</button>').join('') + '</div>' : '') +
       '<button class="btn" data-a="profNew"' + (P.length >= LHD_PROF_MAX ? ' disabled title="' + t('profLimit') + '"' : '') + '><ha-icon class="s16" icon="mdi:plus"></ha-icon>' + t('profNew') + '</button>' +
       (this._prof ? '<div class="acts"><button class="btn pri" data-a="profDash"' + (this._profDashBusy ? ' disabled' : '') + '>' + t(this._profDashBusy ? 'profDashBusy' : 'profDash') + '</button><button class="btn" data-a="profRename">' + t('profRename') + '</button><button class="btn dan" data-a="profDelete">' + t('profDelete') + '</button></div>' + (linked ? '<div class="hint">' + t('profLinked') + '</div><button class="btn" data-a="profDetach">' + t('profDetach') + '</button>' : '') : '') + j('tablet');
@@ -670,35 +670,35 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
     if (this._yerG && !this._modal && !this._im && !this._yerW) { this._yerG = false; this._sec = null; }
     const linked = this._profLinked(), tabs = this._work(), tab = this._curTab(tabs); this._imSync(); if (linked) { this._sec = null; this._im = null; }
     const sec = linked ? null : this._curSec(tab); if (!sec && this._im) { this._im = null; if (this._modal === 'item') this._modal = null; }
-    const t = (k, v) => esc(this._t(k, v)), y = (k, v) => esc(this._y(k, v)), phE = this._phEd(), scr = this._screenKey(), narrow = (this.clientWidth || window.innerWidth) < 980; this._narrowNow = narrow;
-    const selK = this._selK(); if (this._kat === 'enerji' && !this._enOn) { this._enOn = true; this._enStart(); } if (this._kat !== 'enerji') this._enOn = false;
+    const t = (k, v) => esc(this._t(k, v)), y = (k, v) => esc(this._y(k, v)), phE = this._phEd(), scr = this._screenKey(), dv = scr === 'wall', narrow = (this.clientWidth || window.innerWidth) < 980; this._narrowNow = narrow;
+    const selK = this._selK(); if (dv) { this._im = null; this._ts = false; if (this._modal === 'item') this._modal = null; if (this._kat === 'enerji') this._kat = 'ekle'; if (!this._dvId()) this._dn = null; } if (this._kat === 'enerji' && !this._enOn) { this._enOn = true; this._enStart(); } if (this._kat !== 'enerji') this._enOn = false;
 
     // önizlenen cihaz: hepsi açıkta, biçimi yanında; dar yerde listeye döner
     const cs = scr === 'custom' ? lhdCustomScr() : null, picks = this._settings().picks !== 'off' && LHDPicks.get().items.length, scrN = (k) => t('scr_' + k);
     const seg = '<div class="ydv" role="group" aria-label="' + y('scr') + '">' + LHD_SCREENS.map((x) => '<button data-yscrb="' + x[0] + '" aria-pressed="' + (x[0] === scr) + '"' + (x[0] === scr ? ' class="on"' : '') + '><i class="ysk ' + x[0] + '"></i>' + scrN(x[0]) + '</button>').join('') + '</div>';
     const dev = '<div class="ydvk"><div class="ydev">' + seg + '<select class="inp yscr" data-yscr aria-label="' + y('scr') + '">' + LHD_SCREENS.map((x) => '<option value="' + x[0] + '"' + (x[0] === scr ? ' selected' : '') + '>' + scrN(x[0]) + '</option>').join('') + '</select>' + // Dene, Düzenlemeye dön ve anahtar aynı noktada: düğme basılınca yerinde öbürüne dönüşür
-      (this._dn ? '<button class="btn ydn don" data-ydn="x"><ha-icon class="s18" icon="mdi:pencil-outline"></ha-icon>' + y('dnDon') + '</button>' + this._dnBar() : (tab ? '<button class="btn ydn" data-ydn="a" title="' + y('deneT') + '"><ha-icon class="s18" icon="mdi:play"></ha-icon>' + y('dene') + '</button>' : '') + this._profPicker().replace('data-a="profManage"', 'data-ygo="ayar:tablet"')) + '<span class="grow"></span>' + (this._dn ? '' :
+      (this._dn ? '<button class="btn ydn don" data-ydn="x"><ha-icon class="s18" icon="mdi:pencil-outline"></ha-icon>' + y('dnDon') + '</button>' + this._dnBar() : ((dv ? this._dvId() : tab) ? '<button class="btn ydn" data-ydn="a" title="' + y('deneT') + '"><ha-icon class="s18" icon="mdi:play"></ha-icon>' + y('dene') + '</button>' : '') + (dv ? '' : this._profPicker()).replace('data-a="profManage"', 'data-ygo="ayar:tablet"')) + '<span class="grow"></span>' + (this._dn ? '' :
       '<a class="btn stb" href="' + LHD_REPO + '" target="_blank" rel="noopener" title="' + t('starT') + '" aria-label="' + t('starB') + '"><ha-icon class="s18" icon="mdi:star"></ha-icon><span class="l">' + t('starB') + '</span></a>' + (picks ? '<button class="btn shb" data-a="picks" title="' + t('picksS') + '" aria-label="' + t('picksB') + '"><ha-icon class="s18" icon="mdi:shopping-outline"></ha-icon><span class="l">' + t('picksB') + '</span></button>' : '')) + '</div></div>';
     const wh = LHD_SCREENS.filter((x) => x[0] === scr)[0], sw = cs ? cs[0] : wh[1] || window.innerWidth, sh = cs ? cs[1] : wh[2] || window.innerHeight;
-    this._altH = '<b>' + scrN(scr) + '</b>' + (cs ? '<span class="scrc" title="' + t('scrCustT') + '"><input class="inp" type="number" min="200" max="8000" data-scrw value="' + cs[0] + '">×<input class="inp" type="number" min="200" max="8000" data-scrh value="' + cs[1] + '"></span>' : '<span>' + sw + ' × ' + sh + '</span>') +
+    this._altH = dv ? this._dvAlt() : '<b>' + scrN(scr) + '</b>' + (cs ? '<span class="scrc" title="' + t('scrCustT') + '"><input class="inp" type="number" min="200" max="8000" data-scrw value="' + cs[0] + '">×<input class="inp" type="number" min="200" max="8000" data-scrh value="' + cs[1] + '"></span>' : '<span>' + sw + ' × ' + sh + '</span>') +
       (phE && !this._dn ? '<span class="n">' + y('scrPh') + '</span>' : '') + (this._scrPh(scr) && this._hasFolds() ? '<button class="btn sm pvfold' + (this._pvFoldsOn() ? ' on' : '') + '" data-a="pvfolds" title="' + t('pvFoldsT') + '">' + t('pvFolds') + '</button>' : '');
     const yB = this._yerBarH(), alt = '<div class="yalt' + (phE ? ' ph' : '') + (yB ? ' yer' : '') + '">' + (yB || this._altH) + '</div>';
-    const ki = LHD_KAT.map((x) => x[0]).indexOf(this._kat);
-    const kat = '<div class="kat' + (selK ? ' yok' : '') + '" role="tablist" style="--i:' + ki + '"><i></i>' + LHD_KAT.map((x) => '<button role="tab" data-kat="' + x[0] + '" aria-selected="' + (!selK && x[0] === this._kat) + '"' + (!selK && x[0] === this._kat ? ' class="on"' : '') + '>' + lpIcon(x[1]) + '<span>' + y(x[0]) + '</span></button>').join('') + '</div>';
+    const KT = dv ? LHD_KAT.filter((x) => x[0] !== 'enerji') : LHD_KAT, ki = KT.map((x) => x[0]).indexOf(this._kat);
+    const kat = '<div class="kat' + (selK ? ' yok' : '') + '" role="tablist" style="--i:' + ki + (dv ? ';grid-template-columns:repeat(3,1fr)' : '') + '"><i></i>' + KT.map((x) => '<button role="tab" data-kat="' + x[0] + '" aria-selected="' + (!selK && x[0] === this._kat) + '"' + (!selK && x[0] === this._kat ? ' class="on"' : '') + '>' + lpIcon(x[1]) + '<span>' + y(x[0]) + '</span></button>').join('') + '</div>';
     const lecInfo = LEC.installed(this._hass) && !this._settings().lec_seen ? '<div class="lecinfo" data-lecinfo><ha-icon icon="mdi:creation"></ha-icon><div class="t"><b>' + t('lecInfoT') + '</b><span>' + t('lecInfo') + '</span></div><button class="btn sm" data-ygo="gorunum:efekt">' + t('settings') + '</button><button class="btn sm pri" data-a="lecok">' + t('ok') + '</button></div>' : '';
-    const e0 = R.querySelector('#yev'), evK = !!(selK && e0 && !(this._yWas && this._yWas.kat !== this._kat)), evH = evK ? '' : this._katHtml(this._kat), secH = !tab ? '' : selK === 'item' ? this._yItem(tab, sec) : selK === 'box' ? this._ySec(tab, sec) : selK === 'tab' ? this._yTab(tabs, tab) : '';
+    const e0 = R.querySelector('#yev'), evK = !!(selK && e0 && !(this._yWas && this._yWas.kat !== this._kat)), evH = evK ? '' : dv ? this._dvKat(this._kat) : this._katHtml(this._kat), secH = dv ? (selK ? this._dvOge(this._dvW()) : '') : !tab ? '' : selK === 'item' ? this._yItem(tab, sec) : selK === 'box' ? this._ySec(tab, sec) : selK === 'tab' ? this._yTab(tabs, tab) : '';
 
     // eski çizimden: kaydırma, odak, kayan katmanlar
     const refocus = this._keepFocus(R), act = R.activeElement, Q = (q) => R.querySelector(q);
     if (act && act.hasAttribute && act.hasAttribute('data-enf') && this._enE && act.tagName !== 'SELECT') this._enE.f[act.getAttribute('data-enf')] = act.value;
     if (act && act.hasAttribute && this._enE && this._enE.f.cy && act.tagName !== 'SELECT') { const cv = act.getAttribute('data-cyv'); if (cv) this._enE.f.cy.v[cv] = act.value; else if (act.hasAttribute('data-cyd')) lpCyInput(this, act); }
-    const selKey = selK + ':' + (selK === 'item' ? this._im.sec + ':' + this._im.idx : selK === 'box' ? this._sec : this._tab), was = this._yWas || { sel: '', kat: this._kat, k: '' };
+    const selKey = dv ? 'dv:' + this._dvI + this._dvS : selK + ':' + (selK === 'item' ? this._im.sec + ':' + this._im.idx : selK === 'box' ? this._sec : this._tab), was = this._yWas || { sel: '', kat: this._kat, k: '' };
     const keep = {}; ['.akr2', '.enddb', '.endmb', '.lrd', '.ov .db', '.ilist', '.gmain', '.ypf'].forEach((q) => { const el = Q(q); if (el && (el.scrollTop || el.scrollLeft)) keep[q] = [el.scrollTop, el.scrollLeft]; });
     const kur0 = Q('#yev .kurk'), kurH = kur0 ? kur0.offsetHeight + 12 : 0; const s0 = Q('#ysec'), app0 = Q('.ysag'), evT = e0 ? e0.scrollTop : 0, secT = s0 ? s0.scrollTop : 0, appT = app0 && app0.parentNode ? app0.parentNode.parentNode.scrollTop : 0, dragT = app0 ? app0.scrollTop : 0;
     const katCh = was.kat !== this._kat, selCh = !!was.sel !== !!selK, old = katCh && !selK && !was.sel ? e0 : !selK && was.sel ? s0 : null;
     this._yWas = { sel: selK, kat: this._kat, k: selKey };
 
-    R.innerHTML = '<style>' + ADMIN_CSS + lhdYCont() + YONET_CSS + '</style><div class="app yeni' + (narrow ? ' narrowv' : '') + (this._dn ? ' dene' : '') + '"><div class="ym"><div class="ylft">' + dev + '<div class="pvbox"><div class="yfr"></div><div class="pvc"></div><div class="yhl"></div><div class="yring"><b class="ybk" data-ybk></b><span class="ybn"></span></div></div>' + alt + '</div>' +
+    R.innerHTML = '<style>' + ADMIN_CSS + lhdYCont() + YONET_CSS + '</style><div class="app yeni' + (narrow ? ' narrowv' : '') + (this._dn ? ' dene' : '') + (dv ? ' duvar' : '') + (dv && !this._dvId() ? ' ilkdv' : '') + '"><div class="ym"><div class="ylft">' + dev + (dv ? this._dvUst() : '') + '<div class="pvbox"><div class="yfr"></div><div class="pvc"></div><div class="yhl"></div><div class="yring"><b class="ybk" data-ybk></b><span class="ybn"></span></div></div>' + alt + '</div>' +
       '<aside class="ysag"><div class="yust"><div class="yfind"><label><ha-icon class="s18" icon="mdi:magnify"></ha-icon><input data-ys autocomplete="off" spellcheck="false" placeholder="' + y('find') + '" aria-label="' + y('find') + '" value="' + esc(this._ys || '') + '"></label><div class="yres" hidden></div></div>' +
       '<button class="btn ic" data-a="undo" title="' + t('undoK') + '" aria-label="' + t('undoK') + '"' + (this._undo.length ? '' : ' disabled') + '><ha-icon class="s18" icon="mdi:undo"></ha-icon></button><button class="btn ic" data-a="redo" title="' + t('redoK') + '" aria-label="' + t('redoK') + '"' + (this._redo && this._redo.length ? '' : ' disabled') + '><ha-icon class="s18" icon="mdi:redo"></ha-icon></button></div>' +
       kat + '<div class="pan' + (selK ? ' sec' : '') + '"><div class="ly" id="yev">' + lecInfo + evH + '</div><div class="ly" id="ysec">' + secH + '</div></div></aside></div>' +
@@ -711,7 +711,8 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
     Array.prototype.forEach.call(R.querySelectorAll('.menu'), (m) => { const vh = window.innerHeight, need = Math.min(m.scrollHeight + 2, vh - 16), b = m.getBoundingClientRect(); m.style.maxHeight = need + 'px'; if (b.top + need > vh - 8) m.style.top = Math.max(8, (parseFloat(m.style.top) || 0) - (b.top + need - (vh - 8))) + 'px'; });
     if (!narrow && (katCh || selCh) && !lhdYStill()) this._ySlide(pan, ev, sc, old, was, selK, ki);
     if (this._yerH && !this._modal && !this._im && this._yerW !== this._yerH) this._yerH = null;
-    this._mountPreview(tab, sec); this._histSync();
+    if (dv && this._dvTop) { this._dvTop = false; ev.scrollTop = 0; }
+    this._mountPreview(tab, sec); this._histSync(); if (dv) this._dvMini();
     if (this._modal === 'auto') this._akMount();
     this._ceMount(); this._bind(tabs, tab, sec); refocus();
     this._yerBind(Q('.app')); if (this._yerD && this._yerD.gh) Q('.app').appendChild(this._yerD.gh); this._yerCiz(); this._yerBar();
@@ -735,8 +736,8 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
   _telGeri() { const s = this._telS; if (!s) return; this._telYaz(''); try { localStorage.setItem('lhd-preview-screen', s); } catch (e) {} }
   _katGec(k) {
     this._yerBirak(); if (k !== 'gorunum' || this._kat === 'gorunum') { if (this._telS) { this._telGeri(); this._op.gorunum = ''; } }
-    if (this._im) this._imAuto();
-    this._im = null; if (this._modal === 'item') this._modal = null; const s = this._selK(); this._sec = null; this._ts = false; this._q = ''; this._ask = null; this._menu = null;
+    if (this._im) this._imAuto(); this._dvKay(); this._dvSor = false;
+    this._im = null; if (this._modal === 'item') this._modal = null; const s = this._selK(); this._dvS = null; this._sec = null; this._ts = false; this._q = ''; this._ask = null; this._menu = null;
     if (k === this._kat && !s) { const e = this.shadowRoot.querySelector('#yev'); if (e && e.scrollTo) e.scrollTo({ top: 0, behavior: 'smooth' }); }
     this._kat = k; this._render();
   }
@@ -760,10 +761,11 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
     // telefonun ayarları açılınca pano telefon olur, kapanınca eski ekrana döner
     const tel = id === 'gorunum:telefon' && on; if (tel && !this._phEd()) { this._telYaz(this._screenKey()); setTimeout(() => this._yScr('phone'), 330); } else if (!tel && g === 'gorunum' && this._telS) { const s = this._telS; this._telYaz(''); setTimeout(() => this._yScr(s), 330); }
   }
-  _yScr(k) { try { localStorage.setItem('lhd-preview-screen', k); } catch (e) {} this._render(); }
+  _yScr(k) { const o = this._screenKey(); if (k === 'wall' || o === 'wall') { if (this._dn) { const V = this._dnv; this._dn = null; if (V) V.remove(); this._dnv = null; this._dnK = ''; } if (k === 'wall') { this._dvOnce = o; if (this._im) this._imAuto(); this._im = null; this._sec = null; this._ts = false; } } try { localStorage.setItem('lhd-preview-screen', k); } catch (e) {} this._render(); }
 
   // ---- panodaki işaretler: seçilenin çerçevesi, ayarın etkilediği yerler ----
   _yMark() {
+    if (this._dv()) return;
     const R = this.shadowRoot, g = R && R.querySelector('.yring'), bx = R && R.querySelector('.pvbox'), C = this._pv && this._pv.shadowRoot; if (!g || !bx || !C) return;
     const k = this._selK(), M = this._im; let el = null;
     if (k === 'item' && !M.isNew) el = C.querySelector('[data-sec="' + M.sec + '"][data-idx="' + M.idx + '"]') || C.querySelector('[data-sec="' + M.sec + '"] [data-idx="' + M.idx + '"]'); else if (k === 'tab') el = C.querySelector('[data-nav="' + this._tab + '"]');
@@ -774,7 +776,7 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
     g.style.cssText = 'opacity:1;left:' + (r.left - s.left - 4) + 'px;top:' + (r.top - s.top - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (Math.min(r.bottom, e.bottom - 4) - r.top + 8) + 'px';
   }
   _yHl(q, ms, wait) {
-    clearTimeout(this._yHT); if (wait) { this._yHT = setTimeout(() => this._yHl(q, ms), wait); return; }
+    clearTimeout(this._yHT); if (this._dv()) return; if (wait) { this._yHT = setTimeout(() => this._yHl(q, ms), wait); return; }
     const R = this.shadowRoot, L = R && R.querySelector('.yhl'), bx = R && R.querySelector('.pvbox'), C = this._pv && this._pv.shadowRoot; if (!L) return; L.innerHTML = ''; if (!q || !C || !bx) return;
     const s = bx.getBoundingClientRect(); let n = 0, h = '', E = []; try { E = C.querySelectorAll(q); } catch (e) {}
     Array.prototype.forEach.call(E, (e) => { const r = e.getBoundingClientRect(); if (!r.width || !r.height || n > 24 || r.top > s.bottom - 6 || r.bottom < s.top) return; n++; h += '<i style="left:' + (r.left - s.left - 3) + 'px;top:' + (r.top - s.top - 3) + 'px;width:' + (r.width + 6) + 'px;height:' + (Math.min(r.bottom, s.bottom - 4) - r.top + 6) + 'px"></i>'; });
@@ -782,6 +784,7 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
   }
   // cihazın çerçevesi önizlemenin çevresinde durur
   _fit() {
+    if (this._dv()) { const k = this.shadowRoot && this.shadowRoot.querySelector('.pvbox'); if (k && k.clientWidth && this._dvG !== k.clientWidth + 'x' + k.clientHeight && !this._dragOn) { clearTimeout(this._dvFT); this._dvFT = setTimeout(() => { if (this._dv()) this._dvTak(); }, 60); } return; }
     super._fit(); const R = this.shadowRoot, f = R && R.querySelector('.yfr'), p = R && R.querySelector('.pvc'), w = R && R.querySelector('.pvbox');
     if (f && p && w && p.style.width) { const a = p.getBoundingClientRect(), b = w.getBoundingClientRect(); f.style.cssText = 'left:' + (a.left - b.left) + 'px;top:' + (a.top - b.top) + 'px;width:' + a.width + 'px;height:' + a.height + 'px'; }
     this._yMark();
@@ -799,6 +802,7 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
     const all0 = this._yAll; this._yAll = 1;
     try { LHD_KAT.forEach((c) => labels(lhdYEl(this._katHtml(c[0])), 'row|', this._y(c[0]), '', LHD_YEK)); } finally { this._yAll = all0; }
     add({ t: this._y('dene'), s: this._y('deneT'), go: 'act|dene', ek: 'test önizle try preview', pic: LHD_R.obj('play'), w: 0 });
+    add({ t: this._d('ekran'), s: this._y('scr'), go: 'act|duvar', ek: 'shelly nspanel kare küçük ekran panel duvar tablet wall square small display', pic: LHD_R.obj('tablet-dashboard'), w: 0 });
     if (!this._profLinked()) Object.keys(LHD_TYPES).forEach((k) => add({ t: this._t('t_' + k), s: this._y('kutu'), go: 'row|ekle:kutu', pic: LHD_R.kutu(), w: 1 }));
     add({ t: this._y('bastan'), s: this._y('ayar'), go: 'act|autokur', ek: LHD_YEK.bastan, pic: LHD_R.obj('auto-fix'), w: 0 });
     // öğe, kutu ve oda ayarları: ilk uygun olanı açar
@@ -825,10 +829,11 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
   }
   _yHitGo(o) {
     if (o.go === 'act|dene') { this._ys = ''; this._dnAc(); return; }
+    if (o.go === 'act|duvar') { this._ys = ''; this._telYaz(''); this._yScr('wall'); return; }
     this._ys = ''; this._q = ''; const p = o.go.split('|'), a = this.shadowRoot.activeElement; if (a && a.blur) a.blur();
     if (p[0] === 'act') { const b = document.createElement('button'); b.setAttribute('data-a', p[1]); b.hidden = true; this.shadowRoot.querySelector('.app').appendChild(b); b.click(); b.remove(); return; }
     let row = '';
-    if (this._im) this._imAuto(); this._im = null; this._modal = null;
+    if (this._im) this._imAuto(); this._im = null; this._modal = null; if (this._dv()) this._dvCik();
     if (p[0] === 'row') { row = p[1]; this._sec = null; this._ts = false; this._kat = row.split(':')[0]; if (this._kat === 'enerji') this._op.enerji = ''; this._render(); }
     else if (p[0] === 'tb') { row = p[2]; this._tab = p[1]; this._sec = null; this._ts = true; this._render(); }
     else if (p[0] === 'bx') { row = p[2]; if (p[3]) this._tab = p[3]; this._ts = false; this._sec = p[1]; this._render(); }
@@ -847,7 +852,7 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
   // ---- olaylar: önce yeni panelinkiler, kalanı admin.js ----
   _bind(tabs, tab, sec) {
     const app = this.shadowRoot.querySelector('.app');
-    app.addEventListener('click', (e) => { if (this._profContext(() => this._yClick(e)) === true) e.stopImmediatePropagation(); });
+    app.addEventListener('click', (e) => { if (this._profContext(() => this._yClick(e)) === true) e.stopImmediatePropagation(); }); this._dvBag(app);
     super._bind(tabs, tab, sec);
     const q = this.shadowRoot.querySelector('[data-q]'), a = this._yFocQ; if (q && this.shadowRoot.activeElement === q && !a) q.blur();   // seçicinin arama kutusu her çizimde odağı almasın
     app.addEventListener('focusin', (e) => { this._yFocQ = !!(e.target.hasAttribute && e.target.hasAttribute('data-q')); });
@@ -869,6 +874,7 @@ class LemurHomeDashboardYonet extends LemurHomeDashboardAdmin {
     if ((v = at('data-ydn')) !== null) { if (v === 'a') this._dnAc(); else if (v === 'x') this._dnKapat(); else if (this._dn) { this._dn.g = !this._dn.g; this._dn.h = null; this._dnK = ''; this._render(); } return true; }
     if ((v = at('data-yhit')) !== null) { this._yHitGo(this._yHit[+v]); return true; }
     if ((v = at('data-yscrb')) !== null) { if (v !== this._screenKey()) { this._telYaz(''); this._yScr(v); } return true; }
+    if (this._dv() && !g('.ydvk') && this._dvTik(e)) return true;
     if ((v = at('data-kat')) !== null) { this._katGec(v); return true; }
     if ((v = at('data-ac')) !== null) { this._ac(v); return true; }
     if ((v = at('data-yi')) !== null) { this._biAc(v); return true; }

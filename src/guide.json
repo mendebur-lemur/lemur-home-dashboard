@@ -635,11 +635,12 @@
       "scr_wide",
       "scr_tabp",
       "scr_phone",
+      "scr_wall",
       "scr_custom",
       "scr_here"
      ],
-     "tr": "Önizleme ekranı. Büyük dikey, gerçek dikey tablet gibi telefon düzeninde çizilir. **Özel**: cihazının çözünürlüğünü yaz, önizleme o oranla çizilir; tablette çözünürlük olduğu gibi (ör. 2560 × 1600), telefonda tarayıcının gördüğü genişlik (ör. 412 × 915). Değer bu tarayıcıda hatırlanır.",
-     "en": "The preview screen. Large portrait is drawn in the phone layout, like a real upright tablet. **Custom**: type your device resolution and the preview uses that ratio; on tablets the resolution as is (e.g. 2560 × 1600), on phones the width the browser sees (e.g. 412 × 915). This browser remembers it."
+     "tr": "Önizleme ekranı. Duvar, duvardaki küçük ekranların (Shelly Wall Display gibi) kendi düzenidir: cihazları seçersin, sayfada 1, 2, 4 ya da 6 büyük düğme olur, kendi panosu kenar çubuğuna gelir. Dikey, gerçek dikey tablet gibi telefon düzeninde çizilir. **Özel**: cihazının çözünürlüğünü yaz, önizleme o oranla çizilir; tablette çözünürlük olduğu gibi (ör. 2560 × 1600), telefonda tarayıcının gördüğü genişlik (ör. 412 × 915). Değer bu tarayıcıda hatırlanır.",
+     "en": "The preview screen. Wall is a layout of its own for small screens on the wall (such as the Shelly Wall Display): pick the devices, show 1, 2, 4 or 6 big buttons per page, and its own dashboard appears in the sidebar. Portrait is drawn in the phone layout, like a real upright tablet. **Custom**: type your device resolution and the preview uses that ratio; on tablets the resolution as is (e.g. 2560 × 1600), on phones the width the browser sees (e.g. 412 × 915). This browser remembers it."
     },
     {
      "k": "edMode",
@@ -790,8 +791,8 @@
     },
     {
      "k": "gmAuto",
-     "tr": "(Serbest ızgara) Büyük dikey ekranda düzen kendiliğinden 6 sütuna iner; orada değiştirirsen o ekranın kendi düzeni olur. Bu düğme onu siler, geniş düzenden yeniden türetir.",
-     "en": "(Free grid) On a large portrait screen the layout drops to 6 columns by itself; change it there and that screen gets its own layout. This button removes it and derives it from the wide layout again."
+     "tr": "(Serbest ızgara) Dikey ekranda düzen kendiliğinden 6 sütuna iner; orada değiştirirsen o ekranın kendi düzeni olur. Bu düğme onu siler, geniş düzenden yeniden türetir.",
+     "en": "(Free grid) On a portrait screen the layout drops to 6 columns by itself; change it there and that screen gets its own layout. This button removes it and derives it from the wide layout again."
     },
     {
      "k": "cols",

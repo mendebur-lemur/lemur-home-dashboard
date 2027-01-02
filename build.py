@@ -140,8 +140,8 @@ for _it in picks["items"]:
 # Aynı ada iki dosyadan bakılmaz: ADMIN'in panodan kullandığı adlar aşağıda kendiliğinden bulunur ve boot(core) ile verilir.
 # MAIN, ADMIN'deki bir adı kullanamaz; kullanırsa derleme durur (o parça MAIN'e taşınır).
 import jstok
-MAIN = ("i18n.js", "safe.js", "store.js", "autodash.js", "mdic.js", "live.js", "scenes.js", "scenes2.js", "scenes3.js", "scenes4.js", "scenes5.js", "scenes6.js", "lec.js", "defaults.js", "scale.js", "strategy.js", "tpl.js", "kutu.js", "panel-card.js", "lightpop.js", "coverpop.js", "cardpop.js", "pet.js", "energy.js", "enlooks.js", "enplus.js", "enrep.js", "cycle.js", "admin-host.js")
-ADMIN = ("changes.js", "demohome.js", "yaml.js", "help.js", "thumbs.js", "picks.js", "admin.js", "resim.js", "mini.js", "bilgi.js", "yonet.js", "yer.js", "cihaz.js", "dene.js")
+MAIN = ("i18n.js", "safe.js", "store.js", "autodash.js", "mdic.js", "live.js", "scenes.js", "scenes2.js", "scenes3.js", "scenes4.js", "scenes5.js", "scenes6.js", "lec.js", "defaults.js", "scale.js", "strategy.js", "tpl.js", "kutu.js", "panel-card.js", "lightpop.js", "coverpop.js", "cardpop.js", "pet.js", "duvar.js", "energy.js", "enlooks.js", "enplus.js", "enrep.js", "cycle.js", "admin-host.js")
+ADMIN = ("changes.js", "demohome.js", "yaml.js", "help.js", "thumbs.js", "picks.js", "admin.js", "resim.js", "mini.js", "bilgi.js", "yonet.js", "yer.js", "cihaz.js", "dene.js", "duvaryon.js")
 _rd = lambda f: (src / f).read_text(encoding="utf-8")
 head = f"""const PANEL_VERSION = '{version}';
 const LP_ICON_HASH = '{ICON_HASH["mdi-color.json"]}', LP_LECI_HASH = '{ICON_HASH["lec-icons.json"]}';
@@ -174,7 +174,7 @@ const lpCore = () => ({{ {", ".join(CORE)} }});   // yönetim dosyasına verilen
 // Bazı eklentiler sayfa açılırken window.customElements'i kendi kopyasıyla değiştiriyor (scoped registry polyfill).
 // Biz ondan önce yüklenirsek tanımımız yeni kopyada görünmez; HA pano stratejisini bulamaz ("Timeout waiting for strategy element").
 // Bu yüzden ilk 30 sn boyunca kayıt defterine bakıp eksikse yeniden kaydediyoruz (aynı sınıf; tarayıcının asıl kaydı zaten bizde).
-const LP_DEFS = [['ll-strategy-dashboard-lemur-home-dashboard', LemurHomeDashboardStrategy], ['lemur-home-dashboard-card', LemurHomeDashboardCard], ['lemur-home-dashboard-admin', LemurHomeDashboardAdminHost]];
+const LP_DEFS = [['ll-strategy-dashboard-lemur-home-dashboard', LemurHomeDashboardStrategy], ['lemur-home-dashboard-card', LemurHomeDashboardCard], ['lemur-home-dashboard-admin', LemurHomeDashboardAdminHost], ['lemur-hd-wall-page', LemurWallPage], ['lemur-home-dashboard-wall', LemurHomeWall]];
 const lpDefineAll = () => LP_DEFS.forEach((d) => {{ try {{ if (!window.customElements.get(d[0])) window.customElements.define(d[0], d[1]); }} catch (e) {{}} }});
 window.__LEMUR_HD_VER = PANEL_VERSION;
 window.__LEMUR_HD_STRATEGY = LemurHomeDashboardStrategy;  // yükleyici (loader.js) generate() çağrısını buraya devreder

@@ -575,6 +575,8 @@ def _clean_profiles(value: dict) -> dict:
         tabs = profile.get("tabs")
         if isinstance(tabs, list):
             clean["tabs"] = EST.migrate_ids(SF.clean_tabs(tabs))
+        if isinstance(profile.get("wall"), dict):   # duvar ekranı (src/duvar.js)
+            clean["wall"] = SF.clean_wall(profile["wall"])
         settings = SF.clean_profile_settings(profile.get("settings"))
         if "tabs" not in clean and isinstance(settings.get("phone"), dict):
             settings["phone"] = {k: v for k, v in settings["phone"].items() if k not in ("tabs", "secs", "order")}

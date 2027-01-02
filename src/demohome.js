@@ -82,7 +82,7 @@ function lhdDemoHass(base, home, onChange) {
           set(id, np > 0 ? 'open' : 'closed', typeof tp === 'number' ? { current_position: np, current_tilt_position: tp } : { current_position: np });
         }
         else if (svc === 'toggle') set(id, d === 'light' || d === 'switch' ? (on ? 'off' : 'on') : o.state, on ? {} : { brightness: 204 });
-        else if (svc === 'turn_on' && d === 'light') set(id, 'on', Object.assign({ brightness: (o.attributes.brightness || 204) }, data.brightness_pct ? { brightness: Math.round(data.brightness_pct * 2.55) } : {}, data.rgb_color ? { rgb_color: data.rgb_color, color_mode: 'hs' } : {}, data.effect ? { effect: data.effect } : {}));
+        else if (svc === 'turn_on' && d === 'light') set(id, 'on', Object.assign({ brightness: (o.attributes.brightness || 204) }, data.brightness_pct ? { brightness: Math.round(data.brightness_pct * 2.55) } : {}, data.rgb_color ? { rgb_color: data.rgb_color, color_mode: 'hs', hs_color: undefined } : {}, data.hs_color ? { hs_color: data.hs_color, rgb_color: lpDvH2r(data.hs_color[0], data.hs_color[1]), color_mode: 'hs' } : {}, data.color_temp_kelvin ? { color_temp_kelvin: data.color_temp_kelvin, rgb_color: lpDvK2r(data.color_temp_kelvin), color_mode: 'color_temp', hs_color: undefined } : {}, data.effect ? { effect: data.effect } : {}));
         else if (svc === 'turn_off') set(id, 'off');
         else if (svc === 'turn_on' && d === 'climate') set(id, (o.attributes.hvac_modes || ['heat'])[1] || 'heat');
         else if (svc === 'set_temperature') set(id, o.state, { temperature: data.temperature });

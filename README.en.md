@@ -272,7 +272,7 @@ Lights that are on get a frame in their own colour; unavailable devices are dimm
 - **Feeding card:** kind (cat, dog, fish, bird, rabbit, hamster, guinea pig, chinchilla, hedgehog, turtle, lizard, snake, chicken, other), every N hours or at set times, a notification when late, an optional automatic feeder. Home Assistant gets a feeding sensor (ok, soon, due, late, never) and a "fed" button for every pet, plus the `lemur_home_dashboard.feed` service.
 - **Backup control:** pick the second copy of a lamp that shows up in two integrations. If the lamp does not answer within a few seconds the same command goes through the backup, and an orange dot stays in the corner of the tile for 30 minutes. Automations can use the same with the `lemur_home_dashboard.control` service.
 - **Wall switches (Settings):** a relay that only gives a signal and does not cut the power (Sonoff, ESPHome...) is bound to a lamp. Pressing it by hand toggles the lamp; changes made by Home Assistant are ignored. You get a warning if an enabled automation uses the same switch.
-- **Preview screens:** Tablet 16:10, Tablet 4:3, Wide 16:9, Large portrait, Phone, Custom and This screen. With **Phone** selected your changes go to phones only.
+- **Preview screens:** Tablet 16:10, Tablet 4:3, Wide 16:9, Portrait, Phone, Wall, Custom and This screen. With **Phone** selected your changes go to phones only.
 - **Undo:** every change can be undone (button or Ctrl+Z). **Settings → Backup** downloads everything in one file, sets the dashboard up from scratch or goes back to the automatic layout.
 
 ![Icon picker](https://raw.githubusercontent.com/mendebur-lemur/lemur-home-dashboard/main/docs/guide/en/icons.webp)

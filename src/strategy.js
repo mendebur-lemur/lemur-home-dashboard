@@ -78,6 +78,10 @@ class LemurHomeDashboardStrategy extends HTMLElement {
     const requested = config && config.profile;
     const profile = lpProfile(data, requested) ? requested : null;
     if (!profile && requested !== undefined && requested !== null && requested !== '') console.warn('Lemur Home Dashboard: unknown profile', requested);
+    if (profile && lpDvCfg(lpProfile(data, profile))) {   // duvar ekranı (src/duvar.js): tek görünüm, kendi dizilimi
+      const s = lpProfSettings(data, profile), bg = '#07090d'; LemurScale.set(null, s.kiosk || null, bg, profile);
+      return { views: [{ title: lpProfile(data, profile).name, path: 'duvar', icon: 'mdi:tablet-dashboard', type: 'panel', background: bg, cards: [{ type: 'custom:lemur-home-dashboard-wall', profile: profile }] }] };
+    }
     const saved = lpProfTabs(data, profile);
     const tabs = saved && saved.length ? saved : buildDefaultTabs(hass, lang);
     const settings = lpProfSettings(data, profile);

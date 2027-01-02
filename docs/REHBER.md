@@ -218,7 +218,7 @@ Aradığını bulamazsan üstteki kutuya yaz: "saat", "renk", "yedek"... Her aya
 
 **Seçenekler**
 
-- **Önizleme** (Tablet 16:10 · Tablet 4:3 · Geniş 16:9 · Büyük dikey · Telefon · Özel · Bu ekran): Önizleme ekranı. Büyük dikey, gerçek dikey tablet gibi telefon düzeninde çizilir. **Özel**: cihazının çözünürlüğünü yaz, önizleme o oranla çizilir; tablette çözünürlük olduğu gibi (ör. 2560 × 1600), telefonda tarayıcının gördüğü genişlik (ör. 412 × 915). Değer bu tarayıcıda hatırlanır.
+- **Önizleme** (Tablet 16:10 · Tablet 4:3 · Geniş 16:9 · Dikey · Telefon · Duvar · Özel · Bu ekran): Önizleme ekranı. Duvar, duvardaki küçük ekranların (Shelly Wall Display gibi) kendi düzenidir: cihazları seçersin, sayfada 1, 2, 4 ya da 6 büyük düğme olur, kendi panosu kenar çubuğuna gelir. Dikey, gerçek dikey tablet gibi telefon düzeninde çizilir. **Özel**: cihazının çözünürlüğünü yaz, önizleme o oranla çizilir; tablette çözünürlük olduğu gibi (ör. 2560 × 1600), telefonda tarayıcının gördüğü genişlik (ör. 412 × 915). Değer bu tarayıcıda hatırlanır.
 - **Düzenlenen** (Tablet · Telefon): Önizlemede Telefon seçiliyken değişiklikler yalnız telefona gider.
 - **Geri al**: Her değişiklik geri alınabilir: sağ üstteki ok, değişiklikten sonra çıkan bildirim ya da Ctrl+Z.
 - **Yıldız ver**: Panoyu beğendiysen projenin GitHub sayfasını açar; hatırlatma ya da sayım yok.
@@ -265,7 +265,7 @@ Home Assistant alanına bağlı oda, efekt ekranında ve saatte parlaklıkta o a
 - **Düzen** (Sütunlar · Serbest ızgara): Serbest ızgarada kutu ⠿ ile taşınır, sağ alt köşesinden büyütülür; ötekiler yer açar. Sütunlar'a dönünce eski düzen yerinde.
 - **Ekrana sığdır** (Ekrana sığdır · Kaydırılabilir): (Serbest ızgara) Ekrana sığdır: düzen ekranı tam kaplar, kaydırma yok; satır sayısı 8-20 arası seçilir. Kaydırılabilir: satır yüksekliği sabit, sayfa aşağı uzar.
 - **Boşlukları doldur**: (Serbest ızgara) Kutular sağa ve aşağı uzayıp boş hücreleri kapatır.
-- **Dikey düzeni otomatiğe döndür**: (Serbest ızgara) Büyük dikey ekranda düzen kendiliğinden 6 sütuna iner; orada değiştirirsen o ekranın kendi düzeni olur. Bu düğme onu siler, geniş düzenden yeniden türetir.
+- **Dikey düzeni otomatiğe döndür**: (Serbest ızgara) Dikey ekranda düzen kendiliğinden 6 sütuna iner; orada değiştirirsen o ekranın kendi düzeni olur. Bu düğme onu siler, geniş düzenden yeniden türetir.
 - **Sütunlar**: 1 ile 6 arası sütun; − ve + son sütunu kaldırır ya da ekler, genişlikler önizlemedeki çizgilerden sürüklenir. Boş sütun panoda çizilmez; düzenlemede içindeki **Bu sütunu kaldır** ortadaki boş sütunu da kaldırır, öbür sütunlar yerinde kalır.
 - **Tablet düzeni** (Tablet düzeni · Eşit): Hazır sütun oranları; Tablet düzeni yalnız 3 sütunda.
 - **Sütunu böl**: Bir sütunu kendi içinde 2-3 sütuna böler.

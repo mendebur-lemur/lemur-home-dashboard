@@ -7,6 +7,8 @@
 // gizli yan menüyü açan kaydırmanın başlayabileceği sol kenar şeridi (CSS piksel). Android'in hareketli gezinmesi en kenardaki
 // ~30 pikseli geri hareketine ayırır, oradan başlayan dokunuş sayfaya hiç gelmez; şerit bu yüzden geniş (v0.28.11: 48 → 72).
 const LP_EDGE = 72;
+// açık duvar ekranında hangi sayfa (src/duvar.js; -1: duvar ekranı yok). İkinci sayfadan geri kaydırma menüyü açmasın; ilk sayfada şerit dar
+const LP_DVN = { i: -1 };
 // Sonuç önbellekte (v0.36.0): window.innerWidth / innerHeight okumak, sayfada bekleyen bir değişiklik varsa tarayıcıya o anda
 // yerleşim yaptırıyordu; pano her HA güncellemesinde bunu birkaç kez soruyordu (ucuz tablette güncelleme süresinin yarısı).
 // Pencere boyutu değişince ('resize', yakalama aşamasında: kartların kendi resize dinleyicilerinden önce) yeniden hesaplanır.
@@ -109,8 +111,8 @@ const LemurScale = (() => {
     style(sr, KID, headOff ? '.header,.toolbar,app-header,ha-app-layout>[slot=header]{display:none !important}#view,hui-view-container{padding-top:var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) !important;min-height:100vh !important;box-sizing:border-box !important}' : '');
     themeColor(headOff ? (st ? lpBgBase(lpPhoneScreen() ? lpPhoneMerge(st) : st) : same && fallback.bgc) : null);
     if (!active) { style(sr, ID, ''); return; }
-    // telefon: ölçekleme yok, pano kendi telefon düzenini çizer (panel-card lpIsPhone ile aynı eşik)
-    if (lpPhoneScreen()) { style(sr, ID, 'hui-view{min-height:0 !important;}'); return; }
+    // telefon: ölçekleme yok, pano kendi telefon düzenini çizer (panel-card lpIsPhone ile aynı eşik); duvar ekranı kendini ölçekler
+    if (lpPhoneScreen() || (d && lpDvCfg(lpProfile(d, pid)))) { style(sr, ID, 'hui-view{min-height:0 !important;}'); return; }
     const W = (canvas && canvas.width) || 1280, H = (canvas && canvas.ref_height) || 1075;
     const kap = sr.querySelector('hui-view-container') || r;
     const g = kap.getBoundingClientRect().width;
@@ -148,6 +150,7 @@ const LemurScale = (() => {
       // açık menünün dışına dokununca yine gizlenir (dar ekranda HA'nın kendi çekmecesi kapanınca)
       if (peek) { const d = drawer(); if (p.clientX > 320 && !(d && d.open)) { peek = false; run(); } return; }
       // gizli menü ya da dar ekran (telefon: menü HA'nın çekmecesi, üst bar gizliyken açacak düğme yok). iOS uygulaması bunu kendisi yapar.
+      if (LP_DVN.i > 0 || (LP_DVN.i === 0 && p.clientX > 40)) return;
       const me = (hidden || p.clientX > LP_EDGE) ? null : mainEl();
       if (p.clientX <= LP_EDGE && (hidden || (onDash && me && me.narrow))) { tx = p.clientX; ty = p.clientY; }
     }, { passive: true, capture: true });

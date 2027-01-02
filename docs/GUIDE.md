@@ -218,7 +218,7 @@ If you cannot find something, type it in the box on top: "clock", "colour", "bac
 
 **Options**
 
-- **Preview** (Tablet 16:10 · Tablet 4:3 · Wide 16:9 · Large portrait · Phone · Custom · This screen): The preview screen. Large portrait is drawn in the phone layout, like a real upright tablet. **Custom**: type your device resolution and the preview uses that ratio; on tablets the resolution as is (e.g. 2560 × 1600), on phones the width the browser sees (e.g. 412 × 915). This browser remembers it.
+- **Preview** (Tablet 16:10 · Tablet 4:3 · Wide 16:9 · Portrait · Phone · Wall · Custom · This screen): The preview screen. Wall is a layout of its own for small screens on the wall (such as the Shelly Wall Display): pick the devices, show 1, 2, 4 or 6 big buttons per page, and its own dashboard appears in the sidebar. Portrait is drawn in the phone layout, like a real upright tablet. **Custom**: type your device resolution and the preview uses that ratio; on tablets the resolution as is (e.g. 2560 × 1600), on phones the width the browser sees (e.g. 412 × 915). This browser remembers it.
 - **Editing** (Tablet · Phone): With Phone selected in the preview, changes go to phones only.
 - **Undo**: Every change can be undone: the arrow at the top right, the notice after a change, or Ctrl+Z.
 - **Star**: If you like the dashboard, opens the project's GitHub page; no reminders or counting.
@@ -265,7 +265,7 @@ A room linked to a Home Assistant area uses that area for the effect screen and 
 - **Layout** (Columns · Free grid): In the free grid a box moves by its ⠿ handle and resizes from its lower right corner; the others make room. Back in Columns the old layout is still there.
 - **Fit the screen** (Fit the screen · Scrollable): (Free grid) Fit the screen: the layout fills the screen, no scrolling; pick 8 to 20 rows. Scrollable: fixed row height, the page grows downwards.
 - **Fill gaps**: (Free grid) Boxes grow right and down to close empty cells.
-- **Reset portrait layout**: (Free grid) On a large portrait screen the layout drops to 6 columns by itself; change it there and that screen gets its own layout. This button removes it and derives it from the wide layout again.
+- **Reset portrait layout**: (Free grid) On a portrait screen the layout drops to 6 columns by itself; change it there and that screen gets its own layout. This button removes it and derives it from the wide layout again.
 - **Columns**: 1 to 6 columns; − and + remove or add the last column, drag the lines in the preview for widths. An empty column is not drawn on the dashboard; while editing, **Remove this column** inside it removes it, even in the middle, and the other columns stay.
 - **Tablet layout** (Tablet layout · Equal): Ready column ratios; Tablet layout only with 3 columns.
 - **Split a column**: Splits a column into 2-3 columns of its own.

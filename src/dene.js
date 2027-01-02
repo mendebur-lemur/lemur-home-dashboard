@@ -11,7 +11,7 @@ const DENE = {
   _dnAc() {
     if (this._im) this._imAuto(); this._yerBirak(); this._im = null; this._modal = null; this._menu = null; this._sec = null; this._ts = false; this._bi = '';
     // telefon genişliğinde küçük bir tablet resmi yerine bu ekranın kendisi denenir
-    const scr = this._screenKey(), dar = (this.clientWidth || window.innerWidth) < 600 && !this._scrPh(scr); if (dar) try { localStorage.setItem('lhd-preview-screen', 'here'); } catch (e) {}
+    const scr = this._screenKey(), dar = (this.clientWidth || window.innerWidth) < 600 && !this._scrPh(scr) && scr !== 'wall'; if (dar) try { localStorage.setItem('lhd-preview-screen', 'here'); } catch (e) {}
     this._dn = { g: true, tab: this._tab, h: null, scr: dar ? scr : '' }; this._render();
   },
   _dnKapat() {

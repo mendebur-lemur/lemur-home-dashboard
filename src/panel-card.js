@@ -891,7 +891,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     if (!this._config || !this._config.admin_preview) LP_PROF.id = (this._config && this._config.profile) || null;
     if (LP_CARDS.indexOf(this) < 0) LP_CARDS.push(this);
     // yeni sürüm uyarısı (src/store.js): yalnız gerçek pano sayar, yönetim panelindeki önizleme kartı saymaz
-    if (!this._nw && !(this._config && this._config.demo)) { this._nw = 1; lhdNewerUse(true, this._hass ? pickLang(this._hass) : null); }
+    if (!this._nw && !(this._config && (this._config.demo || (this._config.wall && !this._config.wall.real)))) { this._nw = 1; lhdNewerUse(true, this._hass ? pickLang(this._hass) : null); }
     if (!this._unsub) this._unsub = STORE.onChange((d) => {
       this._def = null;
       if (this._config && !this._config.edit && !this._config.demo) {
@@ -1028,7 +1028,7 @@ class LemurHomeDashboardCard extends HTMLElement {
     if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
     const h = this._hass, S = h.states, lang = pickLang(h);
     if (this._nw) LHD_NEWER.lang = lang;
-    let tabs = this._tabs(), allTabs = tabs;
+    const raw = this._tabs(); let tabs = raw, allTabs = raw;
     // telefonda (ve telefon önizlemesinde) sekmeler telefona özel ayarlarla kurulur; oda düğmeleri telefona özel sırada,
     // gizlenen sekmeler şeritte yok (doğrudan açılırsa yine çizilir), ad ve simge telefona özel olabilir
     if (lpIsPhone(this._config)) {
@@ -1039,7 +1039,10 @@ class LemurHomeDashboardCard extends HTMLElement {
       tabs = vis.length ? vis : allTabs;
     }
     const tab = allTabs.filter((x) => x.id === (this._config && this._config.tab))[0] || tabs[0];
-    if (this._tabsO !== allTabs) { this._tabsO = allTabs; this._tabsN = (this._tabsN || 0) + 1; }   // son senaryo ve ışığı yanan oda öbür sekmelerin öğelerine de bakar
+    // telefonda sekmeler her çizimde yeniden hazırlanır: değişip değişmedikleri ham sekmelere ve telefon ayarına bakılarak anlaşılır
+    // (yoksa "son senaryo canlı kalır" seçiliyken telefon her durum değişikliğinde baştan kuruluyordu)
+    const po = lpIsPhone(this._config) ? lpSettings().phone : null;
+    if (this._tabsO !== raw || this._tabsP !== po) { this._tabsO = raw; this._tabsP = po; this._tabsN = (this._tabsN || 0) + 1; }   // son senaryo ve ışığı yanan oda öbür sekmelerin öğelerine de bakar
     this._tabName = tab ? tab.name || '' : '';
     if (!tab) { this.shadowRoot.innerHTML = ''; this._sig = null; return; }
     const season = lpSeason();
@@ -1276,7 +1279,7 @@ class LemurHomeDashboardCard extends HTMLElement {
       all.forEach((x) => { if (x.size && ['camera', 'pet', 'energy', 'card', 'climate', 'vacuum', 'media'].indexOf(x._k) >= 0) { x._cel = x._k; x._k = 'tile'; } });   // boyutu seçilmiş büyük kart: karoların ızgarasında durur (src/kutu.js)
       // iklim: bölümde hem klima hem petek varsa mevsime göre biri gösterilir (başlıkta Yaz/Kış düğmesi)
       const isAC = (x) => (x.kind ? x.kind === 'ac' : (S[x.entity].attributes.hvac_modes || []).indexOf('cool') >= 0);
-      const cl = all.filter((x) => x._k === 'climate'), both = cl.some(isAC) && cl.some((x) => !isAC(x));
+      const cl = all.filter((x) => x._k === 'climate'), both = !this._config.wall && cl.some(isAC) && cl.some((x) => !isAC(x));   // duvar ekranında seçilen klima da petek de hep durur
       cl.forEach((x) => { if (visW.indexOf(x.entity) < 0) visW.push(x.entity); });   // hvac_modes gelince / değişince imza yeniden hesaplanır
       const items0 = both ? all.filter((x) => x._k !== 'climate' || (season === 'winter' ? !isAC(x) : isAC(x))) : all;
       // kategori sayfasının oda ara başlığı: altında (mevsime göre) cihaz kalmadıysa çizilmez
